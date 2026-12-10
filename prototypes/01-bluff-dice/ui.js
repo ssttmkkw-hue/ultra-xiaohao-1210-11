@@ -141,7 +141,7 @@
     var lastP = L.lastBid(G), freeText = lastP && lastP.who === 'p' ? ui.lastFree : null;
     var p = AI.decide({
       messages: L.buildLinePrompt(G, dec, freeText),
-      parse: L.parseLineReply,
+      parse: function (x) { return L.parseLineReply(x, dec); },
       local: function () { return { line: dec.line, playerTone: null }; },
       temperature: 0.9, max_tokens: 120, timeoutMs: 12000
     });

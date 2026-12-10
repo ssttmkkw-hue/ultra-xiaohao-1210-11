@@ -1,26 +1,26 @@
 {
   "params": "before",
-  "N": 400,
+  "N": 600,
   "profiles": {
     "random": {
-      "winRate": 0.595,
+      "winRate": 0.57,
       "ci": [
-        0.547,
-        0.643
+        0.53,
+        0.61
       ],
-      "slotAcc": 0.458,
+      "slotAcc": 0.482,
       "score": {
-        "n": 400,
-        "mean": 37.477,
-        "sd": 25.408,
+        "n": 600,
+        "mean": 36.737,
+        "sd": 25.436,
         "min": 0,
         "p25": 15,
         "p50": 45,
-        "p75": 60,
+        "p75": 58,
         "max": 80
       },
       "questions": {
-        "n": 400,
+        "n": 600,
         "mean": 12,
         "sd": 0,
         "min": 12,
@@ -29,35 +29,35 @@
         "p75": 12,
         "max": 12
       },
-      "goodMarks": 0.04,
-      "badMarks": 2.46,
-      "breakdownsPerGame": 0.01,
+      "goodMarks": 0.03,
+      "badMarks": 2.44,
+      "breakdownsPerGame": 0,
       "culpritBroke": 0,
-      "herringOfLosses": 0.636,
+      "herringOfLosses": 0.647,
       "ambiguousAccuse": 1,
       "minutes": 6.4
     },
     "sweep": {
-      "winRate": 0.983,
+      "winRate": 0.968,
       "ci": [
-        0.97,
-        0.995
+        0.954,
+        0.982
       ],
-      "slotAcc": 0.965,
+      "slotAcc": 0.967,
       "score": {
-        "n": 400,
-        "mean": 99.78,
-        "sd": 11.772,
-        "min": 14,
+        "n": 600,
+        "mean": 98.903,
+        "sd": 14.564,
+        "min": 10,
         "p25": 98,
         "p50": 102,
         "p75": 104,
-        "max": 118
+        "max": 122
       },
       "questions": {
-        "n": 400,
-        "mean": 3.505,
-        "sd": 2.224,
+        "n": 600,
+        "mean": 3.562,
+        "sd": 2.346,
         "min": 1,
         "p25": 2,
         "p50": 3,
@@ -67,22 +67,22 @@
       "goodMarks": 1.16,
       "badMarks": 0,
       "breakdownsPerGame": 0.02,
-      "culpritBroke": 0,
-      "herringOfLosses": 0.571,
-      "ambiguousAccuse": 0.025,
+      "culpritBroke": 0.002,
+      "herringOfLosses": 0.684,
+      "ambiguousAccuse": 0.03,
       "minutes": 3
     },
     "evidence": {
-      "winRate": 0.975,
+      "winRate": 0.973,
       "ci": [
         0.96,
-        0.99
+        0.986
       ],
       "slotAcc": 0.953,
       "score": {
-        "n": 400,
-        "mean": 91.58,
-        "sd": 12.552,
+        "n": 600,
+        "mean": 91.49,
+        "sd": 12.887,
         "min": 10,
         "p25": 90,
         "p50": 94,
@@ -90,42 +90,42 @@
         "max": 116
       },
       "questions": {
-        "n": 400,
-        "mean": 7.5,
-        "sd": 1.995,
+        "n": 600,
+        "mean": 7.508,
+        "sd": 2.03,
         "min": 5,
         "p25": 6,
         "p50": 7,
         "p75": 9,
         "max": 12
       },
-      "goodMarks": 1.24,
+      "goodMarks": 1.25,
       "badMarks": 0,
-      "breakdownsPerGame": 0.13,
-      "culpritBroke": 0.068,
-      "herringOfLosses": 0.9,
-      "ambiguousAccuse": 0.06,
+      "breakdownsPerGame": 0.14,
+      "culpritBroke": 0.075,
+      "herringOfLosses": 0.875,
+      "ambiguousAccuse": 0.067,
       "minutes": 4.5
     },
     "single": {
-      "winRate": 0.57,
+      "winRate": 0.55,
       "ci": [
-        0.521,
-        0.619
+        0.51,
+        0.59
       ],
-      "slotAcc": 0.762,
+      "slotAcc": 0.755,
       "score": {
-        "n": 400,
-        "mean": 61.36,
-        "sd": 34.835,
+        "n": 600,
+        "mean": 59.953,
+        "sd": 35.127,
         "min": 10,
         "p25": 30,
-        "p50": 88,
+        "p50": 80,
         "p75": 92,
         "max": 104
       },
       "questions": {
-        "n": 400,
+        "n": 600,
         "mean": 12,
         "sd": 0,
         "min": 12,
@@ -134,25 +134,25 @@
         "p75": 12,
         "max": 12
       },
-      "goodMarks": 1.9,
+      "goodMarks": 1.84,
       "badMarks": 0,
-      "breakdownsPerGame": 0.61,
-      "culpritBroke": 0.38,
-      "herringOfLosses": 0.36,
-      "ambiguousAccuse": 0.507,
+      "breakdownsPerGame": 0.59,
+      "culpritBroke": 0.367,
+      "herringOfLosses": 0.348,
+      "ambiguousAccuse": 0.517,
       "minutes": 6.3
     },
     "guess": {
-      "winRate": 0.44,
+      "winRate": 0.43,
       "ci": [
-        0.391,
-        0.489
+        0.39,
+        0.47
       ],
-      "slotAcc": 0.497,
+      "slotAcc": 0.507,
       "score": {
-        "n": 400,
-        "mean": 52.51,
-        "sd": 38.786,
+        "n": 600,
+        "mean": 51.953,
+        "sd": 38.765,
         "min": 10,
         "p25": 10,
         "p50": 30,
@@ -160,7 +160,7 @@
         "max": 104
       },
       "questions": {
-        "n": 400,
+        "n": 600,
         "mean": 0,
         "sd": 0,
         "min": 0,
@@ -173,21 +173,21 @@
       "badMarks": 0,
       "breakdownsPerGame": 0,
       "culpritBroke": 0,
-      "herringOfLosses": 0.571,
+      "herringOfLosses": 0.573,
       "ambiguousAccuse": 1,
       "minutes": 1.5
     },
     "explorer": {
-      "winRate": 0.983,
+      "winRate": 0.987,
       "ci": [
-        0.97,
-        0.995
+        0.977,
+        0.996
       ],
-      "slotAcc": 0.963,
+      "slotAcc": 0.962,
       "score": {
-        "n": 400,
-        "mean": 84.57,
-        "sd": 12.417,
+        "n": 600,
+        "mean": 84.807,
+        "sd": 11.837,
         "min": 0,
         "p25": 79,
         "p50": 84,
@@ -195,7 +195,7 @@
         "max": 104
       },
       "questions": {
-        "n": 400,
+        "n": 600,
         "mean": 12,
         "sd": 0,
         "min": 12,
@@ -204,60 +204,60 @@
         "p75": 12,
         "max": 12
       },
-      "goodMarks": 2.88,
-      "badMarks": 0.95,
-      "breakdownsPerGame": 0.27,
-      "culpritBroke": 0.172,
-      "herringOfLosses": 0.571,
-      "ambiguousAccuse": 0.075,
+      "goodMarks": 2.92,
+      "badMarks": 0.99,
+      "breakdownsPerGame": 0.28,
+      "culpritBroke": 0.177,
+      "herringOfLosses": 0.625,
+      "ambiguousAccuse": 0.08,
       "minutes": 6.7
     },
     "optimal": {
-      "winRate": 0.988,
+      "winRate": 0.982,
       "ci": [
-        0.977,
-        0.998
+        0.971,
+        0.992
       ],
       "slotAcc": 0.97,
       "score": {
-        "n": 400,
-        "mean": 100.85,
-        "sd": 9.736,
-        "min": 14,
+        "n": 600,
+        "mean": 100.283,
+        "sd": 11.778,
+        "min": 10,
         "p25": 100,
         "p50": 102,
         "p75": 104,
         "max": 118
       },
       "questions": {
-        "n": 400,
-        "mean": 3.402,
-        "sd": 2.136,
+        "n": 600,
+        "mean": 3.46,
+        "sd": 2.289,
         "min": 1,
         "p25": 2,
         "p50": 3,
         "p75": 4,
         "max": 12
       },
-      "goodMarks": 1.23,
+      "goodMarks": 1.2,
       "badMarks": 0,
       "breakdownsPerGame": 0.01,
       "culpritBroke": 0,
-      "herringOfLosses": 0.4,
-      "ambiguousAccuse": 0.015,
+      "herringOfLosses": 0.364,
+      "ambiguousAccuse": 0.023,
       "minutes": 3
     },
     "spam": {
-      "winRate": 0.448,
+      "winRate": 0.457,
       "ci": [
-        0.399,
-        0.496
+        0.417,
+        0.497
       ],
-      "slotAcc": 0.595,
+      "slotAcc": 0.59,
       "score": {
-        "n": 400,
-        "mean": 47.785,
-        "sd": 33.363,
+        "n": 600,
+        "mean": 48.227,
+        "sd": 33.16,
         "min": 10,
         "p25": 10,
         "p50": 30,
@@ -265,7 +265,7 @@
         "max": 104
       },
       "questions": {
-        "n": 400,
+        "n": 600,
         "mean": 12,
         "sd": 0,
         "min": 12,
@@ -274,12 +274,12 @@
         "p75": 12,
         "max": 12
       },
-      "goodMarks": 0.88,
+      "goodMarks": 0.9,
       "badMarks": 0,
-      "breakdownsPerGame": 0.13,
+      "breakdownsPerGame": 0.14,
       "culpritBroke": 0.105,
-      "herringOfLosses": 0.529,
-      "ambiguousAccuse": 0.795,
+      "herringOfLosses": 0.512,
+      "ambiguousAccuse": 0.793,
       "minutes": 6.1
     }
   },
@@ -326,19 +326,19 @@
     }
   },
   "diversity": {
-    "lineEntropy": 11.119,
-    "distinctLines": 4364,
-    "totalLines": 6202,
-    "outcomeEntropy": 2.403,
+    "lineEntropy": 12.131,
+    "distinctLines": 6678,
+    "totalLines": 9337,
+    "outcomeEntropy": 2.408,
     "outcomes": {
-      "ev:": 1115,
-      "slot:": 1548,
-      "op:": 997,
+      "ev:": 1632,
+      "slot:": 2335,
+      "op:": 1479,
       "break:": 2,
-      "rel:": 422,
-      "slot:tell": 449,
-      "ev:tell": 199,
-      "rel:tell": 66,
+      "rel:": 657,
+      "slot:tell": 680,
+      "ev:tell": 317,
+      "rel:tell": 96,
       "ev:tellslip": 4
     }
   }

@@ -385,7 +385,20 @@
   }
   var LEAK_RE = /[0-9０-９]|[一二三四五六七八九十两]\s*[个颗粒]|我(?:在|是在)?(?:诈|骗|吹|虚)|其实我没|我没有|骗你的|假的|诈唬/;
   /** 解析 + 校验云端台词。非法返回 null（触发回退） */
-  function parseLineReply(text) {
+  var ZH = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+  /** 把台词里"报出本次叫价"的部分（如"三个五""仨六""四颗四"）去掉——叫价本就是公开信息，不算泄露；
+   *  但"我有三个五"这类声称自己手牌的说法仍算泄露。返回去掉后的文本，或 null 表示泄露。 */
+  function stripBid(line, dec) {
+    if (!dec || dec.type !== 'bid') return line;
+    var qs = [ZH[dec.q] || '', dec.q === 2 ? '两|俩' : '', dec.q === 3 ? '仨' : ''].filter(Boolean).join('|');
+    var fs = [ZH[dec.f], dec.f === 1 ? '幺' : ''].filter(Boolean).join('|');
+    var re = new RegExp('(' + qs + ')\\s*(?:个|颗|只|粒)?\\s*(' + fs + ')(?:点|字)?', 'g');
+    var leak = false;
+    var out = line.replace(re, function (m, a, b, off) { if (/我(?:手里|手上)?(?:就|还)?有\s*$/.test(line.slice(0, off))) leak = true; return '◇'; });
+    out = out.replace(new RegExp('(' + fs + ')(?:字头|点)', 'g'), '◇');
+    return leak ? null : out;
+  }
+  function parseLineReply(text, dec) {
     var j = null;
     if (typeof text === 'string') {
       var t = text.replace(/```(?:json)?/gi, ''), a = t.indexOf('{'), b = t.lastIndexOf('}');
@@ -394,7 +407,8 @@
     if (!j || typeof j.line !== 'string') return null;
     var line = j.line.trim().replace(/^["“「]|["”」]$/g, '');
     if (line.length < 1 || line.length > 40) return null;
-    if (LEAK_RE.test(line)) return null;
+    var chk = stripBid(line, dec);
+    if (chk == null || LEAK_RE.test(chk)) return null;
     var pt = TONES.indexOf(j.player_tone) >= 0 ? j.player_tone : null;
     return { line: line, playerTone: pt };
   }
@@ -422,7 +436,7 @@
   }
   function selfTest() {
     var g1 = playGame(42, simplePlayer), g2 = playGame(7, simplePlayer, { persona: 'fox' });
-    var ok = g1.s.over && g2.s.over && parseLineReply('{"line":"（眯眼）有点意思。","player_tone":"挑衅"}') && !parseLineReply('{"line":"我有三个五"}');
+    var ok = g1.s.over && g2.s.over && parseLineReply('{"line":"（眯眼）有点意思。","player_tone":"挑衅"}') && !parseLineReply('{"line":"我有三个五"}') && !!parseLineReply('{"line":"（拍桌）三个五！"}', { type: 'bid', q: 3, f: 5 }) && !parseLineReply('{"line":"我有三个五"}', { type: 'bid', q: 3, f: 5 });
     return { ok: !!ok, turns: g1.s.stats.turns + g2.s.stats.turns, rounds: g1.s.round + g2.s.round, winners: [g1.s.winner, g2.s.winner], persona: [g1.s.persona.id, g2.s.persona.id] };
   }
 

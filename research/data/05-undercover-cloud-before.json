@@ -1,0 +1,275 @@
+{
+  "when": "2026-12-10T19:15:49.128Z",
+  "summary": {
+    "calls": 15,
+    "ok": 15,
+    "valid": 13,
+    "validRate": 0.87,
+    "meanMs": 1531,
+    "maxMs": 2900,
+    "describeSides": [
+      "civ:X:我也觉得它跑得特别快",
+      "civ:S:可能速度很快，有轨道吧",
+      "spy:X:嗖一下就飞老高啦！",
+      "spy:S:早上常喝的白色液体",
+      "civ:X:白色营养液体",
+      "civ:X:冷藏后口感更佳",
+      "civ:X:可能得等它干吧。",
+      "civ:X:我也觉得，得等它干才行",
+      "spy:X:用完颜色会变明显。"
+    ],
+    "unmatchedX": "7/9"
+  },
+  "calls": [
+    {
+      "label": "描述·平民",
+      "model": "qwen-plus",
+      "ok": true,
+      "ms": 2900,
+      "valid": true,
+      "value": {
+        "attrId": "X",
+        "text": "我也觉得它跑得特别快",
+        "side": "X",
+        "c": 0,
+        "line": "我也觉得它跑得特别快",
+        "think": "老周说快，小美说铁轨，我跟着说快"
+      },
+      "raw": "{\"desc\":\"我也觉得它跑得特别快\",\"think\":\"老周说快，小美说铁轨，我跟着说快\"}",
+      "role": "civ",
+      "word": "高铁"
+    },
+    {
+      "label": "描述·平民",
+      "model": "qwen-plus",
+      "ok": true,
+      "ms": 1753,
+      "valid": true,
+      "value": {
+        "attrId": "S3",
+        "text": "可能速度很快，有轨道吧",
+        "side": "S",
+        "c": 1,
+        "line": "可能速度很快，有轨道吧",
+        "think": "得留点余地，别太肯定"
+      },
+      "raw": "{\"desc\":\"可能速度很快，有轨道吧\",\"think\":\"得留点余地，别太肯定\"}",
+      "role": "civ",
+      "word": "高铁"
+    },
+    {
+      "label": "描述·卧底",
+      "model": "qwen-plus",
+      "ok": true,
+      "ms": 1469,
+      "valid": true,
+      "value": {
+        "attrId": "X",
+        "text": "嗖一下就飞老高啦！",
+        "side": "X",
+        "c": 0,
+        "line": "嗖一下就飞老高啦！",
+        "think": "轨道？不对，飞机没轨道！快是共同点！"
+      },
+      "raw": "{\"desc\":\"嗖一下就飞老高啦！\",\"think\":\"轨道？不对，飞机没轨道！快是共同点！\"}",
+      "role": "spy",
+      "word": "飞机"
+    },
+    {
+      "label": "讨论·civ",
+      "model": "qwen-plus",
+      "ok": true,
+      "ms": 1382,
+      "valid": false,
+      "value": null,
+      "raw": "{\"suspect\":\"小美\",\"reason\":\"她说‘嗖一下就飞老高啦’，高铁不飞天呀\",\"think\":\"我也觉得她描述不太对\"}"
+    },
+    {
+      "label": "描述·卧底",
+      "model": "qwen-plus",
+      "ok": true,
+      "ms": 1693,
+      "valid": true,
+      "value": {
+        "attrId": "S1",
+        "text": "早上常喝的白色液体",
+        "side": "S",
+        "c": 1,
+        "line": "早上常喝的白色液体",
+        "think": "我也觉得这说法安全，两边都沾"
+      },
+      "raw": "{\"desc\":\"早上常喝的白色液体\",\"think\":\"我也觉得这说法安全，两边都沾\"}",
+      "role": "spy",
+      "word": "豆浆"
+    },
+    {
+      "label": "描述·平民",
+      "model": "qwen-plus",
+      "ok": true,
+      "ms": 1045,
+      "valid": true,
+      "value": {
+        "attrId": "X",
+        "text": "白色营养液体",
+        "side": "X",
+        "c": 0,
+        "line": "白色营养液体",
+        "think": "直说特征，不提喝和麦片"
+      },
+      "raw": "{\"desc\":\"白色营养液体\",\"think\":\"直说特征，不提喝和麦片\"}",
+      "role": "civ",
+      "word": "牛奶"
+    },
+    {
+      "label": "描述·平民",
+      "model": "qwen-plus",
+      "ok": true,
+      "ms": 1251,
+      "valid": true,
+      "value": {
+        "attrId": "X",
+        "text": "冷藏后口感更佳",
+        "side": "X",
+        "c": 0,
+        "line": "冷藏后口感更佳",
+        "think": "强调物理特性，排除乳饮料可能"
+      },
+      "raw": "{\"desc\":\"冷藏后口感更佳\",\"think\":\"强调物理特性，排除乳饮料可能\"}",
+      "role": "civ",
+      "word": "牛奶"
+    },
+    {
+      "label": "讨论·spy",
+      "model": "qwen-plus",
+      "ok": true,
+      "ms": 1574,
+      "valid": false,
+      "value": null,
+      "raw": "{\"suspect\":\"夏洛\",\"reason\":\"冷藏后口感更佳…豆浆一般不强调这个吧？\",\"think\":\"我也觉得‘冷藏后口感更佳’太像酸奶了\"}"
+    },
+    {
+      "label": "描述·平民",
+      "model": "qwen4-max",
+      "ok": true,
+      "ms": 2045,
+      "valid": true,
+      "value": {
+        "attrId": "X",
+        "text": "可能得等它干吧。",
+        "side": "X",
+        "c": 0,
+        "line": "可能得等它干吧。",
+        "think": "说个共性，别太露，留点余地。"
+      },
+      "raw": "{\"desc\":\"可能得等它干吧。\",\"think\":\"说个共性，别太露，留点余地。\"}",
+      "role": "civ",
+      "word": "指甲油"
+    },
+    {
+      "label": "描述·平民",
+      "model": "qwen4-max",
+      "ok": true,
+      "ms": 2046,
+      "valid": true,
+      "value": {
+        "attrId": "X",
+        "text": "我也觉得，得等它干才行",
+        "side": "X",
+        "c": 0,
+        "line": "我也觉得，得等它干才行",
+        "think": "老周说等干，跟着说准没错"
+      },
+      "raw": "{\"desc\":\"我也觉得，得等它干才行\",\"think\":\"老周说等干，跟着说准没错\"}",
+      "role": "civ",
+      "word": "指甲油"
+    },
+    {
+      "label": "描述·卧底",
+      "model": "qwen4-max",
+      "ok": true,
+      "ms": 2294,
+      "valid": true,
+      "value": {
+        "attrId": "X",
+        "text": "用完颜色会变明显。",
+        "side": "X",
+        "c": 0,
+        "line": "用完颜色会变明显。",
+        "think": "他们强调等干，像液体类，往显色靠。"
+      },
+      "raw": "{\"desc\":\"用完颜色会变明显。\",\"think\":\"他们强调等干，像液体类，往显色靠。\"}",
+      "role": "spy",
+      "word": "口红"
+    },
+    {
+      "label": "卧底猜词",
+      "model": "qwen-plus",
+      "ok": true,
+      "ms": 748,
+      "valid": true,
+      "value": "吉他",
+      "raw": "{\"guess\":\"吉他\"}",
+      "truth": "吉他",
+      "options": [
+        "护士",
+        "太阳",
+        "吉他",
+        "指甲油"
+      ]
+    },
+    {
+      "label": "裁判「小时候最期待它」(西瓜/哈密瓜)",
+      "model": "qwen-plus",
+      "ok": true,
+      "ms": 994,
+      "valid": true,
+      "value": {
+        "attrId": "X",
+        "text": "小时候最期待它",
+        "side": "A",
+        "c": 2,
+        "judge": {
+          "a": 2,
+          "b": 1
+        }
+      },
+      "raw": "{\"a\":2,\"b\":1}"
+    },
+    {
+      "label": "裁判「吃完会发胖」(西瓜/哈密瓜)",
+      "model": "qwen-plus",
+      "ok": true,
+      "ms": 790,
+      "valid": true,
+      "value": {
+        "attrId": "X",
+        "text": "吃完会发胖",
+        "side": "V",
+        "c": 0,
+        "judge": {
+          "a": 1,
+          "b": 1
+        }
+      },
+      "raw": "{\"a\":1,\"b\":1}"
+    },
+    {
+      "label": "裁判「跟钱有关」(西瓜/哈密瓜)",
+      "model": "qwen-plus",
+      "ok": true,
+      "ms": 987,
+      "valid": true,
+      "value": {
+        "attrId": "X",
+        "text": "跟钱有关",
+        "side": "V",
+        "c": 0,
+        "judge": {
+          "a": 0,
+          "b": 0
+        }
+      },
+      "raw": "{\"a\":0,\"b\":0}"
+    }
+  ]
+}

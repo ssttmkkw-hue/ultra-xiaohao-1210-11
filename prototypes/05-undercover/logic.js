@@ -582,7 +582,8 @@
     var t = alive(st).filter(function (p) { return p.id !== pid && (p.name === name || (p.human && /^(你|玩家)$/.test(name))); })[0];
     if (!t) return null;
     var reason = j.reason.trim(); if (!reason || len(reason) > 40) return null;
-    if (reason.indexOf(P(st, pid).word) >= 0) return null; // 不能在讨论里说出自己的词
+    // 讨论里说出词会直接泄露信息：不判失败，而是把两个词都打码成「那个」（LLM 这样做的概率很高，见 research/05）
+    [st.pair.a, st.pair.b].forEach(function (w) { reason = reason.split(w).join('那个'); });
     return { suspect: t.id, reason: 'cloud', line: reason, think: typeof j.think === 'string' ? Array.from(j.think).slice(0, 40).join('') : '' };
   }
   function buildGuessPrompt(st) {

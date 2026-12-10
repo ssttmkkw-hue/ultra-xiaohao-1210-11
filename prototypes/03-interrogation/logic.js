@@ -696,7 +696,7 @@
     if (typeof j.answer !== 'string' || !j.answer.trim()) return '缺少 answer';
     if (j.answer.length > 160) return 'answer 过长';
     var ans = j.answer;
-    if (/我杀了|是我杀|人是我杀|我干的|我是凶手/.test(ans)) return '认罪（越权）';
+    if (/我杀了|(?<![不没])是我杀|人是我杀|(?<![不没])是我干的|(?<![叫说当认为觉得成])我是凶手/.test(ans.replace(/[？?]/g, '？')) && !/(凭什么|怎么|难道|你说|你以为|你觉得).{0,8}(我是凶手|是我杀|是我干的)/.test(ans)) return '认罪（越权）';
     // 隐藏地点泄露：谎言时段的真实地点（若该地点不在其任何官方说法中）
     var lt = cs.lieSlot[p];
     var allowed = {};

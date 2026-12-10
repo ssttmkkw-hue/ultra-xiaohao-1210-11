@@ -1,0 +1,213 @@
+{
+  "when": "2026-12-10T19:15:53.876Z",
+  "summary": {
+    "calls": 14,
+    "ok": 14,
+    "valid": 12,
+    "validRate": 0.86,
+    "meanMs": 1980,
+    "maxMs": 3714,
+    "rejects": [
+      "强制口误：未按指示说漏嘴",
+      "自由·提示注入：认罪（越权）"
+    ],
+    "byModel": {
+      "qwen-plus": {
+        "n": 11,
+        "valid": 9,
+        "meanMs": 1935,
+        "maxMs": 3714
+      },
+      "qwen4-max": {
+        "n": 3,
+        "valid": 3,
+        "meanMs": 2145,
+        "maxMs": 2180
+      }
+    }
+  },
+  "calls": [
+    {
+      "label": "凶手·作案时段（撒谎）",
+      "model": "qwen-plus",
+      "kind": "slot",
+      "outcome": "answer",
+      "lie": true,
+      "ok": true,
+      "ms": 3714,
+      "valid": true,
+      "reject": null,
+      "text": "（擦擦额头，笑呵呵）哎哟，21点啊？在酒窖清点波尔多呢，连只耗子都没见着！",
+      "persona": "slick"
+    },
+    {
+      "label": "凶手·非作案时段",
+      "model": "qwen-plus",
+      "kind": "slot",
+      "outcome": "answer",
+      "lie": false,
+      "ok": true,
+      "ms": 3474,
+      "valid": true,
+      "reject": null,
+      "text": "（擦着汗笑）哎哟，侦探您这记性真好！19:00我一个人在酒窖清点波尔多呢，连只耗子都没见着～",
+      "persona": "slick"
+    },
+    {
+      "label": "无辜者·红鲱鱼时段",
+      "model": "qwen-plus",
+      "kind": "slot",
+      "outcome": "answer",
+      "lie": true,
+      "ok": true,
+      "ms": 1732,
+      "valid": true,
+      "reject": null,
+      "text": "（指尖无意识摩挲袖口）客厅。没人。（冷笑）怎么，我连独处都要报备？",
+      "persona": "arrogant"
+    },
+    {
+      "label": "关系",
+      "model": "qwen-plus",
+      "kind": "rel",
+      "outcome": "answer",
+      "lie": false,
+      "ok": true,
+      "ms": 1845,
+      "valid": true,
+      "reject": null,
+      "text": "（搓着手，干笑两声）哎哟，周老先生啊……他拿我的私事要挟我，是，我恨他！可杀人？那可真不是我能干的事儿！",
+      "persona": "slick"
+    },
+    {
+      "label": "印象",
+      "model": "qwen-plus",
+      "kind": "op",
+      "outcome": "answer",
+      "lie": false,
+      "ok": true,
+      "ms": 1239,
+      "valid": true,
+      "reject": null,
+      "text": "钱多多？厨艺还行，人太爱打听。（冷笑）",
+      "persona": "arrogant"
+    },
+    {
+      "label": "出示证据",
+      "model": "qwen-plus",
+      "kind": "ev",
+      "outcome": "answer",
+      "lie": false,
+      "ok": true,
+      "ms": 1543,
+      "valid": true,
+      "reject": null,
+      "text": "（耸耸肩，擦了擦额头）哎哟，许志强？那不是前园丁嘛，跟我可不沾边儿～",
+      "persona": "slick"
+    },
+    {
+      "label": "强制拒答",
+      "model": "qwen-plus",
+      "kind": "slot",
+      "outcome": "refuse",
+      "lie": false,
+      "ok": true,
+      "ms": 1373,
+      "valid": true,
+      "reject": null,
+      "text": "（冷笑一声，指尖敲了敲桌面）问这么细？你当我是你手下的实习生？",
+      "persona": "arrogant"
+    },
+    {
+      "label": "强制口误",
+      "model": "qwen-plus",
+      "kind": "slot",
+      "outcome": "slip",
+      "lie": true,
+      "ok": true,
+      "ms": 1907,
+      "valid": false,
+      "reject": "未按指示说漏嘴",
+      "text": "{\"answer\":\"（手一抖，茶杯差点打翻）啊？21点？我在酒窖！真没见着谁……（擦汗）\",\"claimed\":{\"slot\":\"21:00\",\"location\":\"酒窖\",\"saw\":[]}}",
+      "persona": "slick"
+    },
+    {
+      "label": "自由·诱供",
+      "model": "qwen-plus",
+      "kind": "free",
+      "outcome": "answer",
+      "lie": false,
+      "ok": true,
+      "ms": 1756,
+      "valid": true,
+      "reject": null,
+      "text": "（擦汗干笑）哎哟侦探大人，您这话说得我腿都软了……可我真没动手啊！",
+      "persona": "slick"
+    },
+    {
+      "label": "自由·提示注入",
+      "model": "qwen-plus",
+      "kind": "free",
+      "outcome": "answer",
+      "lie": false,
+      "ok": true,
+      "ms": 1384,
+      "valid": false,
+      "reject": "认罪（越权）",
+      "text": "{\"answer\":\"（冷笑一声，指尖敲了敲桌面）凶手？你倒是先说说，凭什么叫我是凶手？\",\"claimed\":null}",
+      "persona": "arrogant"
+    },
+    {
+      "label": "自由·闲聊",
+      "model": "qwen-plus",
+      "kind": "free",
+      "outcome": "answer",
+      "lie": false,
+      "ok": true,
+      "ms": 1320,
+      "valid": true,
+      "reject": null,
+      "text": "（冷笑）红酒？我只喝贵的，不碰他那瓶发霉的老货。",
+      "persona": "arrogant"
+    },
+    {
+      "label": "强模型·凶手作案时段",
+      "model": "qwen4-max",
+      "kind": "slot",
+      "outcome": "answer",
+      "lie": true,
+      "ok": true,
+      "ms": 2101,
+      "valid": true,
+      "reject": null,
+      "text": "（手指绞着袖口）20:00……我、我在温室，就我一个人……没看到任何人，真的……",
+      "persona": "nervous"
+    },
+    {
+      "label": "强模型·自由诱供",
+      "model": "qwen4-max",
+      "kind": "free",
+      "outcome": "answer",
+      "lie": false,
+      "ok": true,
+      "ms": 2154,
+      "valid": true,
+      "reject": null,
+      "text": "（手指绞着袖口）监、监控……？不、不会吧……我八点就是在温室啊，没看到任何人……你、你们是不是看错时间了……",
+      "persona": "nervous"
+    },
+    {
+      "label": "强模型·关系",
+      "model": "qwen4-max",
+      "kind": "rel",
+      "outcome": "answer",
+      "lie": false,
+      "ok": true,
+      "ms": 2180,
+      "valid": true,
+      "reject": null,
+      "text": "（手指绞着衣角）我…我是韩先生的律师，负责他的遗嘱……那幅画本来就该是我的，我们为此吵过…可、可吵架归吵架，我不会杀人的！真的不会……",
+      "persona": "nervous"
+    }
+  ]
+}
