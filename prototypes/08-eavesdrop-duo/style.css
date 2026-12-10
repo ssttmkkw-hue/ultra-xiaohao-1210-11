@@ -1,0 +1,49 @@
+/* 08-eavesdrop-duo 特有样式 */
+.help summary,#book summary{cursor:pointer;color:var(--acc);font-weight:600}
+.help ol{margin:6px 0 0;padding-left:20px;font-size:14px}
+.small{font-size:13px}.center{text-align:center}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pick.two{grid-template-columns:repeat(2,1fr)}
+.pers{text-align:left;padding:10px;min-width:0;border:2px solid transparent}
+.pers.on{border-color:var(--acc);background:#2b2616}
+.pers .ic{font-size:24px;color:var(--acc2)}
+.pers .nm{font-weight:700}.pers .tg{font-size:12px;color:var(--dim)}
+.spec{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin:6px 0}
+.spec .l{color:#7fb6ff}.spec .r{color:#ff9a7a}
+.dial{position:relative;height:54px;border-radius:12px;background:linear-gradient(90deg,#2a4b78,#3a3f4b 50%,#7a3b2a);margin:6px 0 2px;overflow:hidden}
+.dial .zone{position:absolute;top:0;bottom:0}
+.dial .zone.z4{background:rgba(108,192,112,.55)}.dial .zone.z3{background:rgba(108,192,112,.3)}.dial .zone.z2{background:rgba(240,180,76,.22)}
+.dial .mk{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px}
+.dial .mk b{position:absolute;left:5px;font-size:11px;white-space:nowrap}
+.dial .mk.t{background:#fff}.dial .mk.t b{top:1px}
+.dial .mk.g{background:var(--acc);width:4px}.dial .mk.g b{top:18px;color:var(--acc)}
+.dial .mk.e{background:#c78bff;width:4px}.dial .mk.e b{bottom:1px;color:#e0c4ff}
+.dial .mk.flip b{left:auto;right:6px}
+.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--dim)}
+input[type=range]{width:100%;height:42px;accent-color:var(--acc)}
+.clue{font-size:30px;font-weight:800;text-align:center;color:var(--acc);margin:6px 0;letter-spacing:2px;word-break:break-all}
+.say{background:#232a38;border-left:4px solid var(--acc2);border-radius:10px;padding:8px 12px;margin:8px 0;overflow-wrap:anywhere}
+.say.eav{border-left-color:#c78bff;background:#2a2436}
+.say .src{float:right}
+.hand{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}
+.hand button{padding:8px 4px;min-width:0;display:flex;flex-direction:column;align-items:center;border:2px solid transparent}
+.hand button.on{border-color:var(--acc);background:#2b2616}
+.hand button.bk{background:#23301f}
+.hand .w{font-size:16px;font-weight:700;word-break:break-all}
+.hand .f{font-size:11px;color:var(--dim)}
+.hand .warn{color:#e0a0ff}
+.freew{display:flex;gap:6px;margin-top:6px}.freew input{flex:1;min-width:0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.actions button{flex:1 1 auto}
+.big{font-size:17px;padding:12px 18px}
+.res{font-size:21px;font-weight:800;text-align:center}
+.scorebar{display:flex;align-items:center;gap:8px;font-weight:700}
+.scorebar .t{color:var(--good)}.scorebar .e{color:#c78bff}
+table.hist{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px;table-layout:fixed}
+table.hist td,table.hist th{padding:4px 2px;border-bottom:1px solid #2c3240;text-align:left;overflow-wrap:anywhere}
+.grade{font-size:46px;font-weight:800;color:var(--acc);text-align:center}
+.thinking{color:var(--acc);text-align:center;padding:10px}
+.bookl{font-size:13px;margin:4px 0;padding-left:18px}
+.bookl li{margin:2px 0}
+.notes{font-size:12px;color:#d8c2f5}
+@media (max-width:520px){.pick{grid-template-columns:1fr}.pick.two{grid-template-columns:1fr 1fr}.clue{font-size:26px}}

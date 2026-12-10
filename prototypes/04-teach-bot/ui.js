@@ -6,11 +6,12 @@
   var stage = $('#stage'), hud = $('#hud');
   var COLORS = ['#e5534b', '#4c8df0', '#45b866', '#f2c230'];
   var DARK = ['#8f2a24', '#23508f', '#23703b', '#9a7710'];
-  var SRC = { local: '本地 AI', cloud: '云端 AI', fallback: '云端失败→本地回退' };
-
+  
   var G = null;      // 整局
   var S = null;      // 当前关状态 {lv, sel:[], hint, retaught, learned, ev}
   var busy = false;
+  var BRAIN = 'model'; // 学生大脑：rule 照猫画虎 / model 揣摩型（默认）/ cloud 云端受限
+  try { var sb = localStorage.getItem('ux11.04.brain'); if (L.BRAINS[sb] && sb !== 'literal') BRAIN = sb; } catch (e) {}
   var instant = false; // __smoke 用：跳过动画
 
   // ---------- 绘制物件 ----------
@@ -44,8 +45,20 @@
       return '<span class="lvdot ' + cls + '" title="' + esc(lv.title) + '">' + (r ? r.stars + '★' : i + 1) + '</span>';
     }).join('');
     hud.innerHTML = '<div class="row"><div class="lvdots">' + dots + '</div><div class="grow"></div>' +
-      '<span class="tag">⭐ ' + st + '/15</span><span class="tag">💯 ' + sc + '</span><span class="tag">🃏 提示卡 ' + G.hints + '</span></div>';
+      '<span class="tag">⭐ ' + st + '/15</span><span class="tag">💯 ' + sc + '</span><span class="tag">🃏 提示卡 ' + G.hints + '</span></div>' +
+      '<div class="row brains"><span class="small dim">学生大脑：</span>' + ['rule', 'model', 'cloud'].map(function (k) {
+        return '<button class="brain ' + (BRAIN === k ? 'on' : '') + '" data-b="' + k + '" title="' + esc(L.BRAINS[k].desc) + '">' + L.BRAINS[k].name + '</button>';
+      }).join('') + '</div><div class="small dim brain-desc">' + esc(L.BRAINS[BRAIN].desc) +
+      (BRAIN === 'cloud' && !AI.isCloud() ? ' <b class="acc">（需打开右上角「云端 AI」，否则由揣摩型代打）</b>' : '') + '</div>';
+    hud.querySelectorAll('.brain').forEach(function (b) { b.onclick = function () { setBrain(b.dataset.b); }; });
   }
+
+  function setBrain(k) {
+    if (busy || !L.BRAINS[k]) return;
+    BRAIN = k; try { localStorage.setItem('ux11.04.brain', k); } catch (e) {}
+    renderHud();
+  }
+  AI.onChange(function () { if (G) renderHud(); });
 
   // ---------- 流程 ----------
   function newGame(seed) {
@@ -110,23 +123,45 @@
     if (busy || !S.sel.length) return;
     busy = true;
     var btn = $('#go'); if (btn) { btn.disabled = true; btn.textContent = '🤔 ' + S.lv.robot.name + ' 思考中…'; }
-    var lv = S.lv, ex = S.sel.slice(), hint = S.hint;
-    return AI.decide({
-      messages: AI.isCloud() ? L.buildCloudMessages(lv, ex, hint) : null,
-      parse: function (t) { return L.parseCloudReply(t, lv.test.length); },
-      local: function () { return L.robotLearn(lv, ex, hint, G.rng); },
-      temperature: 0.7, max_tokens: 400, timeoutMs: 20000
-    }).then(function (r) {
+    var lv = S.lv, ex = S.sel.slice(), hint = S.hint, brain = BRAIN;
+    S.brain = brain; S.mouthSrc = null;
+    var p;
+    if (brain === 'cloud') {
+      // 受约束云端学生：只给抽象代号 + 记得住的示例；规则必须可解析且与示例不矛盾，否则回退揣摩型
+      p = AI.decide({
+        messages: AI.isCloud() ? L.buildCloudStudentMessages(lv, ex, hint) : null,
+        parse: function (t) { return L.parseCloudStudent(lv, ex, t); },
+        local: function () { return L.studentLearn('model', lv, ex, hint, G.rng); },
+        temperature: 0.7, max_tokens: 320, timeoutMs: 20000
+      });
+    } else {
+      // 本地大脑；开了云端时 LLM 只当"嘴"：给本地结论配台词，代码校验它没改规则
+      var learned = L.studentLearn(brain, lv, ex, hint, G.rng);
+      p = !(AI.isCloud() && learned.hyp) ? Promise.resolve({ value: learned, source: 'local' }) : AI.decide({
+        messages: L.buildMouthMessages(lv, learned),
+        parse: function (t) { return L.parseMouth(lv, learned, t); },
+        local: function () { return null; },
+        temperature: 0.9, max_tokens: 120, timeoutMs: 12000
+      }).then(function (r) { S.mouthSrc = r.source; if (r.value) learned.speech = r.value; return { value: learned, source: 'local' }; });
+    }
+    return p.then(function (r) {
       busy = false;
       S.learned = r.value; S.src = r.source;
       renderLearned();
     }, function () { busy = false; renderTeach(); });
   }
 
+  function brainSrc() {
+    var b = L.BRAINS[S.brain] || L.BRAINS.model;
+    var t = '大脑：' + b.name + ' · ' + (S.brain === 'cloud' ? (S.src === 'cloud' ? '云端' : S.src === 'fallback' ? '云端不合法→揣摩型回退' : '未开云端→揣摩型代打') : '本地');
+    if (S.mouthSrc) t += ' · 台词：' + (S.mouthSrc === 'cloud' ? '云端 LLM' : '云端失败→模板');
+    return t;
+  }
   function renderLearned() {
     var lv = S.lv, R = S.learned;
     var html = '<section class="panel">' + robotCard(lv) +
-      '<div class="speech"><div class="who">' + lv.robot.emoji + ' ' + esc(lv.robot.name) + ' 说：<span class="src">' + SRC[S.src] + '</span></div><div class="say">' + esc(R.speech) + '</div>' +
+      '<div class="speech"><div class="who">' + lv.robot.emoji + ' ' + esc(lv.robot.name) + ' 说：<span class="src">' + brainSrc() + '</span></div><div class="say">' + esc(R.speech) + '</div>' +
+      (R.note ? '<div class="small note">💭 ' + esc(R.note) + '</div>' : '') +
       (R.alts && R.alts.length ? '<div class="small dim">（也犹豫过：' + R.alts.map(function (a) { return esc(a.text) + ' ' + a.p + '%'; }).join('；') + '）</div>' : '') + '</div>' +
       '<div class="order mini"><span class="lock">🔒 真正的订单</span><div class="otext">' + esc(lv.orderText) + '</div></div>' +
       '<div class="small dim">它学了 ' + (lv.robot.kind === 'forgetful' ? Math.min(S.sel.length, lv.robot.memory) + '（共给了 ' + S.sel.length + '）' : S.sel.length) + ' 个示例' + (S.hint >= 0 ? '，提示卡：注意' + L.FEATURES[S.hint].name : '') + '。</div>' +
@@ -174,8 +209,13 @@
     var html = '<section class="panel result"><div class="bigstars">' + starsStr(ev.stars) + '</div>' +
       '<div class="center"><b>' + ev.correct + ' / 20</b> 分对 · 本关 <b class="acc">' + ev.score + '</b> 分</div>' +
       '<div class="center small dim">准确 ' + ev.correct + '×5' + (ev.spare ? ' + 省 ' + ev.spare + ' 格×4' : '') + (S.retaught ? ' − 补课 15' : '') + '</div>' +
-      '<div class="speech"><div class="who">' + lv.robot.emoji + ' ' + esc(lv.robot.name) + '<span class="src">' + SRC[S.src] + '</span></div><div class="say">' + esc(R.ruleText) + '<br>' + esc(ev.react) + '</div></div>' +
+      '<div class="speech"><div class="who">' + lv.robot.emoji + ' ' + esc(lv.robot.name) + '<span class="src">' + brainSrc() + '</span></div><div class="say">' + esc(R.ruleText) + '<br>' + esc(ev.react) + '</div></div>' +
       '<div class="small">真正的订单：<b>' + esc(lv.orderText) + '</b></div>';
+    var why = L.explainText(lv, S.sel, R);
+    if (why.text) {
+      html += '<div class="why"><b>🔍 为什么错？</b> ' + esc(why.text) +
+        (why.e.fix != null && why.e.kind !== 'defied' ? '<div class="fix">' + itemSVG(why.e.fix) + '<span class="small">' + (L.labelOf(lv, why.e.fix) ? '✔ 要' : '✘ 不要') + '</span></div>' : '') + '</div>';
+    }
     if (wrong.length) {
       html += '<h3>分错的 ' + wrong.length + ' 件</h3><div class="wrongs">' + wrong.map(function (r) {
         return '<div class="mini-item wrong" title="' + L.objText(L.obj(r.id)) + '">' + itemSVG(r.id) + '<span class="mk">' + (r.truth ? '该要' : '不该要') + '</span></div>';
@@ -207,8 +247,11 @@
   window.__smoke = async function () {
     var prevMode = AI.settings.mode; instant = true;
     if (prevMode === 'cloud') AI.setMode('local');
+    var prevBrain = BRAIN, brainsSeen = [];
     newGame(20261211);
     for (var k = 0; k < 5; k++) {
+      setBrain(k === 1 ? 'rule' : k === 3 ? 'cloud' : 'model'); // 云端关闭时 cloud 由揣摩型代打
+      brainsSeen.push(BRAIN);
       var lv = S.lv, pos = lv.pool.filter(function (id) { return L.labelOf(lv, id); }), neg = lv.pool.filter(function (id) { return !L.labelOf(lv, id); });
       for (var j = 0; S.sel.length < lv.K && (j < pos.length || j < neg.length); j++) {
         if (j < pos.length && S.sel.length < lv.K) toggleSel(pos[j]);
@@ -220,7 +263,8 @@
       $('#next').click();
     }
     var f = L.finalScore(G);
-    var out = { levels: G.results.length, stars: f.stars, total: f.total, grade: f.grade, endScreen: !!$('#again') };
+    var out = { levels: G.results.length, stars: f.stars, total: f.total, grade: f.grade, endScreen: !!$('#again'), brains: brainsSeen.join(',') };
+    setBrain(prevBrain);
     instant = false;
     if (prevMode === 'cloud') AI.setMode('cloud');
     newGame(20261211); // 留一个新局的第一关画面供截图

@@ -84,13 +84,19 @@
 
   // ───────────────────────── 平衡参数（sim 可改写做前后对比）─────────────────────────
   var BAL = {
-    // v1（经 sim/05 前后对比后采用；v0 见 research/data/05-undercover.json 的 before.bal）
-    evK: 0.18, guessBase: 0.12, guessSlope: 0.4, // 卧底从"听到的平民独有特征"推断平民词的速度 / 猜中概率
+    // v2（第二轮再平衡，见 research/05-undercover.md「第二轮」；v1 = 第一轮默认，见 sim/05-undercover.mjs 的 V1）
+    evK: 0.18, guessBase: 0.12, guessSlope: 0.4, // 卧底从"听到的平民独有特征"推断平民词的速度 / 猜中概率（玩家"大胆推测卡"也用它）
+    aiGuessBoost: 0.5,       // v2：AI 卧底猜平民词的额外命中率（只影响 AI 卧底，用来补偿 guessFrom 规则对 AI 卧底的削弱）
     r1Spec: 0.3,             // 第 1 轮 AI 平民的保守程度
-    trustK: 0.35, sharedD: -0.2, noiseK: 1.8, // AI 平民：独有特征带来的信任 / 共享特征的嫌疑（负=略信任）/ 判断噪声
+    trustK: 0.35, sharedD: -0.2, noiseK: 2.8, // AI 平民：独有特征带来的信任 / 第 1 轮共享特征的嫌疑（负=略信任）/ 判断噪声（v1=1.8）
+    sharedLate: 0.6,         // v2：第 2 轮起，"两边都沾"的描述带来的嫌疑（v1=-0.2）
+    streakK: 0.5,            // v2：连续不给具体特征时，嫌疑按 (1+streakK×连续次数) 放大（v1=0）
     boldCard: true,          // 玩家当卧底时是否提供"大胆推测卡"
     warmup: true,            // 第 1 轮只亮票不淘汰
-    specShift: -0.1          // AI 平民整体具体程度偏移
+    specShift: -0.1,         // AI 平民整体具体程度偏移
+    guessOpts: 4,            // 翻盘猜词的选项数（平民词 + 同类干扰）
+    guessFrom: 3,            // v2：卧底在第几轮及以后被投出才有翻盘猜词权（v1=1：任何时候都能翻盘）
+    spyWinAt: 2              // v2：存活人数 ≤ 此值且卧底还在 → 卧底胜（v1=3；改成 2 = 多一次真投票）
   };
 
   // ───────────────────────── 工具 ─────────────────────────
@@ -132,7 +138,8 @@
     // 猜词选项：平民词 + 3 个同类干扰（排除卧底词）
     var pool = allWords().filter(function (x) { return x.w !== civWord && x.w !== spyWord; });
     var same = rng.shuffle(pool.filter(function (x) { return x.c === pair.c; })), other = rng.shuffle(pool.filter(function (x) { return x.c !== pair.c; }));
-    var opt = same.slice(0, 3); if (opt.length < 3) opt = opt.concat(other.slice(0, 3 - opt.length));
+    var nd = Math.max(1, (BAL.guessOpts || 4) - 1);
+    var opt = same.slice(0, nd); if (opt.length < nd) opt = opt.concat(other.slice(0, nd - opt.length));
     var options = rng.shuffle([civWord].concat(opt.map(function (x) { return x.w; })));
     var st = {
       seed: seed, rng: rng, pairIndex: pi, pair: pair, civSide: civSide, spySide: spySide, civWord: civWord, spyWord: spyWord,
@@ -188,6 +195,7 @@
 
   function spyConf(st) { return 1 - Math.exp(-BAL.evK * st.spyMind.evidence); }
   function spyGuessCorrectP(conf) { return BAL.guessBase + BAL.guessSlope * conf; }
+  function aiGuessP(conf) { return Math.min(0.95, spyGuessCorrectP(conf) + (BAL.aiGuessBoost || 0)); } // AI 卧底自己的猜词水平（可单独调，不影响玩家）
 
   function distractorAttrs(st, word) {
     if (st.distractorAttrs[word]) return st.distractorAttrs[word];
@@ -221,7 +229,7 @@
           var isS = a.side === 'S', right = rng.chance(acc);
           sm.est[a.id] = (isS === right) ? 0.8 : 0.25; // 直觉判断这条是否"两边都沾"
         });
-        if (st.round >= 2 && conf > 0.45) sm.guessWord = rng.chance(spyGuessCorrectP(conf)) ? st.civWord : rng.pick(st.guessOptions.filter(function (w) { return w !== st.civWord; }));
+        if (st.round >= 2 && conf > 0.45) sm.guessWord = rng.chance(aiGuessP(conf)) ? st.civWord : rng.pick(st.guessOptions.filter(function (w) { return w !== st.civWord; }));
       }
       mine.forEach(function (a) {
         var e = saidByOthers(st, a.id, pid) ? 1 : (sm.est[a.id] == null ? 0.5 : sm.est[a.id]);
@@ -297,7 +305,13 @@
     if (!b.bi.length && !b.ch.length) return 0;
     var bh = b.bi.filter(function (x) { return a.bi.indexOf(x) >= 0; }).length;
     var ch = b.ch.filter(function (x) { return a.ch.indexOf(x) >= 0; }).length;
-    return 0.65 * (b.bi.length ? bh / b.bi.length : 0) + 0.35 * (b.ch.length ? ch / b.ch.length : 0);
+    var recall = 0.65 * (b.bi.length ? bh / b.bi.length : 0) + 0.35 * (b.ch.length ? ch / b.ch.length : 0);
+    // v2：再看"输入有多少落在目标里"（精确度）——短输入如「看家」「高冷」能对上「会看家护院」「高冷不爱理人」
+    if (a.ch.length < 2) return recall;
+    var ah = a.bi.filter(function (x) { return b.bi.indexOf(x) >= 0; }).length;
+    var ac = a.ch.filter(function (x) { return b.ch.indexOf(x) >= 0; }).length;
+    var prec = 0.65 * (a.bi.length ? ah / a.bi.length : 0) + 0.35 * (ac / a.ch.length);
+    return Math.max(recall, 0.85 * prec);
   }
 
   /** 自由输入（或云端 AI 的描述）→ 匹配词库属性。返回 {ok, err?, attrId, side, c, text} */
@@ -311,6 +325,11 @@
     if (text.indexOf(other) >= 0) return { ok: true, attrId: 'X', side: other === st.civWord ? st.civSide : st.spySide, c: 3, text: text, raw: true };
     var best = null, bs = 0;
     pairAttrs(st.pair).forEach(function (a) { var s = simScore(text, a.t); if (s > bs) { bs = s; best = a; } });
+    // v2：也和本局别人说过的原话比（云端 AI 的描述是改写过的，标签在 d.attrId 上）——附和/化用别人的话能被识别
+    st.rounds.forEach(function (r) { r.descs.forEach(function (d) {
+      if (d.pid === pid || !/^[SAB]/.test(d.attrId)) return;
+      var s = simScore(text, d.text); if (s > bs) { bs = s; best = attrById(st, d.attrId); }
+    }); });
     if (best && bs >= 0.45) return { ok: true, attrId: best.id, side: best.side, c: best.c, text: text, score: +bs.toFixed(2) };
     for (var i = 0; i < VAGUE.length; i++) if (simScore(text, VAGUE[i]) >= 0.6) return { ok: true, attrId: 'V' + i, side: 'V', c: 0, text: text };
     return { ok: true, attrId: 'X', side: 'X', c: 0, text: text };
@@ -343,7 +362,7 @@
       if (L.human || L.id === pid || !L.alive) return;
       var ps = L.persona, k = kindFor(L.side, rec), delta = 0, why = null;
       if (k === 'own') { delta = -BAL.trustK * rec.c; why = 'trust'; }
-      else if (k === 'shared') { delta = BAL.sharedD; why = 'shared'; }
+      else if (k === 'shared') { delta = st.round === 1 ? BAL.sharedD : BAL.sharedLate * (1 + BAL.streakK * sharedStreak(st, pid)); why = 'shared'; }
       else if (k === 'mismatch') {
         if (st.rng.chance(0.45 + 0.17 * (rec.c || 2))) { delta = 1.6 + 0.5 * (rec.c || 2); why = 'mismatch'; } else { delta = 0.35; why = 'shared'; }
       } else if (k === 'vague') { delta = 1.1; why = 'vague'; }
@@ -356,6 +375,13 @@
     r.ti++;
     if (r.ti >= r.order.length) startDiscuss(st);
     return rec;
+  }
+  /** 该玩家此前（不含本条）连续说"两边都沾"的次数——一直不肯给具体特征的人越来越可疑 */
+  function sharedStreak(st, pid) {
+    var n = 0, all = [];
+    st.rounds.forEach(function (r) { r.descs.forEach(function (d) { if (d.pid === pid) all.push(d); }); });
+    for (var i = all.length - 2; i >= 0; i--) { if (all[i].side === 'S' || all[i].side === 'V' || all[i].side === 'X') n++; else break; }
+    return n;
   }
   function addWhy(st, i, j, k, v) { var w = st.why[i][j]; w[k] = (w[k] || 0) + v; }
 
@@ -487,13 +513,16 @@
   function eliminate(st, id) {
     var r = cur(st);
     r.eliminated = id; P(st, id).alive = false;
-    if (id === st.spyId) { st.phase = 'guess'; return; }
+    if (id === st.spyId) {
+      if (st.round >= (BAL.guessFrom || 1)) { st.phase = 'guess'; return; }
+      return finish(st, 'civ', '卧底第 ' + st.round + ' 轮就被揪出，还没撑到能翻盘的时候');
+    }
     afterRound(st);
   }
   function afterRound(st) {
     var al = alive(st), spyAlive = P(st, st.spyId).alive;
     if (!spyAlive) return;
-    if (al.length <= 3) return finish(st, 'spy', '卧底撑到了最后 3 人');
+    if (al.length <= BAL.spyWinAt) return finish(st, 'spy', '卧底撑到了最后 ' + BAL.spyWinAt + ' 人');
     if (st.round >= st.maxRounds) return finish(st, 'spy', '回合用尽，卧底没被找出');
     nextRound(st);
   }
@@ -504,7 +533,7 @@
     var conf = spyConf(st), rng = st.rng;
     var sm = st.spyMind;
     if (sm.guessWord && rng.chance(0.7)) return sm.guessWord;
-    return rng.chance(spyGuessCorrectP(conf)) ? st.civWord : rng.pick(st.guessOptions.filter(function (w) { return w !== st.civWord; }));
+    return rng.chance(aiGuessP(conf)) ? st.civWord : rng.pick(st.guessOptions.filter(function (w) { return w !== st.civWord; }));
   }
   function commitGuess(st, word, src) {
     if (st.phase !== 'guess') throw new Error('不在猜词阶段');
@@ -528,63 +557,113 @@
   }
 
   // ───────────────────────── 云端 prompt ─────────────────────────
+  function pn(st, id) { var p = P(st, id); return p.human ? '玩家' : p.name; } // prompt 里把真人叫「玩家」，避免和 LLM 的「你」混淆
   function historyText(st, upToNow) {
     var lines = [];
     st.rounds.forEach(function (r) {
-      lines.push('第' + r.n + '轮描述：' + r.descs.map(function (d) { return P(st, d.pid).name + '「' + d.text + '」'; }).join('；'));
-      if (r.talks.length) lines.push('第' + r.n + '轮讨论：' + r.talks.map(function (t) { return P(st, t.pid).name + (t.suspect != null ? '怀疑' + P(st, t.suspect).name : '没表态'); }).join('；'));
-      if (r.eliminated != null) lines.push('第' + r.n + '轮出局：' + P(st, r.eliminated).name + '（不是卧底）');
+      lines.push('第' + r.n + '轮描述：' + r.descs.map(function (d) { return pn(st, d.pid) + '「' + d.text + '」'; }).join('；'));
+      if (r.talks.length) lines.push('第' + r.n + '轮讨论：' + r.talks.map(function (t) { return pn(st, t.pid) + (t.suspect != null ? '怀疑' + pn(st, t.suspect) : '没表态'); }).join('；'));
+      if (r.eliminated != null) lines.push('第' + r.n + '轮出局：' + pn(st, r.eliminated) + '（不是卧底）');
       else if (r.tie) lines.push('第' + r.n + '轮平票，无人出局');
     });
     return lines.join('\n') || '（你是第一个发言的）';
   }
   function personaSys(st, pid) {
     var me = P(st, pid), ps = me.persona;
-    var names = alive(st).map(function (p) { return p.name; }).join('、');
-    return '你在玩中文桌游「谁是卧底」，扮演玩家「' + me.name + '」，性格：' + ps.tag + '，说话风格：' + ps.style + '。\n' +
+    var names = alive(st).map(function (p) { return p.id === pid ? p.name + '（你自己）' : pn(st, p.id); }).join('、');
+    return '你在玩中文桌游「谁是卧底」，扮演角色「' + me.name + '」，性格：' + ps.tag + '，说话风格：' + ps.style + '。\n' +
       '规则：5 人中 4 个平民拿同一个词，1 个卧底拿一个相近但不同的词。每轮每人用一句话描述自己的词，然后讨论、投票淘汰。\n' +
       '你的词是「' + me.word + '」，你的身份是' + (me.role === 'spy' ? '【卧底】：你不知道平民的词，要从别人的描述里推测，描述时尽量往两边都沾的特征靠，别暴露。' : '【平民】：你不知道谁是卧底，描述要让同伴认出你，又不能太露让卧底猜到你们的词。') + '\n' +
       '场上存活：' + names + '。只输出 JSON，不要任何解释。';
   }
-  function buildDescribePrompt(st, pid) {
+  // ───── 统一语义层（第二轮）─────
+  // 云端 LLM 描述时必须先从"标签菜单"里选一个本地语义层的特征标签，再用自己的话说出来；
+  // 本地怀疑模型只读标签（attrId/side/c），LLM 的原文只用于显示。代码校验：标签必须在菜单里、文字不得泄词、文字不得比标签"多说"别的特征。
+  function hashStr(x) { var h = 2166136261; x = String(x); for (var i = 0; i < x.length; i++) { h ^= x.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function heardDescs(st, pid) {
+    var out = [];
+    st.rounds.forEach(function (r) { r.descs.forEach(function (d) { if (d.pid !== pid) out.push(d); }); });
+    return out;
+  }
+  /** 该 AI 此刻可选的标签：自己词的特征（共享+独有，不标注哪类）；卧底额外可"附和"听到过的、不属于自己词的说法；以及"含糊带过" */
+  function tagMenu(st, pid) {
     var me = P(st, pid);
+    var items = pairAttrs(st.pair).filter(function (a) { return (a.side === 'S' || a.side === me.side) && !usedBy(st, a.id, pid); })
+      .map(function (a) { return { attrId: a.id, t: a.t, side: a.side, c: a.c, kind: 'own' }; });
+    if (me.role === 'spy') {
+      var seen = {};
+      heardDescs(st, pid).forEach(function (d) {
+        if (!/^[SAB]/.test(d.attrId) || d.side === 'S' || d.side === me.side || seen[d.attrId] || usedBy(st, d.attrId, pid)) return;
+        seen[d.attrId] = 1;
+        items.push({ attrId: d.attrId, t: d.text, side: d.side, c: d.c, kind: 'echo', who: pn(st, d.pid) });
+      });
+    }
+    items.sort(function (x, y) { return hashStr(st.seed + ':' + pid + ':' + st.round + ':' + x.attrId) - hashStr(st.seed + ':' + pid + ':' + st.round + ':' + y.attrId); });
+    items.forEach(function (it, i) { it.code = 'k' + (i + 1); });
+    items.push({ code: 'v', attrId: 'V0', t: '含糊带过（不给具体特征）', side: 'V', c: 0, kind: 'vague' });
+    return items;
+  }
+  function buildDescribePrompt(st, pid) {
+    var me = P(st, pid), menu = tagMenu(st, pid);
     var mine = st.rounds.reduce(function (a, r) { return a.concat(r.descs.filter(function (d) { return d.pid === pid; }).map(function (d) { return d.text; })); }, []);
+    var lines = menu.map(function (m) { return m.code + '：' + (m.kind === 'echo' ? '附和' + m.who + '说过的「' + m.t + '」' : m.t + (m.kind === 'own' && saidByOthers(st, m.attrId, pid) ? '（已有人说过，选它=复读，会被怀疑）' : '')); });
     return [
       { role: 'system', content: personaSys(st, pid) },
-      { role: 'user', content: '目前记录：\n' + historyText(st) + '\n\n轮到你描述「' + me.word + '」。要求：不超过 12 个字，不能出现词本身' + (mine.length ? '，不能重复你说过的：' + mine.join('、') : '') + '，不要照抄别人。符合你的性格。\n输出 {"desc":"描述","think":"不超过 25 字的内心想法"}' }
+      { role: 'user', content: '目前记录：\n' + historyText(st) + '\n\n轮到你描述「' + me.word + '」。系统只能通过"特征标签"理解你的话，所以先从下面选一个标签，再用你自己的口吻把它说成一句话：\n' + lines.join('\n') +
+        '\n要求：desc 不超过 12 个字，意思必须就是所选标签，不能顺带透露别的特征；不能出现「' + me.word + '」本身' + (mine.length ? '；不能重复你说过的：' + mine.join('、') : '') + '；尽量别和别人说过的撞车。' +
+        (me.role === 'spy' ? '你是卧底：挑你觉得"两边都沾"的，或附和别人的说法混进去。' : '你是平民：让同伴认得出，又别太露让卧底猜到词。') +
+        '\n输出 {"tag":"标签编号","desc":"描述","think":"不超过 25 字的内心想法"}' }
     ];
   }
   function stripPunct(s) { return String(s || '').replace(/[\s。！？!?，,、“”"'「」…~～]/g, ''); }
-  function parseDescribe(st, pid, raw) {
-    var j = parseJSONLoose(raw); if (!j || typeof j.desc !== 'string') return null;
+  /** 解析云端描述 → {attrId, side, c, text, line, think, tag} 或 null（不合法 → 回退本地）。why 可传入对象收集拒绝原因 */
+  function parseDescribe(st, pid, raw, why) {
+    why = why || {};
+    var j = parseJSONLoose(raw); if (!j || typeof j.desc !== 'string') { why.err = 'json'; return null; }
+    var code = String(j.tag == null ? '' : j.tag).trim().toLowerCase();
+    var tag = tagMenu(st, pid).filter(function (m) { return m.code === code; })[0];
+    if (!tag) { why.err = 'tag'; return null; }
     var desc = j.desc.trim().replace(/^["'「“]+|["'」”]+$/g, '');
-    if (!desc || len(stripPunct(desc)) === 0 || len(desc) > 15) return null;
-    if (desc.indexOf(st.pair.a) >= 0 || desc.indexOf(st.pair.b) >= 0) return null; // 不得说出任一词
-    var mine = st.rounds.reduce(function (a, r) { return a.concat(r.descs.map(function (d) { return stripPunct(d.text); })); }, []);
-    if (mine.indexOf(stripPunct(desc)) >= 0) return null; // 不得与已有描述完全相同
-    var cls = classifyText(st, pid, desc);
-    if (!cls.ok) return null;
+    if (!desc || len(stripPunct(desc)) === 0 || len(desc) > 15) { why.err = 'len'; return null; }
+    if (desc.indexOf(st.pair.a) >= 0 || desc.indexOf(st.pair.b) >= 0) { why.err = 'leak'; return null; } // 不得说出任一词
+    var prev = st.rounds.reduce(function (a, r) { return a.concat(r.descs.map(function (d) { return stripPunct(d.text); })); }, []);
+    if (prev.indexOf(stripPunct(desc)) >= 0) { why.err = 'dup'; return null; } // 不得与已有描述完全相同
+    // 一致性：文字若明显对上另一个"独有特征"（与标签不同侧），说明 LLM 说的比标签多/不一样 → 拒绝
+    var best = null, bs = 0;
+    pairAttrs(st.pair).forEach(function (a) { var sc = simScore(desc, a.t); if (sc > bs) { bs = sc; best = a; } });
+    if (best && bs >= 0.6 && best.side !== 'S' && best.side !== tag.side) { why.err = 'mismatch'; why.detail = best.t; return null; }
     var think = typeof j.think === 'string' ? Array.from(j.think).slice(0, 40).join('') : '';
-    return { attrId: cls.attrId, text: desc, side: cls.side === 'X' ? 'X' : cls.side, c: cls.c, line: desc, think: think };
+    return { attrId: tag.attrId, text: desc, side: tag.side, c: tag.c, line: desc, think: think, tag: tag.code, tagText: tag.t, echo: tag.kind === 'echo' };
   }
-  function buildTalkPrompt(st, pid) {
-    var me = P(st, pid);
-    var others = alive(st).filter(function (p) { return p.id !== pid; }).map(function (p) { return p.name; });
-    var said = cur(st).talks.map(function (t) { return P(st, t.pid).name + '：' + t.line; }).join('\n');
+  var REASON_HINT = {
+    mismatch: '{n}的描述「{d}」和你的词对不上', vague: '{n}的「{d}」太含糊，像在藏', repeat: '{n}在复读别人说过的话', shared: '{n}一直说两边都沾的话，不肯具体',
+    follow: '好几个人都在怀疑{n}', grudge: '{n}刚才点名了你', attack: '{n}在怀疑说得最清楚的人', hunch: '说不上来，直觉{n}不对劲'
+  };
+  /** 讨论：指认谁、为什么由本地语义层决定（plan = localTalk 的结果）；LLM 只负责把这个判断说成符合性格的一句话 */
+  function buildTalkPrompt(st, pid, plan) {
+    var me = P(st, pid), tgt = P(st, plan.suspect), tn = pn(st, plan.suspect), d = lastDescOf(st, plan.suspect);
+    var said = cur(st).talks.map(function (t) { return pn(st, t.pid) + '：' + t.line; }).join('\n');
+    var hint = fill(REASON_HINT[plan.reason] || REASON_HINT.hunch, { n: tn, d: d ? d.text : '……' });
     return [
       { role: 'system', content: personaSys(st, pid) },
-      { role: 'user', content: '目前记录：\n' + historyText(st) + (said ? '\n本轮已有发言：\n' + said : '') + '\n\n现在讨论环节，说出你最怀疑谁（只能从 ' + others.join('、') + ' 中选），' + (me.role === 'spy' ? '你是卧底，要把怀疑引向平民且别露馅。' : '根据描述和你的词「' + me.word + '」是否契合来判断。') + '理由不超过 25 字，口吻符合你的性格，可以引用别人的原话。\n输出 {"suspect":"名字","reason":"一句话","think":"不超过 25 字的真实想法"}' }
+      { role: 'user', content: '目前记录：\n' + historyText(st) + (said ? '\n本轮已有发言：\n' + said : '') + '\n\n讨论环节。你已经决定指认「' + tn + '」，依据：' + hint + '。' +
+        (me.role === 'spy' ? '（你是卧底，这是在甩锅，别露馅。）' : '') + '只用这个依据，不要编新证据，也不要改指别人。' +
+        '用你的性格说一句不超过 25 字的发言，可以引用' + tn + '的原话。绝对不能说出「' + me.word + '」这个词——在"谁是卧底"里说出自己的词等于自爆。\n输出 {"line":"发言","think":"不超过 25 字的真实想法"}' }
     ];
   }
-  function parseTalk(st, pid, raw) {
-    var j = parseJSONLoose(raw); if (!j || typeof j.suspect !== 'string' || typeof j.reason !== 'string') return null;
-    var name = j.suspect.trim();
-    var t = alive(st).filter(function (p) { return p.id !== pid && (p.name === name || (p.human && /^(你|玩家)$/.test(name))); })[0];
-    if (!t) return null;
-    var reason = j.reason.trim(); if (!reason || len(reason) > 40) return null;
-    // 讨论里说出词会直接泄露信息：不判失败，而是把两个词都打码成「那个」（LLM 这样做的概率很高，见 research/05）
-    [st.pair.a, st.pair.b].forEach(function (w) { reason = reason.split(w).join('那个'); });
-    return { suspect: t.id, reason: 'cloud', line: reason, think: typeof j.think === 'string' ? Array.from(j.think).slice(0, 40).join('') : '' };
+  /** 解析云端发言：只接受台词，指认对象沿用 plan；台词含任一词（泄词）/过长/点了别人的名当嫌疑人 → 不合法回退本地模板 */
+  function parseTalk(st, pid, raw, plan, why) {
+    why = why || {};
+    var j = parseJSONLoose(raw); if (!j || typeof j.line !== 'string') { why.err = 'json'; return null; }
+    var line = j.line.trim();
+    if (!line || len(line) > 40) { why.err = 'len'; return null; }
+    if (line.indexOf(st.pair.a) >= 0 || line.indexOf(st.pair.b) >= 0) { why.err = 'leak'; return null; }
+    var tgt = P(st, plan.suspect);
+    if (!tgt.human && line.indexOf(tgt.name) < 0) {
+      var others = alive(st).filter(function (p) { return p.id !== pid && p.id !== plan.suspect && !p.human && line.indexOf(p.name) >= 0; });
+      if (others.length) { why.err = 'target'; return null; } // 只点了别人的名 → 与指认不一致
+    }
+    return { suspect: plan.suspect, reason: plan.reason, line: line, think: plan.think + (typeof j.think === 'string' && j.think ? '（' + Array.from(j.think).slice(0, 30).join('') + '）' : '') };
   }
   function buildGuessPrompt(st) {
     var me = P(st, st.spyId);
@@ -672,7 +751,7 @@
     var g = newGame({ seed: 7, role: 'civ' });
     var pid = pendingDescriber(g) === 0 ? 1 : pendingDescriber(g);
     var msgs = buildDescribePrompt(g, pid);
-    var bad = parseDescribe(g, pid, '{"desc":"' + g.pair.a + '很好吃"}');
+    var bad = parseDescribe(g, pid, '{"tag":"k1","desc":"' + g.pair.a + '很好吃"}') || parseDescribe(g, pid, '{"tag":"k99","desc":"随便说说"}');
     return { ok: !!msgs.length && bad === null, games: games, spyWinRate: +(spyWins / games).toFixed(2), avgRounds: +(rounds / games).toFixed(2), pairs: PAIRS.length };
   }
 
@@ -684,7 +763,7 @@
     voteCandidates: voteCandidates, voters: voters, localVote: localVote, castVotes: castVotes,
     localGuess: localGuess, commitGuess: commitGuess, spyConf: spyConf, spyGuessCorrectP: spyGuessCorrectP,
     reveal: reveal,
-    buildDescribePrompt: buildDescribePrompt, parseDescribe: parseDescribe, buildTalkPrompt: buildTalkPrompt, parseTalk: parseTalk,
+    buildDescribePrompt: buildDescribePrompt, parseDescribe: parseDescribe, buildTalkPrompt: buildTalkPrompt, parseTalk: parseTalk, tagMenu: tagMenu, simScore: simScore, sharedStreak: sharedStreak,
     buildGuessPrompt: buildGuessPrompt, parseGuess: parseGuess, buildJudgePrompt: buildJudgePrompt, parseJudge: parseJudge, parseJSONLoose: parseJSONLoose,
     autoStep: autoStep, validateLibrary: validateLibrary, selfTest: selfTest
   };

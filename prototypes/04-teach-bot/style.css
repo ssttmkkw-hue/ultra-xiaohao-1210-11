@@ -58,3 +58,12 @@ button.big{font-size:17px;padding:12px 20px;flex:1 1 auto}
 table.sum{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
 table.sum td,table.sum th{padding:6px 4px;border-bottom:1px solid #2c3240;text-align:left}
 @media (max-width:520px){.order .otext{font-size:16px}.speech .say{font-size:16px}.pool{grid-template-columns:repeat(4,1fr);gap:6px}}
+/* 第二轮：学生大脑切换 / 读心旁白 / 错误归因 */
+.brains{gap:6px;margin-top:6px;flex-wrap:wrap}
+.brains button.brain{padding:6px 10px;font-size:13px;min-height:0;flex:0 1 auto}
+.brain.on{background:var(--acc2);color:#10202a;font-weight:700}
+.brain-desc{margin-top:4px}
+.speech .note{color:#cfe3ff;margin-top:4px}
+.why{background:#2a2333;border-left:4px solid var(--acc);border-radius:10px;padding:8px 10px;margin:10px 0;font-size:14px}
+.why .fix{display:flex;align-items:center;gap:6px;margin-top:6px}
+.why .fix .item{width:46px;height:46px;background:#11141a;border-radius:8px}

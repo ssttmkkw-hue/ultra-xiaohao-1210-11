@@ -295,6 +295,343 @@
     return { ruleText: rt, speech: rt, labels: labels, alts: [], hyp: null };
   }
 
+  // =====================================================================
+  // 第二轮：三种"学生大脑" + 受约束的云端学生 + LLM 只当"嘴" + 错误归因
+  // =====================================================================
+  var BRAINS = {
+    rule: { key: 'rule', name: '照猫画虎', tag: '规则 AI', desc: '不总结规律：新货最像你给的哪个示例，就跟它分到一边（最近邻）。' },
+    literal: { key: 'literal', name: '字面学生', tag: '第一轮', desc: '在规则空间里找最能解释示例的规律，但不揣摩你为什么挑这些示例。' },
+    model: { key: 'model', name: '揣摩型', tag: '建模 AI', desc: '会揣摩"师傅为什么偏偏挑这个示例给我看"，把你的挑选本身当成线索（教学性推理）。' },
+    cloud: { key: 'cloud', name: '云端受限', tag: '云端 LLM', desc: 'LLM 只看到抽象代号（看不出颜色形状，用不上常识），只能用规定语法说规则；分拣由代码按它说的规则执行。' }
+  };
+  var PED = { M: 24, alpha: 1.0 };
+
+  function memOf(robot, exIds) { return exIds.slice(-robot.memory); }
+  function attVec(robot, hint) {
+    var att = [0, 0, 0, 0];
+    att[robot.bias] += 0.6;
+    if (hint != null && hint >= 0) { for (var f = 0; f < NF; f++) att[f] += (f === hint ? 2.2 : -0.6); }
+    return att;
+  }
+  /** 与 learnDist 相同的字面打分（单个假设），labs 为示例标签 */
+  function litScore(robot, att, h, ids, labs) {
+    var err = 0, nPos = 0;
+    for (var e = 0; e < ids.length; e++) { if (h.ext[ids[e]] !== labs[e]) err++; nPos += labs[e]; }
+    var s = -robot.lam * h.cost - 7 * err;
+    for (var q = 0; q < h.feats.length; q++) s += att[h.feats[q]];
+    if (h.n > 0) s += robot.gamma * nPos * Math.log(N_OBJ / h.n) * 0.5;
+    return s / robot.temp;
+  }
+
+  // ---- rule：最近邻学生（不建模老师，也不归纳规则） ----
+  function nnWeights(robot, hint) {
+    var w = [1, 1, 1, 1]; w[robot.bias] += 0.5;
+    if (hint != null && hint >= 0) w[hint] += 1.5;
+    return w;
+  }
+  function nnLabel(t, mem, memL, w) {
+    var best = Infinity, near = [];
+    for (var e = 0; e < mem.length; e++) {
+      var d = 0, a = OBJS[t].f, b = OBJS[mem[e]].f;
+      for (var f = 0; f < NF; f++) if (a[f] !== b[f]) d += w[f];
+      if (d < best - 1e-9) { best = d; near = [e]; } else if (Math.abs(d - best) < 1e-9) near.push(e);
+    }
+    var yes = 0; near.forEach(function (e) { yes += memL[e]; });
+    return { label: yes * 2 > near.length ? 1 : 0, near: near }; // 平票 → 不要（拿不准就不收）
+  }
+  function nnLearn(level, exIds, hint) {
+    var mem = memOf(level.robot, exIds), memL = mem.map(function (id) { return labelOf(level, id); });
+    var w = nnWeights(level.robot, hint);
+    var res = level.test.map(function (t) { return nnLabel(t, mem, memL, w); });
+    return {
+      brain: 'rule', hyp: null, ruleText: '（我不总结规律，照最像的示例分）',
+      speech: '规律？不懂。新货长得最像你给的哪个示例，我就跟它分到一边。' + (hint >= 0 ? '你说注意' + FEATURES[hint].name + '，那我比像不像时就多看' + FEATURES[hint].name + '。' : ''),
+      alts: [], conf: null, labels: res.map(function (r) { return r.label; }), near: res.map(function (r) { return r.near.map(function (e) { return mem[e]; }); }),
+      mem: mem.length
+    };
+  }
+
+  // ---- model：教学性推理（pedagogical inference）----
+  /** 学生假设老师从候选池里"挑最能让我学会 h 的示例"：P(老师挑 x_i | h) ∝ P_字面(h | 已给示例 + x_i)^alpha。
+   *  后验 ∝ P_字面(h | D) × Π_i P(老师挑 x_i | h)。候选假设取字面后验前 M 个。 */
+  function learnDistPed(level, exIds, hint) {
+    var robot = level.robot, pool = level.pool;
+    var mem = memOf(robot, exIds), labels = mem.map(function (id) { return labelOf(level, id); });
+    var lit = learnDist(robot, mem, labels, hint);
+    var C = lit.slice(0, PED.M);
+    if (C.length <= 1 || !mem.length) return lit;
+    var att = attVec(robot, hint), H = C.map(function (x) { return x.h; });
+    var logT = new Float64Array(H.length);
+    var sc = new Float64Array(H.length);
+    for (var ci = 0; ci < H.length; ci++) {
+      var h = H[ci];
+      for (var i = 0; i < mem.length; i++) {
+        var prefix = mem.slice(0, i), num = 0, den = 0;
+        for (var pi = 0; pi < pool.length; pi++) {
+          var x = pool[pi];
+          if (prefix.indexOf(x) >= 0) continue;
+          var D = prefix.concat([x]), labs = D.map(function (id) { return h.ext[id]; });
+          var mx = -Infinity;
+          for (var cj = 0; cj < H.length; cj++) { sc[cj] = litScore(robot, att, H[cj], D, labs); if (sc[cj] > mx) mx = sc[cj]; }
+          var z = 0; for (cj = 0; cj < H.length; cj++) z += Math.exp(sc[cj] - mx);
+          var v = Math.pow(Math.exp(sc[ci] - mx) / z, PED.alpha);
+          den += v; if (x === mem[i]) num = v;
+        }
+        logT[ci] += Math.log(Math.max(num, 1e-300) / Math.max(den, 1e-300));
+      }
+    }
+    var best = -Infinity, lp = C.map(function (x, k) { var v = Math.log(x.p) + logT[k]; if (v > best) best = v; return v; });
+    var tot = 0, ps = lp.map(function (v) { var e = Math.exp(v - best); tot += e; return e; });
+    var out = C.map(function (x, k) { return { h: x.h, p: ps[k] / tot }; }).filter(function (x) { return x.p > 1e-4; });
+    out.sort(function (a, b) { return b.p - a.p; });
+    return out;
+  }
+  /** 揣摩型的"读心"旁白：找一对只差一个特征的正/反例，说出它从你的挑选里读到的意图 */
+  function pedNote(level, exIds) {
+    var mem = memOf(level.robot, exIds), best = null;
+    for (var i = 0; i < mem.length; i++) for (var j = 0; j < mem.length; j++) {
+      if (!labelOf(level, mem[i]) || labelOf(level, mem[j])) continue;
+      var a = OBJS[mem[i]].f, b = OBJS[mem[j]].f, diff = [];
+      for (var f = 0; f < NF; f++) if (a[f] !== b[f]) diff.push(f);
+      if (diff.length === 1 && !best) best = { p: mem[i], n: mem[j], f: diff[0] };
+    }
+    if (best) return '你特意把「' + objText(OBJS[best.p]) + '」✔和「' + objText(OBJS[best.n]) + '」✘放在一起，它们只差' + FEATURES[best.f].name + '——你是想告诉我' + FEATURES[best.f].name + '是关键吧？';
+    var pos = mem.filter(function (id) { return labelOf(level, id); });
+    if (pos.length >= 2) {
+      var same = [];
+      for (var g = 0; g < NF; g++) if (pos.every(function (id) { return OBJS[id].f[g] === OBJS[pos[0]].f[g]; })) same.push(FEATURES[g].name);
+      if (same.length) return '你给的✔示例' + same.join('、') + '都一样，别的都换着来——我猜你是故意的。';
+    }
+    if (!mem.some(function (id) { return !labelOf(level, id); })) return '你一个✘都没给我看……边界在哪，我只能凭感觉猜了。';
+    return '';
+  }
+
+  /** 本地学生学习：brain ∈ rule / literal / model。返回统一结构 */
+  function studentLearn(brain, level, exIds, hint, rng) {
+    if (brain === 'rule') return nnLearn(level, exIds, hint);
+    var d = brain === 'model' ? learnDistPed(level, exIds, hint)
+      : learnDist(level.robot, memOf(level.robot, exIds), memOf(level.robot, exIds).map(function (id) { return labelOf(level, id); }), hint);
+    var pick = rng.weighted(d, function (x) { return x.p; }), h = pick.h;
+    var speech = rng.pick(SPEECH[level.robot.kind]).replace('{r}', h.text);
+    var note = brain === 'model' ? pedNote(level, exIds) : '';
+    return {
+      brain: brain, hyp: h, ruleText: '我觉得：' + h.text, speech: speech, note: note,
+      alts: d.filter(function (x) { return x.h !== h; }).slice(0, 2).map(function (x) { return { text: x.h.text, p: Math.round(x.p * 100) }; }),
+      conf: Math.round(pick.p * 100), labels: level.test.map(function (id) { return h.ext[id]; }),
+      mem: Math.min(exIds.length, level.robot.memory)
+    };
+  }
+  /** 各大脑的期望准确率（rule 是确定性的） */
+  function expectedAccFor(brain, level, exIds, hint) {
+    if (brain === 'rule') {
+      var r = nnLearn(level, exIds, hint), c = 0;
+      level.test.forEach(function (id, i) { if (r.labels[i] === level.rule.ext[id]) c++; });
+      return c / level.test.length;
+    }
+    if (brain === 'literal') return expectedAcc(level, memOf(level.robot, exIds), hint);
+    var d = learnDistPed(level, exIds, hint), s = 0;
+    for (var i = 0; i < d.length; i++) s += d[i].p * accOn(d[i].h, level);
+    return s;
+  }
+
+  /** 与学生无关的"教学质量"指数：在学生记得住的示例下，与示例一致的全部假设（版本空间）的平均准确率 */
+  function teachQuality(level, exIds) {
+    var mem = memOf(level.robot, exIds), s = 0, n = 0;
+    for (var k = 0; k < HYPS.length; k++) {
+      var h = HYPS[k], ok = true;
+      for (var e = 0; e < mem.length; e++) if (h.ext[mem[e]] !== level.rule.ext[mem[e]]) { ok = false; break; }
+      if (ok) { s += accOn(h, level); n++; }
+    }
+    return n ? s / n : 0;
+  }
+
+  /** 错误归因：学生的每个错误能否追溯到"你给（或没给）的示例"。
+   *  可归因 = 学生没有违背它记得的示例，且候选池里存在一个示例，给了就能纠正它（假设型：能推翻它的规则；最近邻：能改变这件货的判定）。
+   *  违背示例 = 学生的规则与它记得的示例矛盾（"不听话"，玩家无从归因）。 */
+  function explainErrors(level, exIds, learned) {
+    var mem = memOf(level.robot, exIds), forgotten = exIds.slice(0, Math.max(0, exIds.length - mem.length));
+    var errs = [];
+    level.test.forEach(function (id, i) { if ((learned.labels[i] ? 1 : 0) !== level.rule.ext[id]) errs.push(i); });
+    var out = { errors: errs.length, attributable: 0, defied: 0, unfixable: 0, fix: null, forgotFix: null, kind: '' , items: [] };
+    if (!errs.length) return out;
+    var spare = level.pool.filter(function (x) { return mem.indexOf(x) < 0; });
+    if (learned.hyp) {
+      var h = learned.hyp;
+      var defy = mem.filter(function (x) { return h.ext[x] !== level.rule.ext[x]; });
+      if (defy.length) { out.defied = errs.length; out.kind = 'defied'; out.defyId = defy[0]; return out; }
+      var refute = spare.filter(function (x) { return h.ext[x] !== level.rule.ext[x]; });
+      if (!refute.length) { out.unfixable = errs.length; out.kind = 'unfixable'; return out; }
+      // 优先推荐"你给过但它忘了"的，否则推荐与第一件错货最像的那个
+      var fg = refute.filter(function (x) { return forgotten.indexOf(x) >= 0; });
+      var t0 = level.test[errs[0]];
+      var ham = function (a, b) { var d = 0; for (var f = 0; f < NF; f++) if (OBJS[a].f[f] !== OBJS[b].f[f]) d++; return d; };
+      out.fix = (fg.length ? fg : refute).slice().sort(function (a, b) { return ham(a, t0) - ham(b, t0); })[0];
+      out.forgotFix = fg.length ? fg[0] : null;
+      out.attributable = errs.length; out.kind = fg.length ? 'forgot' : 'missing';
+      return out;
+    }
+    // 最近邻：逐件检查"补一个示例能否改判"
+    var memL = mem.map(function (id) { return labelOf(level, id); }), w = nnWeights(level.robot, null);
+    errs.forEach(function (i) {
+      var t = level.test[i], fixBy = null;
+      for (var k = 0; k < spare.length && fixBy == null; k++) {
+        var m2 = mem.concat([spare[k]]).slice(-level.robot.memory), l2 = m2.map(function (id) { return labelOf(level, id); });
+        if (nnLabel(t, m2, l2, w).label === level.rule.ext[t]) fixBy = spare[k];
+      }
+      if (fixBy != null) { out.attributable++; if (out.fix == null) out.fix = fixBy; } else out.unfixable++;
+      out.items.push({ i: i, near: learned.near ? learned.near[i] : [], fixBy: fixBy });
+    });
+    out.kind = out.attributable ? 'nn' : 'unfixable';
+    return out;
+  }
+  /** 给玩家看的一句话归因 */
+  function explainText(level, ex, learned) {
+    var e = explainErrors(level, ex, learned);
+    if (!e.errors) return { e: e, text: '' };
+    var lab = function (id) { return '「' + objText(OBJS[id]) + '」' + (labelOf(level, id) ? '✔' : '✘'); };
+    var t;
+    if (e.kind === 'defied') t = '它的想法和你给的示例' + lab(e.defyId) + '对不上——这次是它没听进去，不怪你。';
+    else if (e.kind === 'unfixable') t = '候选池里找不到能纠正它的示例，这次是运气不好。';
+    else if (e.kind === 'forgot') t = '你其实给过' + lab(e.forgotFix) + '，能推翻它的想法——可惜它已经忘了。把它往后放就好。';
+    else if (e.kind === 'missing') t = '它的想法和你的示例都不矛盾——你的示例没能排除它。候选池里的' + lab(e.fix) + '就能推翻它。';
+    else {
+      var it = e.items.find(function (x) { return x.near.length; });
+      t = (it ? '比如它觉得「' + objText(OBJS[level.test[it.i]]) + '」最像你给的' + lab(it.near[0]) + '，就照着分了。' : '') +
+        (e.fix != null ? '多给一个' + lab(e.fix) + '就能把' + e.attributable + '件里的至少一件改对。' : '');
+    }
+    return { e: e, text: t };
+  }
+
+  // ---- cloud：受约束的云端学生 ----
+  var LETTERS = ['A', 'B', 'C', 'D'];
+  /** 每关一套随机代号：属性→字母、取值→数字，都打乱；与关卡绑定，可复现 */
+  function codebook(level) {
+    if (level._code) return level._code;
+    var r = RNG.make((level.ruleIdx * 7919 + level.test[0] * 131 + level.pool[0] * 17 + level.idx) >>> 0);
+    var letterOf = r.shuffle([0, 1, 2, 3]); // letterOf[f] = 字母序号
+    var valOf = FEATURES.map(function (F) { return r.shuffle(F.values.map(function (_, i) { return i; })); }); // valOf[f][v] = 代号-1
+    var featOfLetter = []; letterOf.forEach(function (L, f) { featOfLetter[L] = f; });
+    level._code = { letterOf: letterOf, valOf: valOf, featOfLetter: featOfLetter };
+    return level._code;
+  }
+  function codeItem(level, id) {
+    var cb = codebook(level), o = OBJS[id], parts = [];
+    for (var L = 0; L < NF; L++) { var f = cb.featOfLetter[L]; parts.push(LETTERS[L] + (cb.valOf[f][o.f[f]] + 1)); }
+    return parts.join(' ');
+  }
+  var CLOUD_PERSONA2 = {
+    rigid: '你的性格：死板。最简单的规则最可信。',
+    dreamer: '你的性格：爱脑补。你总觉得规则比表面更具体，爱给规则多加一个条件。',
+    forgetful: '你的性格：健忘。下面只是你还记得的最后几个示例。'
+  };
+  function buildCloudStudentMessages(level, exIds, hint) {
+    var r = level.robot, cb = codebook(level), mem = memOf(r, exIds);
+    var nv = []; for (var L = 0; L < NF; L++) nv.push(LETTERS[L] + '1~' + LETTERS[L] + FEATURES[cb.featOfLetter[L]].values.length);
+    var ex = mem.map(function (id, i) { return (i + 1) + '. ' + codeItem(level, id) + ' → ' + (labelOf(level, id) ? '要' : '不要'); }).join('\n');
+    var sys = '你是分拣机器人「' + r.name + '」，只能从示例里归纳规则。每个物件有4个属性 A、B、C、D，取值用数字代号（' + nv.join('，') + '）。' +
+      '代号是随机分配的，没有任何含义，不要猜它们代表什么，也不要用常识。' + CLOUD_PERSONA2[r.kind] +
+      '你天生比较在意属性' + LETTERS[cb.letterOf[r.bias]] + '。\n规则只能用以下语法写：单条件「A=2」或「A!=2」；两个条件「A=2 AND B!=1」；两个肯定条件「A=2 OR B=3」；或「ALL」「NONE」。' +
+      '只输出一个 JSON，不要解释、不要代码块。';
+    var user = (hint != null && hint >= 0 ? '师傅递来一张提示卡：「注意属性' + LETTERS[cb.letterOf[hint]] + '」。\n' : '') +
+      '示例（共' + mem.length + '个）：\n' + ex + '\n\n请给出最多5条候选规则，按你的信心从高到低排。每条都要逐个示例核对：标「要」的必须符合规则，标「不要」的必须不符合，有一个对不上就删掉。输出：' +
+      '{"rules":["规则1","规则2","..."],"why":"30字内，用代号说说你为什么这么想（符合你的性格）"}';
+    return [{ role: 'system', content: sys }, { role: 'user', content: user }];
+  }
+  /** 解析一条 DSL 规则为假设对象；不合法返回 null */
+  function parseRuleDSL(level, s) {
+    if (typeof s !== 'string') return null;
+    var cb = codebook(level), t = s.toUpperCase().replace(/\s+/g, ' ').trim();
+    if (/^(ALL|全部|全要)$/.test(t)) return HYPS[0];
+    if (/^(NONE|全不要)$/.test(t)) return HYPS[1];
+    var type = /\bOR\b|或|\|\|/.test(t) ? 'or' : /\bAND\b|且|&/.test(t) ? 'and' : 'lit';
+    var parts = t.split(/\bOR\b|\bAND\b|或|且|\|\||&&|&/).map(function (x) { return x.trim(); }).filter(Boolean);
+    if ((type === 'lit' && parts.length !== 1) || (type !== 'lit' && parts.length !== 2)) return null;
+    var lits = [];
+    for (var i = 0; i < parts.length; i++) {
+      var m = parts[i].match(/^\(?\s*(NOT\s+)?([ABCD])\s*(!=|≠|<>|=|==)\s*(\d)\s*\)?$/);
+      if (!m) return null;
+      var f = cb.featOfLetter[LETTERS.indexOf(m[2])], code = +m[4] - 1;
+      var v = cb.valOf[f].indexOf(code);
+      if (v < 0) return null;
+      var neg = (m[3] !== '=' && m[3] !== '==') !== !!m[1];
+      lits.push({ f: f, v: v, neg: neg });
+    }
+    if (type === 'and' && lits[0].f === lits[1].f && lits[0].v === lits[1].v) return null;
+    var h = mkHyp(type, lits);
+    var key = Array.prototype.join.call(h.ext, '');
+    return EXT_INDEX[key] || h; // 尽量映射回假设空间里的标准写法
+  }
+  var EXT_INDEX = {};
+  HYPS.forEach(function (h) { EXT_INDEX[Array.prototype.join.call(h.ext, '')] = h; });
+  /** 把 LLM 用代号写的理由翻译回真实特征名 */
+  function decodeText(level, s) {
+    var cb = codebook(level);
+    var lab = function (L, n, neg) { var f = cb.featOfLetter[LETTERS.indexOf(L)], v = cb.valOf[f].indexOf(+n - 1); return v < 0 ? L + n : (neg ? '不是' : '') + FEATURES[f].label[v]; };
+    return String(s || '')
+      .replace(/([ABCD])\s*(!=|≠|=)\s*(\d)/g, function (_, L, op, n) { return lab(L, n, op !== '='); })
+      .replace(/([ABCD])(\d)/g, function (_, L, n) { return lab(L, n, false); })
+      .replace(/属性\s*([ABCD])/g, function (_, L) { return FEATURES[cb.featOfLetter[LETTERS.indexOf(L)]].name; })
+      .replace(/(^|[^A-Za-z])([ABCD])(?![A-Za-z0-9])/g, function (_, p, L) { return p + FEATURES[cb.featOfLetter[LETTERS.indexOf(L)]].name; })
+      .replace(/\bAND\b/g, '而且').replace(/\bOR\b/g, '或者');
+  }
+  /** 性格由代码执行：死板取最简单、爱脑补取条件最多/最窄、健忘取第一条 */
+  function personalityPick(kind, hs) {
+    if (!hs.length) return null;
+    if (kind === 'rigid') return hs.slice().sort(function (a, b) { return a.cost - b.cost; })[0];
+    if (kind === 'dreamer') return hs.slice().sort(function (a, b) { return (a.n - b.n) || (b.lits.length - a.lits.length); })[0];
+    return hs[0];
+  }
+  /** 校验云端学生回复：规则必须可解析、且与它记得的示例不矛盾；分拣由代码按它选中的规则执行（自述与分拣必然一致）。不合法 → null（回退本地） */
+  function parseCloudStudent(level, exIds, text) {
+    var j = lenientJSON(text);
+    if (!j || !Array.isArray(j.rules) || !j.rules.length) return null;
+    var mem = memOf(level.robot, exIds), parsed = [], bad = 0, contra = 0;
+    j.rules.slice(0, 5).forEach(function (s) {
+      var h = parseRuleDSL(level, s);
+      if (!h) { bad++; return; }
+      if (mem.some(function (x) { return h.ext[x] !== level.rule.ext[x]; })) { contra++; return; }
+      if (parsed.indexOf(h) < 0) parsed.push(h);
+    });
+    if (!parsed.length) return null;
+    var h = personalityPick(level.robot.kind, parsed);
+    var why = decodeText(level, typeof j.why === 'string' ? j.why.slice(0, 60) : '');
+    var picks = {}; ['rigid', 'dreamer', 'forgetful'].forEach(function (k) { picks[k] = personalityPick(k, parsed).text; });
+    return {
+      brain: 'cloud', hyp: h, ruleText: '我觉得：' + h.text, speech: '我觉得：' + h.text + '。' + (why ? '（' + why + '）' : ''),
+      note: '', alts: parsed.filter(function (x) { return x !== h; }).map(function (x) { return { text: x.text, p: null }; }),
+      conf: null, labels: level.test.map(function (id) { return h.ext[id]; }), mem: mem.length,
+      cloudMeta: { raw: j.rules.slice(0, 5), parsed: parsed.length, badSyntax: bad, contradicts: contra, picks: picks }
+    };
+  }
+
+  // ---- B：LLM 只当"嘴"（大脑仍是本地学生） ----
+  function buildMouthMessages(level, learned) {
+    var r = level.robot;
+    var sys = '你在一个小游戏里给分拣机器人「' + r.name + '」配台词。' + r.title + '：' + r.desc + '它刚学完，已经得出了结论（结论不能改）。只输出 JSON。';
+    var user = '它得出的规则：「' + learned.hyp.text + '」。' + (learned.note ? '它的推理：' + learned.note : '') +
+      '\n请用它的性格说一句话（40字内，口语、有个性），必须把这条规则原样意思说清楚，不得改动或增加条件。输出 {"say":"……"}';
+    return [{ role: 'system', content: sys }, { role: 'user', content: user }];
+  }
+  /** 校验台词：必须提到规则里每个特征取值（允许省略"色/形/号"），否定条件必须有否定词；否则 null */
+  function parseMouth(level, learned, text) {
+    var j = lenientJSON(text);
+    if (!j || typeof j.say !== 'string') return null;
+    var s = j.say.trim(); if (!s || s.length > 70) return null;
+    var h = learned.hyp;
+    for (var i = 0; i < h.lits.length; i++) {
+      var l = h.lits[i], lab = FEATURES[l.f].label[l.v], core = lab.replace(/[色形号]$/, '').replace(/^纯$/, '纯色');
+      if (s.indexOf(core) < 0) return null;
+      if (l.neg && !/不|除|非|没|别/.test(s)) return null;
+    }
+    // 不得提到规则以外的同类取值作为条件（粗检：规则里只有 1 个颜色时不能再出现别的颜色）
+    for (var f = 0; f < NF; f++) {
+      var inRule = h.lits.filter(function (l) { return l.f === f; }).map(function (l) { return l.v; });
+      if (!inRule.length) continue;
+      for (var v = 0; v < FEATURES[f].label.length; v++) if (inRule.indexOf(v) < 0 && f !== 3 && s.indexOf(FEATURES[f].label[v]) >= 0) return null;
+    }
+    return s;
+  }
+
   // ---------- 整局 ----------
   function newGame(seed) {
     var s = seed == null ? (Math.random() * 4294967296) >>> 0 : seed >>> 0;
@@ -320,7 +657,16 @@
     var bad = parseCloudReply('{"rule_text":"x","labels":[1,0]}') === null;
     var good = parseCloudReply('```json\n{"rule_text":"红的都要","labels":[' + new Array(20).fill(1).join(',') + ']}\n```') !== null;
     var f = finalScore(g);
-    return { ok: bad && good && g.results.length === 5, hyps: HYPS.length, stars: f.stars, total: f.total };
+    // 第二轮：三种大脑 + 归因 + 云端学生/嘴的校验
+    var lv = g.levels[1], ex = lv.pool.slice(0, lv.K), brainsOk = true;
+    ['rule', 'literal', 'model'].forEach(function (b) {
+      var r = studentLearn(b, lv, ex, -1, g.rng), e = explainErrors(lv, ex, r);
+      if (r.labels.length !== 20 || e.errors !== e.attributable + e.defied + e.unfixable) brainsOk = false;
+    });
+    var cb = codebook(lv), L0 = LETTERS[cb.letterOf[lv.rule.lits[0].f]], V0 = cb.valOf[lv.rule.lits[0].f][lv.rule.lits[0].v] + 1;
+    var cs = parseCloudStudent(lv, ex, '{"rules":["' + L0 + '=' + V0 + '","Z=9"],"why":"' + L0 + V0 + '"}');
+    var mouthBad = parseMouth(lv, { hyp: lv.rule }, '{"say":"随便说说"}') === null;
+    return { ok: bad && good && g.results.length === 5 && brainsOk && mouthBad && (cs === null || cs.labels.length === 20), hyps: HYPS.length, stars: f.stars, total: f.total, cloudParse: !!cs };
   }
 
   return {
@@ -328,6 +674,10 @@
     obj: obj, objText: objText, makeLevel: makeLevel, labelOf: labelOf, ruleCandidates: ruleCandidates,
     learnDist: learnDist, expectedAcc: expectedAcc, accOn: accOn, robotLearn: robotLearn,
     evaluate: evaluate, stars: stars, buildCloudMessages: buildCloudMessages, parseCloudReply: parseCloudReply,
-    newGame: newGame, finalScore: finalScore, selfTest: selfTest
+    newGame: newGame, finalScore: finalScore, selfTest: selfTest,
+    BRAINS: BRAINS, PED: PED, studentLearn: studentLearn, expectedAccFor: expectedAccFor, learnDistPed: learnDistPed, nnLearn: nnLearn,
+    teachQuality: teachQuality, explainErrors: explainErrors, explainText: explainText, codebook: codebook, codeItem: codeItem,
+    buildCloudStudentMessages: buildCloudStudentMessages, parseCloudStudent: parseCloudStudent, parseRuleDSL: parseRuleDSL, decodeText: decodeText,
+    personalityPick: personalityPick, buildMouthMessages: buildMouthMessages, parseMouth: parseMouth, memOf: memOf
   };
 });

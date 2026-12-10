@@ -1,0 +1,1562 @@
+{
+  "when": "2026-12-10T19:15:46.345Z",
+  "gamesPerProfile": 1000,
+  "secPerRound": 9,
+  "cfgBefore": {
+    "nightTime": 30,
+    "hitMul": 1.9,
+    "rateMul": 1,
+    "floorLo": 0.45,
+    "floorHi": 0.75,
+    "tacPatch": {
+      "hearty": {
+        "cash": [
+          1.4,
+          -4
+        ]
+      },
+      "shrewd": {
+        "cash": [
+          1.1,
+          0
+        ]
+      },
+      "moody": {
+        "cash": [
+          0.8,
+          2
+        ]
+      },
+      "nostalgic": {
+        "cash": [
+          0.8,
+          2
+        ]
+      },
+      "hurry": {
+        "cash": [
+          1.6,
+          -5
+        ]
+      }
+    }
+  },
+  "cfgAfter": {
+    "startCash": 100,
+    "stalls": 6,
+    "nightTime": 24,
+    "rumorPat": 0.18,
+    "rumorAsk": 0.08,
+    "hitMul": 2.6,
+    "rateMul": 0.75,
+    "repMul": 0.6,
+    "repCost": 6,
+    "lookTruth": 0.7,
+    "hintChance": 0.3,
+    "floorLo": 0.4,
+    "floorHi": 0.8,
+    "askLo": 1.45,
+    "askHi": 1.9,
+    "tacPatch": null
+  },
+  "before": [
+    {
+      "name": "随机",
+      "n": 1000,
+      "total": {
+        "n": 1000,
+        "mean": 116.38,
+        "sd": 16.834,
+        "min": 61,
+        "p25": 105,
+        "p50": 116,
+        "p75": 127,
+        "max": 173
+      },
+      "good": 0.325,
+      "goodCI": [
+        0.296,
+        0.354
+      ],
+      "great": 0.059,
+      "master": 0.003,
+      "loss": 0.156,
+      "ratings": {
+        "even": 519,
+        "good": 266,
+        "great": 56,
+        "loss": 156,
+        "master": 3
+      },
+      "rounds": {
+        "n": 1000,
+        "mean": 12.841,
+        "sd": 3.578,
+        "min": 3,
+        "p25": 10,
+        "p50": 13,
+        "p75": 15,
+        "max": 23
+      },
+      "minutes": 3.26,
+      "minutesP90": 4.03,
+      "priceEff": 0.589,
+      "walkouts": 2.25,
+      "letgos": 0.34,
+      "hits": 1.71,
+      "bought": 2.32,
+      "timeoutRate": 0,
+      "stuck": 0,
+      "lineEntropy": 11.257,
+      "uniqueLines": 4336,
+      "tacticEntropy": 2.584
+    },
+    {
+      "name": "摆烂",
+      "n": 1000,
+      "total": {
+        "n": 1000,
+        "mean": 101.794,
+        "sd": 12.495,
+        "min": 61,
+        "p25": 93,
+        "p50": 102,
+        "p75": 110,
+        "max": 142
+      },
+      "good": 0.038,
+      "goodCI": [
+        0.026,
+        0.05
+      ],
+      "great": 0,
+      "master": 0,
+      "loss": 0.436,
+      "ratings": {
+        "even": 526,
+        "loss": 436,
+        "good": 38
+      },
+      "rounds": {
+        "n": 1000,
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "max": 0
+      },
+      "minutes": 1.33,
+      "minutesP90": 1.33,
+      "priceEff": 1,
+      "walkouts": 0,
+      "letgos": 0,
+      "hits": 0,
+      "bought": 2.04,
+      "timeoutRate": 0,
+      "stuck": 0,
+      "lineEntropy": 10.573,
+      "uniqueLines": 1590,
+      "tacticEntropy": 0
+    },
+    {
+      "name": "狠压",
+      "n": 1000,
+      "total": {
+        "n": 1000,
+        "mean": 107.488,
+        "sd": 9.908,
+        "min": 100,
+        "p25": 100,
+        "p50": 100,
+        "p75": 113,
+        "max": 150
+      },
+      "good": 0.075,
+      "goodCI": [
+        0.059,
+        0.091
+      ],
+      "great": 0.004,
+      "master": 0,
+      "loss": 0,
+      "ratings": {
+        "even": 925,
+        "good": 71,
+        "great": 4
+      },
+      "rounds": {
+        "n": 1000,
+        "mean": 13.904,
+        "sd": 1.644,
+        "min": 5,
+        "p25": 13,
+        "p50": 14,
+        "p75": 15,
+        "max": 20
+      },
+      "minutes": 3.42,
+      "minutesP90": 3.73,
+      "priceEff": 0.515,
+      "walkouts": 4.45,
+      "letgos": 0.84,
+      "hits": 0.65,
+      "bought": 0.63,
+      "timeoutRate": 0,
+      "stuck": 0,
+      "lineEntropy": 10.717,
+      "uniqueLines": 4332,
+      "tacticEntropy": 0.88
+    },
+    {
+      "name": "对半砍",
+      "n": 1000,
+      "total": {
+        "n": 1000,
+        "mean": 139.54,
+        "sd": 12.539,
+        "min": 106,
+        "p25": 131,
+        "p50": 139,
+        "p75": 147,
+        "max": 183
+      },
+      "good": 0.892,
+      "goodCI": [
+        0.873,
+        0.911
+      ],
+      "great": 0.334,
+      "master": 0.028,
+      "loss": 0,
+      "ratings": {
+        "great": 306,
+        "good": 558,
+        "master": 28,
+        "even": 108
+      },
+      "rounds": {
+        "n": 1000,
+        "mean": 8.174,
+        "sd": 1.67,
+        "min": 4,
+        "p25": 7,
+        "p50": 8,
+        "p75": 9,
+        "max": 14
+      },
+      "minutes": 2.56,
+      "minutesP90": 2.83,
+      "priceEff": 0.325,
+      "walkouts": 0,
+      "letgos": 0.18,
+      "hits": 1.26,
+      "bought": 2.82,
+      "timeoutRate": 0,
+      "stuck": 0,
+      "lineEntropy": 11.404,
+      "uniqueLines": 3540,
+      "tacticEntropy": 2.583
+    },
+    {
+      "name": "贪心等让步",
+      "n": 1000,
+      "total": {
+        "n": 1000,
+        "mean": 139.613,
+        "sd": 12.53,
+        "min": 108,
+        "p25": 131,
+        "p50": 139,
+        "p75": 147,
+        "max": 182
+      },
+      "good": 0.896,
+      "goodCI": [
+        0.877,
+        0.915
+      ],
+      "great": 0.32,
+      "master": 0.036,
+      "loss": 0,
+      "ratings": {
+        "great": 284,
+        "good": 576,
+        "even": 104,
+        "master": 36
+      },
+      "rounds": {
+        "n": 1000,
+        "mean": 18.439,
+        "sd": 3.588,
+        "min": 10,
+        "p25": 16,
+        "p50": 18,
+        "p75": 21,
+        "max": 29
+      },
+      "minutes": 4.1,
+      "minutesP90": 4.78,
+      "priceEff": 0.294,
+      "walkouts": 1.49,
+      "letgos": 0,
+      "hits": 1.77,
+      "bought": 2.96,
+      "timeoutRate": 0,
+      "stuck": 0,
+      "lineEntropy": 12.464,
+      "uniqueLines": 6690,
+      "tacticEntropy": 1.531
+    },
+    {
+      "name": "探索型",
+      "n": 1000,
+      "total": {
+        "n": 1000,
+        "mean": 142.989,
+        "sd": 13.491,
+        "min": 112,
+        "p25": 133,
+        "p50": 142,
+        "p75": 151,
+        "max": 198
+      },
+      "good": 0.918,
+      "goodCI": [
+        0.901,
+        0.935
+      ],
+      "great": 0.43,
+      "master": 0.063,
+      "loss": 0,
+      "ratings": {
+        "great": 367,
+        "good": 488,
+        "even": 82,
+        "master": 63
+      },
+      "rounds": {
+        "n": 1000,
+        "mean": 10.386,
+        "sd": 2.351,
+        "min": 4,
+        "p25": 9,
+        "p50": 10,
+        "p75": 12,
+        "max": 18
+      },
+      "minutes": 2.89,
+      "minutesP90": 3.28,
+      "priceEff": 0.248,
+      "walkouts": 0.03,
+      "letgos": 0.22,
+      "hits": 1.64,
+      "bought": 2.97,
+      "timeoutRate": 0,
+      "stuck": 0,
+      "lineEntropy": 11.757,
+      "uniqueLines": 4239,
+      "tacticEntropy": 2.585
+    },
+    {
+      "name": "读心型",
+      "n": 1000,
+      "total": {
+        "n": 1000,
+        "mean": 147.624,
+        "sd": 13.649,
+        "min": 111,
+        "p25": 138,
+        "p50": 147,
+        "p75": 156,
+        "max": 189
+      },
+      "good": 0.962,
+      "goodCI": [
+        0.95,
+        0.974
+      ],
+      "great": 0.576,
+      "master": 0.116,
+      "loss": 0,
+      "ratings": {
+        "great": 460,
+        "good": 386,
+        "master": 116,
+        "even": 38
+      },
+      "rounds": {
+        "n": 1000,
+        "mean": 11.124,
+        "sd": 3.537,
+        "min": 3,
+        "p25": 9,
+        "p50": 11,
+        "p75": 13,
+        "max": 27
+      },
+      "minutes": 3,
+      "minutesP90": 3.73,
+      "priceEff": 0.173,
+      "walkouts": 0.09,
+      "letgos": 0.12,
+      "hits": 2.32,
+      "bought": 3.1,
+      "timeoutRate": 0,
+      "stuck": 0,
+      "lineEntropy": 11.969,
+      "uniqueLines": 4588,
+      "tacticEntropy": 2.57
+    },
+    {
+      "name": "读心型_蒙眼",
+      "n": 1000,
+      "total": {
+        "n": 1000,
+        "mean": 141.044,
+        "sd": 12.92,
+        "min": 108,
+        "p25": 132,
+        "p50": 140,
+        "p75": 149,
+        "max": 189
+      },
+      "good": 0.903,
+      "goodCI": [
+        0.885,
+        0.921
+      ],
+      "great": 0.367,
+      "master": 0.04,
+      "loss": 0,
+      "ratings": {
+        "great": 327,
+        "good": 536,
+        "even": 97,
+        "master": 40
+      },
+      "rounds": {
+        "n": 1000,
+        "mean": 8.925,
+        "sd": 3.325,
+        "min": 2,
+        "p25": 6,
+        "p50": 9,
+        "p75": 11,
+        "max": 25
+      },
+      "minutes": 2.67,
+      "minutesP90": 3.28,
+      "priceEff": 0.289,
+      "walkouts": 0.09,
+      "letgos": 0.16,
+      "hits": 1.2,
+      "bought": 2.87,
+      "timeoutRate": 0,
+      "stuck": 0,
+      "lineEntropy": 11.714,
+      "uniqueLines": 3904,
+      "tacticEntropy": 2.563
+    },
+    {
+      "name": "只用挑毛病",
+      "n": 1000,
+      "total": {
+        "n": 1000,
+        "mean": 131.103,
+        "sd": 10.793,
+        "min": 100,
+        "p25": 124,
+        "p50": 131,
+        "p75": 138,
+        "max": 163
+      },
+      "good": 0.739,
+      "goodCI": [
+        0.712,
+        0.766
+      ],
+      "great": 0.113,
+      "master": 0,
+      "loss": 0,
+      "ratings": {
+        "good": 626,
+        "great": 113,
+        "even": 261
+      },
+      "rounds": {
+        "n": 1000,
+        "mean": 11.713,
+        "sd": 3.117,
+        "min": 4,
+        "p25": 9,
+        "p50": 12,
+        "p75": 14,
+        "max": 20
+      },
+      "minutes": 3.09,
+      "minutesP90": 3.73,
+      "priceEff": 0.482,
+      "walkouts": 0.21,
+      "letgos": 0,
+      "hits": 0,
+      "bought": 2.54,
+      "timeoutRate": 0,
+      "stuck": 0,
+      "lineEntropy": 12.116,
+      "uniqueLines": 4863,
+      "tacticEntropy": 0
+    },
+    {
+      "name": "只用夸手艺",
+      "n": 1000,
+      "total": {
+        "n": 1000,
+        "mean": 137.884,
+        "sd": 12.321,
+        "min": 106,
+        "p25": 129,
+        "p50": 137,
+        "p75": 146,
+        "max": 182
+      },
+      "good": 0.864,
+      "goodCI": [
+        0.843,
+        0.885
+      ],
+      "great": 0.285,
+      "master": 0.024,
+      "loss": 0,
+      "ratings": {
+        "great": 261,
+        "good": 579,
+        "even": 136,
+        "master": 24
+      },
+      "rounds": {
+        "n": 1000,
+        "mean": 12.025,
+        "sd": 2.931,
+        "min": 5,
+        "p25": 10,
+        "p50": 12,
+        "p75": 14,
+        "max": 20
+      },
+      "minutes": 3.14,
+      "minutesP90": 3.73,
+      "priceEff": 0.357,
+      "walkouts": 0.2,
+      "letgos": 0,
+      "hits": 0.89,
+      "bought": 2.78,
+      "timeoutRate": 0,
+      "stuck": 0,
+      "lineEntropy": 11.989,
+      "uniqueLines": 4756,
+      "tacticEntropy": 0
+    },
+    {
+      "name": "只用套近乎",
+      "n": 1000,
+      "total": {
+        "n": 1000,
+        "mean": 137.29,
+        "sd": 12.429,
+        "min": 100,
+        "p25": 129,
+        "p50": 137,
+        "p75": 145,
+        "max": 178
+      },
+      "good": 0.854,
+      "goodCI": [
+        0.832,
+        0.876
+      ],
+      "great": 0.27,
+      "master": 0.024,
+      "loss": 0,
+      "ratings": {
+        "great": 246,
+        "good": 584,
+        "master": 24,
+        "even": 146
+      },
+      "rounds": {
+        "n": 1000,
+        "mean": 12.054,
+        "sd": 2.775,
+        "min": 5,
+        "p25": 10,
+        "p50": 12,
+        "p75": 14,
+        "max": 20
+      },
+      "minutes": 3.14,
+      "minutesP90": 3.73,
+      "priceEff": 0.347,
+      "walkouts": 0.33,
+      "letgos": 0,
+      "hits": 0.84,
+      "bought": 2.73,
+      "timeoutRate": 0,
+      "stuck": 0,
+      "lineEntropy": 11.958,
+      "uniqueLines": 4816,
+      "tacticEntropy": 0
+    },
+    {
+      "name": "只用假装要走",
+      "n": 1000,
+      "total": {
+        "n": 1000,
+        "mean": 134.512,
+        "sd": 13.654,
+        "min": 100,
+        "p25": 125,
+        "p50": 134,
+        "p75": 143,
+        "max": 184
+      },
+      "good": 0.768,
+      "goodCI": [
+        0.742,
+        0.794
+      ],
+      "great": 0.22,
+      "master": 0.02,
+      "loss": 0,
+      "ratings": {
+        "great": 200,
+        "even": 232,
+        "good": 548,
+        "master": 20
+      },
+      "rounds": {
+        "n": 1000,
+        "mean": 11.392,
+        "sd": 2.525,
+        "min": 4,
+        "p25": 10,
+        "p50": 11,
+        "p75": 13,
+        "max": 20
+      },
+      "minutes": 3.04,
+      "minutesP90": 3.58,
+      "priceEff": 0.3,
+      "walkouts": 0.26,
+      "letgos": 1.41,
+      "hits": 1.02,
+      "bought": 2.42,
+      "timeoutRate": 0,
+      "stuck": 0,
+      "lineEntropy": 11.631,
+      "uniqueLines": 4346,
+      "tacticEntropy": 0
+    },
+    {
+      "name": "只用现钱爽快",
+      "n": 1000,
+      "total": {
+        "n": 1000,
+        "mean": 141.929,
+        "sd": 12.599,
+        "min": 108,
+        "p25": 133,
+        "p50": 141,
+        "p75": 150,
+        "max": 183
+      },
+      "good": 0.93,
+      "goodCI": [
+        0.914,
+        0.946
+      ],
+      "great": 0.407,
+      "master": 0.047,
+      "loss": 0,
+      "ratings": {
+        "great": 360,
+        "good": 523,
+        "even": 70,
+        "master": 47
+      },
+      "rounds": {
+        "n": 1000,
+        "mean": 12.3,
+        "sd": 2.879,
+        "min": 5,
+        "p25": 10,
+        "p50": 12,
+        "p75": 14,
+        "max": 21
+      },
+      "minutes": 3.18,
+      "minutesP90": 3.73,
+      "priceEff": 0.281,
+      "walkouts": 0.07,
+      "letgos": 0,
+      "hits": 0.83,
+      "bought": 2.89,
+      "timeoutRate": 0,
+      "stuck": 0,
+      "lineEntropy": 11.998,
+      "uniqueLines": 4888,
+      "tacticEntropy": 0
+    },
+    {
+      "name": "只用讲故事",
+      "n": 1000,
+      "total": {
+        "n": 1000,
+        "mean": 135.017,
+        "sd": 12.955,
+        "min": 100,
+        "p25": 126,
+        "p50": 134,
+        "p75": 143,
+        "max": 180
+      },
+      "good": 0.792,
+      "goodCI": [
+        0.767,
+        0.817
+      ],
+      "great": 0.222,
+      "master": 0.02,
+      "loss": 0,
+      "ratings": {
+        "great": 202,
+        "good": 570,
+        "even": 208,
+        "master": 20
+      },
+      "rounds": {
+        "n": 1000,
+        "mean": 11.926,
+        "sd": 2.928,
+        "min": 4,
+        "p25": 10,
+        "p50": 12,
+        "p75": 14,
+        "max": 20
+      },
+      "minutes": 3.12,
+      "minutesP90": 3.73,
+      "priceEff": 0.393,
+      "walkouts": 0.32,
+      "letgos": 0,
+      "hits": 0.95,
+      "bought": 2.61,
+      "timeoutRate": 0,
+      "stuck": 0,
+      "lineEntropy": 12.021,
+      "uniqueLines": 4828,
+      "tacticEntropy": 0
+    }
+  ],
+  "after": [
+    {
+      "name": "随机",
+      "n": 1000,
+      "total": {
+        "n": 1000,
+        "mean": 114.806,
+        "sd": 17.92,
+        "min": 58,
+        "p25": 102,
+        "p50": 115,
+        "p75": 127,
+        "max": 167
+      },
+      "good": 0.306,
+      "goodCI": [
+        0.277,
+        0.335
+      ],
+      "great": 0.051,
+      "master": 0.002,
+      "loss": 0.202,
+      "ratings": {
+        "good": 255,
+        "even": 492,
+        "great": 49,
+        "loss": 202,
+        "master": 2
+      },
+      "rounds": {
+        "n": 1000,
+        "mean": 13.072,
+        "sd": 3.56,
+        "min": 3,
+        "p25": 11,
+        "p50": 13,
+        "p75": 15,
+        "max": 24
+      },
+      "minutes": 3.29,
+      "minutesP90": 4.03,
+      "priceEff": 0.634,
+      "walkouts": 2.3,
+      "letgos": 0.33,
+      "hits": 1.76,
+      "bought": 2.26,
+      "timeoutRate": 0.002,
+      "stuck": 0,
+      "lineEntropy": 11.298,
+      "uniqueLines": 4417,
+      "tacticEntropy": 2.584
+    },
+    {
+      "name": "摆烂",
+      "n": 1000,
+      "total": {
+        "n": 1000,
+        "mean": 103.211,
+        "sd": 15.232,
+        "min": 55,
+        "p25": 92,
+        "p50": 103,
+        "p75": 113,
+        "max": 150
+      },
+      "good": 0.091,
+      "goodCI": [
+        0.073,
+        0.109
+      ],
+      "great": 0.002,
+      "master": 0,
+      "loss": 0.417,
+      "ratings": {
+        "good": 89,
+        "even": 492,
+        "loss": 417,
+        "great": 2
+      },
+      "rounds": {
+        "n": 1000,
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "max": 0
+      },
+      "minutes": 1.33,
+      "minutesP90": 1.33,
+      "priceEff": 1,
+      "walkouts": 0,
+      "letgos": 0,
+      "hits": 0,
+      "bought": 2.08,
+      "timeoutRate": 0,
+      "stuck": 0,
+      "lineEntropy": 10.623,
+      "uniqueLines": 1635,
+      "tacticEntropy": 0
+    },
+    {
+      "name": "狠压",
+      "n": 1000,
+      "total": {
+        "n": 1000,
+        "mean": 108.247,
+        "sd": 11.059,
+        "min": 100,
+        "p25": 100,
+        "p50": 100,
+        "p75": 114,
+        "max": 162
+      },
+      "good": 0.107,
+      "goodCI": [
+        0.088,
+        0.126
+      ],
+      "great": 0.008,
+      "master": 0,
+      "loss": 0,
+      "ratings": {
+        "even": 893,
+        "good": 99,
+        "great": 8
+      },
+      "rounds": {
+        "n": 1000,
+        "mean": 13.9,
+        "sd": 1.668,
+        "min": 6,
+        "p25": 13,
+        "p50": 14,
+        "p75": 15,
+        "max": 22
+      },
+      "minutes": 3.42,
+      "minutesP90": 3.73,
+      "priceEff": 0.591,
+      "walkouts": 4.44,
+      "letgos": 0.85,
+      "hits": 0.64,
+      "bought": 0.64,
+      "timeoutRate": 0,
+      "stuck": 0,
+      "lineEntropy": 10.739,
+      "uniqueLines": 4344,
+      "tacticEntropy": 0.883
+    },
+    {
+      "name": "对半砍",
+      "n": 1000,
+      "total": {
+        "n": 1000,
+        "mean": 140.032,
+        "sd": 14.092,
+        "min": 100,
+        "p25": 130,
+        "p50": 139,
+        "p75": 150,
+        "max": 190
+      },
+      "good": 0.872,
+      "goodCI": [
+        0.851,
+        0.893
+      ],
+      "great": 0.369,
+      "master": 0.047,
+      "loss": 0,
+      "ratings": {
+        "great": 322,
+        "even": 128,
+        "good": 503,
+        "master": 47
+      },
+      "rounds": {
+        "n": 1000,
+        "mean": 8.781,
+        "sd": 1.678,
+        "min": 4,
+        "p25": 8,
+        "p50": 9,
+        "p75": 10,
+        "max": 14
+      },
+      "minutes": 2.65,
+      "minutesP90": 2.98,
+      "priceEff": 0.399,
+      "walkouts": 0,
+      "letgos": 0.21,
+      "hits": 1.34,
+      "bought": 2.72,
+      "timeoutRate": 0,
+      "stuck": 0,
+      "lineEntropy": 11.603,
+      "uniqueLines": 3832,
+      "tacticEntropy": 2.584
+    },
+    {
+      "name": "贪心等让步",
+      "n": 1000,
+      "total": {
+        "n": 1000,
+        "mean": 136.983,
+        "sd": 13.481,
+        "min": 100,
+        "p25": 128,
+        "p50": 136,
+        "p75": 145,
+        "max": 194
+      },
+      "good": 0.819,
+      "goodCI": [
+        0.795,
+        0.843
+      ],
+      "great": 0.263,
+      "master": 0.036,
+      "loss": 0,
+      "ratings": {
+        "great": 227,
+        "good": 556,
+        "even": 181,
+        "master": 36
+      },
+      "rounds": {
+        "n": 1000,
+        "mean": 19.089,
+        "sd": 3.646,
+        "min": 9,
+        "p25": 16,
+        "p50": 19,
+        "p75": 22,
+        "max": 24
+      },
+      "minutes": 4.17,
+      "minutesP90": 4.77,
+      "priceEff": 0.42,
+      "walkouts": 1.37,
+      "letgos": 0,
+      "hits": 1.8,
+      "bought": 2.77,
+      "timeoutRate": 0.13,
+      "stuck": 0,
+      "lineEntropy": 12.506,
+      "uniqueLines": 6872,
+      "tacticEntropy": 1.531
+    },
+    {
+      "name": "探索型",
+      "n": 1000,
+      "total": {
+        "n": 1000,
+        "mean": 143.711,
+        "sd": 15.234,
+        "min": 100,
+        "p25": 133,
+        "p50": 142,
+        "p75": 153,
+        "max": 196
+      },
+      "good": 0.908,
+      "goodCI": [
+        0.89,
+        0.926
+      ],
+      "great": 0.446,
+      "master": 0.091,
+      "loss": 0,
+      "ratings": {
+        "great": 355,
+        "good": 462,
+        "master": 91,
+        "even": 92
+      },
+      "rounds": {
+        "n": 1000,
+        "mean": 11.4,
+        "sd": 2.458,
+        "min": 5,
+        "p25": 10,
+        "p50": 11,
+        "p75": 13,
+        "max": 19
+      },
+      "minutes": 3.04,
+      "minutesP90": 3.58,
+      "priceEff": 0.305,
+      "walkouts": 0.04,
+      "letgos": 0.23,
+      "hits": 1.74,
+      "bought": 2.91,
+      "timeoutRate": 0,
+      "stuck": 0,
+      "lineEntropy": 11.901,
+      "uniqueLines": 4630,
+      "tacticEntropy": 2.585
+    },
+    {
+      "name": "读心型",
+      "n": 1000,
+      "total": {
+        "n": 1000,
+        "mean": 148.5,
+        "sd": 15.865,
+        "min": 100,
+        "p25": 138,
+        "p50": 148,
+        "p75": 159,
+        "max": 193
+      },
+      "good": 0.937,
+      "goodCI": [
+        0.922,
+        0.952
+      ],
+      "great": 0.575,
+      "master": 0.171,
+      "loss": 0,
+      "ratings": {
+        "master": 171,
+        "great": 404,
+        "good": 362,
+        "even": 63
+      },
+      "rounds": {
+        "n": 1000,
+        "mean": 12.524,
+        "sd": 4.036,
+        "min": 3,
+        "p25": 10,
+        "p50": 12,
+        "p75": 15,
+        "max": 24
+      },
+      "minutes": 3.21,
+      "minutesP90": 4.03,
+      "priceEff": 0.214,
+      "walkouts": 0.15,
+      "letgos": 0.13,
+      "hits": 2.63,
+      "bought": 3.04,
+      "timeoutRate": 0.005,
+      "stuck": 0,
+      "lineEntropy": 12.131,
+      "uniqueLines": 4987,
+      "tacticEntropy": 2.567
+    },
+    {
+      "name": "读心型_蒙眼",
+      "n": 1000,
+      "total": {
+        "n": 1000,
+        "mean": 140.898,
+        "sd": 14.406,
+        "min": 100,
+        "p25": 131,
+        "p50": 140,
+        "p75": 150,
+        "max": 200
+      },
+      "good": 0.87,
+      "goodCI": [
+        0.849,
+        0.891
+      ],
+      "great": 0.379,
+      "master": 0.061,
+      "loss": 0,
+      "ratings": {
+        "great": 318,
+        "good": 491,
+        "even": 130,
+        "master": 61
+      },
+      "rounds": {
+        "n": 1000,
+        "mean": 9.847,
+        "sd": 3.608,
+        "min": 2,
+        "p25": 7,
+        "p50": 10,
+        "p75": 12,
+        "max": 24
+      },
+      "minutes": 2.81,
+      "minutesP90": 3.58,
+      "priceEff": 0.369,
+      "walkouts": 0.15,
+      "letgos": 0.2,
+      "hits": 1.31,
+      "bought": 2.77,
+      "timeoutRate": 0.001,
+      "stuck": 0,
+      "lineEntropy": 11.814,
+      "uniqueLines": 4159,
+      "tacticEntropy": 2.561
+    },
+    {
+      "name": "只用挑毛病",
+      "n": 1000,
+      "total": {
+        "n": 1000,
+        "mean": 130.085,
+        "sd": 13.087,
+        "min": 100,
+        "p25": 122,
+        "p50": 130,
+        "p75": 139,
+        "max": 175
+      },
+      "good": 0.671,
+      "goodCI": [
+        0.642,
+        0.7
+      ],
+      "great": 0.13,
+      "master": 0.005,
+      "loss": 0,
+      "ratings": {
+        "good": 541,
+        "great": 125,
+        "even": 329,
+        "master": 5
+      },
+      "rounds": {
+        "n": 1000,
+        "mean": 12.372,
+        "sd": 2.989,
+        "min": 4,
+        "p25": 10,
+        "p50": 13,
+        "p75": 15,
+        "max": 20
+      },
+      "minutes": 3.19,
+      "minutesP90": 3.73,
+      "priceEff": 0.6,
+      "walkouts": 0.43,
+      "letgos": 0,
+      "hits": 0,
+      "bought": 2.3,
+      "timeoutRate": 0,
+      "stuck": 0,
+      "lineEntropy": 12.202,
+      "uniqueLines": 5144,
+      "tacticEntropy": 0
+    },
+    {
+      "name": "只用夸手艺",
+      "n": 1000,
+      "total": {
+        "n": 1000,
+        "mean": 139.081,
+        "sd": 13.756,
+        "min": 100,
+        "p25": 129,
+        "p50": 138,
+        "p75": 148,
+        "max": 185
+      },
+      "good": 0.862,
+      "goodCI": [
+        0.841,
+        0.883
+      ],
+      "great": 0.333,
+      "master": 0.035,
+      "loss": 0,
+      "ratings": {
+        "great": 298,
+        "good": 529,
+        "even": 138,
+        "master": 35
+      },
+      "rounds": {
+        "n": 1000,
+        "mean": 12.754,
+        "sd": 2.917,
+        "min": 5,
+        "p25": 11,
+        "p50": 13,
+        "p75": 15,
+        "max": 21
+      },
+      "minutes": 3.25,
+      "minutesP90": 3.73,
+      "priceEff": 0.43,
+      "walkouts": 0.2,
+      "letgos": 0,
+      "hits": 0.98,
+      "bought": 2.71,
+      "timeoutRate": 0,
+      "stuck": 0,
+      "lineEntropy": 12.102,
+      "uniqueLines": 5014,
+      "tacticEntropy": 0
+    },
+    {
+      "name": "只用套近乎",
+      "n": 1000,
+      "total": {
+        "n": 1000,
+        "mean": 136.782,
+        "sd": 13.995,
+        "min": 100,
+        "p25": 127,
+        "p50": 136,
+        "p75": 146,
+        "max": 182
+      },
+      "good": 0.814,
+      "goodCI": [
+        0.79,
+        0.838
+      ],
+      "great": 0.277,
+      "master": 0.03,
+      "loss": 0,
+      "ratings": {
+        "great": 247,
+        "good": 537,
+        "master": 30,
+        "even": 186
+      },
+      "rounds": {
+        "n": 1000,
+        "mean": 12.601,
+        "sd": 2.774,
+        "min": 5,
+        "p25": 11,
+        "p50": 13,
+        "p75": 15,
+        "max": 19
+      },
+      "minutes": 3.22,
+      "minutesP90": 3.73,
+      "priceEff": 0.433,
+      "walkouts": 0.38,
+      "letgos": 0,
+      "hits": 0.92,
+      "bought": 2.59,
+      "timeoutRate": 0,
+      "stuck": 0,
+      "lineEntropy": 12.056,
+      "uniqueLines": 4993,
+      "tacticEntropy": 0
+    },
+    {
+      "name": "只用假装要走",
+      "n": 1000,
+      "total": {
+        "n": 1000,
+        "mean": 134.048,
+        "sd": 15.383,
+        "min": 100,
+        "p25": 123,
+        "p50": 133,
+        "p75": 144,
+        "max": 187
+      },
+      "good": 0.722,
+      "goodCI": [
+        0.694,
+        0.75
+      ],
+      "great": 0.236,
+      "master": 0.031,
+      "loss": 0,
+      "ratings": {
+        "master": 31,
+        "great": 205,
+        "even": 278,
+        "good": 486
+      },
+      "rounds": {
+        "n": 1000,
+        "mean": 11.473,
+        "sd": 2.477,
+        "min": 4,
+        "p25": 10,
+        "p50": 12,
+        "p75": 13,
+        "max": 19
+      },
+      "minutes": 3.05,
+      "minutesP90": 3.58,
+      "priceEff": 0.379,
+      "walkouts": 0.26,
+      "letgos": 1.37,
+      "hits": 1.04,
+      "bought": 2.34,
+      "timeoutRate": 0,
+      "stuck": 0,
+      "lineEntropy": 11.72,
+      "uniqueLines": 4480,
+      "tacticEntropy": 0
+    },
+    {
+      "name": "只用现钱爽快",
+      "n": 1000,
+      "total": {
+        "n": 1000,
+        "mean": 140.198,
+        "sd": 13.929,
+        "min": 104,
+        "p25": 130,
+        "p50": 139,
+        "p75": 149,
+        "max": 196
+      },
+      "good": 0.871,
+      "goodCI": [
+        0.85,
+        0.892
+      ],
+      "great": 0.36,
+      "master": 0.047,
+      "loss": 0,
+      "ratings": {
+        "great": 313,
+        "good": 511,
+        "even": 129,
+        "master": 47
+      },
+      "rounds": {
+        "n": 1000,
+        "mean": 12.906,
+        "sd": 3.024,
+        "min": 5,
+        "p25": 11,
+        "p50": 13,
+        "p75": 15,
+        "max": 21
+      },
+      "minutes": 3.27,
+      "minutesP90": 3.88,
+      "priceEff": 0.371,
+      "walkouts": 0.3,
+      "letgos": 0,
+      "hits": 0.93,
+      "bought": 2.73,
+      "timeoutRate": 0,
+      "stuck": 0,
+      "lineEntropy": 12.031,
+      "uniqueLines": 5070,
+      "tacticEntropy": 0
+    },
+    {
+      "name": "只用讲故事",
+      "n": 1000,
+      "total": {
+        "n": 1000,
+        "mean": 135.649,
+        "sd": 14.654,
+        "min": 100,
+        "p25": 125,
+        "p50": 135,
+        "p75": 145,
+        "max": 184
+      },
+      "good": 0.781,
+      "goodCI": [
+        0.755,
+        0.807
+      ],
+      "great": 0.262,
+      "master": 0.035,
+      "loss": 0,
+      "ratings": {
+        "great": 227,
+        "good": 519,
+        "even": 219,
+        "master": 35
+      },
+      "rounds": {
+        "n": 1000,
+        "mean": 12.293,
+        "sd": 2.804,
+        "min": 4,
+        "p25": 10,
+        "p50": 13,
+        "p75": 14,
+        "max": 19
+      },
+      "minutes": 3.18,
+      "minutesP90": 3.73,
+      "priceEff": 0.479,
+      "walkouts": 0.34,
+      "letgos": 0,
+      "hits": 1,
+      "bought": 2.5,
+      "timeoutRate": 0,
+      "stuck": 0,
+      "lineEntropy": 12.102,
+      "uniqueLines": 4969,
+      "tacticEntropy": 0
+    }
+  ],
+  "tacticMatrix": [
+    {
+      "性格": "爽快",
+      "挑毛病": 0.23,
+      "夸手艺": 0.26,
+      "套近乎": 0.26,
+      "假装要走": 0.35,
+      "现钱爽快": 0.35,
+      "讲故事": 0.2
+    },
+    {
+      "性格": "精明",
+      "挑毛病": 0.17,
+      "夸手艺": 0.09,
+      "套近乎": 0.1,
+      "假装要走": 0.2,
+      "现钱爽快": 0.16,
+      "讲故事": 0.05
+    },
+    {
+      "性格": "情绪化",
+      "挑毛病": 0.1,
+      "夸手艺": 0.36,
+      "套近乎": 0.29,
+      "假装要走": 0.23,
+      "现钱爽快": 0.17,
+      "讲故事": 0.27
+    },
+    {
+      "性格": "念旧",
+      "挑毛病": 0.09,
+      "夸手艺": 0.22,
+      "套近乎": 0.27,
+      "假装要走": 0.13,
+      "现钱爽快": 0.1,
+      "讲故事": 0.28
+    },
+    {
+      "性格": "急着收摊",
+      "挑毛病": 0.2,
+      "夸手艺": 0.18,
+      "套近乎": 0.13,
+      "假装要走": 0.46,
+      "现钱爽快": 0.4,
+      "讲故事": 0.16
+    },
+    {
+      "性格": "戳中软肋(全体)",
+      "挑毛病": "-",
+      "夸手艺": 0.41,
+      "套近乎": 0.41,
+      "假装要走": 0.42,
+      "现钱爽快": 0.4,
+      "讲故事": 0.37
+    }
+  ],
+  "tellReliability": [
+    {
+      "性格": "爽快",
+      "说\"亏本\"时真低于底价": 0.96,
+      "说\"差一点\"时真低于底价": 0.11,
+      "说\"侮辱\"时真低于底价": 1,
+      "样本": 8660
+    },
+    {
+      "性格": "精明",
+      "说\"亏本\"时真低于底价": 0.49,
+      "说\"差一点\"时真低于底价": 0,
+      "说\"侮辱\"时真低于底价": 1,
+      "样本": 9240
+    },
+    {
+      "性格": "情绪化",
+      "说\"亏本\"时真低于底价": 0.94,
+      "说\"差一点\"时真低于底价": 0.14,
+      "说\"侮辱\"时真低于底价": 0.83,
+      "样本": 6938
+    },
+    {
+      "性格": "念旧",
+      "说\"亏本\"时真低于底价": 0.91,
+      "说\"差一点\"时真低于底价": 0.07,
+      "说\"侮辱\"时真低于底价": 1,
+      "样本": 9197
+    },
+    {
+      "性格": "急着收摊",
+      "说\"亏本\"时真低于底价": 0.96,
+      "说\"差一点\"时真低于底价": 0.23,
+      "说\"侮辱\"时真低于底价": 1,
+      "样本": 6436
+    }
+  ],
+  "infoValue": {
+    "reader": 148.5,
+    "blind": 140.898,
+    "diff": 7.6
+  }
+}

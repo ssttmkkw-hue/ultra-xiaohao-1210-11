@@ -1,0 +1,2389 @@
+{
+  "when": "2026-12-10T19:42:27.304Z",
+  "model": "qwen-plus",
+  "abSummary": {
+    "n": "3 局 × 5 关 × 3 种老师 = 45 次学习（qwen-plus）",
+    "model": "qwen-plus",
+    "profiles": {
+      "对照教学": {
+        "n": 3,
+        "stars": 11,
+        "win10": 0.667,
+        "lvAcc": [
+          0.817,
+          0.933,
+          1,
+          0.833,
+          0.833
+        ],
+        "quality": 0.825,
+        "validRate": 0.467,
+        "meanCorrect": 17.67,
+        "localModelSameEx": 18.52,
+        "localRuleSameEx": 15.07,
+        "localLiteralSameEx": 18.77,
+        "attribution": {
+          "errors": 35,
+          "attributable": 30,
+          "defied": 0,
+          "unfixable": 5,
+          "rate": 0.857
+        }
+      },
+      "随机": {
+        "n": 3,
+        "stars": 3.67,
+        "win10": 0,
+        "lvAcc": [
+          0.567,
+          0.75,
+          0.617,
+          0.7,
+          0.617
+        ],
+        "quality": 0.638,
+        "validRate": 0.533,
+        "meanCorrect": 13,
+        "localModelSameEx": 12.54,
+        "localRuleSameEx": 12.93,
+        "localLiteralSameEx": 12.6,
+        "attribution": {
+          "errors": 105,
+          "attributable": 105,
+          "defied": 0,
+          "unfixable": 0,
+          "rate": 1
+        }
+      },
+      "只给正例": {
+        "n": 3,
+        "stars": 6.33,
+        "win10": 0,
+        "lvAcc": [
+          1,
+          0.95,
+          0.517,
+          0.583,
+          0.733
+        ],
+        "quality": 0.661,
+        "validRate": 1,
+        "meanCorrect": 15.13,
+        "localModelSameEx": 12.8,
+        "localRuleSameEx": 9.27,
+        "localLiteralSameEx": 13.02,
+        "attribution": {
+          "errors": 73,
+          "attributable": 68,
+          "defied": 0,
+          "unfixable": 5,
+          "rate": 0.932
+        }
+      }
+    },
+    "gap": [
+      {
+        "level": "L1",
+        "random": 0.567,
+        "contrast": 0.817,
+        "info": null,
+        "opt": null,
+        "gapContrast": 0.25,
+        "gapInfo": null,
+        "gapOpt": null
+      },
+      {
+        "level": "L2",
+        "random": 0.75,
+        "contrast": 0.933,
+        "info": null,
+        "opt": null,
+        "gapContrast": 0.183,
+        "gapInfo": null,
+        "gapOpt": null
+      },
+      {
+        "level": "L3",
+        "random": 0.617,
+        "contrast": 1,
+        "info": null,
+        "opt": null,
+        "gapContrast": 0.383,
+        "gapInfo": null,
+        "gapOpt": null
+      },
+      {
+        "level": "L4",
+        "random": 0.7,
+        "contrast": 0.833,
+        "info": null,
+        "opt": null,
+        "gapContrast": 0.133,
+        "gapInfo": null,
+        "gapOpt": null
+      },
+      {
+        "level": "L5",
+        "random": 0.617,
+        "contrast": 0.833,
+        "info": null,
+        "opt": null,
+        "gapContrast": 0.216,
+        "gapInfo": null,
+        "gapOpt": null
+      }
+    ],
+    "attribution": {
+      "errors": 213,
+      "attributable": 203,
+      "defied": 0,
+      "unfixable": 10,
+      "rate": 0.953,
+      "defiedRate": 0,
+      "unfixableRate": 0.047
+    },
+    "qualityCorr": {
+      "all": 0.638
+    },
+    "validRate": 0.667,
+    "syntaxBadRate": 0.033,
+    "contradictRate": 0.333,
+    "personalityDiffersRate": 0.233,
+    "cloudVsLocalSameEx": {
+      "cloudValidOnly": 14.9,
+      "model": 13.95,
+      "literal": 14.21,
+      "rule": 12.03
+    },
+    "unconstrained": {
+      "n": 15,
+      "valid": 15,
+      "meanCorrect": 13.6,
+      "constrainedSameEx": 16.07,
+      "byTeach": {
+        "对照教学": {
+          "unconstrained": 14.8,
+          "constrained": 19
+        },
+        "随机": {
+          "unconstrained": 10.4,
+          "constrained": 13.6
+        },
+        "只给正例": {
+          "unconstrained": 15.6,
+          "constrained": 15.6
+        }
+      }
+    },
+    "mouth": {
+      "n": 8,
+      "valid": 8,
+      "samples": [
+        "只认红色的，别的颜色，免谈！",
+        "只收小号的！别的再好看我也不理～",
+        "绿色的，或者纯色的——都收！别的甭废话。",
+        "不是三角形的就要！别的都换着来，就这一个规矩！",
+        "只要三角形的，别的都无所谓！"
+      ]
+    },
+    "latency": {
+      "meanMs": 1887,
+      "maxMs": 3218
+    },
+    "cloudCalls": 68
+  },
+  "A": [
+    {
+      "seed": 777,
+      "level": 1,
+      "tier": "单特征",
+      "robot": "rigid",
+      "order": "所有「星形」的",
+      "teach": "对照教学",
+      "hint": -1,
+      "nEx": 4,
+      "ok": true,
+      "ms": 3059,
+      "valid": false,
+      "source": "fallback",
+      "rule": "只要星形的",
+      "speech": "规律只能有一条，越简单越好。我觉得：只要星形的。",
+      "correct": 20,
+      "stars": 3,
+      "personalityDiffers": null,
+      "q": 0.817,
+      "local": {
+        "rule": 13,
+        "literal": 20,
+        "model": 20
+      },
+      "att": {
+        "errors": 0,
+        "attributable": 0,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": ""
+      },
+      "raw": "{\"rules\":[\"B!=1\",\"B=2 OR B=3\",\"C=1 AND D=1\"],\"why\":\"B=1只在要的例子里出现一次；B=2在要和不要里都有；C1D1在要的例子里出现两次\"}"
+    },
+    {
+      "seed": 777,
+      "level": 2,
+      "tier": "合取",
+      "robot": "dreamer",
+      "order": "既「蓝色」又「纯色」的",
+      "teach": "对照教学",
+      "hint": -1,
+      "nEx": 5,
+      "ok": true,
+      "ms": 3218,
+      "valid": true,
+      "source": "cloud",
+      "rule": "要蓝色而且纯色的",
+      "speech": "我觉得：要蓝色而且纯色的。（颜色总在要的例子里悄悄站蓝色，纯色出现三次全是要，但蓝色+纯色才最稳）",
+      "correct": 20,
+      "stars": 3,
+      "meta": {
+        "raw": [
+          "D=3",
+          "C=1 AND D=3",
+          "A=1 OR C=1"
+        ],
+        "parsed": 1,
+        "badSyntax": 0,
+        "contradicts": 2,
+        "picks": {
+          "rigid": "要蓝色而且纯色的",
+          "dreamer": "要蓝色而且纯色的",
+          "forgetful": "要蓝色而且纯色的"
+        }
+      },
+      "personalityDiffers": false,
+      "q": 0.887,
+      "local": {
+        "rule": 15,
+        "literal": 19.58,
+        "model": 19.91
+      },
+      "att": {
+        "errors": 0,
+        "attributable": 0,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": ""
+      },
+      "raw": "{\"rules\":[\"D=3\",\"C=1 AND D=3\",\"A=1 OR C=1\"],\"why\":\"C总在要的例子里悄悄站C1，D3出现三次全是要，但C1+D3才最稳\"}"
+    },
+    {
+      "seed": 777,
+      "level": 3,
+      "tier": "析取",
+      "robot": "rigid",
+      "order": "「三角形」或「条纹」的都要",
+      "teach": "对照教学",
+      "hint": 1,
+      "nEx": 6,
+      "ok": true,
+      "ms": 3003,
+      "valid": false,
+      "source": "fallback",
+      "rule": "三角形或者条纹的都要",
+      "speech": "规律只能有一条，越简单越好。我觉得：三角形或者条纹的都要。",
+      "correct": 20,
+      "stars": 3,
+      "personalityDiffers": null,
+      "q": 0.825,
+      "local": {
+        "rule": 13,
+        "literal": 20,
+        "model": 20
+      },
+      "att": {
+        "errors": 0,
+        "attributable": 0,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": ""
+      },
+      "raw": "{\"rules\":[\"A!=4\",\"A=1 OR A=2 OR A=5\",\"A=1 OR A=2 OR A=3\"],\"why\":\"A4全不要，A1/A2/A4中A1和A2要，A5不存在，所以A!=4最稳\"}"
+    },
+    {
+      "seed": 777,
+      "level": 4,
+      "tier": "否定",
+      "robot": "forgetful",
+      "order": "除了「圆点」的，其他全要",
+      "teach": "对照教学",
+      "hint": 3,
+      "nEx": 5,
+      "ok": true,
+      "ms": 1674,
+      "valid": true,
+      "source": "cloud",
+      "rule": "只要不是圆点的就要",
+      "speech": "我觉得：只要不是圆点的就要。（红色全是要，黄色不要；圆点全不要；条纹和纯色都要）",
+      "correct": 20,
+      "stars": 3,
+      "meta": {
+        "raw": [
+          "D=1",
+          "A!=3",
+          "A=2 OR A=1"
+        ],
+        "parsed": 1,
+        "badSyntax": 0,
+        "contradicts": 1,
+        "picks": {
+          "rigid": "只要不是圆点的就要",
+          "dreamer": "只要不是圆点的就要",
+          "forgetful": "只要不是圆点的就要"
+        }
+      },
+      "personalityDiffers": false,
+      "q": 0.825,
+      "local": {
+        "rule": 18,
+        "literal": 19.62,
+        "model": 19.99
+      },
+      "att": {
+        "errors": 0,
+        "attributable": 0,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": ""
+      },
+      "raw": "{\"rules\":[\"D=1\",\"A!=3\",\"A=2 OR A=1\"],\"why\":\"D1全是要，D4不要；A3全不要；A1和A2都要\"}"
+    },
+    {
+      "seed": 777,
+      "level": 5,
+      "tier": "例外",
+      "robot": "dreamer",
+      "order": "「方形」的都要，但「绿色」的除外",
+      "teach": "对照教学",
+      "hint": -1,
+      "nEx": 6,
+      "ok": true,
+      "ms": 2076,
+      "valid": false,
+      "source": "fallback",
+      "rule": "只要方形的",
+      "speech": "我看出门道了！只要方形的……没错，一定是这样！",
+      "correct": 15,
+      "stars": 1,
+      "personalityDiffers": null,
+      "q": 0.736,
+      "local": {
+        "rule": 13,
+        "literal": 15.08,
+        "model": 14.55
+      },
+      "att": {
+        "errors": 5,
+        "attributable": 5,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": "missing"
+      },
+      "raw": "{\"rules\":[\"A=2 OR D=2\",\"A=2 AND C=3\",\"D=2 OR C=3\"],\"why\":\"A总让我多想一层；A2时C3必要，A1时D2才要，所以A和D都关键\"}"
+    },
+    {
+      "seed": 777,
+      "level": 1,
+      "tier": "单特征",
+      "robot": "rigid",
+      "order": "所有「星形」的",
+      "teach": "随机",
+      "hint": -1,
+      "nEx": 3,
+      "ok": true,
+      "ms": 1591,
+      "valid": false,
+      "source": "fallback",
+      "rule": "只要红色的",
+      "speech": "规律只能有一条，越简单越好。我觉得：只要红色的。",
+      "correct": 8,
+      "stars": 0,
+      "personalityDiffers": null,
+      "q": 0.518,
+      "local": {
+        "rule": 10,
+        "literal": 10.51,
+        "model": 10.01
+      },
+      "att": {
+        "errors": 12,
+        "attributable": 12,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": "missing"
+      },
+      "raw": "{\"rules\":[\"B!=2\",\"B!=4\",\"C!=2\"],\"why\":\"B在全部示例中都是2或4，C全是2，最简单否定最可信\"}"
+    },
+    {
+      "seed": 777,
+      "level": 2,
+      "tier": "合取",
+      "robot": "dreamer",
+      "order": "既「蓝色」又「纯色」的",
+      "teach": "随机",
+      "hint": -1,
+      "nEx": 5,
+      "ok": true,
+      "ms": 1951,
+      "valid": false,
+      "source": "fallback",
+      "rule": "要黄色而且方形的",
+      "speech": "我看出门道了！要黄色而且方形的……没错，一定是这样！",
+      "correct": 14,
+      "stars": 1,
+      "personalityDiffers": null,
+      "q": 0.646,
+      "local": {
+        "rule": 15,
+        "literal": 13.17,
+        "model": 13.98
+      },
+      "att": {
+        "errors": 6,
+        "attributable": 6,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": "missing"
+      },
+      "raw": "{\"rules\":[\"C!=4\",\"C=1 OR C=2\",\"A=2 AND C!=4\"],\"why\":\"C全是4或12，我猜C=4绝对不行，C=12可能行，再加个A=2更保险\"}"
+    },
+    {
+      "seed": 777,
+      "level": 3,
+      "tier": "析取",
+      "robot": "rigid",
+      "order": "「三角形」或「条纹」的都要",
+      "teach": "随机",
+      "hint": 1,
+      "nEx": 6,
+      "ok": true,
+      "ms": 1978,
+      "valid": false,
+      "source": "fallback",
+      "rule": "只要条纹的",
+      "speech": "规律只能有一条，越简单越好。我觉得：只要条纹的。",
+      "correct": 16,
+      "stars": 1,
+      "personalityDiffers": null,
+      "q": 0.744,
+      "local": {
+        "rule": 7,
+        "literal": 15.74,
+        "model": 15.87
+      },
+      "att": {
+        "errors": 4,
+        "attributable": 4,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": "missing"
+      },
+      "raw": "{\"rules\":[\"A=2 OR A=4\",\"A=2\",\"A!=3 AND A!=1\"],\"why\":\"A=2全是要，A=4有要有不要，A=3和A=1没出现，最简规则优先\"}"
+    },
+    {
+      "seed": 777,
+      "level": 4,
+      "tier": "否定",
+      "robot": "forgetful",
+      "order": "除了「圆点」的，其他全要",
+      "teach": "随机",
+      "hint": -1,
+      "nEx": 3,
+      "ok": true,
+      "ms": 2004,
+      "valid": true,
+      "source": "cloud",
+      "rule": "只要不是圆点的就要",
+      "speech": "我觉得：只要不是圆点的就要。（红色时两个都‘要’，绿色时一个‘要’；圆点那个是唯一‘不要’；大号有两个‘要’）",
+      "correct": 20,
+      "stars": 3,
+      "meta": {
+        "raw": [
+          "D=1",
+          "A!=3",
+          "C=1"
+        ],
+        "parsed": 2,
+        "badSyntax": 0,
+        "contradicts": 1,
+        "picks": {
+          "rigid": "只要大号的",
+          "dreamer": "只要大号的",
+          "forgetful": "只要不是圆点的就要"
+        }
+      },
+      "personalityDiffers": false,
+      "q": 0.65,
+      "local": {
+        "rule": 15,
+        "literal": 11.91,
+        "model": 11.03
+      },
+      "att": {
+        "errors": 0,
+        "attributable": 0,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": ""
+      },
+      "raw": "{\"rules\":[\"D=1\",\"A!=3\",\"C=1\"],\"why\":\"D1时两个都‘要’，D2时一个‘要’；A3那个是唯一‘不要’；C1有两个‘要’\"}"
+    },
+    {
+      "seed": 777,
+      "level": 5,
+      "tier": "例外",
+      "robot": "dreamer",
+      "order": "「方形」的都要，但「绿色」的除外",
+      "teach": "随机",
+      "hint": -1,
+      "nEx": 4,
+      "ok": true,
+      "ms": 1650,
+      "valid": true,
+      "source": "cloud",
+      "rule": "只要大号的",
+      "speech": "我觉得：只要大号的。（全是小号，肯定讨厌小号！可能还暗藏黄色玄机，或者其实全都能要）",
+      "correct": 10,
+      "stars": 0,
+      "meta": {
+        "raw": [
+          "A!=1",
+          "A=2 OR B=3",
+          "ALL"
+        ],
+        "parsed": 2,
+        "badSyntax": 0,
+        "contradicts": 1,
+        "picks": {
+          "rigid": "只要大号的",
+          "dreamer": "只要大号的",
+          "forgetful": "只要大号的"
+        }
+      },
+      "personalityDiffers": false,
+      "q": 0.535,
+      "local": {
+        "rule": 10,
+        "literal": 10.52,
+        "model": 9.95
+      },
+      "att": {
+        "errors": 10,
+        "attributable": 10,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": "missing"
+      },
+      "raw": "{\"rules\":[\"A!=1\",\"A=2 OR B=3\",\"ALL\"],\"why\":\"全是A1，肯定讨厌A1！可能还暗藏B3玄机，或者其实全都能要\"}"
+    },
+    {
+      "seed": 777,
+      "level": 1,
+      "tier": "单特征",
+      "robot": "rigid",
+      "order": "所有「星形」的",
+      "teach": "只给正例",
+      "hint": -1,
+      "nEx": 4,
+      "ok": true,
+      "ms": 1929,
+      "valid": true,
+      "source": "cloud",
+      "rule": "只要星形的",
+      "speech": "我觉得：只要星形的。（颜色从不等于3；形状全为3；小号纯色出现三次，但第4例破小号纯色，故放宽）",
+      "correct": 20,
+      "stars": 3,
+      "meta": {
+        "raw": [
+          "B!=3",
+          "A=3",
+          "C=1 OR D=1"
+        ],
+        "parsed": 2,
+        "badSyntax": 0,
+        "contradicts": 1,
+        "picks": {
+          "rigid": "只要星形的",
+          "dreamer": "只要星形的",
+          "forgetful": "只要不是蓝色的就要"
+        }
+      },
+      "personalityDiffers": false,
+      "q": 0.65,
+      "local": {
+        "rule": 10,
+        "literal": 13.64,
+        "model": 10.39
+      },
+      "att": {
+        "errors": 0,
+        "attributable": 0,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": ""
+      },
+      "raw": "{\"rules\":[\"B!=3\",\"A=3\",\"C=1 OR D=1\"],\"why\":\"B从不等于3；A全为3；C1D1出现三次，但第4例破C1D1，故放宽\"}"
+    },
+    {
+      "seed": 777,
+      "level": 2,
+      "tier": "合取",
+      "robot": "dreamer",
+      "order": "既「蓝色」又「纯色」的",
+      "teach": "只给正例",
+      "hint": -1,
+      "nEx": 3,
+      "ok": true,
+      "ms": 1797,
+      "valid": true,
+      "source": "cloud",
+      "rule": "要蓝色而且纯色的",
+      "speech": "我觉得：要蓝色而且纯色的。（蓝色全中，纯色也全中，但颜色肯定更关键，得加个花纹才安心）",
+      "correct": 20,
+      "stars": 3,
+      "meta": {
+        "raw": [
+          "C=1",
+          "D=3",
+          "C=1 AND D=3"
+        ],
+        "parsed": 3,
+        "badSyntax": 0,
+        "contradicts": 0,
+        "picks": {
+          "rigid": "只要蓝色的",
+          "dreamer": "要蓝色而且纯色的",
+          "forgetful": "只要蓝色的"
+        }
+      },
+      "personalityDiffers": true,
+      "q": 0.627,
+      "local": {
+        "rule": 5,
+        "literal": 15.65,
+        "model": 18.61
+      },
+      "att": {
+        "errors": 0,
+        "attributable": 0,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": ""
+      },
+      "raw": "{\"rules\":[\"C=1\",\"D=3\",\"C=1 AND D=3\"],\"why\":\"C1全中，D3也全中，但C肯定更关键，得加个D才安心\"}"
+    },
+    {
+      "seed": 777,
+      "level": 3,
+      "tier": "析取",
+      "robot": "rigid",
+      "order": "「三角形」或「条纹」的都要",
+      "teach": "只给正例",
+      "hint": -1,
+      "nEx": 5,
+      "ok": true,
+      "ms": 1450,
+      "valid": true,
+      "source": "cloud",
+      "rule": "全都要",
+      "speech": "我觉得：全都要。（方形没出现过；全都要；大小值全有，无法约束）",
+      "correct": 10,
+      "stars": 0,
+      "meta": {
+        "raw": [
+          "A!=3",
+          "ALL",
+          "D!=?"
+        ],
+        "parsed": 2,
+        "badSyntax": 1,
+        "contradicts": 0,
+        "picks": {
+          "rigid": "全都要",
+          "dreamer": "只要不是方形的就要",
+          "forgetful": "只要不是方形的就要"
+        }
+      },
+      "personalityDiffers": true,
+      "q": 0.688,
+      "local": {
+        "rule": 10,
+        "literal": 10.04,
+        "model": 10
+      },
+      "att": {
+        "errors": 10,
+        "attributable": 10,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": "missing"
+      },
+      "raw": "{\"rules\":[\"A!=3\",\"ALL\",\"D!=?\"],\"why\":\"A3没出现过；全都要；D值全有，无法约束\"}"
+    },
+    {
+      "seed": 777,
+      "level": 4,
+      "tier": "否定",
+      "robot": "forgetful",
+      "order": "除了「圆点」的，其他全要",
+      "teach": "只给正例",
+      "hint": -1,
+      "nEx": 5,
+      "ok": true,
+      "ms": 2145,
+      "valid": true,
+      "source": "cloud",
+      "rule": "纯色或者不是蓝色的都要",
+      "speech": "我觉得：纯色或者不是蓝色的都要。（颜色值在要的样本里是1、1、4、2，没见蓝色；纯色出现三次；全都要，可能全符合）",
+      "correct": 13,
+      "stars": 0,
+      "meta": {
+        "raw": [
+          "D=1 OR D=4 OR D=2",
+          "A=2 OR D!=3",
+          "ALL"
+        ],
+        "parsed": 2,
+        "badSyntax": 1,
+        "contradicts": 0,
+        "picks": {
+          "rigid": "全都要",
+          "dreamer": "纯色或者不是蓝色的都要",
+          "forgetful": "纯色或者不是蓝色的都要"
+        }
+      },
+      "personalityDiffers": true,
+      "q": 0.656,
+      "local": {
+        "rule": 10,
+        "literal": 11.09,
+        "model": 10.17
+      },
+      "att": {
+        "errors": 7,
+        "attributable": 7,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": "missing"
+      },
+      "raw": "{\"rules\":[\"D=1 OR D=4 OR D=2\",\"A=2 OR D!=3\",\"ALL\"],\"why\":\"D值在要的样本里是1、1、4、2，没见D3；A2出现三次；全都要，可能全符合\"}"
+    },
+    {
+      "seed": 777,
+      "level": 5,
+      "tier": "例外",
+      "robot": "dreamer",
+      "order": "「方形」的都要，但「绿色」的除外",
+      "teach": "只给正例",
+      "hint": -1,
+      "nEx": 4,
+      "ok": true,
+      "ms": 1584,
+      "valid": true,
+      "source": "cloud",
+      "rule": "只要方形的",
+      "speech": "我觉得：只要方形的。（大小总在1或2，形状全是3，所以规则要更具体才安心）",
+      "correct": 15,
+      "stars": 1,
+      "meta": {
+        "raw": [
+          "A=2 OR A=1",
+          "C=3",
+          "ALL"
+        ],
+        "parsed": 2,
+        "badSyntax": 0,
+        "contradicts": 0,
+        "picks": {
+          "rigid": "全都要",
+          "dreamer": "只要方形的",
+          "forgetful": "全都要"
+        }
+      },
+      "personalityDiffers": true,
+      "q": 0.661,
+      "local": {
+        "rule": 10,
+        "literal": 14.2,
+        "model": 14.52
+      },
+      "att": {
+        "errors": 5,
+        "attributable": 5,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": "missing"
+      },
+      "raw": "{\"rules\":[\"A=2 OR A=1\",\"C=3\",\"ALL\"],\"why\":\"A总在1或2，C全是3，所以规则要更具体才安心\"}"
+    },
+    {
+      "seed": 778,
+      "level": 1,
+      "tier": "单特征",
+      "robot": "rigid",
+      "order": "所有「红色」的",
+      "teach": "对照教学",
+      "hint": -1,
+      "nEx": 4,
+      "ok": true,
+      "ms": 1890,
+      "valid": true,
+      "source": "cloud",
+      "rule": "大号的要，但蓝色的不要",
+      "speech": "我觉得：大号的要，但蓝色的不要。（大号全要，小号全不要；蓝色在大号时不要；条纹只出现一次且不要）",
+      "correct": 9,
+      "stars": 0,
+      "meta": {
+        "raw": [
+          "C=2",
+          "C=2 AND D!=3",
+          "A!=2 OR C=2"
+        ],
+        "parsed": 1,
+        "badSyntax": 0,
+        "contradicts": 2,
+        "picks": {
+          "rigid": "大号的要，但蓝色的不要",
+          "dreamer": "大号的要，但蓝色的不要",
+          "forgetful": "大号的要，但蓝色的不要"
+        }
+      },
+      "personalityDiffers": false,
+      "q": 0.8,
+      "local": {
+        "rule": 16,
+        "literal": 19.98,
+        "model": 20
+      },
+      "att": {
+        "errors": 11,
+        "attributable": 11,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": "missing"
+      },
+      "raw": "{\"rules\":[\"C=2\",\"C=2 AND D!=3\",\"A!=2 OR C=2\"],\"why\":\"C2全要，C1全不要；D3在C2时不要；A2只出现一次且不要\"}"
+    },
+    {
+      "seed": 778,
+      "level": 2,
+      "tier": "合取",
+      "robot": "dreamer",
+      "order": "既「小号」又「圆点」的",
+      "teach": "对照教学",
+      "hint": -1,
+      "nEx": 5,
+      "ok": true,
+      "ms": 2222,
+      "valid": false,
+      "source": "fallback",
+      "rule": "只要小号的",
+      "speech": "哇，原来如此：只要小号的。我是不是很聪明？",
+      "correct": 16,
+      "stars": 1,
+      "personalityDiffers": null,
+      "q": 0.762,
+      "local": {
+        "rule": 12,
+        "literal": 16.52,
+        "model": 15.78
+      },
+      "att": {
+        "errors": 4,
+        "attributable": 4,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": "missing"
+      },
+      "raw": "{\"rules\":[\"D!=1 OR A=1\",\"D!=3 OR A=1\",\"C=2 AND D!=1\"],\"why\":\"D总在作怪！D1时A必须1，D3时A必须1，C全是2，所以C=2是隐藏前提\"}"
+    },
+    {
+      "seed": 778,
+      "level": 3,
+      "tier": "析取",
+      "robot": "rigid",
+      "order": "「绿色」或「纯色」的都要",
+      "teach": "对照教学",
+      "hint": 0,
+      "nEx": 6,
+      "ok": true,
+      "ms": 2190,
+      "valid": false,
+      "source": "fallback",
+      "rule": "绿色或者纯色的都要",
+      "speech": "按最省事的解释——绿色或者纯色的都要。",
+      "correct": 20,
+      "stars": 3,
+      "personalityDiffers": null,
+      "q": 1,
+      "local": {
+        "rule": 13,
+        "literal": 20,
+        "model": 20
+      },
+      "att": {
+        "errors": 0,
+        "attributable": 0,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": ""
+      },
+      "raw": "{\"rules\":[\"D=1\",\"C=2 OR C=4 OR C=1\",\"C!=3\"],\"why\":\"D=1全对；C=2/4/1覆盖要项；C!=3因所有不要项C=2或3或2，C=3仅出现在不要项\"}"
+    },
+    {
+      "seed": 778,
+      "level": 4,
+      "tier": "否定",
+      "robot": "forgetful",
+      "order": "除了「三角形」的，其他全要",
+      "teach": "对照教学",
+      "hint": 1,
+      "nEx": 5,
+      "ok": true,
+      "ms": 1704,
+      "valid": true,
+      "source": "cloud",
+      "rule": "只要不是三角形的就要",
+      "speech": "我觉得：只要不是三角形的就要。（圆点全中；三角形时都不要；要的里红色或方形总成立）",
+      "correct": 20,
+      "stars": 3,
+      "meta": {
+        "raw": [
+          "D=2",
+          "C!=1",
+          "A=2 OR C=4"
+        ],
+        "parsed": 1,
+        "badSyntax": 0,
+        "contradicts": 2,
+        "picks": {
+          "rigid": "只要不是三角形的就要",
+          "dreamer": "只要不是三角形的就要",
+          "forgetful": "只要不是三角形的就要"
+        }
+      },
+      "personalityDiffers": false,
+      "q": 0.79,
+      "local": {
+        "rule": 20,
+        "literal": 19.55,
+        "model": 19.88
+      },
+      "att": {
+        "errors": 0,
+        "attributable": 0,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": ""
+      },
+      "raw": "{\"rules\":[\"D=2\",\"C!=1\",\"A=2 OR C=4\"],\"why\":\"D=2全中；C=1时都不要；要的里A2或C4总成立\"}"
+    },
+    {
+      "seed": 778,
+      "level": 5,
+      "tier": "例外",
+      "robot": "dreamer",
+      "order": "「三角形」的都要，但「蓝色」的除外",
+      "teach": "对照教学",
+      "hint": -1,
+      "nEx": 6,
+      "ok": true,
+      "ms": 1897,
+      "valid": false,
+      "source": "fallback",
+      "rule": "只要三角形的",
+      "speech": "哇，原来如此：只要三角形的。我是不是很聪明？",
+      "correct": 15,
+      "stars": 1,
+      "personalityDiffers": null,
+      "q": 0.792,
+      "local": {
+        "rule": 17,
+        "literal": 15.72,
+        "model": 16.11
+      },
+      "att": {
+        "errors": 5,
+        "attributable": 0,
+        "defied": 0,
+        "unfixable": 5,
+        "kind": "unfixable"
+      },
+      "raw": "{\"rules\":[\"B=1 OR B=2\",\"C=2 AND D!=4\",\"A!=2 OR D=3\"],\"why\":\"B总出现，C2和D4总冲突，A2时D必须是3\"}"
+    },
+    {
+      "seed": 778,
+      "level": 1,
+      "tier": "单特征",
+      "robot": "rigid",
+      "order": "所有「红色」的",
+      "teach": "随机",
+      "hint": 1,
+      "nEx": 2,
+      "ok": true,
+      "ms": 1709,
+      "valid": true,
+      "source": "cloud",
+      "rule": "只要大号的",
+      "speech": "我觉得：只要大号的。（大小是我在意的；小号→不要，大号→要；方形唯一要的）",
+      "correct": 6,
+      "stars": 0,
+      "meta": {
+        "raw": [
+          "C=2",
+          "B=2",
+          "C=2 AND B=2"
+        ],
+        "parsed": 3,
+        "badSyntax": 0,
+        "contradicts": 0,
+        "picks": {
+          "rigid": "只要大号的",
+          "dreamer": "要方形而且大号的",
+          "forgetful": "只要大号的"
+        }
+      },
+      "personalityDiffers": true,
+      "q": 0.527,
+      "local": {
+        "rule": 12,
+        "literal": 9.99,
+        "model": 10
+      },
+      "att": {
+        "errors": 14,
+        "attributable": 14,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": "missing"
+      },
+      "raw": "{\"rules\":[\"C=2\",\"B=2\",\"C=2 AND B=2\"],\"why\":\"C是我在意的；C1→不要，C2→要；B2唯一要的\"}"
+    },
+    {
+      "seed": 778,
+      "level": 2,
+      "tier": "合取",
+      "robot": "dreamer",
+      "order": "既「小号」又「圆点」的",
+      "teach": "随机",
+      "hint": -1,
+      "nEx": 4,
+      "ok": true,
+      "ms": 2088,
+      "valid": true,
+      "source": "cloud",
+      "rule": "三角形或者小号的都要",
+      "speech": "我觉得：三角形或者小号的都要。（形状总在要/不要里跳变，我赌圆形是雷；小号和三角形都安全；圆点时形状不能是3）",
+      "correct": 15,
+      "stars": 1,
+      "meta": {
+        "raw": [
+          "D!=3",
+          "A=1 OR D=1",
+          "C=2 AND D!=3"
+        ],
+        "parsed": 1,
+        "badSyntax": 0,
+        "contradicts": 2,
+        "picks": {
+          "rigid": "三角形或者小号的都要",
+          "dreamer": "三角形或者小号的都要",
+          "forgetful": "三角形或者小号的都要"
+        }
+      },
+      "personalityDiffers": false,
+      "q": 0.788,
+      "local": {
+        "rule": 17,
+        "literal": 16.39,
+        "model": 16.94
+      },
+      "att": {
+        "errors": 5,
+        "attributable": 5,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": "missing"
+      },
+      "raw": "{\"rules\":[\"D!=3\",\"A=1 OR D=1\",\"C=2 AND D!=3\"],\"why\":\"D总在要/不要里跳变，我赌D=3是雷；A1和D1都安全；C2时D不能是3\"}"
+    },
+    {
+      "seed": 778,
+      "level": 3,
+      "tier": "析取",
+      "robot": "rigid",
+      "order": "「绿色」或「纯色」的都要",
+      "teach": "随机",
+      "hint": 1,
+      "nEx": 4,
+      "ok": true,
+      "ms": 2135,
+      "valid": false,
+      "source": "fallback",
+      "rule": "只要三角形的",
+      "speech": "按最省事的解释——只要三角形的。",
+      "correct": 8,
+      "stars": 0,
+      "personalityDiffers": null,
+      "q": 0.553,
+      "local": {
+        "rule": 10,
+        "literal": 8.03,
+        "model": 8
+      },
+      "att": {
+        "errors": 12,
+        "attributable": 12,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": "missing"
+      },
+      "raw": "{\"rules\":[\"D!=2\",\"A!=3\",\"C!=2\"],\"why\":\"D=2在全部4个示例中都出现，所以D!=2最稳；A=3在前两个示例中都出现；C=2在后三个示例中都出现\"}"
+    },
+    {
+      "seed": 778,
+      "level": 4,
+      "tier": "否定",
+      "robot": "forgetful",
+      "order": "除了「三角形」的，其他全要",
+      "teach": "随机",
+      "hint": -1,
+      "nEx": 3,
+      "ok": true,
+      "ms": 1996,
+      "valid": true,
+      "source": "cloud",
+      "rule": "只要圆点的",
+      "speech": "我觉得：只要圆点的。（圆点时全是要，条纹时不要；蓝色时两个示例都要；蓝色且圆点也成立）",
+      "correct": 9,
+      "stars": 0,
+      "meta": {
+        "raw": [
+          "D=2",
+          "A=1 OR D=2",
+          "A=1 AND D=2"
+        ],
+        "parsed": 1,
+        "badSyntax": 0,
+        "contradicts": 2,
+        "picks": {
+          "rigid": "只要圆点的",
+          "dreamer": "只要圆点的",
+          "forgetful": "只要圆点的"
+        }
+      },
+      "personalityDiffers": false,
+      "q": 0.58,
+      "local": {
+        "rule": 12,
+        "literal": 9.23,
+        "model": 9.01
+      },
+      "att": {
+        "errors": 11,
+        "attributable": 11,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": "missing"
+      },
+      "raw": "{\"rules\":[\"D=2\",\"A=1 OR D=2\",\"A=1 AND D=2\"],\"why\":\"D=2时全是要，D=1时不要；A=1时两个示例都要；A=1且D=2也成立\"}"
+    },
+    {
+      "seed": 778,
+      "level": 5,
+      "tier": "例外",
+      "robot": "dreamer",
+      "order": "「三角形」的都要，但「蓝色」的除外",
+      "teach": "随机",
+      "hint": -1,
+      "nEx": 5,
+      "ok": true,
+      "ms": 2174,
+      "valid": true,
+      "source": "cloud",
+      "rule": "红色或者三角形的都要",
+      "speech": "我觉得：红色或者三角形的都要。（大小总让我多想一重；红色全要，但大号时黄色也行？不，得加个大小条件才安心）",
+      "correct": 15,
+      "stars": 1,
+      "meta": {
+        "raw": [
+          "B=2 OR C=3",
+          "C=3 OR D=3",
+          "B=2 AND C=3"
+        ],
+        "parsed": 1,
+        "badSyntax": 0,
+        "contradicts": 2,
+        "picks": {
+          "rigid": "红色或者三角形的都要",
+          "dreamer": "红色或者三角形的都要",
+          "forgetful": "红色或者三角形的都要"
+        }
+      },
+      "personalityDiffers": false,
+      "q": 0.663,
+      "local": {
+        "rule": 13,
+        "literal": 13.37,
+        "model": 13.23
+      },
+      "att": {
+        "errors": 5,
+        "attributable": 5,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": "missing"
+      },
+      "raw": "{\"rules\":[\"B=2 OR C=3\",\"C=3 OR D=3\",\"B=2 AND C=3\"],\"why\":\"B总让我多想一重；C3全要，但B2时C2也行？不，得加个B条件才安心\"}"
+    },
+    {
+      "seed": 778,
+      "level": 1,
+      "tier": "单特征",
+      "robot": "rigid",
+      "order": "所有「红色」的",
+      "teach": "只给正例",
+      "hint": -1,
+      "nEx": 4,
+      "ok": true,
+      "ms": 1645,
+      "valid": true,
+      "source": "cloud",
+      "rule": "只要红色的",
+      "speech": "我觉得：只要红色的。（大小全为2；颜色全为2；条纹只在大号时出现）",
+      "correct": 20,
+      "stars": 3,
+      "meta": {
+        "raw": [
+          "C=2",
+          "D=2",
+          "A!=2 OR C=2"
+        ],
+        "parsed": 2,
+        "badSyntax": 0,
+        "contradicts": 1,
+        "picks": {
+          "rigid": "只要红色的",
+          "dreamer": "只要红色的",
+          "forgetful": "只要红色的"
+        }
+      },
+      "personalityDiffers": false,
+      "q": 0.74,
+      "local": {
+        "rule": 10,
+        "literal": 13.83,
+        "model": 10.67
+      },
+      "att": {
+        "errors": 0,
+        "attributable": 0,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": ""
+      },
+      "raw": "{\"rules\":[\"C=2\",\"D=2\",\"A!=2 OR C=2\"],\"why\":\"C全为2；D全为2；A2只在C2时出现\"}"
+    },
+    {
+      "seed": 778,
+      "level": 2,
+      "tier": "合取",
+      "robot": "dreamer",
+      "order": "既「小号」又「圆点」的",
+      "teach": "只给正例",
+      "hint": -1,
+      "nEx": 5,
+      "ok": true,
+      "ms": 1557,
+      "valid": true,
+      "source": "cloud",
+      "rule": "只要圆点的",
+      "speech": "我觉得：只要圆点的。（大小全是1，花纹全是2，形状都没出现4，我猜星形是禁忌！）",
+      "correct": 19,
+      "stars": 2,
+      "meta": {
+        "raw": [
+          "A=1",
+          "C=2",
+          "D!=4"
+        ],
+        "parsed": 3,
+        "badSyntax": 0,
+        "contradicts": 0,
+        "picks": {
+          "rigid": "只要小号的",
+          "dreamer": "只要圆点的",
+          "forgetful": "只要小号的"
+        }
+      },
+      "personalityDiffers": true,
+      "q": 0.746,
+      "local": {
+        "rule": 10,
+        "literal": 16.72,
+        "model": 18.65
+      },
+      "att": {
+        "errors": 1,
+        "attributable": 1,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": "missing"
+      },
+      "raw": "{\"rules\":[\"A=1\",\"C=2\",\"D!=4\"],\"why\":\"A全是1，C全是2，D都没出现4，我猜D=4是禁忌！\"}"
+    },
+    {
+      "seed": 778,
+      "level": 3,
+      "tier": "析取",
+      "robot": "rigid",
+      "order": "「绿色」或「纯色」的都要",
+      "teach": "只给正例",
+      "hint": -1,
+      "nEx": 6,
+      "ok": true,
+      "ms": 1450,
+      "valid": true,
+      "source": "cloud",
+      "rule": "只要不是三角形的就要",
+      "speech": "我觉得：只要不是三角形的就要。（花纹全为1；形状没出现2；颜色没出现3）",
+      "correct": 12,
+      "stars": 0,
+      "meta": {
+        "raw": [
+          "D=1",
+          "A!=2",
+          "C!=3"
+        ],
+        "parsed": 2,
+        "badSyntax": 0,
+        "contradicts": 1,
+        "picks": {
+          "rigid": "只要不是三角形的就要",
+          "dreamer": "只要不是三角形的就要",
+          "forgetful": "只要不是三角形的就要"
+        }
+      },
+      "personalityDiffers": false,
+      "q": 0.62,
+      "local": {
+        "rule": 10,
+        "literal": 10.15,
+        "model": 10
+      },
+      "att": {
+        "errors": 8,
+        "attributable": 8,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": "missing"
+      },
+      "raw": "{\"rules\":[\"D=1\",\"A!=2\",\"C!=3\"],\"why\":\"D全为1；A没出现2；C没出现3\"}"
+    },
+    {
+      "seed": 778,
+      "level": 4,
+      "tier": "否定",
+      "robot": "forgetful",
+      "order": "除了「三角形」的，其他全要",
+      "teach": "只给正例",
+      "hint": -1,
+      "nEx": 4,
+      "ok": true,
+      "ms": 2158,
+      "valid": true,
+      "source": "cloud",
+      "rule": "方形或者圆点的都要",
+      "speech": "我觉得：方形或者圆点的都要。（花纹总在变，我记不住；方形和圆点出现最多；黄色小号只在要里出现一次）",
+      "correct": 11,
+      "stars": 0,
+      "meta": {
+        "raw": [
+          "D!=1 OR D!=2 OR D!=3",
+          "C=4 OR D=2",
+          "A!=3 OR B!=2"
+        ],
+        "parsed": 1,
+        "badSyntax": 1,
+        "contradicts": 1,
+        "picks": {
+          "rigid": "方形或者圆点的都要",
+          "dreamer": "方形或者圆点的都要",
+          "forgetful": "方形或者圆点的都要"
+        }
+      },
+      "personalityDiffers": false,
+      "q": 0.595,
+      "local": {
+        "rule": 10,
+        "literal": 10.49,
+        "model": 9.78
+      },
+      "att": {
+        "errors": 9,
+        "attributable": 9,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": "missing"
+      },
+      "raw": "{\"rules\":[\"D!=1 OR D!=2 OR D!=3\",\"C=4 OR D=2\",\"A!=3 OR B!=2\"],\"why\":\"D总在变，我记不住；C4和D2出现最多；A3B2只在要里出现一次\"}"
+    },
+    {
+      "seed": 778,
+      "level": 5,
+      "tier": "例外",
+      "robot": "dreamer",
+      "order": "「三角形」的都要，但「蓝色」的除外",
+      "teach": "只给正例",
+      "hint": -1,
+      "nEx": 5,
+      "ok": true,
+      "ms": 1779,
+      "valid": true,
+      "source": "cloud",
+      "rule": "只要三角形的",
+      "speech": "我觉得：只要三角形的。（大小总在1或2，形状全是3，颜色没出现1，我偷偷觉得蓝色绝对不行）",
+      "correct": 15,
+      "stars": 1,
+      "meta": {
+        "raw": [
+          "B=1 OR B=2",
+          "D=3",
+          "C!=1"
+        ],
+        "parsed": 3,
+        "badSyntax": 0,
+        "contradicts": 0,
+        "picks": {
+          "rigid": "全都要",
+          "dreamer": "只要三角形的",
+          "forgetful": "全都要"
+        }
+      },
+      "personalityDiffers": true,
+      "q": 0.707,
+      "local": {
+        "rule": 10,
+        "literal": 15.21,
+        "model": 16.84
+      },
+      "att": {
+        "errors": 5,
+        "attributable": 0,
+        "defied": 0,
+        "unfixable": 5,
+        "kind": "unfixable"
+      },
+      "raw": "{\"rules\":[\"B=1 OR B=2\",\"D=3\",\"C!=1\"],\"why\":\"B总在1或2，D全是3，C没出现1，我偷偷觉得C=1绝对不行\"}"
+    },
+    {
+      "seed": 779,
+      "level": 1,
+      "tier": "单特征",
+      "robot": "rigid",
+      "order": "所有「圆形」的",
+      "teach": "对照教学",
+      "hint": -1,
+      "nEx": 4,
+      "ok": true,
+      "ms": 1740,
+      "valid": false,
+      "source": "fallback",
+      "rule": "只要圆形的",
+      "speech": "分析完毕。结论：只要圆形的。不接受反驳。",
+      "correct": 20,
+      "stars": 3,
+      "personalityDiffers": null,
+      "q": 0.737,
+      "local": {
+        "rule": 13,
+        "literal": 19.89,
+        "model": 20
+      },
+      "att": {
+        "errors": 0,
+        "attributable": 0,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": ""
+      },
+      "raw": "{\"rules\":[\"D=1\",\"A=1 AND D=1\",\"C=2 AND D=1\"],\"why\":\"D1全要，D2全不要；其他属性在D1/D2下有混搭\"}"
+    },
+    {
+      "seed": 779,
+      "level": 2,
+      "tier": "合取",
+      "robot": "dreamer",
+      "order": "既「三角形」又「圆点」的",
+      "teach": "对照教学",
+      "hint": -1,
+      "nEx": 5,
+      "ok": true,
+      "ms": 1854,
+      "valid": true,
+      "source": "cloud",
+      "rule": "要三角形而且圆点的",
+      "speech": "我觉得：要三角形而且圆点的。（圆点全要，三角形出现三次全要，偷偷觉得形状和花纹得一起守约）",
+      "correct": 20,
+      "stars": 3,
+      "meta": {
+        "raw": [
+          "C=3 AND B=1",
+          "C=3 OR B=1",
+          "C=3"
+        ],
+        "parsed": 1,
+        "badSyntax": 0,
+        "contradicts": 2,
+        "picks": {
+          "rigid": "要三角形而且圆点的",
+          "dreamer": "要三角形而且圆点的",
+          "forgetful": "要三角形而且圆点的"
+        }
+      },
+      "personalityDiffers": false,
+      "q": 0.743,
+      "local": {
+        "rule": 16,
+        "literal": 18,
+        "model": 18.82
+      },
+      "att": {
+        "errors": 0,
+        "attributable": 0,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": ""
+      },
+      "raw": "{\"rules\":[\"C=3 AND B=1\",\"C=3 OR B=1\",\"C=3\"],\"why\":\"C3全要，B1出现三次全要，偷偷觉得B和C得一起守约\"}"
+    },
+    {
+      "seed": 779,
+      "level": 3,
+      "tier": "析取",
+      "robot": "rigid",
+      "order": "「三角形」或「条纹」的都要",
+      "teach": "对照教学",
+      "hint": 1,
+      "nEx": 6,
+      "ok": true,
+      "ms": 1690,
+      "valid": true,
+      "source": "cloud",
+      "rule": "三角形或者条纹的都要",
+      "speech": "我觉得：三角形或者条纹的都要。（三角形全要，方形有要有不要，所以三角形最稳）",
+      "correct": 20,
+      "stars": 3,
+      "meta": {
+        "raw": [
+          "A=3",
+          "A=3 OR C=2",
+          "A=3 OR D=1"
+        ],
+        "parsed": 1,
+        "badSyntax": 0,
+        "contradicts": 2,
+        "picks": {
+          "rigid": "三角形或者条纹的都要",
+          "dreamer": "三角形或者条纹的都要",
+          "forgetful": "三角形或者条纹的都要"
+        }
+      },
+      "personalityDiffers": false,
+      "q": 1,
+      "local": {
+        "rule": 17,
+        "literal": 20,
+        "model": 13
+      },
+      "att": {
+        "errors": 0,
+        "attributable": 0,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": ""
+      },
+      "raw": "{\"rules\":[\"A=3\",\"A=3 OR C=2\",\"A=3 OR D=1\"],\"why\":\"A3全要，A2有要有不要，所以A=3最稳\"}"
+    },
+    {
+      "seed": 779,
+      "level": 4,
+      "tier": "否定",
+      "robot": "forgetful",
+      "order": "除了「红色」的，其他全要",
+      "teach": "对照教学",
+      "hint": 0,
+      "nEx": 5,
+      "ok": true,
+      "ms": 1586,
+      "valid": true,
+      "source": "cloud",
+      "rule": "只要纯色的",
+      "speech": "我觉得：只要纯色的。（纯色时全是要，红色时全是不要，我最记得花纹）",
+      "correct": 10,
+      "stars": 0,
+      "meta": {
+        "raw": [
+          "B=3",
+          "A!=1",
+          "B=3 OR A=2"
+        ],
+        "parsed": 3,
+        "badSyntax": 0,
+        "contradicts": 0,
+        "picks": {
+          "rigid": "只要纯色的",
+          "dreamer": "只要纯色的",
+          "forgetful": "只要纯色的"
+        }
+      },
+      "personalityDiffers": false,
+      "q": 0.657,
+      "local": {
+        "rule": 16,
+        "literal": 17.65,
+        "model": 19.77
+      },
+      "att": {
+        "errors": 10,
+        "attributable": 10,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": "forgot"
+      },
+      "raw": "{\"rules\":[\"B=3\",\"A!=1\",\"B=3 OR A=2\"],\"why\":\"B=3时全是要，A=1时全是不要，我最记得B\"}"
+    },
+    {
+      "seed": 779,
+      "level": 5,
+      "tier": "例外",
+      "robot": "dreamer",
+      "order": "「方形」的都要，但「条纹」的除外",
+      "teach": "对照教学",
+      "hint": -1,
+      "nEx": 6,
+      "ok": true,
+      "ms": 2020,
+      "valid": false,
+      "source": "fallback",
+      "rule": "方形的要，但条纹的不要",
+      "speech": "你挑的这些，背后肯定有深意——方形的要，但条纹的不要！",
+      "correct": 20,
+      "stars": 3,
+      "personalityDiffers": null,
+      "q": 1,
+      "local": {
+        "rule": 14,
+        "literal": 19.98,
+        "model": 19.99
+      },
+      "att": {
+        "errors": 0,
+        "attributable": 0,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": ""
+      },
+      "raw": "{\"rules\":[\"C!=1\",\"A=2 OR C=4\",\"B!=2 OR C!=3\"],\"why\":\"C1总不稳，C4必行；A2和C4像双保险；C3碰B2就翻车\"}"
+    },
+    {
+      "seed": 779,
+      "level": 1,
+      "tier": "单特征",
+      "robot": "rigid",
+      "order": "所有「圆形」的",
+      "teach": "随机",
+      "hint": -1,
+      "nEx": 4,
+      "ok": true,
+      "ms": 1680,
+      "valid": false,
+      "source": "fallback",
+      "rule": "只要圆形的",
+      "speech": "分析完毕。结论：只要圆形的。不接受反驳。",
+      "correct": 20,
+      "stars": 3,
+      "personalityDiffers": null,
+      "q": 0.861,
+      "local": {
+        "rule": 18,
+        "literal": 20,
+        "model": 20
+      },
+      "att": {
+        "errors": 0,
+        "attributable": 0,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": ""
+      },
+      "raw": "{\"rules\":[\"D=2\",\"A!=1 OR D=2\",\"B!=3 OR D=2\"],\"why\":\"D=2时全对；D!=2时全错；D最要紧\"}"
+    },
+    {
+      "seed": 779,
+      "level": 2,
+      "tier": "合取",
+      "robot": "dreamer",
+      "order": "既「三角形」又「圆点」的",
+      "teach": "随机",
+      "hint": -1,
+      "nEx": 5,
+      "ok": true,
+      "ms": 1793,
+      "valid": false,
+      "source": "fallback",
+      "rule": "要蓝色而且三角形的",
+      "speech": "你挑的这些，背后肯定有深意——要蓝色而且三角形的！",
+      "correct": 16,
+      "stars": 1,
+      "personalityDiffers": null,
+      "q": 0.663,
+      "local": {
+        "rule": 15,
+        "literal": 13.11,
+        "model": 13.2
+      },
+      "att": {
+        "errors": 4,
+        "attributable": 4,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": "missing"
+      },
+      "raw": "{\"rules\":[\"B!=3\",\"B!=3 AND D!=1\",\"B!=3 AND C!=1\"],\"why\":\"B=3在前3个都出现，我怀疑B=3是雷区，再加点限制才安心\"}"
+    },
+    {
+      "seed": 779,
+      "level": 3,
+      "tier": "析取",
+      "robot": "rigid",
+      "order": "「三角形」或「条纹」的都要",
+      "teach": "随机",
+      "hint": -1,
+      "nEx": 4,
+      "ok": true,
+      "ms": 1559,
+      "valid": true,
+      "source": "cloud",
+      "rule": "只要三角形的",
+      "speech": "我觉得：只要三角形的。（方形全不要，三角形只要，形状最要紧）",
+      "correct": 13,
+      "stars": 0,
+      "meta": {
+        "raw": [
+          "A=3",
+          "A!=2",
+          "A=3 OR B=2"
+        ],
+        "parsed": 2,
+        "badSyntax": 0,
+        "contradicts": 1,
+        "picks": {
+          "rigid": "只要三角形的",
+          "dreamer": "只要三角形的",
+          "forgetful": "只要三角形的"
+        }
+      },
+      "personalityDiffers": false,
+      "q": 0.552,
+      "local": {
+        "rule": 13,
+        "literal": 12.92,
+        "model": 13
+      },
+      "att": {
+        "errors": 7,
+        "attributable": 7,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": "missing"
+      },
+      "raw": "{\"rules\":[\"A=3\",\"A!=2\",\"A=3 OR B=2\"],\"why\":\"A2全不要，A3只要，A最要紧\"}"
+    },
+    {
+      "seed": 779,
+      "level": 4,
+      "tier": "否定",
+      "robot": "forgetful",
+      "order": "除了「红色」的，其他全要",
+      "teach": "随机",
+      "hint": -1,
+      "nEx": 4,
+      "ok": true,
+      "ms": 2092,
+      "valid": true,
+      "source": "cloud",
+      "rule": "只要黄色的",
+      "speech": "我觉得：只要黄色的。（花纹我最熟；只有第4个要，它纯色大号；其他不要的纯色但大号只在第1和4）",
+      "correct": 13,
+      "stars": 0,
+      "meta": {
+        "raw": [
+          "B=3 AND D=1",
+          "A=2",
+          "C=4"
+        ],
+        "parsed": 2,
+        "badSyntax": 0,
+        "contradicts": 1,
+        "picks": {
+          "rigid": "只要黄色的",
+          "dreamer": "只要黄色的",
+          "forgetful": "只要黄色的"
+        }
+      },
+      "personalityDiffers": false,
+      "q": 0.653,
+      "local": {
+        "rule": 12,
+        "literal": 12.22,
+        "model": 11.85
+      },
+      "att": {
+        "errors": 7,
+        "attributable": 7,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": "missing"
+      },
+      "raw": "{\"rules\":[\"B=3 AND D=1\",\"A=2\",\"C=4\"],\"why\":\"B我最熟；只有第4个要，它B3D1；其他不要的B3但D1只在第1和4\"}"
+    },
+    {
+      "seed": 779,
+      "level": 5,
+      "tier": "例外",
+      "robot": "dreamer",
+      "order": "「方形」的都要，但「条纹」的除外",
+      "teach": "随机",
+      "hint": 2,
+      "nEx": 4,
+      "ok": true,
+      "ms": 2105,
+      "valid": false,
+      "source": "fallback",
+      "rule": "要蓝色而且小号的",
+      "speech": "你挑的这些，背后肯定有深意——要蓝色而且小号的！",
+      "correct": 12,
+      "stars": 0,
+      "personalityDiffers": null,
+      "q": 0.637,
+      "local": {
+        "rule": 15,
+        "literal": 11.89,
+        "model": 12.01
+      },
+      "att": {
+        "errors": 8,
+        "attributable": 8,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": "missing"
+      },
+      "raw": "{\"rules\":[\"B=2 AND C!=1\",\"B=2 AND C!=3\",\"B=2 AND C!=4\"],\"why\":\"师傅说注意B，所有要的都是B2；C总在捣乱，必须拦住C1、C3、C4里至少俩\"}"
+    },
+    {
+      "seed": 779,
+      "level": 1,
+      "tier": "单特征",
+      "robot": "rigid",
+      "order": "所有「圆形」的",
+      "teach": "只给正例",
+      "hint": -1,
+      "nEx": 4,
+      "ok": true,
+      "ms": 1836,
+      "valid": true,
+      "source": "cloud",
+      "rule": "只要圆形的",
+      "speech": "我觉得：只要圆形的。（颜色没出现4；形状全为2；大号和纯色/圆点都行，但条纹没出现）",
+      "correct": 20,
+      "stars": 3,
+      "meta": {
+        "raw": [
+          "D!=4",
+          "C=2",
+          "A=1 OR B!=1"
+        ],
+        "parsed": 3,
+        "badSyntax": 0,
+        "contradicts": 0,
+        "picks": {
+          "rigid": "只要圆形的",
+          "dreamer": "只要圆形的",
+          "forgetful": "只要不是红色的就要"
+        }
+      },
+      "personalityDiffers": false,
+      "q": 0.652,
+      "local": {
+        "rule": 10,
+        "literal": 13.61,
+        "model": 10.33
+      },
+      "att": {
+        "errors": 0,
+        "attributable": 0,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": ""
+      },
+      "raw": "{\"rules\":[\"D!=4\",\"C=2\",\"A=1 OR B!=1\"],\"why\":\"D没出现4；C全为2；A1和B3/B2都行，但B1没出现\"}"
+    },
+    {
+      "seed": 779,
+      "level": 2,
+      "tier": "合取",
+      "robot": "dreamer",
+      "order": "既「三角形」又「圆点」的",
+      "teach": "只给正例",
+      "hint": -1,
+      "nEx": 3,
+      "ok": true,
+      "ms": 1815,
+      "valid": true,
+      "source": "cloud",
+      "rule": "只要三角形的",
+      "speech": "我觉得：只要三角形的。（形状总等于1，我悄悄觉得形状必须是1；花纹也全一样；颜色和大小至少一个要守约）",
+      "correct": 18,
+      "stars": 2,
+      "meta": {
+        "raw": [
+          "B=1",
+          "C=3",
+          "A=1 OR D=1"
+        ],
+        "parsed": 3,
+        "badSyntax": 0,
+        "contradicts": 0,
+        "picks": {
+          "rigid": "只要三角形的",
+          "dreamer": "只要三角形的",
+          "forgetful": "只要三角形的"
+        }
+      },
+      "personalityDiffers": false,
+      "q": 0.601,
+      "local": {
+        "rule": 5,
+        "literal": 15.59,
+        "model": 18.94
+      },
+      "att": {
+        "errors": 2,
+        "attributable": 2,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": "missing"
+      },
+      "raw": "{\"rules\":[\"B=1\",\"C=3\",\"A=1 OR D=1\"],\"why\":\"B总等于1，我悄悄觉得B必须是1；C也全一样；A和D至少一个要守约\"}"
+    },
+    {
+      "seed": 779,
+      "level": 3,
+      "tier": "析取",
+      "robot": "rigid",
+      "order": "「三角形」或「条纹」的都要",
+      "teach": "只给正例",
+      "hint": -1,
+      "nEx": 6,
+      "ok": true,
+      "ms": 1977,
+      "valid": true,
+      "source": "cloud",
+      "rule": "三角形或者大号的都要",
+      "speech": "我觉得：三角形或者大号的都要。（所有示例形状都是3；三角形已覆盖全部；其他规则多冗余条件）",
+      "correct": 9,
+      "stars": 0,
+      "meta": {
+        "raw": [
+          "A=3",
+          "A=3 OR B=1",
+          "A=3 OR C=3"
+        ],
+        "parsed": 1,
+        "badSyntax": 0,
+        "contradicts": 2,
+        "picks": {
+          "rigid": "三角形或者大号的都要",
+          "dreamer": "三角形或者大号的都要",
+          "forgetful": "三角形或者大号的都要"
+        }
+      },
+      "personalityDiffers": false,
+      "q": 0.643,
+      "local": {
+        "rule": 10,
+        "literal": 10.17,
+        "model": 10
+      },
+      "att": {
+        "errors": 11,
+        "attributable": 11,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": "missing"
+      },
+      "raw": "{\"rules\":[\"A=3\",\"A=3 OR B=1\",\"A=3 OR C=3\"],\"why\":\"所有示例A都是3；A=3已覆盖全部；其他规则多冗余条件\"}"
+    },
+    {
+      "seed": 779,
+      "level": 4,
+      "tier": "否定",
+      "robot": "forgetful",
+      "order": "除了「红色」的，其他全要",
+      "teach": "只给正例",
+      "hint": -1,
+      "nEx": 5,
+      "ok": true,
+      "ms": 2028,
+      "valid": true,
+      "source": "cloud",
+      "rule": "只要不是方形的就要",
+      "speech": "我觉得：只要不是方形的就要。（条纹只在要的例子里没出现过；绿色和圆点总在要的里；方形根本没出现过，不敢说）",
+      "correct": 11,
+      "stars": 0,
+      "meta": {
+        "raw": [
+          "B!=1",
+          "A=3 OR B=2",
+          "C!=3"
+        ],
+        "parsed": 1,
+        "badSyntax": 0,
+        "contradicts": 2,
+        "picks": {
+          "rigid": "只要不是方形的就要",
+          "dreamer": "只要不是方形的就要",
+          "forgetful": "只要不是方形的就要"
+        }
+      },
+      "personalityDiffers": false,
+      "q": 0.685,
+      "local": {
+        "rule": 10,
+        "literal": 10.85,
+        "model": 9.8
+      },
+      "att": {
+        "errors": 9,
+        "attributable": 9,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": "missing"
+      },
+      "raw": "{\"rules\":[\"B!=1\",\"A=3 OR B=2\",\"C!=3\"],\"why\":\"B1只在要的例子里没出现过；A3和B2总在要的里；C3根本没出现过，不敢说\"}"
+    },
+    {
+      "seed": 779,
+      "level": 5,
+      "tier": "例外",
+      "robot": "dreamer",
+      "order": "「方形」的都要，但「条纹」的除外",
+      "teach": "只给正例",
+      "hint": -1,
+      "nEx": 6,
+      "ok": true,
+      "ms": 1752,
+      "valid": true,
+      "source": "cloud",
+      "rule": "只要方形的",
+      "speech": "我觉得：只要方形的。（形状全为4；颜色没出现2；颜色总在捣乱，得盯紧点）",
+      "correct": 14,
+      "stars": 1,
+      "meta": {
+        "raw": [
+          "D=4",
+          "C!=2",
+          "A=2 OR B=1"
+        ],
+        "parsed": 2,
+        "badSyntax": 0,
+        "contradicts": 1,
+        "picks": {
+          "rigid": "只要方形的",
+          "dreamer": "只要方形的",
+          "forgetful": "只要方形的"
+        }
+      },
+      "personalityDiffers": false,
+      "q": 0.638,
+      "local": {
+        "rule": 9,
+        "literal": 14.07,
+        "model": 13.29
+      },
+      "att": {
+        "errors": 6,
+        "attributable": 6,
+        "defied": 0,
+        "unfixable": 0,
+        "kind": "missing"
+      },
+      "raw": "{\"rules\":[\"D=4\",\"C!=2\",\"A=2 OR B=1\"],\"why\":\"D全为4；C没出现2；C总在捣乱，得盯紧点\"}"
+    }
+  ],
+  "B": [
+    {
+      "level": 1,
+      "teach": "对照教学",
+      "ok": true,
+      "ms": 2073,
+      "valid": true,
+      "ruleText": "我觉得：要星形的，别的都不要",
+      "correct": 11,
+      "constrainedCorrect": 20,
+      "constrainedValid": false
+    },
+    {
+      "level": 2,
+      "teach": "对照教学",
+      "ok": true,
+      "ms": 2648,
+      "valid": true,
+      "ruleText": "我觉得：必须是蓝色、纯色，而且要么小号星形、要么大号方形或星形！",
+      "correct": 20,
+      "constrainedCorrect": 20,
+      "constrainedValid": true
+    },
+    {
+      "level": 3,
+      "teach": "对照教学",
+      "ok": true,
+      "ms": 2320,
+      "valid": true,
+      "ruleText": "我觉得：只要形状是三角形或圆形就要，别的都不要",
+      "correct": 10,
+      "constrainedCorrect": 20,
+      "constrainedValid": false
+    },
+    {
+      "level": 4,
+      "teach": "对照教学",
+      "ok": true,
+      "ms": 2088,
+      "valid": true,
+      "ruleText": "我觉得：花纹是圆点的都不要，别的都要！",
+      "correct": 18,
+      "constrainedCorrect": 20,
+      "constrainedValid": true
+    },
+    {
+      "level": 5,
+      "teach": "对照教学",
+      "ok": true,
+      "ms": 2335,
+      "valid": true,
+      "ruleText": "我觉得：只要方形就都要，但红色圆形纯色和红色圆形圆点不行！",
+      "correct": 15,
+      "constrainedCorrect": 15,
+      "constrainedValid": false
+    },
+    {
+      "level": 1,
+      "teach": "随机",
+      "ok": true,
+      "ms": 1930,
+      "valid": true,
+      "ruleText": "我觉得：黄色的都不要",
+      "correct": 11,
+      "constrainedCorrect": 8,
+      "constrainedValid": false
+    },
+    {
+      "level": 2,
+      "teach": "随机",
+      "ok": true,
+      "ms": 2475,
+      "valid": true,
+      "ruleText": "我觉得：只要不是大号蓝色纯色圆形，就都不要！",
+      "correct": 17,
+      "constrainedCorrect": 14,
+      "constrainedValid": false
+    },
+    {
+      "level": 3,
+      "teach": "随机",
+      "ok": true,
+      "ms": 1883,
+      "valid": true,
+      "ruleText": "我觉得：要圆形的，别的都不要",
+      "correct": 3,
+      "constrainedCorrect": 16,
+      "constrainedValid": false
+    },
+    {
+      "level": 4,
+      "teach": "随机",
+      "ok": true,
+      "ms": 2212,
+      "valid": true,
+      "ruleText": "我觉得：红色的要，绿色的也要，但红色圆点星形不要！",
+      "correct": 11,
+      "constrainedCorrect": 20,
+      "constrainedValid": true
+    },
+    {
+      "level": 5,
+      "teach": "随机",
+      "ok": true,
+      "ms": 1983,
+      "valid": true,
+      "ruleText": "我觉得：只要小号就都不要！",
+      "correct": 10,
+      "constrainedCorrect": 10,
+      "constrainedValid": true
+    },
+    {
+      "level": 1,
+      "teach": "只给正例",
+      "ok": true,
+      "ms": 1964,
+      "valid": true,
+      "ruleText": "我觉得：只要是星形的就要。",
+      "correct": 20,
+      "constrainedCorrect": 20,
+      "constrainedValid": true
+    },
+    {
+      "level": 2,
+      "teach": "只给正例",
+      "ok": true,
+      "ms": 1950,
+      "valid": true,
+      "ruleText": "我觉得：只要蓝色+纯色就都要！",
+      "correct": 20,
+      "constrainedCorrect": 20,
+      "constrainedValid": true
+    },
+    {
+      "level": 3,
+      "teach": "只给正例",
+      "ok": true,
+      "ms": 1982,
+      "valid": true,
+      "ruleText": "我觉得：只要是三角形或者圆形，就要。",
+      "correct": 12,
+      "constrainedCorrect": 10,
+      "constrainedValid": true
+    },
+    {
+      "level": 4,
+      "teach": "只给正例",
+      "ok": true,
+      "ms": 2229,
+      "valid": true,
+      "ruleText": "我觉得：只要是小号的，或者黄色的，就要！",
+      "correct": 11,
+      "constrainedCorrect": 13,
+      "constrainedValid": true
+    },
+    {
+      "level": 5,
+      "teach": "只给正例",
+      "ok": true,
+      "ms": 1888,
+      "valid": true,
+      "ruleText": "我觉得：只要是方形就都要！",
+      "correct": 15,
+      "constrainedCorrect": 15,
+      "constrainedValid": true
+    }
+  ],
+  "C": [
+    {
+      "level": 1,
+      "robot": "rigid",
+      "rule": "只要红色的",
+      "note": "你特意把「大号 红色 圆点 星形」✔和「大号 蓝色 圆点 星形」✘放在一起，它们只差颜色——你是想告诉我颜色是关键吧？",
+      "ok": true,
+      "ms": 1047,
+      "valid": true,
+      "say": "只认红色的，别的颜色，免谈！",
+      "raw": "{\"say\":\"只认红色的，别的颜色，免谈！\"}"
+    },
+    {
+      "level": 2,
+      "robot": "dreamer",
+      "rule": "只要小号的",
+      "note": "你给的✔示例大小、花纹都一样，别的都换着来——我猜你是故意的。",
+      "ok": true,
+      "ms": 1335,
+      "valid": true,
+      "say": "只收小号的！别的再好看我也不理～",
+      "raw": "{\"say\":\"只收小号的！别的再好看我也不理～\"}"
+    },
+    {
+      "level": 3,
+      "robot": "rigid",
+      "rule": "绿色或者纯色的都要",
+      "note": "你特意把「小号 红色 纯色 圆形」✔和「小号 红色 条纹 圆形」✘放在一起，它们只差花纹——你是想告诉我花纹是关键吧？",
+      "ok": true,
+      "ms": 1121,
+      "valid": true,
+      "say": "绿色的，或者纯色的——都收！别的甭废话。",
+      "raw": "{\"say\":\"绿色的，或者纯色的——都收！别的甭废话。\"}"
+    },
+    {
+      "level": 4,
+      "robot": "forgetful",
+      "rule": "只要不是三角形的就要",
+      "note": "你给的✔示例花纹都一样，别的都换着来——我猜你是故意的。",
+      "ok": true,
+      "ms": 1259,
+      "valid": true,
+      "say": "不是三角形的就要！别的都换着来，就这一个规矩！",
+      "raw": "{\"say\":\"不是三角形的就要！别的都换着来，就这一个规矩！\"}"
+    },
+    {
+      "level": 5,
+      "robot": "dreamer",
+      "rule": "只要三角形的",
+      "note": "你特意把「小号 黄色 纯色 三角形」✔和「小号 黄色 纯色 方形」✘放在一起，它们只差形状——你是想告诉我形状是关键吧？",
+      "ok": true,
+      "ms": 1109,
+      "valid": true,
+      "say": "只要三角形的，别的都无所谓！",
+      "raw": "{\"say\":\"只要三角形的，别的都无所谓！\"}"
+    },
+    {
+      "level": 1,
+      "robot": "rigid",
+      "rule": "只要圆形的",
+      "note": "你给的✔示例形状都一样，别的都换着来——我猜你是故意的。",
+      "ok": true,
+      "ms": 1083,
+      "valid": true,
+      "say": "圆的就收，不圆的统统不收！",
+      "raw": "{\"say\":\"圆的就收，不圆的统统不收！\"}"
+    },
+    {
+      "level": 2,
+      "robot": "dreamer",
+      "rule": "只要三角形的",
+      "note": "你给的✔示例形状、花纹都一样，别的都换着来——我猜你是故意的。",
+      "ok": true,
+      "ms": 1068,
+      "valid": true,
+      "say": "只要三角形的，别的咋变都行！",
+      "raw": "{\"say\":\"只要三角形的，别的咋变都行！\"}"
+    },
+    {
+      "level": 3,
+      "robot": "rigid",
+      "rule": "只要三角形的",
+      "note": "你特意把「小号 黄色 圆点 三角形」✔和「小号 黄色 圆点 方形」✘放在一起，它们只差形状——你是想告诉我形状是关键吧？",
+      "ok": true,
+      "ms": 1079,
+      "valid": true,
+      "say": "只要三角形的，就对！",
+      "raw": "{\"say\":\"只要三角形的，就对！\"}"
+    }
+  ]
+}

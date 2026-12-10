@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>隔墙有耳</title>
+<link rel="stylesheet" href="../_shared/base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="row">
+  <div class="grow">
+    <h1>👂 隔墙有耳</h1>
+    <p class="sub">你和 AI 队友互相出题猜刻度——但墙那边有个窃听者也在猜。用只有你们俩懂的说法。</p>
+  </div>
+  <div id="ai-toggle"></div>
+</header>
+
+<details class="panel help" id="help" open>
+  <summary>怎么玩（点击折叠）</summary>
+  <ol>
+    <li>每轮一条刻度（如 冷 0 ↔ 100 热）和一个<b>秘密目标</b>。8 轮里你和队友轮流出题，给<b>一个词</b>让对方猜位置。</li>
+    <li><b>窃听者</b>也听得到这个词，并且<b>先公开</b>猜一个数、说出理由。它的猜测只要<b>不比你们差</b>，这轮的分就被它抢走。</li>
+    <li>误差 ≤5 得 4 分、≤12 得 3 分、≤20 得 2 分。局末你们 <b>≥12 分且比窃听者多</b>才算赢。</li>
+    <li>窃听者只知道词的"公认意思"和本局揭晓过的东西；队友却记得你们<b>以前所有局</b>用过的词（📒暗号本）。用它没听过的老词、或自造新词，让队友懂、它不懂——但同一招在一局里用第二次，它已经听过了。</li>
+  </ol>
+</details>
+
+<section class="panel" id="hud"></section>
+<main id="stage"></main>
+<section class="panel hidden" id="book"></section>
+
+<script src="../_shared/rng.js"></script>
+<script src="../_shared/ai-client.js"></script>
+<script src="../06-wavelength-duo/logic.js"></script>
+<script src="logic.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

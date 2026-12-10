@@ -1,0 +1,1383 @@
+{
+  "generatedAt": "2026-12-10T19:46:21.484Z",
+  "note": "脚本画像（非真人）。local 部分大样本；paired 部分为同种子同人设的小样本，rule/model/cloud 三条件逐局对照。",
+  "local": {
+    "precise": {
+      "rule": {
+        "n": 800,
+        "mean": 24.17,
+        "win": 0.77,
+        "winCI": [
+          0.74,
+          0.798
+        ],
+        "g1": 24.11,
+        "g2": 24.22,
+        "g2minusG1": 0.11,
+        "errAIClue": 8.62,
+        "errPlayerClue": 8.63,
+        "aiDistinctWordRatio": 0.12,
+        "aiWordEntropy": 8.313,
+        "cellEntropy": 2.39
+      },
+      "model": {
+        "n": 800,
+        "mean": 25.02,
+        "win": 0.85,
+        "winCI": [
+          0.823,
+          0.872
+        ],
+        "g1": 24.77,
+        "g2": 25.28,
+        "g2minusG1": 0.52,
+        "errAIClue": 8.03,
+        "errPlayerClue": 7.85,
+        "aiDistinctWordRatio": 0.12,
+        "aiWordEntropy": 8.365,
+        "cellEntropy": 2.39
+      }
+    },
+    "human": {
+      "rule": {
+        "n": 800,
+        "mean": 21.12,
+        "win": 0.51,
+        "winCI": [
+          0.479,
+          0.548
+        ],
+        "g1": 21.16,
+        "g2": 21.07,
+        "g2minusG1": -0.09,
+        "errAIClue": 11.73,
+        "errPlayerClue": 10.95,
+        "aiDistinctWordRatio": 0.12,
+        "aiWordEntropy": 8.314,
+        "cellEntropy": 2.39
+      },
+      "model": {
+        "n": 800,
+        "mean": 22.74,
+        "win": 0.66,
+        "winCI": [
+          0.626,
+          0.692
+        ],
+        "g1": 22.37,
+        "g2": 23.11,
+        "g2minusG1": 0.74,
+        "errAIClue": 10.42,
+        "errPlayerClue": 9.31,
+        "aiDistinctWordRatio": 0.12,
+        "aiWordEntropy": 8.374,
+        "cellEntropy": 2.44
+      }
+    },
+    "biased": {
+      "rule": {
+        "n": 800,
+        "mean": 17.63,
+        "win": 0.26,
+        "winCI": [
+          0.227,
+          0.288
+        ],
+        "g1": 17.77,
+        "g2": 17.5,
+        "g2minusG1": -0.27,
+        "errAIClue": 15.01,
+        "errPlayerClue": 13.84,
+        "aiDistinctWordRatio": 0.12,
+        "aiWordEntropy": 8.313,
+        "cellEntropy": 2.39
+      },
+      "model": {
+        "n": 800,
+        "mean": 22.52,
+        "win": 0.65,
+        "winCI": [
+          0.614,
+          0.681
+        ],
+        "g1": 21.53,
+        "g2": 23.5,
+        "g2minusG1": 1.97,
+        "errAIClue": 10.88,
+        "errPlayerClue": 9.42,
+        "aiDistinctWordRatio": 0.12,
+        "aiWordEntropy": 8.352,
+        "cellEntropy": 2.46
+      }
+    }
+  },
+  "paired": {
+    "rule:precise": [
+      {
+        "score": 24,
+        "win": true,
+        "bonus": 0,
+        "errAIClue": 7.25,
+        "errPlayerClue": 10,
+        "aiWords": [
+          "木桌",
+          "天气预报",
+          "青苔",
+          "寒冷"
+        ]
+      },
+      {
+        "score": 25,
+        "win": true,
+        "bonus": 0,
+        "errAIClue": 7,
+        "errPlayerClue": 9.25,
+        "aiWords": [
+          "学游泳",
+          "奶猫",
+          "办公室",
+          "深夜"
+        ]
+      }
+    ],
+    "rule:human": [
+      {
+        "score": 26,
+        "win": true,
+        "bonus": 0,
+        "errAIClue": 4.5,
+        "errPlayerClue": 9.5,
+        "aiWords": [
+          "刺猬",
+          "长城",
+          "彩虹",
+          "摩托车"
+        ]
+      },
+      {
+        "score": 20,
+        "win": false,
+        "bonus": 0,
+        "errAIClue": 11,
+        "errPlayerClue": 18.5,
+        "aiWords": [
+          "企鹅",
+          "生日",
+          "看电影",
+          "冰河期"
+        ]
+      }
+    ],
+    "rule:biased": [
+      {
+        "score": 14,
+        "win": false,
+        "bonus": 0,
+        "errAIClue": 21.5,
+        "errPlayerClue": 15.75,
+        "aiWords": [
+          "泡面",
+          "写作业",
+          "下课",
+          "树懒"
+        ]
+      },
+      {
+        "score": 10,
+        "win": false,
+        "bonus": 0,
+        "errAIClue": 25,
+        "errPlayerClue": 24.75,
+        "aiWords": [
+          "表情包",
+          "火柴",
+          "考研",
+          "钢琴"
+        ]
+      }
+    ],
+    "rule": {
+      "n": 6,
+      "mean": 19.83,
+      "win": 0.5,
+      "winCI": [
+        0.1,
+        0.9
+      ],
+      "g1": 21.33,
+      "g2": 18.33,
+      "g2minusG1": -3,
+      "errAIClue": 12.71,
+      "errPlayerClue": 14.63,
+      "aiDistinctWordRatio": 1,
+      "aiWordEntropy": 4.585,
+      "cellEntropy": null
+    },
+    "model:precise": [
+      {
+        "score": 25,
+        "win": true,
+        "bonus": 0,
+        "errAIClue": 5.25,
+        "errPlayerClue": 11,
+        "aiWords": [
+          "木桌",
+          "天气预报",
+          "湿巾",
+          "寒冷"
+        ]
+      },
+      {
+        "score": 31,
+        "win": true,
+        "bonus": 0,
+        "errAIClue": 4.75,
+        "errPlayerClue": 2,
+        "aiWords": [
+          "写论文",
+          "婴儿笑",
+          "智能手机",
+          "台灯"
+        ]
+      }
+    ],
+    "model:human": [
+      {
+        "score": 26,
+        "win": true,
+        "bonus": 0,
+        "errAIClue": 7.5,
+        "errPlayerClue": 7.5,
+        "aiWords": [
+          "刺猬",
+          "竹简",
+          "流星",
+          "野猪"
+        ]
+      },
+      {
+        "score": 23,
+        "win": true,
+        "bonus": 0,
+        "errAIClue": 9.75,
+        "errPlayerClue": 10.75,
+        "aiWords": [
+          "饺子",
+          "中奖",
+          "散步",
+          "大学"
+        ]
+      }
+    ],
+    "model:biased": [
+      {
+        "score": 17,
+        "win": false,
+        "bonus": 0,
+        "errAIClue": 17.25,
+        "errPlayerClue": 12.75,
+        "aiWords": [
+          "泡面",
+          "写作业",
+          "咖啡馆",
+          "树懒"
+        ]
+      },
+      {
+        "score": 22,
+        "win": true,
+        "bonus": 0,
+        "errAIClue": 9.25,
+        "errPlayerClue": 13,
+        "aiWords": [
+          "冷笑话",
+          "自行车",
+          "考研",
+          "免费"
+        ]
+      }
+    ],
+    "model": {
+      "n": 6,
+      "mean": 24,
+      "win": 0.83,
+      "winCI": [
+        0.535,
+        1.132
+      ],
+      "g1": 22.67,
+      "g2": 25.33,
+      "g2minusG1": 2.67,
+      "errAIClue": 8.96,
+      "errPlayerClue": 9.5,
+      "aiDistinctWordRatio": 1,
+      "aiWordEntropy": 4.585,
+      "cellEntropy": null
+    },
+    "cloud:precise": [
+      {
+        "score": 21,
+        "win": false,
+        "bonus": 0,
+        "errAIClue": 17.5,
+        "errPlayerClue": 8.25,
+        "aiWords": [
+          "砂纸",
+          "白衬衫",
+          "海雾",
+          "薄衫"
+        ]
+      },
+      {
+        "score": 25,
+        "win": true,
+        "bonus": 0,
+        "errAIClue": 8.25,
+        "errPlayerClue": 8.5,
+        "aiWords": [
+          "考驾照",
+          "蛇",
+          "猫步",
+          "灰墙"
+        ]
+      }
+    ],
+    "cloud:human": [
+      {
+        "score": 24,
+        "win": true,
+        "bonus": 0,
+        "errAIClue": 6.75,
+        "errPlayerClue": 10.75,
+        "aiWords": [
+          "小浣熊",
+          "折叠屏",
+          "琥珀",
+          "楼梯"
+        ]
+      },
+      {
+        "score": 23,
+        "win": true,
+        "bonus": 0,
+        "errAIClue": 9.25,
+        "errPlayerClue": 11.25,
+        "aiWords": [
+          "小蘑菇",
+          "阴天",
+          "樱花雨",
+          "午休"
+        ]
+      }
+    ],
+    "cloud:biased": [
+      {
+        "score": 20,
+        "win": false,
+        "bonus": 0,
+        "errAIClue": 7.25,
+        "errPlayerClue": 18.75,
+        "aiWords": [
+          "凉白开",
+          "晾衣绳",
+          "图书馆自习室",
+          "自行车"
+        ]
+      },
+      {
+        "score": 19,
+        "win": false,
+        "bonus": 0,
+        "errAIClue": 5.5,
+        "errPlayerClue": 19,
+        "aiWords": [
+          "地铁安检",
+          "橡皮擦",
+          "呼吸",
+          "蒲公英"
+        ]
+      }
+    ],
+    "cloud": {
+      "n": 6,
+      "mean": 22,
+      "win": 0.5,
+      "winCI": [
+        0.1,
+        0.9
+      ],
+      "g1": 21.67,
+      "g2": 22.33,
+      "g2minusG1": 0.67,
+      "errAIClue": 9.08,
+      "errPlayerClue": 12.75,
+      "aiDistinctWordRatio": 1,
+      "aiWordEntropy": 4.585,
+      "cellEntropy": null
+    }
+  },
+  "localRows": [
+    {
+      "画像": "precise",
+      "均分 rule/model": "24.17 / 25.02",
+      "建模增益": 0.85,
+      "胜率 rule/model": "77% / 85%",
+      "第2局−第1局 rule/model": "0.11 / 0.52",
+      "AI出题熵(bit) rule/model": "8.313 / 8.365",
+      "格内熵 rule/model": "2.39 / 2.39"
+    },
+    {
+      "画像": "human",
+      "均分 rule/model": "21.12 / 22.74",
+      "建模增益": 1.62,
+      "胜率 rule/model": "51% / 66%",
+      "第2局−第1局 rule/model": "-0.09 / 0.74",
+      "AI出题熵(bit) rule/model": "8.314 / 8.374",
+      "格内熵 rule/model": "2.39 / 2.44"
+    },
+    {
+      "画像": "biased",
+      "均分 rule/model": "17.63 / 22.52",
+      "建模增益": 4.89,
+      "胜率 rule/model": "26% / 65%",
+      "第2局−第1局 rule/model": "-0.27 / 1.97",
+      "AI出题熵(bit) rule/model": "8.313 / 8.352",
+      "格内熵 rule/model": "2.39 / 2.46"
+    }
+  ],
+  "cloudSummary": {
+    "calls": 48,
+    "ok": 48,
+    "valid": 48,
+    "validRate": 1,
+    "meanMs": 1432,
+    "maxMs": 2601,
+    "clueInLex": "5/24",
+    "clueUsedCode": 0,
+    "clueErr": 9.08,
+    "guessErr": {
+      "llm": 13.71,
+      "local": 14.83,
+      "fused": 14.25
+    }
+  },
+  "cloudCalls": [
+    {
+      "tag": "precise/jing/cloud:g1",
+      "kind": "clue",
+      "ok": true,
+      "ms": 2601,
+      "valid": true,
+      "spec": "粗糙↔光滑",
+      "target": 49,
+      "word": "砂纸",
+      "inLex": true,
+      "isCode": false,
+      "llmPos": 45,
+      "line": "摸过就知道，比木桌略糙一点",
+      "raw": "{\"word\":\"砂纸\",\"pos\":45,\"line\":\"摸过就知道，比木桌略糙一点\"}",
+      "playerGuess": 3,
+      "err": 46
+    },
+    {
+      "tag": "precise/jing/cloud:g1",
+      "kind": "guess",
+      "ok": true,
+      "ms": 2438,
+      "valid": true,
+      "spec": "小↔大",
+      "target": 58,
+      "words": [
+        "大象"
+      ],
+      "llm": 75,
+      "local": 87,
+      "fused": 81,
+      "errLLM": 17,
+      "errLocal": 29,
+      "errFused": 23,
+      "thought": "队友给‘大象’线索，参考值就是75",
+      "raw": "{\"guess\":75,\"thought\":\"队友给‘大象’线索，参考值就是75\"}"
+    },
+    {
+      "tag": "precise/jing/cloud:g1",
+      "kind": "clue",
+      "ok": true,
+      "ms": 1312,
+      "valid": true,
+      "spec": "正经↔搞笑",
+      "target": 7,
+      "word": "白衬衫",
+      "inLex": false,
+      "isCode": false,
+      "llmPos": 7,
+      "line": "干净利落，不笑也不皱眉",
+      "raw": "{\"word\":\"白衬衫\",\"pos\":7,\"line\":\"干净利落，不笑也不皱眉\"}",
+      "playerGuess": 14,
+      "err": 7
+    },
+    {
+      "tag": "precise/jing/cloud:g1",
+      "kind": "guess",
+      "ok": true,
+      "ms": 1721,
+      "valid": true,
+      "spec": "古老↔现代",
+      "target": 22,
+      "words": [
+        "毛笔"
+      ],
+      "llm": 26,
+      "local": 28,
+      "fused": 27,
+      "errLLM": 4,
+      "errLocal": 6,
+      "errFused": 5,
+      "thought": "队友读毛笔≈26，且目标与线索同义",
+      "raw": "{\"guess\":26,\"thought\":\"队友读毛笔≈26，且目标与线索同义\"}"
+    },
+    {
+      "tag": "precise/jing/cloud:g1",
+      "kind": "clue",
+      "ok": true,
+      "ms": 1287,
+      "valid": true,
+      "spec": "干↔湿",
+      "target": 83,
+      "word": "海雾",
+      "inLex": false,
+      "isCode": false,
+      "llmPos": 83,
+      "line": "我照着你调，这次选了朦胧的湿",
+      "raw": "{\"word\":\"海雾\",\"pos\":83,\"line\":\"我照着你调，这次选了朦胧的湿\"}",
+      "playerGuess": 68,
+      "err": 15
+    },
+    {
+      "tag": "precise/jing/cloud:g1",
+      "kind": "guess",
+      "ok": true,
+      "ms": 1354,
+      "valid": true,
+      "spec": "便宜↔奢侈",
+      "target": 87,
+      "words": [
+        "奢华"
+      ],
+      "llm": 78,
+      "local": 78,
+      "fused": 78,
+      "errLLM": 9,
+      "errLocal": 9,
+      "errFused": 9,
+      "thought": "队友说‘奢华’即78，刻度直接映射",
+      "raw": "{\"guess\":78,\"thought\":\"队友说‘奢华’即78，刻度直接映射\"}"
+    },
+    {
+      "tag": "precise/jing/cloud:g1",
+      "kind": "clue",
+      "ok": true,
+      "ms": 1319,
+      "valid": true,
+      "spec": "冷↔热",
+      "target": 16,
+      "word": "薄衫",
+      "inLex": false,
+      "isCode": false,
+      "llmPos": 15,
+      "line": "穿这件出门，刚好不冷不热",
+      "raw": "{\"word\":\"薄衫\",\"pos\":15,\"line\":\"穿这件出门，刚好不冷不热\"}",
+      "playerGuess": 14,
+      "err": 2
+    },
+    {
+      "tag": "precise/jing/cloud:g1",
+      "kind": "guess",
+      "ok": true,
+      "ms": 1519,
+      "valid": true,
+      "spec": "安静↔吵闹",
+      "target": 84,
+      "words": [
+        "鞭炮"
+      ],
+      "llm": 84,
+      "local": 91,
+      "fused": 88,
+      "errLLM": 0,
+      "errLocal": 7,
+      "errFused": 4,
+      "thought": "队友读‘鞭炮’≈84，刻度两端收敛，直接取参考值",
+      "raw": "{\"guess\":84,\"thought\":\"队友读‘鞭炮’≈84，刻度两端收敛，直接取参考值\"}"
+    },
+    {
+      "tag": "precise/jing/cloud:g2",
+      "kind": "clue",
+      "ok": true,
+      "ms": 1226,
+      "valid": true,
+      "spec": "简单↔困难",
+      "target": 53,
+      "word": "考驾照",
+      "inLex": true,
+      "isCode": false,
+      "llmPos": 54,
+      "line": "这个你上次说很接近目标呢",
+      "raw": "{\"word\":\"考驾照\",\"pos\":54,\"line\":\"这个你上次说很接近目标呢\"}",
+      "playerGuess": 56,
+      "err": 3
+    },
+    {
+      "tag": "precise/jing/cloud:g2",
+      "kind": "guess",
+      "ok": true,
+      "ms": 1264,
+      "valid": true,
+      "spec": "臭↔香",
+      "target": 16,
+      "words": [
+        "螺蛳粉"
+      ],
+      "llm": 24,
+      "local": 48,
+      "fused": 36,
+      "errLLM": 8,
+      "errLocal": 32,
+      "errFused": 20,
+      "thought": "队友说螺蛳粉，按参考直接取24",
+      "raw": "{\"guess\":24,\"thought\":\"队友说螺蛳粉，按参考直接取24\"}"
+    },
+    {
+      "tag": "precise/jing/cloud:g2",
+      "kind": "clue",
+      "ok": true,
+      "ms": 1438,
+      "valid": true,
+      "spec": "可爱↔吓人",
+      "target": 64,
+      "word": "蛇",
+      "inLex": true,
+      "isCode": false,
+      "llmPos": 64,
+      "line": "它冷血又滑溜，不凶却让人后颈发紧",
+      "raw": "{\"word\":\"蛇\",\"pos\":64,\"line\":\"它冷血又滑溜，不凶却让人后颈发紧\"}",
+      "playerGuess": 71,
+      "err": 7
+    },
+    {
+      "tag": "precise/jing/cloud:g2",
+      "kind": "guess",
+      "ok": true,
+      "ms": 1316,
+      "valid": true,
+      "spec": "软↔硬",
+      "target": 30,
+      "words": [
+        "年糕"
+      ],
+      "llm": 23,
+      "local": 27,
+      "fused": 25,
+      "errLLM": 7,
+      "errLocal": 3,
+      "errFused": 5,
+      "thought": "队友说年糕，按TA习惯读作23",
+      "raw": "{\"guess\":23,\"thought\":\"队友说年糕，按TA习惯读作23\"}"
+    },
+    {
+      "tag": "precise/jing/cloud:g2",
+      "kind": "clue",
+      "ok": true,
+      "ms": 1199,
+      "valid": true,
+      "spec": "安静↔吵闹",
+      "target": 16,
+      "word": "猫步",
+      "inLex": false,
+      "isCode": false,
+      "llmPos": 15,
+      "line": "踮脚走过木地板的声音",
+      "raw": "{\"word\":\"猫步\",\"pos\":15,\"line\":\"踮脚走过木地板的声音\"}",
+      "playerGuess": 30,
+      "err": 14
+    },
+    {
+      "tag": "precise/jing/cloud:g2",
+      "kind": "guess",
+      "ok": true,
+      "ms": 1494,
+      "valid": true,
+      "spec": "干↔湿",
+      "target": 57,
+      "words": [
+        "果冻"
+      ],
+      "llm": 63,
+      "local": 63,
+      "fused": 63,
+      "errLLM": 6,
+      "errLocal": 6,
+      "errFused": 6,
+      "thought": "果冻偏湿但非极湿，取参考中位略下调",
+      "raw": "{\"guess\":63,\"thought\":\"果冻偏湿但非极湿，取参考中位略下调\"}"
+    },
+    {
+      "tag": "precise/jing/cloud:g2",
+      "kind": "clue",
+      "ok": true,
+      "ms": 1402,
+      "valid": true,
+      "spec": "暗↔亮",
+      "target": 45,
+      "word": "灰墙",
+      "inLex": false,
+      "isCode": false,
+      "llmPos": 43,
+      "line": "它不抢眼，但比阴影亮一点",
+      "raw": "{\"word\":\"灰墙\",\"pos\":43,\"line\":\"它不抢眼，但比阴影亮一点\"}",
+      "playerGuess": 54,
+      "err": 9
+    },
+    {
+      "tag": "precise/jing/cloud:g2",
+      "kind": "guess",
+      "ok": true,
+      "ms": 1390,
+      "valid": true,
+      "spec": "悲伤↔快乐",
+      "target": 11,
+      "words": [
+        "失恋"
+      ],
+      "llm": 12,
+      "local": 23,
+      "fused": 18,
+      "errLLM": 1,
+      "errLocal": 12,
+      "errFused": 7,
+      "thought": "队友读‘失恋’≈12，刻度收敛且偏悲",
+      "raw": "{\"guess\":12,\"thought\":\"队友读‘失恋’≈12，刻度收敛且偏悲\"}"
+    },
+    {
+      "tag": "human/yan/cloud:g1",
+      "kind": "clue",
+      "ok": true,
+      "ms": 1344,
+      "valid": true,
+      "spec": "可爱↔吓人",
+      "target": 34,
+      "word": "小浣熊",
+      "inLex": false,
+      "isCode": false,
+      "llmPos": 33,
+      "line": "毛茸茸的贼可爱小捣蛋！",
+      "raw": "{\"word\":\"小浣熊\",\"pos\":33,\"line\":\"毛茸茸的贼可爱小捣蛋！\"}",
+      "playerGuess": 47,
+      "err": 13
+    },
+    {
+      "tag": "human/yan/cloud:g1",
+      "kind": "guess",
+      "ok": true,
+      "ms": 1212,
+      "valid": true,
+      "spec": "软↔硬",
+      "target": 78,
+      "words": [
+        "骨头"
+      ],
+      "llm": 93,
+      "local": 96,
+      "fused": 95,
+      "errLLM": 15,
+      "errLocal": 18,
+      "errFused": 17,
+      "thought": "骨头嘛，硬得嘎嘣脆！",
+      "raw": "{\"guess\":93,\"thought\":\"骨头嘛，硬得嘎嘣脆！\"}"
+    },
+    {
+      "tag": "human/yan/cloud:g1",
+      "kind": "clue",
+      "ok": true,
+      "ms": 1250,
+      "valid": true,
+      "spec": "古老↔现代",
+      "target": 84,
+      "word": "折叠屏",
+      "inLex": false,
+      "isCode": false,
+      "llmPos": 85,
+      "line": "哇啊——科技在跳芭蕾！",
+      "raw": "{\"word\":\"折叠屏\",\"pos\":85,\"line\":\"哇啊——科技在跳芭蕾！\"}",
+      "playerGuess": 81,
+      "err": 3
+    },
+    {
+      "tag": "human/yan/cloud:g1",
+      "kind": "guess",
+      "ok": true,
+      "ms": 1290,
+      "valid": true,
+      "spec": "难吃↔好吃",
+      "target": 94,
+      "words": [
+        "烤鸭"
+      ],
+      "llm": 86,
+      "local": 85,
+      "fused": 86,
+      "errLLM": 8,
+      "errLocal": 9,
+      "errFused": 8,
+      "thought": "烤鸭=86，小焰直接抄作业！",
+      "raw": "{\"guess\":86,\"thought\":\"烤鸭=86，小焰直接抄作业！\"}"
+    },
+    {
+      "tag": "human/yan/cloud:g1",
+      "kind": "clue",
+      "ok": true,
+      "ms": 1223,
+      "valid": true,
+      "spec": "普通↔稀有",
+      "target": 61,
+      "word": "琥珀",
+      "inLex": false,
+      "isCode": false,
+      "llmPos": 62,
+      "line": "哎呀，这词自带时光滤镜！",
+      "raw": "{\"word\":\"琥珀\",\"pos\":62,\"line\":\"哎呀，这词自带时光滤镜！\"}",
+      "playerGuess": 55,
+      "err": 6
+    },
+    {
+      "tag": "human/yan/cloud:g1",
+      "kind": "guess",
+      "ok": true,
+      "ms": 1501,
+      "valid": true,
+      "spec": "简单↔困难",
+      "target": 40,
+      "words": [
+        "开车"
+      ],
+      "llm": 42,
+      "local": 41,
+      "fused": 42,
+      "errLLM": 2,
+      "errLocal": 1,
+      "errFused": 2,
+      "thought": "开车=42，小焰秒懂！",
+      "raw": "{\"guess\":42,\"thought\":\"开车=42，小焰秒懂！\"}"
+    },
+    {
+      "tag": "human/yan/cloud:g1",
+      "kind": "clue",
+      "ok": true,
+      "ms": 1218,
+      "valid": true,
+      "spec": "无害↔危险",
+      "target": 14,
+      "word": "楼梯",
+      "inLex": true,
+      "isCode": false,
+      "llmPos": 10,
+      "line": "噔噔噔！安全又稳当～",
+      "raw": "{\"word\":\"楼梯\",\"pos\":10,\"line\":\"噔噔噔！安全又稳当～\"}",
+      "playerGuess": 19,
+      "err": 5
+    },
+    {
+      "tag": "human/yan/cloud:g1",
+      "kind": "guess",
+      "ok": true,
+      "ms": 1446,
+      "valid": true,
+      "spec": "弱↔强",
+      "target": 20,
+      "words": [
+        "婴儿"
+      ],
+      "llm": 3,
+      "local": 5,
+      "fused": 4,
+      "errLLM": 17,
+      "errLocal": 15,
+      "errFused": 16,
+      "thought": "婴儿软趴趴，刻度当然要趴低！",
+      "raw": "{\"guess\":3,\"thought\":\"婴儿软趴趴，刻度当然要趴低！\"}"
+    },
+    {
+      "tag": "human/yan/cloud:g2",
+      "kind": "clue",
+      "ok": true,
+      "ms": 1899,
+      "valid": true,
+      "spec": "可爱↔吓人",
+      "target": 9,
+      "word": "小蘑菇",
+      "inLex": false,
+      "isCode": false,
+      "llmPos": 9,
+      "line": "软乎乎的毒蘑菇，萌到犯规啦～",
+      "raw": "{\"word\":\"小蘑菇\",\"pos\":9,\"line\":\"软乎乎的毒蘑菇，萌到犯规啦～\"}",
+      "playerGuess": 0,
+      "err": 9
+    },
+    {
+      "tag": "human/yan/cloud:g2",
+      "kind": "guess",
+      "ok": true,
+      "ms": 1220,
+      "valid": true,
+      "spec": "小↔大",
+      "target": 49,
+      "words": [
+        "汽车"
+      ],
+      "llm": 64,
+      "local": 58,
+      "fused": 61,
+      "errLLM": 15,
+      "errLocal": 9,
+      "errFused": 12,
+      "thought": "汽车=64，队友最爱鲜明词！",
+      "raw": "{\"guess\":64,\"thought\":\"汽车=64，队友最爱鲜明词！\"}"
+    },
+    {
+      "tag": "human/yan/cloud:g2",
+      "kind": "clue",
+      "ok": true,
+      "ms": 1303,
+      "valid": true,
+      "spec": "悲伤↔快乐",
+      "target": 45,
+      "word": "阴天",
+      "inLex": false,
+      "isCode": false,
+      "llmPos": 42,
+      "line": "云层刚好卡在笑与不笑之间！",
+      "raw": "{\"word\":\"阴天\",\"pos\":42,\"line\":\"云层刚好卡在笑与不笑之间！\"}",
+      "playerGuess": 35,
+      "err": 10
+    },
+    {
+      "tag": "human/yan/cloud:g2",
+      "kind": "guess",
+      "ok": true,
+      "ms": 1474,
+      "valid": true,
+      "spec": "安静↔吵闹",
+      "target": 73,
+      "words": [
+        "下课"
+      ],
+      "llm": 65,
+      "local": 68,
+      "fused": 67,
+      "errLLM": 8,
+      "errLocal": 5,
+      "errFused": 6,
+      "thought": "下课是安静到吵闹的临界点，小焰直觉要加点焰火！",
+      "raw": "{\"guess\":65,\"thought\":\"下课是安静到吵闹的临界点，小焰直觉要加点焰火！\"}"
+    },
+    {
+      "tag": "human/yan/cloud:g2",
+      "kind": "clue",
+      "ok": true,
+      "ms": 1315,
+      "valid": true,
+      "spec": "平淡↔浪漫",
+      "target": 94,
+      "word": "樱花雨",
+      "inLex": false,
+      "isCode": false,
+      "llmPos": 95,
+      "line": "哇啊——粉红暴击！",
+      "raw": "{\"word\":\"樱花雨\",\"pos\":95,\"line\":\"哇啊——粉红暴击！\"}",
+      "playerGuess": 85,
+      "err": 9
+    },
+    {
+      "tag": "human/yan/cloud:g2",
+      "kind": "guess",
+      "ok": true,
+      "ms": 1374,
+      "valid": true,
+      "spec": "无聊↔刺激",
+      "target": 27,
+      "words": [
+        "逛街"
+      ],
+      "llm": 47,
+      "local": 42,
+      "fused": 45,
+      "errLLM": 20,
+      "errLocal": 15,
+      "errFused": 18,
+      "thought": "逛街=队友的47，直接抄作业！",
+      "raw": "{\"guess\":47,\"thought\":\"逛街=队友的47，直接抄作业！\"}"
+    },
+    {
+      "tag": "human/yan/cloud:g2",
+      "kind": "clue",
+      "ok": true,
+      "ms": 1675,
+      "valid": true,
+      "spec": "短暂↔漫长",
+      "target": 56,
+      "word": "午休",
+      "inLex": false,
+      "isCode": false,
+      "llmPos": 52,
+      "line": "哎呀，这午休啊，刚够打个盹儿又醒了！",
+      "raw": "{\"word\":\"午休\",\"pos\":52,\"line\":\"哎呀，这午休啊，刚够打个盹儿又醒了！\"}",
+      "playerGuess": 47,
+      "err": 9
+    },
+    {
+      "tag": "human/yan/cloud:g2",
+      "kind": "guess",
+      "ok": true,
+      "ms": 1423,
+      "valid": true,
+      "spec": "冷↔热",
+      "target": 75,
+      "words": [
+        "温暖"
+      ],
+      "llm": 62,
+      "local": 54,
+      "fused": 58,
+      "errLLM": 13,
+      "errLocal": 21,
+      "errFused": 17,
+      "thought": "队友偏冷14，温暖≈76，减14得62！",
+      "raw": "{\"guess\":62,\"thought\":\"队友偏冷14，温暖≈76，减14得62！\"}"
+    },
+    {
+      "tag": "biased/mo/cloud:g1",
+      "kind": "clue",
+      "ok": true,
+      "ms": 1254,
+      "valid": true,
+      "spec": "难吃↔好吃",
+      "target": 41,
+      "word": "凉白开",
+      "inLex": false,
+      "isCode": false,
+      "llmPos": 41,
+      "line": "温度刚好的沉默哲学",
+      "raw": "{\"word\":\"凉白开\",\"pos\":41,\"line\":\"温度刚好的沉默哲学\"}",
+      "playerGuess": 53,
+      "err": 12
+    },
+    {
+      "tag": "biased/mo/cloud:g1",
+      "kind": "guess",
+      "ok": true,
+      "ms": 1348,
+      "valid": true,
+      "spec": "干↔湿",
+      "target": 37,
+      "words": [
+        "粉笔"
+      ],
+      "llm": 3,
+      "local": 1,
+      "fused": 2,
+      "errLLM": 34,
+      "errLocal": 36,
+      "errFused": 35,
+      "thought": "粉笔和沙漠都干得能冒烟",
+      "raw": "{\"guess\":3,\"thought\":\"粉笔和沙漠都干得能冒烟\"}"
+    },
+    {
+      "tag": "biased/mo/cloud:g1",
+      "kind": "clue",
+      "ok": true,
+      "ms": 1383,
+      "valid": true,
+      "spec": "平淡↔浪漫",
+      "target": 22,
+      "word": "晾衣绳",
+      "inLex": false,
+      "isCode": false,
+      "llmPos": 23,
+      "line": "风一吹，衬衫袖子就偷偷牵手",
+      "raw": "{\"word\":\"晾衣绳\",\"pos\":23,\"line\":\"风一吹，衬衫袖子就偷偷牵手\"}",
+      "playerGuess": 24,
+      "err": 2
+    },
+    {
+      "tag": "biased/mo/cloud:g1",
+      "kind": "guess",
+      "ok": true,
+      "ms": 1494,
+      "valid": true,
+      "spec": "便宜↔奢侈",
+      "target": 45,
+      "words": [
+        "平价"
+      ],
+      "llm": 28,
+      "local": 31,
+      "fused": 30,
+      "errLLM": 17,
+      "errLocal": 14,
+      "errFused": 15,
+      "thought": "平价≈31，队友偏奢侈3，所以目标=31-3=28",
+      "raw": "{\"guess\":28,\"thought\":\"平价≈31，队友偏奢侈3，所以目标=31-3=28\"}"
+    },
+    {
+      "tag": "biased/mo/cloud:g1",
+      "kind": "clue",
+      "ok": true,
+      "ms": 1336,
+      "valid": true,
+      "spec": "安静↔吵闹",
+      "target": 34,
+      "word": "图书馆自习室",
+      "inLex": false,
+      "isCode": false,
+      "llmPos": 38,
+      "line": "连翻书声都自带降噪滤镜",
+      "raw": "{\"word\":\"图书馆自习室\",\"pos\":38,\"line\":\"连翻书声都自带降噪滤镜\"}",
+      "playerGuess": 26,
+      "err": 8
+    },
+    {
+      "tag": "biased/mo/cloud:g1",
+      "kind": "guess",
+      "ok": true,
+      "ms": 1419,
+      "valid": true,
+      "spec": "冷↔热",
+      "target": 80,
+      "words": [
+        "微温"
+      ],
+      "llm": 54,
+      "local": 53,
+      "fused": 54,
+      "errLLM": 26,
+      "errLocal": 27,
+      "errFused": 26,
+      "thought": "队友偏热4，微温≈58，减4得54",
+      "raw": "{\"guess\":54,\"thought\":\"队友偏热4，微温≈58，减4得54\"}"
+    },
+    {
+      "tag": "biased/mo/cloud:g1",
+      "kind": "clue",
+      "ok": true,
+      "ms": 1247,
+      "valid": true,
+      "spec": "慢↔快",
+      "target": 56,
+      "word": "自行车",
+      "inLex": false,
+      "isCode": false,
+      "llmPos": 55,
+      "line": "蹬起来不喘，停了还晃悠",
+      "raw": "{\"word\":\"自行车\",\"pos\":55,\"line\":\"蹬起来不喘，停了还晃悠\"}",
+      "playerGuess": 63,
+      "err": 7
+    },
+    {
+      "tag": "biased/mo/cloud:g1",
+      "kind": "guess",
+      "ok": true,
+      "ms": 1492,
+      "valid": true,
+      "spec": "悲伤↔快乐",
+      "target": 96,
+      "words": [
+        "婚礼"
+      ],
+      "llm": 90,
+      "local": 88,
+      "fused": 89,
+      "errLLM": 6,
+      "errLocal": 8,
+      "errFused": 7,
+      "thought": "婚礼=糖霜蛋糕顶上的樱桃，甜得刚好要爆汁",
+      "raw": "{\"guess\":90,\"thought\":\"婚礼=糖霜蛋糕顶上的樱桃，甜得刚好要爆汁\"}"
+    },
+    {
+      "tag": "biased/mo/cloud:g2",
+      "kind": "clue",
+      "ok": true,
+      "ms": 1407,
+      "valid": true,
+      "spec": "正经↔搞笑",
+      "target": 21,
+      "word": "地铁安检",
+      "inLex": false,
+      "isCode": false,
+      "llmPos": 21,
+      "line": "严肃得连易拉罐都要写检讨",
+      "raw": "{\"word\":\"地铁安检\",\"pos\":21,\"line\":\"严肃得连易拉罐都要写检讨\"}",
+      "playerGuess": 19,
+      "err": 2
+    },
+    {
+      "tag": "biased/mo/cloud:g2",
+      "kind": "guess",
+      "ok": true,
+      "ms": 1355,
+      "valid": true,
+      "spec": "难吃↔好吃",
+      "target": 95,
+      "words": [
+        "饺子"
+      ],
+      "llm": 62,
+      "local": 69,
+      "fused": 66,
+      "errLLM": 33,
+      "errLocal": 26,
+      "errFused": 29,
+      "thought": "饺子68，队友偏好吃6，所以目标比饺子低6",
+      "raw": "{\"guess\":62,\"thought\":\"饺子68，队友偏好吃6，所以目标比饺子低6\"}"
+    },
+    {
+      "tag": "biased/mo/cloud:g2",
+      "kind": "clue",
+      "ok": true,
+      "ms": 1316,
+      "valid": true,
+      "spec": "无害↔危险",
+      "target": 32,
+      "word": "橡皮擦",
+      "inLex": false,
+      "isCode": false,
+      "llmPos": 33,
+      "line": "擦掉错误，但擦不掉铅芯的倔强",
+      "raw": "{\"word\":\"橡皮擦\",\"pos\":33,\"line\":\"擦掉错误，但擦不掉铅芯的倔强\"}",
+      "playerGuess": 38,
+      "err": 6
+    },
+    {
+      "tag": "biased/mo/cloud:g2",
+      "kind": "guess",
+      "ok": true,
+      "ms": 1439,
+      "valid": true,
+      "spec": "冷↔热",
+      "target": 34,
+      "words": [
+        "冻手"
+      ],
+      "llm": 12,
+      "local": 20,
+      "fused": 16,
+      "errLLM": 22,
+      "errLocal": 14,
+      "errFused": 18,
+      "thought": "冻手=12，队友偏热6，但线索直给刻度",
+      "raw": "{\"guess\":12,\"thought\":\"冻手=12，队友偏热6，但线索直给刻度\"}"
+    },
+    {
+      "tag": "biased/mo/cloud:g2",
+      "kind": "clue",
+      "ok": true,
+      "ms": 1451,
+      "valid": true,
+      "spec": "简单↔困难",
+      "target": 7,
+      "word": "呼吸",
+      "inLex": true,
+      "isCode": false,
+      "llmPos": 8,
+      "line": "吸气七秒，呼气七秒——刻度就卡在第七秒",
+      "raw": "{\"word\":\"呼吸\",\"pos\":8,\"line\":\"吸气七秒，呼气七秒——刻度就卡在第七秒\"}",
+      "playerGuess": 14,
+      "err": 7
+    },
+    {
+      "tag": "biased/mo/cloud:g2",
+      "kind": "guess",
+      "ok": true,
+      "ms": 1487,
+      "valid": true,
+      "spec": "干↔湿",
+      "target": 78,
+      "words": [
+        "苹果"
+      ],
+      "llm": 38,
+      "local": 47,
+      "fused": 43,
+      "errLLM": 40,
+      "errLocal": 31,
+      "errFused": 35,
+      "thought": "苹果≈45，队友偏湿7，所以目标=45−7=38",
+      "raw": "{\"guess\":38,\"thought\":\"苹果≈45，队友偏湿7，所以目标=45−7=38\"}"
+    },
+    {
+      "tag": "biased/mo/cloud:g2",
+      "kind": "clue",
+      "ok": true,
+      "ms": 1518,
+      "valid": true,
+      "spec": "轻↔重",
+      "target": 16,
+      "word": "蒲公英",
+      "inLex": false,
+      "isCode": false,
+      "llmPos": 15,
+      "line": "飘着飘着就落地了",
+      "raw": "{\"word\":\"蒲公英\",\"pos\":15,\"line\":\"飘着飘着就落地了\"}",
+      "playerGuess": 9,
+      "err": 7
+    },
+    {
+      "tag": "biased/mo/cloud:g2",
+      "kind": "guess",
+      "ok": true,
+      "ms": 1345,
+      "valid": true,
+      "spec": "可爱↔吓人",
+      "target": 48,
+      "words": [
+        "恐龙"
+      ],
+      "llm": 49,
+      "local": 51,
+      "fused": 50,
+      "errLLM": 1,
+      "errLocal": 3,
+      "errFused": 2,
+      "thought": "恐龙56减队友偏吓人7=49",
+      "raw": "{\"guess\":49,\"thought\":\"恐龙56减队友偏吓人7=49\"}"
+    }
+  ],
+  "pairedRows": [
+    {
+      "条件": "rule",
+      "6局均分": 19.83,
+      "胜率": "50%",
+      "第1局→第2局": "21.33 → 18.33",
+      "AI出题时玩家误差": 12.71,
+      "玩家出题时AI误差": 14.63,
+      "AI出题不同词占比": "100%"
+    },
+    {
+      "条件": "model",
+      "6局均分": 24,
+      "胜率": "83%",
+      "第1局→第2局": "22.67 → 25.33",
+      "AI出题时玩家误差": 8.96,
+      "玩家出题时AI误差": 9.5,
+      "AI出题不同词占比": "100%"
+    },
+    {
+      "条件": "cloud",
+      "6局均分": 22,
+      "胜率": "50%",
+      "第1局→第2局": "21.67 → 22.33",
+      "AI出题时玩家误差": 9.08,
+      "玩家出题时AI误差": 12.75,
+      "AI出题不同词占比": "100%"
+    }
+  ]
+}

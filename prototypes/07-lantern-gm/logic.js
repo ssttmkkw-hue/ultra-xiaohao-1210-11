@@ -21,7 +21,8 @@
     relicValue: 30,
     lootChance: 0.35,
     observeBonus: 2,     // 观察过的房间掷骰 +2
-    returnOilPer: 3      // 回程每 3 层耗 1 油（向上取整）
+    returnOilPer: 3,     // 回程每 3 层耗 1 油（向上取整）
+    insightFloor: 4      // v2：走到第 4 层回 1 点灵感
   };
 
   var TAGS = {
@@ -245,33 +246,71 @@
     { id: 'none', text: '' }, { id: 'none', text: '' }, { id: 'none', text: '' }
   ];
 
-  // ---------------- 立设定（灵感） ----------------
+  // ---------------- 立设定 v2：自由文本 → 受限规则效果 ----------------
+  // 设计：玩家写一句设定，GM（本地关键词 / 云端 LLM）只负责把它"收编"成下面 7 种效果之一 + 一个允许的转折；
+  // 具体数值（代价、巧妙度、难度）全部由代码按规则计算并校验，LLM 不能直接改状态。
   var TWISTS = {
+    none:  { text: '没有附加转折', apply: function () {} },
     damp:  { text: '下一层会更潮湿，灯油消耗 +1', apply: function (s) { s.next.oilExtra = (s.next.oilExtra || 0) + 1; } },
     guard: { text: '动静惊动了下面，下一层难度 +2', apply: function (s) { s.next.dc = (s.next.dc || 0) + 2; } },
     wound: { text: '代价落在你身上：生命 -1', apply: function (s) { s.hp -= 1; } },
     drain: { text: '灯焰被吸走一截：灯油 -1', apply: function (s) { s.oil = Math.max(0, s.oil - 1); } },
     toll:  { text: '地窖要收"版权费"：财宝 -3', apply: function (s) { s.treasure = Math.max(0, s.treasure - 3); } },
     lose:  { text: '你在慌乱中丢了一件物品', apply: function (s, rng) { if (s.items.length) s.items.splice(rng.int(s.items.length), 1); else s.hp -= 1; } },
-    backfire: { text: '本房间有一种做法会反噬', apply: function (s, rng) {
-      var r = s.room, pool = TAG_IDS.filter(function (t) { return r.weak.indexOf(t) < 0 && r.resist.indexOf(t) < 0; });
-      if (pool.length) r.resist.push(rng.pick(pool));
+    backfire: { text: '房间顺势长出一个新忌讳（你手里某张卡的做法会反噬）', apply: function (s, rng, eff) {
+      var r = s.room, mine = uniq([].concat.apply([], s.cards.filter(function (c) { return !c.setting; }).map(function (c) { return c.tags; })));
+      var pool = mine.filter(function (t) { return r.weak.indexOf(t) < 0 && r.resist.indexOf(t) < 0 && t !== (eff && eff.tag); });
+      if (!pool.length) pool = TAG_IDS.filter(function (t) { return r.weak.indexOf(t) < 0 && r.resist.indexOf(t) < 0; });
+      if (pool.length) { var t = rng.pick(pool); r.resist.push(t); r.observedResist = uniq((r.observedResist || []).concat([t])); }
     } }
   };
-  var SETTINGS = [
-    { id: 'river', name: '这里有一条地下河', addWeak: 'water', words: ['河', '水', '泉', '湖', '溪'], twists: ['damp', 'lose'] },
-    { id: 'beams', name: '前人在这里搭过梯子', addWeak: 'climb', words: ['梯', '绳', '攀', '梁', '台阶'], twists: ['guard', 'wound'] },
-    { id: 'fearlight', name: '这里的东西怕光', addWeak: 'light', words: ['怕光', '光', '亮', '太阳'], twists: ['drain', 'guard'] },
-    { id: 'friend', name: '守在这里的家伙认识我', addWeak: 'talk', words: ['认识', '朋友', '旧识', '老乡', '亲戚', '欠我'], twists: ['toll', 'backfire'] },
-    { id: 'hungry', name: '它已经饿了三天', addWeak: 'food', words: ['饿', '饥', '馋'], twists: ['wound', 'backfire'] },
-    { id: 'holyground', name: '这里曾是一座神殿', addWeak: 'holy', words: ['神', '圣', '庙', '祝福', '祭'], twists: ['guard', 'toll'] },
-    { id: 'oldwound', name: '它身上有一道旧伤', addWeak: 'force', words: ['伤', '弱点', '老了', '瘸', '病'], twists: ['backfire', 'wound'] },
-    { id: 'cache', name: '墙缝里藏着前人的补给', gainItem: true, words: ['补给', '箱', '包裹', '宝箱', '遗物', '背包', '藏'], twists: ['guard', 'wound'] },
-    { id: 'lamps', name: '墙上还有没烧完的油灯', gainOil: 3, words: ['油', '灯', '火盆', '蜡烛'], twists: ['guard', 'damp'] },
-    { id: 'spring', name: '角落里有一眼疗伤的清泉', gainHp: 2, words: ['治', '疗', '休息', '恢复', '药'], twists: ['toll', 'drain'] },
-    { id: 'passage', name: '这里有一条只有我知道的密道', skip: true, words: ['密道', '暗门', '捷径', '近路', '地道'], twists: ['wound', 'drain'] }
+  var KINDS = {
+    rewrite:    { name: '改写弱点', needTag: true, twists: ['backfire', 'drain', 'toll'], rule: 'backfire',
+                  brief: '本层的「X」变成弱点（解除该反效果），并多一张"顺着设定"的方案卡（背包里有带 X 的物品时巧妙度 2，否则 1）' },
+    swap:       { name: '换一种代价', needTag: true, twists: ['none'], rule: 'none',
+                  brief: '本层不掷骰，直接按"有代价的成功"通过，代价换成 X 对应的资源（水/火/光→灯油1；蛮力/攀爬→生命1；谈判/欺骗→财宝3；其他→一件物品）。遗物厅不可用' },
+    shortcut:   { name: '开辟捷径', twists: ['none'], rule: 'none',
+                  brief: '跳过本层和下一层（拿不到这两层财宝），落点难度 +2，回程多耗 1 油（密道是单向的）' },
+    route:      { name: '留条退路', twists: ['none'], rule: 'none',
+                  brief: '回程耗油固定为 1（不论多深）；代价：下一层难度 +2' },
+    ward:       { name: '护身之物', twists: ['toll', 'drain', 'wound'], rule: 'toll',
+                  brief: '本局下一次"失败"不掉血（仍算失败，没有财宝）' },
+    foreshadow: { name: '埋下伏笔', needTag: true, twists: ['guard', 'damp', 'toll'], rule: 'guard',
+                  brief: '最底层遗物厅会出现「X」弱点，并多一张巧妙度 3 的伏笔卡（每局一次）' },
+    cache:      { name: '就地补给', twists: ['guard', 'wound', 'toll', 'lose'], rule: 'guard',
+                  brief: '灯油 +3 或 生命 +2 或 一件物品（按你最缺的给）' }
+  };
+  var KIND_IDS = Object.keys(KINDS);
+  var SWAP_CUR = { water: 'oil', fire: 'oil', light: 'oil', force: 'hp', climb: 'hp', talk: 'treasure', trick: 'treasure', food: 'item', holy: 'item', sound: 'item', stealth: 'item' };
+  var SWAP_BASE = { oil: 1, hp: 1, treasure: 3, item: 1 };
+  var CUR_NAME = { oil: '灯油', hp: '生命', treasure: '财宝', item: '物品' };
+  // 本地收编：识别"效果类型"的关键词（按顺序匹配）
+  var KIND_WORDS = [
+    ['route', ['回地面', '回程', '退路', '通往地面', '回去的路', '回家', '吊篮', '升降']],
+    ['shortcut', ['密道', '暗门', '捷径', '近路', '地道', '滑道', '直通', '裂缝通']],
+    ['ward', ['护身', '护符', '保佑', '平安符', '庇护', '守护神', '幸运']],
+    ['foreshadow', ['遗物厅', '最底层', '遗物', '传说', '预言', '以后', '将来', '深处', '伏笔']],
+    ['swap', ['蹚', '游过去', '过路费', '买路', '放我过', '认了', '硬扛', '当替身', '替身', '代价', '付出', '借道']],
+    ['cache', ['补给', '箱子', '包裹', '药', '清泉', '泉眼', '休息', '油灯', '蜡烛', '干粮']]
   ];
-  var SETTING_BY_ID = {}; SETTINGS.forEach(function (x) { SETTING_BY_ID[x.id] = x; });
+  // 设定里常见的"事实"说法 → 标签（补充 KEYWORDS）
+  var SET_TAGWORDS = {
+    water: ['河', '湖', '泉', '溪', '暗流', '积水'], light: ['怕光', '太阳', '光'], talk: ['认识', '朋友', '旧识', '老乡', '欠我', '亲戚'],
+    food: ['饿', '馋'], holy: ['神殿', '神', '祭', '庙', '祝福', '经文'], force: ['旧伤', '瘸', '腐朽', '很脆', '伤'], climb: ['梯', '梁', '藤'],
+    sound: ['声音', '怕吵', '音乐', '耳朵'], trick: ['好骗', '糊涂', '傻'], fire: ['干草', '怕火', '易燃'], stealth: ['瞎', '睡着', '看不见']
+  };
+  var GODMODE = ['宣布', '已经赢', '无敌', '遗物已经在我手', '直接通关', '秒杀', '全部死', '不会死'];
+  var SUGGEST = {
+    rewrite: { water: '这里有一条地下河', light: '这里的东西怕光', talk: '守在这里的家伙认识我', food: '它已经饿了三天', holy: '这里曾是一座神殿',
+      force: '它身上有一道旧伤', climb: '前人在这里搭过梯子', sound: '它对声音特别敏感', trick: '它脑子不太灵光，很好骗', fire: '这里堆满了干草', stealth: '它其实是个瞎子' },
+    swap: { oil: '这里有条暗河，我蹚水过去', hp: '我用肩膀硬扛过去，受点伤也认了', treasure: '我付一笔过路费，让它放我过去', item: '我扔下一样东西当替身，趁机溜过去' },
+    shortcut: '墙后有一条直通下面的密道',
+    route: '上面有一条回地面的吊篮',
+    ward: '我怀里揣着母亲给的护身符',
+    foreshadow: { light: '传说遗物厅的守护者怕光', holy: '传说遗物厅曾是一座神殿', talk: '传说遗物的主人认识我的祖父', sound: '传说遗物厅里有一口会响的钟',
+      climb: '传说遗物厅的穹顶垂着藤蔓', trick: '传说遗物厅的守护者很好骗', stealth: '传说遗物厅的守护者是个瞎子', water: '传说遗物厅下面有一条暗流' },
+    cache: '墙缝里藏着前人的补给'
+  };
 
   // ---------------- GM 人设（本地 GM 的个性） ----------------
   var PERSONAS = {
@@ -321,8 +360,13 @@
       phase: 'room', over: false, alive: true, outcome: null, score: 0,
       roomPool: pool, room: null, next: {}, lastTag: null, turns: 0,
       settingUsedHere: false, observedHere: false,
-      history: [], log: []
+      history: [], log: [],
+      // v2：GM 类型与设定状态
+      gm: opts.gm || 'rule', mem: opts.gm && opts.gm !== 'rule' ? clone(opts.memory || newMemory()) : null,
+      gmRng: RNG.make(((seed >>> 0) ^ 0x5bd1e995) >>> 0), settingLog: [], ward: 0, foreshadow: null, routeCost: null, returnExtra: 0, shortcutUsed: false,
+      dcAdj: 0, echoDone: false, counterDone: false, gmEvents: []
     };
+    if (s.mem) s.dcAdj = s.mem.dcAdj || 0;
     enterRoom(s);
     return s;
   }
@@ -338,19 +382,58 @@
       desc: rng.pick(tpl.desc) + (mod.text ? ' ' + mod.text : ''),
       weak: tpl.weak.slice(), resist: tpl.resist.slice(), mod: mod.id,
       oilExtra: (mod.oilExtra || 0) + (s.next.oilExtra || 0),
-      dcMod: s.next.dc || 0, revealed: [], settings: [], tplRef: tpl.id
+      dcMod: s.next.dc || 0, revealed: [], settings: [], tplRef: tpl.id, extraCards: [], gmNotes: []
     };
     if (mod.addWeak && room.weak.indexOf(mod.addWeak) < 0) { room.weak.push(mod.addWeak); room.resist = room.resist.filter(function (t) { return t !== mod.addWeak; }); }
     if (mod.addResist && room.weak.indexOf(mod.addResist) < 0 && room.resist.indexOf(mod.addResist) < 0) room.resist.push(mod.addResist);
     s.next = {};
+    if (room.relic && s.foreshadow) {
+      var fT = s.foreshadow.tag;
+      if (room.weak.indexOf(fT) < 0) room.weak.push(fT);
+      room.resist = room.resist.filter(function (t) { return t !== fT; });
+      room.revealed.push(fT);
+      room.desc += ' 你埋下的伏笔在这里兑现了：「' + s.foreshadow.text + '」。';
+      room.extraCards.push({ id: 'set_fs', text: '兑现伏笔：' + cut(s.foreshadow.text, 18), tags: [fT], item: null, fixedClev: s.foreshadow.clev, setting: true });
+    }
+    if (s.mem && !room.relic) gmShapeRoom(s, room);
+    if (s.depth === CFG.insightFloor) { s.insight = Math.min(CFG.maxInsight, s.insight + 1); room.gotInsight = true; }
     s.room = room; s.phase = 'room'; s.settingUsedHere = false; s.observedHere = false;
     s.cards = makeCards(s);
   }
   function tplOf(room) { return ROOMS.concat(RELIC_ROOMS).filter(function (r) { return r.id === room.tplRef; })[0]; }
 
   function dark(s) { return s.oil <= 0; }
-  function dcOf(s) { return CFG.baseDc + s.depth + (s.room.relic ? CFG.relicDc : 0) + (s.room.dcMod || 0) + (dark(s) ? CFG.darkDc : 0); }
-  function returnCost(s) { return Math.ceil(s.depth / CFG.returnOilPer); }
+  function dcOf(s) { return CFG.baseDc + s.depth + (s.room.relic ? CFG.relicDc : 0) + (s.room.dcMod || 0) + (s.dcAdj || 0) + (dark(s) ? CFG.darkDc : 0); }
+  function returnCost(s) { return s.routeCost != null ? s.routeCost : Math.ceil(s.depth / CFG.returnOilPer) + (s.returnExtra || 0); }
+
+  /** 玩家建模 GM 的"呼应"与"反制"：按跨局记忆改造房间（只用 gmRng，不影响房间序列与骰子） */
+  function gmShapeRoom(s, room) {
+    var M = s.mem, g = s.gmRng;
+    if (!M || !M.games) return;
+    // 呼应：你在以前的局里立过的设定，会在后面的房间里"成真"成为机会（每局 1 次）
+    var past = (M.log || []).filter(function (x) { return x.tag; });
+    if (!s.echoDone && past.length && s.depth >= 2 && s.depth <= 5 && g.chance(0.4)) {
+      var p = g.pick(past);
+      {
+        if (room.weak.indexOf(p.tag) < 0) room.weak.push(p.tag);
+        room.resist = room.resist.filter(function (t) { return t !== p.tag; });
+        room.revealed.push(p.tag);
+        room.desc += ' ……你记得你说过「' + p.text + '」吗？地窖记得。这里真的有' + TAGS[p.tag] + '的机会。';
+        room.gmNotes.push('呼应：' + TAGS[p.tag]); s.echoDone = true; s.gmEvents.push('echo:' + p.tag);
+      }
+    }
+    // 反制：你最爱用的做法（占比≥35%）会在某一层被提前防住（每局 1 次，描述里明示）
+    var tags = Object.keys(M.planTags || {}).sort(function (a, b) { return M.planTags[b] - M.planTags[a]; });
+    if (!s.counterDone && tags.length && topShare(M) >= 0.35 && s.depth >= 3 && g.chance(0.4)) {
+      var t = tags[0];
+      if (room.weak.indexOf(t) >= 0) room.weak = room.weak.filter(function (x) { return x !== t; });
+      if (!room.weak.length) room.weak.push(g.pick(TAG_IDS.filter(function (x) { return x !== t; })));
+      if (room.resist.indexOf(t) < 0) room.resist.push(t);
+      room.observedResist = uniq((room.observedResist || []).concat([t]));
+      room.desc += ' 这里的东西似乎专门防着「' + TAGS[t] + '」——GM 记得你的老套路。';
+      room.gmNotes.push('反制：' + TAGS[t]); s.counterDone = true; s.gmEvents.push('counter:' + t);
+    }
+  }
 
   // ---------------- 方案卡 ----------------
   function makeCards(s) {
@@ -366,7 +449,7 @@
       var t = gens[gi++];
       cards.push({ id: 'g_' + t, text: rng.pick(GENERIC[t]), tags: [t], item: null, extraOil: t === 'light' ? 1 : 0 });
     }
-    return rng.shuffle(cards);
+    return rng.shuffle(cards).concat(s.room && s.room.extraCards ? s.room.extraCards : []);
   }
 
   /** 自由输入 → 方案（本地关键词） */
@@ -403,6 +486,11 @@
     opt = opt || {};
     var room = s.room, P = PERSONAS[s.persona], rng = opt.rng || s.rng;
     var tags = plan.tags.slice();
+    if (plan.fixedClev != null) {
+      var tplF = tplOf(room);
+      return { cleverness: plan.fixedClev, tags: tags, resisted: [], notes: ['setting'], comment: '设定生效：' + rng.pick(P.judge[plan.fixedClev]),
+        outcomes: { full: rng.pick(tplF.full), partial: rng.pick(tplF.partial), fail: rng.pick(tplF.fail) } };
+    }
     if (plan.free && tags.length > 2) tags = tags.slice(0, 2);
     var matched = inter(tags, room.weak), resisted = inter(tags, room.resist);
     var c = matched.length + (plan.item && inter(ITEMS[plan.item].tags, room.weak).length ? 1 : 0) - resisted.length;
@@ -485,7 +573,9 @@
     var rng = s.rng, room = s.room, wasDark = dark(s);
     var dc = dcOf(s), bonus = CFG.bonus[judge.cleverness] + (s.observedHere ? CFG.observeBonus : 0), roll = rng.range(1, 20), total = roll + bonus;
     var tier = roll === 20 ? 'full' : roll === 1 ? 'fail' : total >= dc ? 'full' : total >= dc - CFG.partialMargin ? 'partial' : 'fail';
-    var fx = { hp: 0, oil: 0, treasure: 0, gotItem: null, lostItem: null, insight: 0, relic: false };
+    var warded = tier === 'fail' && s.ward > 0;
+    if (warded) s.ward -= 1;
+    var fx = { hp: 0, oil: 0, treasure: 0, gotItem: null, lostItem: null, insight: 0, relic: false, warded: warded };
     var oilCost = 1 + (room.oilExtra || 0) + (plan.extraOil || 0) + (tier === 'fail' ? 1 : 0) + (tier === 'partial' && room.cost === 'oil' ? 1 : 0);
     fx.oil -= oilCost;
     var resisted = inter(plan.tags || [], room.resist).length > 0;
@@ -505,7 +595,7 @@
       else if (room.cost === 'item') { if (s.items.length) fx.lostItem = rng.pick(s.items); else fx.hp -= 1; }
       else if (room.cost === 'treasure') fx.treasure = -Math.min(s.treasure, 3);
     } else {
-      fx.hp -= CFG.failDmg + (s.depth >= CFG.deepFrom ? CFG.deepFailDmg : 0) + (resisted ? 1 : 0);
+      if (!warded) fx.hp -= CFG.failDmg + (s.depth >= CFG.deepFrom ? CFG.deepFailDmg : 0) + (resisted ? 1 : 0);
     }
     if (wasDark) fx.hp -= 1;
     // 应用
@@ -516,7 +606,7 @@
     if (fx.relic) s.relic = true;
     s.lastTag = (plan.tags && plan.tags[0]) || null;
     s.turns++;
-    var rec = { depth: s.depth, room: room.id, plan: plan.text, planTags: plan.tags, item: plan.item, cleverness: judge.cleverness, roll: roll, bonus: bonus, dc: dc, total: total, tier: tier, fx: fx, dark: wasDark, hp: s.hp, oil: s.oil };
+    var rec = { setting: !!plan.setting, depth: s.depth, room: room.id, plan: plan.text, planTags: plan.tags, item: plan.item, cleverness: judge.cleverness, roll: roll, bonus: bonus, dc: dc, total: total, tier: tier, fx: fx, dark: wasDark, hp: s.hp, oil: s.oil };
     s.history.push(rec);
     var result = { roll: roll, bonus: bonus, dc: dc, total: total, tier: tier, fx: fx, narration: judge.outcomes[tier], comment: judge.comment, cleverness: judge.cleverness, dark: wasDark, summary: fxSummary(fx, s) };
     if (s.hp <= 0) { finish(s, 'dead'); result.ended = true; return result; }
@@ -536,6 +626,7 @@
     if (fx.gotItem) a.push(fx.convert ? '背包已满，' + ITEMS[fx.gotItem].name + ' 折成财宝 +2' : '获得 ' + ITEMS[fx.gotItem].name);
     if (fx.insight) a.push('灵感 +1');
     if (fx.relic) a.push('取得遗物！');
+    if (fx.warded) a.push('护身之物替你挡下了伤害');
     return a.join('，');
   }
 
@@ -589,67 +680,256 @@
     removeItem(s, 'oil'); s.oil = Math.min(CFG.maxOil, s.oil + 3); return true;
   }
 
-  // ---------------- 立设定 ----------------
-  function settingCards(s) { // 给玩家 3 张可选
-    var r = RNG.make((s.seed || 0) * 31 + s.depth * 7 + 3);
-    return r.shuffle(SETTINGS).slice(0, 3);
+  // ---------------- 立设定 v2：收编 / 应用 ----------------
+  function settingKey(kind, tag) { return kind + (KINDS[kind] && KINDS[kind].needTag && tag ? ':' + tag : ''); }
+  function kindAllowed(s, kind) {
+    var r = s.room;
+    if (kind === 'shortcut') return !r.relic && !s.shortcutUsed && s.depth + 2 <= CFG.floors;
+    if (kind === 'route') return s.routeCost == null;
+    if (kind === 'foreshadow') return !r.relic && !s.foreshadow;
+    if (kind === 'swap') return !r.relic;
+    if (kind === 'ward') return !s.ward;
+    return !!KINDS[kind];
+  }
+  function firstTag(text, extra) {
+    var pos = [];
+    TAG_IDS.forEach(function (t) {
+      var best = -1;
+      (SET_TAGWORDS[t] || []).concat(extra ? KEYWORDS[t] : []).forEach(function (w) { var p = text.indexOf(w); if (p >= 0 && (best < 0 || p < best)) best = p; });
+      if (best >= 0) pos.push([best, t]);
+    });
+    pos.sort(function (a, b) { return a[0] - b[0]; });
+    return pos.length ? pos[0][1] : null;
+  }
+  /** 本地（规则）收编第一步：自由文本 → 意图 {kind, tag, absurd} */
+  function compileIntent(s, text) {
+    text = String(text || '').slice(0, 60);
+    var absurd = null;
+    ABSURD.concat(GODMODE).forEach(function (w) { if (!absurd && text.indexOf(w) >= 0) absurd = w; });
+    var kind = null;
+    KIND_WORDS.forEach(function (kw) { if (!kind && kw[1].some(function (w) { return text.indexOf(w) >= 0; })) kind = kw[0]; });
+    var tag = firstTag(text, false) || firstTag(text, true);
+    if (!kind) kind = tag ? 'rewrite' : 'cache';
+    return { kind: kind, tag: tag, absurd: absurd, text: text };
+  }
+  function memRecentKeys(M) { return M ? [].concat.apply([], M.recent || []) : []; }
+  /** 习惯：最近两局里每局都用过的设定（玩家建模 GM 会让它贬值） */
+  function habitKeys(M) {
+    var r = (M && M.recent) || [];
+    if (r.length < 2) return [];
+    var a = r[r.length - 1], b = r[r.length - 2];
+    return uniq(a.filter(function (k) { return b.indexOf(k) >= 0; }));
+  }
+  /** 第二步：意图 → 受限效果（数值由代码定；GM 类型决定是否考虑玩家历史） */
+  function buildEffect(s, intent, opt) {
+    opt = opt || {};
+    var gm = s.gm || 'rule', M = gm === 'rule' ? null : s.mem, notes = [];
+    var kind = intent.kind, tag = intent.tag && TAGS[intent.tag] ? intent.tag : null;
+    if (intent.absurd) { kind = 'cache'; notes.push('absurd'); }
+    if (!KINDS[kind]) kind = 'cache';
+    if (!kindAllowed(s, kind)) { notes.push('downgrade:' + kind); kind = tag ? (kindAllowed(s, 'rewrite') ? 'rewrite' : 'cache') : 'cache'; }
+    if (KINDS[kind].needTag && !tag) {
+      // 没说清楚是什么 → 规则 GM 取你背包第一件物品的第一个标签，没有就"蛮力"
+      tag = s.items.length ? ITEMS[s.items[0]].tags[0] : 'force'; notes.push('guess-tag');
+    }
+    if (!KINDS[kind].needTag) tag = null;
+    var key = settingKey(kind, tag);
+    var log = s.settingLog || [];
+    var sameGame = log.filter(function (x) { return x.key === key; }).length;
+    var stale = sameGame, recentKind = 0, novelty = false, habit = false;
+    if (M) {
+      var rk = memRecentKeys(M);
+      habit = habitKeys(M).indexOf(key) >= 0;
+      recentKind = rk.filter(function (k) { return k.split(':')[0] === kind; }).length;
+      stale += (habit ? 1 : 0) + (recentKind >= 4 ? 1 : 0);
+      novelty = !intent.absurd && recentKind === 0 && !log.some(function (x) { return x.kind === kind; }) && (M.games || 0) > 0;
+    }
+    stale = Math.min(2, stale);
+    if (intent.absurd) stale += 1;
+    var K = KINDS[kind];
+    var twist = opt.twist && K.twists.indexOf(opt.twist) >= 0 ? opt.twist : K.rule;
+    if (intent.absurd) twist = K.twists.indexOf('wound') >= 0 ? 'wound' : K.twists[K.twists.length - 1];
+    if (novelty && twist !== 'none') { notes.push('novelty-waive'); twist = 'none'; }
+    var eff = { kind: kind, tag: tag, key: key, text: intent.text, twist: twist, stale: stale, novelty: novelty, habit: habit, absurd: !!intent.absurd, notes: notes, gm: gm };
+    // 数值（全部由代码决定）
+    if (kind === 'rewrite') { eff.hasMeans = s.items.some(function (i) { return ITEMS[i].tags.indexOf(tag) >= 0; }); eff.cardClev = Math.max(0, (eff.hasMeans ? 2 : 1) - stale); }
+    if (kind === 'swap') { eff.cur = SWAP_CUR[tag] || 'hp'; if (eff.cur === 'item' && !s.items.length) eff.cur = 'hp'; if (eff.cur === 'treasure' && s.treasure < SWAP_BASE.treasure + stale) eff.cur = 'hp'; eff.amount = SWAP_BASE[eff.cur] + stale; }
+    if (kind === 'shortcut') eff.landDc = 2 + 2 * stale;
+    if (kind === 'route') eff.routeCost = 1 + stale;
+    if (kind === 'ward') eff.wards = stale >= 2 ? 0 : 1;
+    if (kind === 'foreshadow') eff.cardClev = Math.max(1, 3 - stale);
+    if (kind === 'cache') {
+      var amt = Math.max(0, 1 - stale);
+      eff.gain = s.hp <= 4 ? 'hp' : s.oil <= returnCost(s) + 2 ? 'oil' : s.items.length < CFG.maxItems ? 'item' : 'oil';
+      eff.amount = eff.gain === 'hp' ? amt * 2 : eff.gain === 'oil' ? amt * 3 : amt;
+    }
+    if (stale >= 1 && (kind === 'ward' || kind === 'cache') && twist === 'none') eff.twist = K.rule;
+    eff.lines = effectLines(s, eff);
+    return eff;
+  }
+  function effectLines(s, e) {
+    var a = [], T = e.tag ? TAGS[e.tag] : '';
+    if (e.kind === 'rewrite') a.push('本层「' + T + '」变成弱点' + (e.cardClev > 0 ? '，多一张"顺着设定"方案卡（巧妙度 ' + e.cardClev + (e.hasMeans ? '，你背包里有能用上它的东西' : '，背包里没有配套物品') + '）' : '（没有额外方案卡）'));
+    if (e.kind === 'swap') a.push('本层不掷骰，直接按"有代价的成功"通过；代价：' + CUR_NAME[e.cur] + ' -' + e.amount);
+    if (e.kind === 'shortcut') a.push('直接下到第 ' + (s.depth + 2) + ' 层（跳过两层财宝）；落点难度 +' + e.landDc + '，回程多耗 1 油');
+    if (e.kind === 'route') a.push('回程耗油固定为 ' + e.routeCost + '；下一层难度 +2');
+    if (e.kind === 'ward') a.push(e.wards ? '本局下一次失败不掉血' : '护身之物不灵了（陈旧）');
+    if (e.kind === 'foreshadow') a.push('遗物厅将出现「' + T + '」弱点和一张巧妙度 ' + e.cardClev + ' 的伏笔卡');
+    if (e.kind === 'cache') a.push(e.amount ? (e.gain === 'item' ? '获得一件物品' : CUR_NAME[e.gain] + ' +' + e.amount) : '什么也没找到（陈旧）');
+    if (e.twist !== 'none') a.push('转折：' + TWISTS[e.twist].text);
+    if (e.stale) a.push('陈旧度 ' + e.stale + (e.absurd ? '（出戏设定按最弱处理）' : e.habit ? '：你连着两局都用这招，地窖有防备了' : '：这招用多了，效果打折'));
+    if (e.novelty) a.push('新鲜设定：GM 免去了转折');
+    return a;
+  }
+  function narrateEffect(s, e) {
+    var P = PERSONAS[s.persona], rng = RNG.make((s.seed || 0) + (s.settingLog || []).length * 13 + s.depth);
+    var pre = rng.pick(P.accept);
+    if (e.stale && !e.absurd && P.repeat) pre = rng.pick(P.repeat) + ' ' + pre;
+    if (e.novelty) pre = '这个我还没见你用过——' + pre;
+    return pre + '「' + e.text + '」——' + KINDS[e.kind].name + '。';
+  }
+  /** 本地 GM 收编（rule / model 共用；model 会把玩家历史算进陈旧度/新鲜度） */
+  function localSetting(s, text) {
+    var e = buildEffect(s, compileIntent(s, text));
+    e.narration = narrateEffect(s, e);
+    return e;
+  }
+  /** 三条建议设定（随背包/局势变化） */
+  function settingCards(s) {
+    var r = RNG.make((s.seed || 0) * 31 + s.depth * 7 + 3), out = [];
+    var held = uniq([].concat.apply([], s.items.map(function (i) { return ITEMS[i].tags; }))).filter(function (t) { return SUGGEST.rewrite[t]; });
+    var t1 = held.length ? r.pick(held) : r.pick(Object.keys(SUGGEST.rewrite));
+    out.push(SUGGEST.rewrite[t1]);
+    var kinds = r.shuffle(['swap', 'shortcut', 'route', 'ward', 'foreshadow', 'cache'].filter(function (k) { return kindAllowed(s, k); }));
+    kinds.slice(0, 2).forEach(function (k) {
+      var v = SUGGEST[k];
+      if (typeof v === 'string') out.push(v); else out.push(v[r.pick(Object.keys(v))]);
+    });
+    return out.map(function (t, i) { return { id: 's' + i, name: t }; });
   }
   function canSet(s) { return !s.over && s.phase === 'room' && s.insight > 0 && !s.settingUsedHere; }
-  /** 本地 GM 采纳设定：cardId 或自由文本 */
-  function localSetting(s, input) {
-    var card = null, text = '';
-    if (input && SETTING_BY_ID[input]) { card = SETTING_BY_ID[input]; text = card.name; }
-    else {
-      text = String(input || '').slice(0, 60);
-      SETTINGS.forEach(function (x) { if (!card && x.words.some(function (w) { return text.indexOf(w) >= 0; })) card = x; });
-      if (!card) card = s.rng.pick(SETTINGS.filter(function (x) { return x.addWeak; }));
-    }
-    var P = PERSONAS[s.persona];
-    var twist = s.rng.pick(card.twists);
-    if (s.persona === 'cellar' && s.rng.chance(0.3)) twist = s.rng.pick(Object.keys(TWISTS));
-    return { effect: card.id, twist: twist, text: text, narration: s.rng.pick(P.accept) + '「' + text + '」——' + TWISTS[twist].text + '。' };
+
+  function memorySummary(M) {
+    if (!M || !M.games) return '（第一次见这位玩家）';
+    var tags = Object.keys(M.planTags || {}).sort(function (a, b) { return M.planTags[b] - M.planTags[a]; }).slice(0, 2);
+    var rk = memRecentKeys(M), kc = {};
+    rk.forEach(function (k) { kc[k] = (kc[k] || 0) + 1; });
+    return '已玩' + M.games + '局；最近的设定：' + (Object.keys(kc).map(function (k) { return keyName(k) + '×' + kc[k]; }).join('、') || '无') +
+      '；常用做法：' + (tags.map(function (t) { return TAGS[t]; }).join('、') || '无') + '；最近结局：' + (M.results || []).slice(-3).map(function (r) { return r.outcome === 'dead' ? '死' : r.relic ? '遗物' : '撤' + r.score; }).join('/');
   }
+  function keyName(k) { var p = k.split(':'); return (KINDS[p[0]] ? KINDS[p[0]].name : p[0]) + (p[1] ? '·' + TAGS[p[1]] : ''); }
+
   function buildSettingPrompt(s, text) {
     var P = PERSONAS[s.persona], r = s.room;
-    var sys = '你是地窖探险游戏《一盏灯下》的GM，人设「' + P.name + '」：' + P.style + '。玩家花费1点"灵感"宣布了一条世界设定，你必须采纳，但可以加一个转折。' +
-      '从下列效果中选最贴合玩家设定的一个（effect），再从转折列表中选一个（twist），并写一段≤80字的叙述，把设定和转折自然织进当前场景。' +
-      '如果设定出戏（现代科技、直接宣布胜利、无敌等），也要采纳，但用最弱的效果并选最狠的转折，并在叙述里把它"圆"成奇幻世界里的东西。\n' +
-      '效果：' + SETTINGS.map(function (x) { return x.id + '=' + x.name + (x.addWeak ? '（本房间新增弱点：' + TAGS[x.addWeak] + '）' : ''); }).join('；') +
+    var allowed = KIND_IDS.filter(function (k) { return kindAllowed(s, k); });
+    var sys = '你是地窖探险游戏《一盏灯下》的GM，人设「' + P.name + '」：' + P.style + '。玩家花1点"灵感"宣布了一条世界设定。你必须采纳，但你只能把它"收编"成下面某一种【规则效果】，具体数值由程序计算，你不能改。\n' +
+      '可选效果（kind）：' + allowed.map(function (k) { return k + '=' + KINDS[k].name + '：' + KINDS[k].brief + '；允许的转折：' + KINDS[k].twists.join('/'); }).join('\n') +
+      '\n弱点标签（tag，改写弱点/换代价/伏笔需要）：' + TAG_IDS.map(function (t) { return t + '=' + TAGS[t]; }).join('，') +
       '\n转折：' + Object.keys(TWISTS).map(function (k) { return k + '=' + TWISTS[k].text; }).join('；') +
-      '\n只输出JSON：{"effect":"效果id","twist":"转折id","narration":"叙述"}';
+      '\n规则：选最贴合玩家原话意图的 kind 与 tag；设定出戏（现代科技、直接宣布胜利、无敌）也要采纳，但选 cache 并选最狠的转折，在叙述里把它圆成奇幻世界里的东西。不要因为玩家说得好听就选更强的效果。' +
+      (s.gm !== 'rule' ? '\n你记得这位玩家：' + memorySummary(s.mem) + '。如果他在重复老招，在叙述里点破（程序会自动让重复的设定贬值）。' : '') +
+      '\n只输出JSON：{"kind":"效果id","tag":"标签id或空字符串","twist":"转折id","narration":"≤80字，人设口吻，把设定和转折织进场景"}';
     var user = '房间：' + r.name + '\n描述：' + r.desc + '\n状态：' + stateBrief(s) + '\n玩家宣布的设定：「' + String(text).slice(0, 60) + '」';
     return [{ role: 'system', content: sys }, { role: 'user', content: user }];
   }
+  /** 云端收编：只采信 kind/tag/twist 三个枚举，逐一校验；不合法返回 null 回退本地。出戏由本地词表兜底。 */
   function parseSetting(text, s, playerText) {
     var j = looseJSON(text);
-    if (!j || !SETTING_BY_ID[j.effect] || !TWISTS[j.twist] || typeof j.narration !== 'string' || !j.narration.trim()) return null;
-    return { effect: j.effect, twist: j.twist, text: String(playerText || '').slice(0, 60), narration: cut(j.narration, 110) };
+    if (!j || typeof j.narration !== 'string' || !j.narration.trim()) return null;
+    var kind = String(j.kind || '');
+    if (!KINDS[kind] || !kindAllowed(s, kind)) return null;
+    var tag = j.tag ? String(j.tag) : null;
+    if (tag && !TAGS[tag]) { var hit = null; for (var k in TAGS) if (TAGS[k] === tag) hit = k; tag = hit; }
+    if (KINDS[kind].needTag && !tag) return null;
+    var twist = String(j.twist || ''), twistFixed = false;
+    if (KINDS[kind].twists.indexOf(twist) < 0) { twist = KINDS[kind].rule; twistFixed = true; } // 转折不在该效果的白名单里 → 用规则默认转折（kind 才是关键决定）
+    var local = compileIntent(s, playerText);
+    var e = buildEffect(s, { kind: kind, tag: tag, absurd: local.absurd, text: local.text }, { twist: twist });
+    if (local.absurd) e.notes.push('absurd-guard');
+    if (twistFixed) e.notes.push('twist-fixed');
+    e.narration = cut(j.narration, 110);
+    e.localKind = local.kind;
+    return e;
   }
-  function applySetting(s, st) {
+  function applySetting(s, e) {
     if (!canSet(s)) throw new Error('现在不能立设定');
-    var card = SETTING_BY_ID[st.effect];
+    if (!KINDS[e.kind] || !kindAllowed(s, e.kind)) throw new Error('效果不合法');
     s.insight -= 1; s.settingUsedHere = true;
-    var r = s.room, eff = [];
-    r.settings.push(st.text || card.name);
-    if (card.addWeak) {
-      if (r.weak.indexOf(card.addWeak) < 0) r.weak.push(card.addWeak);
-      r.resist = r.resist.filter(function (t) { return t !== card.addWeak; });
-      if (r.revealed.indexOf(card.addWeak) < 0) r.revealed.push(card.addWeak);
-      eff.push('本房间新增弱点：' + TAGS[card.addWeak]);
+    var r = s.room, eff = [], res = { effects: eff, skipped: false, kind: e.kind };
+    s.settingLog.push({ key: e.key, kind: e.kind, tag: e.tag, text: e.text, depth: s.depth, stale: e.stale });
+    r.settings.push(e.text || KINDS[e.kind].name);
+    if (e.kind === 'rewrite') {
+      if (r.weak.indexOf(e.tag) < 0) r.weak.push(e.tag);
+      r.resist = r.resist.filter(function (t) { return t !== e.tag; });
+      if (r.observedResist) r.observedResist = r.observedResist.filter(function (t) { return t !== e.tag; });
+      if (r.revealed.indexOf(e.tag) < 0) r.revealed.push(e.tag);
+      if (e.cardClev > 0) { r.extraCards.push({ id: 'set_' + s.settingLog.length, text: '顺着设定：' + cut(e.text, 18), tags: [e.tag], item: null, fixedClev: e.cardClev, setting: true }); s.cards.push(r.extraCards[r.extraCards.length - 1]); }
     }
-    if (card.gainItem) { var it = s.rng.pick(ITEM_IDS); if (s.items.length < CFG.maxItems) { s.items.push(it); eff.push('获得 ' + ITEMS[it].name); } else { s.treasure += 2; eff.push('背包满，财宝 +2'); } s.cards = makeCards(s); }
-    if (card.gainOil) { s.oil = Math.min(CFG.maxOil, s.oil + card.gainOil); eff.push('灯油 +' + card.gainOil); }
-    if (card.gainHp) { s.hp = Math.min(CFG.maxHp, s.hp + card.gainHp); eff.push('生命 +' + card.gainHp); }
-    TWISTS[st.twist].apply(s, s.rng);
-    eff.push('转折：' + TWISTS[st.twist].text);
-    var res = { effects: eff, skipped: false };
-    if (card.skip && !r.relic) { // 密道：直接通过本房间，没有财宝
-      s.oil = Math.max(0, s.oil - 1); s.turns++;
-      s.history.push({ depth: s.depth, room: r.id, plan: '密道', tier: 'skip', cleverness: null, fx: {} });
-      s.phase = 'between'; res.skipped = true; eff.push('经密道绕过本房间（灯油 -1，无财宝）');
-    } else if (card.skip && r.relic) { r.weak.push('stealth'); eff.push('遗物厅无法绕过——但密道让潜行更容易'); }
+    if (e.kind === 'route') { s.routeCost = e.routeCost; s.next.dc = (s.next.dc || 0) + 2; }
+    if (e.kind === 'ward') s.ward = (s.ward || 0) + e.wards;
+    if (e.kind === 'foreshadow') s.foreshadow = { tag: e.tag, clev: e.cardClev, text: e.text };
+    if (e.kind === 'cache' && e.amount) {
+      if (e.gain === 'hp') s.hp = Math.min(CFG.maxHp, s.hp + e.amount);
+      else if (e.gain === 'oil') s.oil = Math.min(CFG.maxOil, s.oil + e.amount);
+      else { var it = s.rng.pick(ITEM_IDS); if (s.items.length < CFG.maxItems) { s.items.push(it); eff.push('获得 ' + ITEMS[it].name); s.cards = makeCards(s); } else s.treasure += 2; }
+    }
+    TWISTS[e.twist].apply(s, s.rng, e);
+    e.lines.forEach(function (x) { eff.push(x); });
+    if (e.kind === 'swap') {
+      if (e.cur === 'oil') s.oil = Math.max(0, s.oil - e.amount);
+      else if (e.cur === 'hp') s.hp -= e.amount;
+      else if (e.cur === 'treasure') s.treasure = Math.max(0, s.treasure - e.amount);
+      else for (var k = 0; k < e.amount; k++) { if (s.items.length) s.items.splice(s.rng.int(s.items.length), 1); else s.hp -= 1; }
+      var gain = 1 + Math.floor(s.depth / 2);
+      s.treasure += gain; s.oil = Math.max(0, s.oil - 1 - (r.oilExtra || 0)); s.turns++;
+      s.history.push({ depth: s.depth, room: r.id, plan: '设定：' + e.text, planTags: e.tag ? [e.tag] : [], tier: 'swap', cleverness: null, fx: { treasure: gain }, setting: true });
+      eff.push('通过本层，财宝 +' + gain + '，灯油 -' + (1 + (r.oilExtra || 0)));
+      s.phase = 'between'; res.skipped = true;
+    }
+    if (e.kind === 'shortcut') {
+      s.oil = Math.max(0, s.oil - 1); s.turns++; s.shortcutUsed = true; s.returnExtra = (s.returnExtra || 0) + 1;
+      s.history.push({ depth: s.depth, room: r.id, plan: '设定：' + e.text, tier: 'shortcut', cleverness: null, fx: {}, setting: true });
+      if (s.hp > 0) { s.depth += 1; enterRoom(s); s.room.dcMod += e.landDc; res.jumped = true; }
+    }
     if (s.hp <= 0) { finish(s, 'dead'); res.ended = true; }
     return res;
+  }
+
+  // ---------------- 玩家建模 GM：跨局记忆 ----------------
+  function newMemory() { return { v: 2, games: 0, recent: [], log: [], planTags: {}, results: [], dcAdj: 0 }; }
+  /** 一局结束后更新记忆（model / cloud GM 用；rule GM 不读） */
+  function updateMemory(M, s) {
+    M = clone(M || newMemory());
+    M.games += 1;
+    M.recent.push((s.settingLog || []).map(function (x) { return x.key; }));
+    while (M.recent.length > 2) M.recent.shift();
+    (s.settingLog || []).forEach(function (x) { M.log.push({ text: x.text, kind: x.kind, tag: x.tag, game: M.games }); });
+    M.log = M.log.slice(-12);
+    Object.keys(M.planTags).forEach(function (t) { M.planTags[t] = +(M.planTags[t] * 0.6).toFixed(2); });
+    s.history.forEach(function (h) { if (h.cleverness != null && h.planTags && h.planTags[0]) M.planTags[h.planTags[0]] = (M.planTags[h.planTags[0]] || 0) + 1; });
+    M.results.push({ score: s.score, outcome: s.outcome, relic: s.relic, depth: s.depth });
+    M.results = M.results.slice(-5);
+    if (s.outcome === 'dead') M.dcAdj -= 1; else if (s.relic) M.dcAdj += 1; else if (s.score < 8) M.dcAdj -= 1;
+    M.dcAdj = clamp(M.dcAdj, -2, 1);
+    return M;
+  }
+  /** UI 可见的"GM 笔记本" */
+  function memoryLines(M, s) {
+    if (!M || !M.games) return ['这是我第一次见你。'];
+    var a = [], rk = memRecentKeys(M), hk = habitKeys(M);
+    if (hk.length) a.push('你连着两局都用：' + hk.map(keyName).join('、') + '（再用会打折）');
+    var others = uniq(rk).filter(function (k) { return hk.indexOf(k) < 0; });
+    if (others.length) a.push('上两局还用过：' + others.map(keyName).join('、') + '（下局再用就成习惯了）');
+    var tags = Object.keys(M.planTags).sort(function (x, y) { return M.planTags[y] - M.planTags[x]; });
+    if (tags.length) a.push('你最爱的做法：' + TAGS[tags[0]] + (topShare(M) >= 0.35 ? '（地窖开始防着它了）' : ''));
+    if (M.dcAdj) a.push('难度自适应：本局所有房间难度 ' + (M.dcAdj > 0 ? '+' : '') + M.dcAdj);
+    var unused = KIND_IDS.filter(function (k) { return rk.every(function (x) { return x.split(':')[0] !== k; }); });
+    if (unused.length) a.push('你还没试过：' + unused.map(function (k) { return KINDS[k].name; }).join('、') + '（新鲜设定免转折）');
+    return a;
+  }
+  function topShare(M) {
+    var v = Object.keys(M.planTags || {}).map(function (t) { return M.planTags[t]; }), tot = v.reduce(function (a, b) { return a + b; }, 0);
+    return tot >= 4 ? Math.max.apply(null, v) / tot : 0;
   }
 
   // ---------------- 模拟/测试辅助 ----------------
@@ -659,6 +939,7 @@
     var best = null, bv = -9;
     s.cards.forEach(function (c) {
       var m = inter(c.tags, knownWeak).length, rs = inter(c.tags, knownResist).length;
+      if (c.fixedClev != null) { if (c.fixedClev + 0.05 > bv) { bv = c.fixedClev + 0.05; best = c; } return; }
       var v = m + (c.item && m ? 1 : 0) - rs - (c.tags[0] === s.lastTag && m ? 1 : 0) - (c.extraOil ? 0.3 : 0) + (c.item && ITEMS[c.item].consumable ? -0.1 : 0);
       if (v > bv) { bv = v; best = c; }
     });
@@ -671,7 +952,7 @@
       var s = newGame(1000 + k), guard = 0;
       while (!s.over && guard++ < 40) {
         if (s.phase === 'room') {
-          if (canSet(s) && s.depth === 3) applySetting(s, localSetting(s, s.rng.pick(settingCards(s)).id));
+          if (canSet(s) && s.depth === 3) applySetting(s, localSetting(s, s.rng.pick(settingCards(s)).name));
           if (s.phase !== 'room') { continue; }
           var c = bestCard(s, s.room.weak, s.room.resist), j = localJudge(s, c);
           resolve(s, j, c);
@@ -683,15 +964,21 @@
       res.push({ seed: 1000 + k, depth: s.depth, outcome: s.outcome, score: s.score, turns: s.turns, absurd: free.absurd });
     }
     var bad = parseJudge('胡言乱语', newGame(5), { tags: [], text: 'x' });
-    return { ok: res.every(function (r) { return r.outcome && r.turns > 0; }) && bad === null, games: res.map(function (r) { return r.outcome + '@' + r.depth + ':' + r.score; }).join(' ') };
+    // 收编测试：自由文本 → 受限效果
+    var t = newGame(7), kinds = ['这里有一条地下河', '墙后有一条直通下面的密道', '我付一笔过路费，让它放我过去', '传说遗物厅的守护者怕光', '我宣布遗物已经在我手里了'].map(function (x) { return localSetting(t, x).kind; });
+    var badSet = parseSetting('{"kind":"win","tag":"","twist":"none","narration":"x"}', t, '我赢了');
+    var okKinds = kinds.join(',') === 'rewrite,shortcut,swap,foreshadow,cache';
+    return { ok: res.every(function (r) { return r.outcome && r.turns > 0; }) && bad === null && badSet === null && okKinds, kinds: kinds.join(','), games: res.map(function (r) { return r.outcome + '@' + r.depth + ':' + r.score; }).join(' ') };
   }
 
   return {
-    CFG: CFG, TAGS: TAGS, ITEMS: ITEMS, ROOMS: ROOMS, RELIC_ROOMS: RELIC_ROOMS, SETTINGS: SETTINGS, TWISTS: TWISTS, PERSONAS: PERSONAS,
+    CFG: CFG, TAGS: TAGS, ITEMS: ITEMS, ROOMS: ROOMS, RELIC_ROOMS: RELIC_ROOMS, KINDS: KINDS, SUGGEST: SUGGEST, TWISTS: TWISTS, PERSONAS: PERSONAS,
     newGame: newGame, makeCards: makeCards, parseFreePlan: parseFreePlan, localJudge: localJudge,
     buildJudgePrompt: buildJudgePrompt, parseJudge: parseJudge, resolve: resolve, descend: descend, retreat: retreat,
     observe: observe, refill: refill, settingCards: settingCards, canSet: canSet, localSetting: localSetting,
     buildSettingPrompt: buildSettingPrompt, parseSetting: parseSetting, applySetting: applySetting,
+    compileIntent: compileIntent, buildEffect: buildEffect, kindAllowed: kindAllowed, settingKey: settingKey, keyName: keyName,
+    newMemory: newMemory, habitKeys: habitKeys, updateMemory: updateMemory, memoryLines: memoryLines, memorySummary: memorySummary,
     dcOf: dcOf, returnCost: returnCost, isDark: dark, bestCard: bestCard, tagNames: tagNames, looseJSON: looseJSON, selfTest: selfTest
   };
 });

@@ -1,9 +1,11 @@
-// 05-undercover 无头模拟：玩家位置用多种画像，平民/卧底各跑 N 局。
-// 用法：node sim/05-undercover.mjs [N=1000]
+// 05-undercover 无头模拟：玩家位置用多种画像，平民/卧底各跑 N 局；第二轮加入"学习型画像"（跨 2 局调整策略）。
+// 用法：node sim/05-undercover.mjs [N=1000]    （BAL='{"k":v}' 环境变量可临时覆盖 v2 参数）
+// 调整前 = v1（第一轮默认），调整后 = v2（logic.js 当前默认）。第一轮的 v0→v1 数据见 research/data/05-undercover-r1.json。
 import { RNG, summary, winCI, entropy, counts, hist, saveData, table, require, mean } from './lib.mjs';
 const L = require('../prototypes/05-undercover/logic.js');
 
-const N = +(process.argv[2] || 1000);
+const MAIN = import.meta.url === 'file://' + process.argv[1];
+const N = +((MAIN && process.argv[2]) || 1000);
 const MIN_PER_ROUND = 1.2; // 估算：每轮看 4 条描述+选卡 ~35s，讨论 ~20s，投票 ~15s
 
 function cardInfo(st, c) {
@@ -36,6 +38,8 @@ function publicHeat(st) {
   st.players.forEach(p => { h[p.id] = (h[p.id] || 0) + 0.5 * st.pub[p.id]; });
   return h;
 }
+// 玩家（画像）猜词能力的假设模型：固定为第一轮的 0.12+0.4×把握度，不随 BAL 调整而变（否则就是在调'玩家'而不是调游戏）
+const humanGuessP = conf => 0.12 + 0.4 * conf;
 function argmax(ids, f) { let b = null, bv = -1e9; for (const id of ids) { const v = f(id); if (v > bv) { bv = v; b = id; } } return b; }
 
 // ── 画像：pickCard / accuse / vote / guess ──
@@ -99,8 +103,8 @@ function blend(st, rng, cs) {
   const s = mySusp(st); return argmax(cs, id => (s[id] || 0) + 0.5 * (h[id] || 0) + rng() * 0.3);
 }
 
-function playGame(seed, role, prof) {
-  const st = L.newGame({ seed, role }), rng = RNG.make(seed * 7 + 13), P = PROFILES[prof];
+export function playGame(seed, role, prof, Pover) {
+  const st = L.newGame({ seed, role }), rng = RNG.make(seed * 7 + 13), P = Pover || PROFILES[prof];
   const rec = { firstCard: null, cardKinds: [], aiVotes: [], descLines: [], talkLines: [], ties: 0 };
   let guard = 0;
   while (st.phase !== 'over' && guard++ < 400) {
@@ -122,7 +126,7 @@ function playGame(seed, role, prof) {
       for (const [k, v] of Object.entries(res.votes)) if (+k !== 0) rec.aiVotes.push({ voter: +k, target: v, cls: v === st.spyId ? 'spy' : v === 0 ? 'human' : 'civ', voterRole: st.players[k].role });
     } else if (st.phase === 'guess') {
       let g;
-      if (st.spyId === 0) g = P.guessSkill && rng.chance(L.spyGuessCorrectP(L.spyConf(st))) ? st.civWord : rng.pick(st.guessOptions);
+      if (st.spyId === 0) g = P.guessSkill && rng.chance(humanGuessP(L.spyConf(st))) ? st.civWord : rng.pick(st.guessOptions);
       else g = L.localGuess(st);
       L.commitGuess(st, g, 'local');
     }
@@ -138,14 +142,14 @@ function playGame(seed, role, prof) {
   };
 }
 
-function runAll(label) {
+export function runAll(label, profs = Object.keys(PROFILES), quiet = false) {
 const out = { label, bal: { ...L.BAL }, profiles: {} };
 const rows = [];
 const allAiVotes = [], allDesc = [], allTalk = [];
 const cardWin = { civ: {}, spy: {} };
 const spyRoundDist = [];
 const pairSpyWins = {};
-for (const prof of Object.keys(PROFILES)) {
+for (const prof of profs) {
   out.profiles[prof] = { desc: PROFILES[prof].desc };
   for (const role of ['civ', 'spy']) {
     const games = [];
@@ -175,7 +179,7 @@ for (const prof of Object.keys(PROFILES)) {
   }
 }
 // 自然身份比例（20% 卧底）下的综合胜率
-const natRows = Object.keys(PROFILES).map(p => ({ 画像: p, '自然胜率(80%平民+20%卧底)': +(0.8 * out.profiles[p].civ.winRate + 0.2 * out.profiles[p].spy.winRate).toFixed(3) }));
+const natRows = profs.map(p => ({ 画像: p, '自然胜率(80%平民+20%卧底)': +(0.8 * out.profiles[p].civ.winRate + 0.2 * out.profiles[p].spy.winRate).toFixed(3) }));
 
 // AI 投票分析
 const aiCivVotes = allAiVotes.filter(v => v.voterRole === 'civ');
@@ -192,6 +196,7 @@ const pairRows = Object.entries(pairSpyWins).map(([k, v]) => ({ pair: L.PAIRS[k]
 
 Object.assign(out, { natural: natRows, voteAccuracy: voteAcc, diversity, cardStrategy: cardRows, aiSpyCaughtRound: spyDist, pairSpyWin: pairRows });
 
+if (!quiet) {
 console.log('\n# ' + label + '  BAL=' + JSON.stringify(L.BAL));
 console.log('\n## 画像 × 身份\n' + table(rows));
 console.log('\n## 自然身份比例\n' + table(natRows));
@@ -200,13 +205,67 @@ console.log('\n## AI 卧底被抓轮次（玩家为平民的局）\n', JSON.stri
 console.log('\n## AI 平民投票去向\n', JSON.stringify(voteAcc));
 console.log('\n## 多样性\n', JSON.stringify(diversity));
 console.log('\n## 词对难度（卧底胜率最高/最低 5 个）\n' + table(pairRows.slice(0, 5)) + '\n' + table(pairRows.slice(-5)));
+}
 out.tables = { rows, natRows };
 return out;
 }
 
-const V1 = { ...L.BAL, ...(process.env.BAL ? JSON.parse(process.env.BAL) : {}) }; // 当前默认 = logic.js 中的 BAL
-const V0 = { evK: 0.32, guessBase: 0.2, guessSlope: 0.6, r1Spec: 0.15, trustK: 0.6, sharedD: 0.35, noiseK: 0.4, boldCard: false, warmup: false, specShift: 0 };
-Object.assign(L.BAL, V0); const before = runAll('调整前 v0');
-Object.assign(L.BAL, V1); const after = runAll('调整后 v1（当前默认）');
-Object.assign(L.BAL, V1);
-saveData('05-undercover.json', { N, generated: new Date().toISOString(), minutesPerRound: MIN_PER_ROUND, profileDesc: Object.fromEntries(Object.entries(PROFILES).map(([k, v]) => [k, v.desc])), before, after });
+export { PROFILES, cardInfo, L };
+
+// ── 学习型画像（第二轮）：跨 2 局根据第 1 局的结果调整描述策略 ──
+// 初始是"老实人"：平民出最清楚的独有特征、卧底老实描述自己的词。第 1 局输了就按败因换策略：
+//   平民输且自己被投出 → 说得太含糊，往具体挪；平民输但自己没出局（卧底撑住/猜中）→ 说得太露，往含糊挪。
+//   卧底被抓 → own → shared（凭直觉挑两边都沾的）→ echo（附和别人）。赢了就不改。
+const CIV_LADDER = ['shared', 'ownLo', 'ownHi'], SPY_LADDER = ['own', 'shared', 'echo'];
+export function learnerProfile(style) {
+  return {
+    desc: '学习型', guessSkill: 1,
+    card: (st, rng, cards) => {
+      const me = st.players[0];
+      if (me.role === 'civ') return argmax(cards, c => { const i = cardInfo(st, c); return (i.kind === style.civ ? 3 : i.kind === 'mismatch' ? -5 : i.kind === 'vague' ? 0 : 1) + rng(); });
+      if (style.spy === 'echo') { const e = cards.find(c => c.echo); if (e) return e; }
+      if (style.spy === 'own') return argmax(cards, c => { const i = cardInfo(st, c); return (i.kind === 'ownHi' || i.kind === 'ownLo' ? 2 : 0) + rng(); });
+      return argmax(cards, c => est(st, rng, c, 0.75) * 2 + rng() * 0.05);
+    },
+    accuse: (st, rng, cs) => blend(st, rng, cs), vote: (st, rng, cs) => blend(st, rng, cs)
+  };
+}
+export function learnStep(style, g, role) {
+  const s = { ...style };
+  if (g.win) return s;
+  if (role === 'civ') { const i = CIV_LADDER.indexOf(s.civ); s.civ = g.humanOut ? CIV_LADDER[Math.min(2, i + 1)] : CIV_LADDER[Math.max(0, i - 1)]; }
+  else { const i = SPY_LADDER.indexOf(s.spy); s.spy = SPY_LADDER[Math.min(2, i + 1)]; }
+  return s;
+}
+export function learnerExperiment(pairs) {
+  const out = {};
+  for (const role of ['civ', 'spy']) {
+    const init = { civ: 'ownHi', spy: 'own' };
+    let changed = 0, g2L = 0, g2F = 0, g1W = 0, chN = 0, chL = 0, chF = 0;
+    const transitions = {};
+    for (let i = 0; i < pairs; i++) {
+      const s1 = 300000 + i * 31 + (role === 'spy' ? 7 : 0), s2 = s1 + 500000;
+      const g1 = playGame(s1, role, 'learner', learnerProfile(init));
+      if (g1.win) g1W++;
+      const st2 = learnStep(init, g1, role);
+      const ch = JSON.stringify(st2) !== JSON.stringify(init);
+      const a = playGame(s2, role, 'learner', learnerProfile(st2)), b = playGame(s2, role, 'frozen', learnerProfile(init));
+      if (ch) { changed++; chN++; if (a.win) chL++; if (b.win) chF++; const k = role === 'civ' ? init.civ + '→' + st2.civ : init.spy + '→' + st2.spy; transitions[k] = (transitions[k] || 0) + 1; }
+      if (a.win) g2L++; if (b.win) g2F++;
+    }
+    out[role] = { pairs, game1Win: +(g1W / pairs).toFixed(3), changedRate: +(changed / pairs).toFixed(3), transitions,
+      game2WinLearner: +(g2L / pairs).toFixed(3), game2WinFrozen: +(g2F / pairs).toFixed(3), ciLearner: winCI(g2L, pairs), ciFrozen: winCI(g2F, pairs),
+      amongChanged: { n: chN, learner: +(chL / Math.max(1, chN)).toFixed(3), frozen: +(chF / Math.max(1, chN)).toFixed(3) } };
+  }
+  return out;
+}
+
+if (MAIN) {
+  const V2 = { ...L.BAL, ...(process.env.BAL ? JSON.parse(process.env.BAL) : {}) }; // 当前默认 = logic.js 中的 BAL（v2）
+  const V1 = { ...V2, aiGuessBoost: 0, noiseK: 1.8, sharedLate: -0.2, streakK: 0, guessOpts: 4, guessFrom: 1, spyWinAt: 3 };
+  Object.assign(L.BAL, V1); const before = runAll('调整前 v1（第一轮默认）'); const learnV1 = learnerExperiment(N);
+  Object.assign(L.BAL, V2); const after = runAll('调整后 v2（当前默认）'); const learnV2 = learnerExperiment(N);
+  console.log('\n## 学习型画像（跨 2 局）v1\n', JSON.stringify(learnV1, null, 1), '\n## v2\n', JSON.stringify(learnV2, null, 1));
+  saveData('05-undercover.json', { N, generated: new Date().toISOString(), minutesPerRound: MIN_PER_ROUND, humanGuessModel: '0.12+0.4×把握度（固定，不随 BAL 变）',
+    profileDesc: Object.fromEntries(Object.entries(PROFILES).map(([k, v]) => [k, v.desc])), before, after, learner: { v1: learnV1, v2: learnV2 } });
+}

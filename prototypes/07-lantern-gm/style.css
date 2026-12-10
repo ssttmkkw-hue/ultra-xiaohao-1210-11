@@ -85,3 +85,13 @@ body.low .vignette{background:radial-gradient(ellipse at 50% 30%,rgba(0,0,0,0) 3
   .desc{font-size:15px}
   .gm{margin-left:0;width:100%}
 }
+
+/* v2 */
+.hdr-r{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.gmsel{font-size:12px;color:var(--dim)}.gmsel select{font-size:13px;max-width:150px}
+.notebook summary{cursor:pointer;color:#a8cdf0}.notebook ul{margin:6px 0;padding-left:18px;font-size:13px}.notebook li{margin:3px 0}
+.chip.gm{background:#2e2238;color:#d8b8f0}.chip.buff{background:#1f3330;color:#a8f0dc}
+.card.setcard{border-color:#4c7ab0;background:linear-gradient(#1f2a38,#18202b)}
+.preview-lines{margin:6px 0 0;padding-left:18px;font-size:13px}.preview-lines li{margin:2px 0}
+.kind{display:inline-block;font-weight:700;color:#a8cdf0;margin-right:6px}
+@media (max-width:520px){.hdr-r{align-items:stretch}}

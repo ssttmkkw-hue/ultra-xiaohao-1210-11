@@ -52,14 +52,33 @@
   var SPEC_BY_ID = {}; SPECTRA.forEach(function (s) { SPEC_BY_ID[s.id] = s; });
 
   // ---------------- AI 人设：自己的刻度偏差 + 词选择风格 ----------------
+  // v2：每位人设有不同的「学习方式」learn（仅在 cfg.styles=true 时生效；v1 配置下大家都用同一个贝叶斯学习器）
+  //   aSd/bSd 先验宽度（越小越固执）；forget 每次观测前对旧统计的遗忘（<1 = 只信最近几次）；wordMem 单词记忆权重；
+  //   memAlpha 单词/暗号记忆的更新步长（1 = 只记最近一次）；outlierW 「非标准用法」进入整体刻度回归的权重（1 = 全盘接受 → 会被带偏）；
+  //   codeNeed 一个私用词要被一致地用几次才承认为「暗号」；decay 跨局保留比例；teach = 反过来教你它的尺子。
   var PERSONAS = {
-    wen: { id: 'wen', name: '阿稳', icon: '◎', tag: '老实本分，说话留余地', a: 0.86, b: 0, quirk: 4, temp: 6, style: 'safe',
-      voice: { pre: ['嗯，', '我想想…', '稳妥起见，'], sure: '这个词我挺有把握。', risky: '这个词有点冒险，你多想想。' } },
-    yan: { id: 'yan', name: '小焰', icon: '✦', tag: '爱夸张，喜欢鲜明的词', a: 1.22, b: 2, quirk: 6, temp: 8, style: 'vivid',
-      voice: { pre: ['来了来了！', '嘿，', '就它了——'], sure: '绝对没问题！', risky: '赌一把！' } },
-    mo: { id: 'mo', name: '墨墨', icon: '❖', tag: '脑回路清奇，偏爱冷门联想', a: 1.0, b: -9, quirk: 11, temp: 10, style: 'odd',
-      voice: { pre: ['唔…', '你猜我想到了什么：', '换个角度——'], sure: '这次很直白了。', risky: '这个联想有点绕。' } }
+    wen: { id: 'wen', name: '阿稳', icon: '◎', tag: '老实本分，说话留余地', learnTag: '固执型：很难被说服，暗号要连用 3 次才认', a: 0.86, b: 0, quirk: 4, temp: 6, style: 'safe',
+      learn: { aSd: 0.1, bSd: 4, forget: 1, wordMem: 0.3, memAlpha: 0.34, outlierW: 0.05, codeNeed: 3, decay: 0.9, codeLike: 0 },
+      voice: { pre: ['嗯，', '我想想…', '稳妥起见，'], sure: '这个词我挺有把握。', risky: '这个词有点冒险，你多想想。',
+        cand: '「{w}」在 {p}？和我想的差好远。要是你是故意的，就再这么用几次，我才会信。（暗号候选 {n}/{need}）', code: '好吧，你坚持了 {n} 次——「{w}」= {p}，算我们的暗号。',
+        betray: '上次「{w}」是 {p0}，这次是 {p}？我就知道不能乱信。', useCode: '按我们的老规矩：', hit: '暗号对上了，稳。' } },
+    yan: { id: 'yan', name: '小焰', icon: '✦', tag: '爱夸张，喜欢鲜明的词', learnTag: '轻信型：你说啥它信啥，只记最近一次', a: 1.22, b: 2, quirk: 6, temp: 8, style: 'vivid',
+      learn: { aSd: 0.35, bSd: 18, forget: 0.55, wordMem: 0.9, memAlpha: 1, outlierW: 1, codeNeed: 1, decay: 0.4, codeLike: 1.5 },
+      voice: { pre: ['来了来了！', '嘿，', '就它了——'], sure: '绝对没问题！', risky: '赌一把！',
+        cand: '「{w}」= {p}？好！我信你！', code: '「{w}」在你那儿是 {p}？和我想的完全不一样——不管你是不是故意的，我信了！暗号成立！',
+        betray: '啊？「{w}」从 {p0} 变成 {p} 了？好吧……我信最新的！', useCode: '用我们的暗号！', hit: '暗号命中！我们太默契了！' } },
+    mo: { id: 'mo', name: '墨墨', icon: '❖', tag: '脑回路清奇，偏爱冷门联想', learnTag: '反教型：不太迁就你，反过来教你它的尺子', a: 1.0, b: -9, quirk: 11, temp: 10, style: 'odd',
+      learn: { aSd: 0.15, bSd: 6, forget: 1, wordMem: 0.4, memAlpha: 0.5, outlierW: 0.1, codeNeed: 3, decay: 0.8, codeLike: 0.3, teach: true },
+      voice: { pre: ['唔…', '你猜我想到了什么：', '换个角度——'], sure: '这次很直白了。', risky: '这个联想有点绕。',
+        cand: '「{w}」= {p}？你的尺子真怪。（候选 {n}/{need}）', code: '行吧，「{w}」= {p} 归你。不过我的尺子你也得记。',
+        betray: '「{w}」又从 {p0} 跑到 {p}？你自己都没记住吧。', useCode: '用你的暗号说一次：', hit: '对上了。你看，互相记尺子是有用的。' } },
+    jing: { id: 'jing', name: '小镜', icon: '◐', tag: '认真观察，会照着你调整', learnTag: '均衡型：稳步学习你的尺子，暗号连用 2 次即认', a: 1.08, b: 5, quirk: 6, temp: 7, style: 'safe',
+      learn: { aSd: 0.25, bSd: 12, forget: 1, wordMem: 0.6, memAlpha: 0.5, outlierW: 0.3, codeNeed: 2, decay: 0.7, codeLike: 0.8 },
+      voice: { pre: ['我看看…', '根据你的习惯，', '嗯——'], sure: '我觉得你会懂。', risky: '这个我不太确定。',
+        cand: '咦，你把「{w}」用在 {p}？和我想的差很多。如果是你故意的，下次再这么用，它就成我们的暗号。（候选 {n}/{need}）', code: '两次都一样——「{w}」= {p}，记作我们的暗号。',
+        betray: '「{w}」上次是 {p0}，这次是 {p}……我有点糊涂了。', useCode: '用我们的暗号：', hit: '暗号命中！' } }
   };
+  var PERSONA_ORDER_V1 = ['wen', 'yan', 'mo'];
 
   // ---------------- 平衡参数（V0=调整前，V1=调整后；sim 会两者都跑） ----------------
   var CFG_V0 = { name: 'v0', rounds: 8, goal: 20, bands: [[5, 4], [12, 3], [20, 2]], readNoise: 0.6,
@@ -68,7 +87,10 @@
   // >>> BALANCE V1 (由 sim 结果驱动，详见 research/06-wavelength-duo.md)
   Object.assign(CFG_V1, { goal: 22, flatGuard: true });
   // <<<
-  var CFG = CFG_V1;
+  // V2（第二轮）：人设学习方式 + 暗号（私有语言）+ 老刻度回访 + 墨墨教尺子
+  var CFG_V2 = Object.assign({}, CFG_V1, { name: 'v2', styles: true, codes: true, codeBonus: 3, codeTol: 12, offStd: 18, codeSd: 4,
+    betrayCost: 0.35, revisit: 4, memAlpha: 0.5, outlierW: 1, codeNeed: 2, codeLike: 0, forget: 1, teach: false });
+  var CFG = CFG_V2;
 
   function gauss(r) { var u = 1 - r(), v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
 
@@ -83,8 +105,24 @@
   // 二者统计上不同（挑词时的离散化会让"用法"斜率更平），cfg.split=true 时分开估计、互相借 cfg.cross 的权重。
   function zs() { return { xx: 0, x: 0, n: 0, xy: 0, y: 0 }; }
   function newModel() {
-    return { S: { r: zs(), u: zs() }, n: 0, words: {}, wordsR: {}, acc: 0.35, fitErr: 18, sync: 36, syncHist: [], games: 0, lastObs: [] };
+    return { S: { r: zs(), u: zs() }, n: 0, words: {}, wordsR: {}, acc: 0.35, fitErr: 18, sync: 36, syncHist: [], games: 0, lastObs: [],
+      codes: {}, trust: 1, taught: {}, seen: [] };
   }
+  function fixModel(M) { // 兼容第一轮存档
+    M.codes = M.codes || {}; M.taught = M.taught || {}; M.seen = M.seen || []; if (M.trust == null) M.trust = 1; return M;
+  }
+  /** 已确立（且未因信任崩塌而失效）的暗号 */
+  function codeOf(M, cfg, key) {
+    if (!cfg.codes || !cfg.modeling || !key || !M.codes) return null;
+    var c = M.codes[key]; return c && c.ok && M.trust >= 0.5 ? c : null;
+  }
+  /** 本刻度上的暗号（含候选）列表 */
+  function codesFor(M, specId, onlyOk) {
+    var out = []; if (!M || !M.codes) return out;
+    Object.keys(M.codes).forEach(function (k) { var c = M.codes[k]; if (c.spec === specId && (!onlyOk || c.ok)) out.push(c); });
+    return out.sort(function (a, b) { return a.pos - b.pos; });
+  }
+  function taughtOf(M, cfg, key) { return cfg.teach && key && M.taught ? M.taught[key] : null; }
   function cloneModel(M) { return JSON.parse(JSON.stringify(M)); }
   function post(M, cfg, kind) {
     if (!cfg.modeling) return { A: 1, B: 0, C: [[cfg.aSd * cfg.aSd, 0], [0, cfg.bSd * cfg.bSd]] };
@@ -106,13 +144,19 @@
     return own != null ? own : oth;
   }
   /** 预测：kind='r' 你会把这个词读到哪；kind='u' 你用这个词时目标在哪。返回 {mu, sd} */
-  function predictReading(M, cfg, v, wkey, sigma, kind) {
+  function predictReading(M, cfg, v, wkey, sigma, kind, noMem) {
+    if (!noMem) {
+      var code = codeOf(M, cfg, wkey);
+      if (code) return { mu: code.pos, sd: cfg.codeSd || 4, code: true };
+      var tv = taughtOf(M, cfg, wkey); // 反教型：它教过你的词，它就按自己的尺子期待你
+      if (tv != null) return { mu: tv, sd: Math.sqrt(36 + 0.25 * sigma * sigma), taught: true };
+    }
     var p = post(M, cfg, kind), x = v - 50;
     var mu = 50 + p.A * x + p.B;
     var varM = x * x * p.C[0][0] + 2 * x * p.C[0][1] + p.C[1][1];
     var sd = Math.sqrt(varM + sigma * sigma);
-    var mem = cfg.modeling && cfg.wordMem > 0 ? memOf(M, cfg, kind, wkey) : null;
-    if (mem != null) { mu = cfg.wordMem * mem + (1 - cfg.wordMem) * mu; sd = Math.sqrt(0.5 * sd * sd + 16); }
+    var mem = !noMem && cfg.modeling && cfg.wordMem > 0 ? memOf(M, cfg, kind, wkey) : null;
+    if (mem != null) { var wm = cfg.wordMem * (M.trust == null ? 1 : M.trust); mu = wm * mem + (1 - wm) * mu; sd = Math.sqrt(Math.max(0.2, 1 - wm / 1.2) * sd * sd + 16); }
     return { mu: clamp(mu, 0, 100), sd: sd };
   }
   function learn(M, cfg, kind, v, y, wkey, w) {
@@ -121,9 +165,10 @@
     var err = Math.abs(pr.mu - y);
     if (cfg.modeling) {
       var x = v - 50, yy = y - 50, S = M.S[kind];
+      if (w > 0 && cfg.forget != null && cfg.forget < 1) { ['r', 'u'].forEach(function (t) { var Q = M.S[t]; Object.keys(Q).forEach(function (f) { Q[f] *= cfg.forget; }); }); }
       S.xx += w * x * x; S.x += w * x; S.n += w; S.xy += w * x * yy; S.y += w * yy; M.n++;
-      var W = kind === 'r' ? M.wordsR : M.words;
-      if (wkey) W[wkey] = W[wkey] == null ? Math.round(y) : Math.round(0.5 * W[wkey] + 0.5 * y);
+      var W = kind === 'r' ? M.wordsR : M.words, al = cfg.memAlpha == null ? 0.5 : cfg.memAlpha;
+      if (wkey) W[wkey] = W[wkey] == null ? Math.round(y) : Math.round((1 - al) * W[wkey] + al * y);
     }
     M.lastObs.push({ k: kind, v: v, y: Math.round(y), err: Math.round(err) }); if (M.lastObs.length > 12) M.lastObs.shift();
     return err;
@@ -140,9 +185,9 @@
     var R = spec ? spec.r : '右端', Lp = spec ? spec.l : '左端';
     var parts = [];
     if (M.n < 2) return '还不太了解' + who + '的刻度感。';
-    if (Math.abs(p.B) >= 3) parts.push('整体比我偏' + (p.B > 0 ? R : Lp) + ' ' + Math.round(Math.abs(p.B)));
-    if (p.A > 1.08) parts.push('两端读得比我更极端（×' + p.A.toFixed(2) + '）');
-    else if (p.A < 0.92) parts.push('两端读得比我更收敛（×' + p.A.toFixed(2) + '）');
+    if (Math.abs(p.B) >= 3) parts.push('整体比我偏' + (p.B > 0 ? R : Lp) + '约 ' + Math.round(Math.abs(p.B)) + ' 格');
+    if (p.A > 1.08) parts.push('同一个词你会拨得比我更靠两头');
+    else if (p.A < 0.92) parts.push('同一个词你会拨得比我更靠中间');
     return parts.length ? who + '的刻度：' + parts.join('，') + '。' : who + '的刻度和我很接近。';
   }
 
@@ -160,15 +205,28 @@
 
   function newGame(opt) {
     opt = opt || {};
+    var P = PERSONAS[opt.persona] || PERSONAS.wen;
     var cfg = Object.assign({}, opt.cfg || CFG);
+    if (cfg.styles && P.learn) Object.assign(cfg, P.learn); // 人设的学习方式覆盖通用参数
     if (opt.modeling === false) cfg.modeling = false;
     var seed = opt.seed == null ? (Math.random() * 1e9) >>> 0 : opt.seed;
     var r = RNG.make(seed);
-    var M = opt.model ? cloneModel(opt.model) : newModel();
+    var M = fixModel(opt.model ? cloneModel(opt.model) : newModel());
     if (opt.model) { ['r', 'u'].forEach(function (t) { var S = M.S[t]; Object.keys(S).forEach(function (k) { S[k] *= cfg.decay; }); }); }
     M.games = (M.games || 0) + 1;
-    var P = PERSONAS[opt.persona] || PERSONAS.wen;
     var specs = r.shuffle(SPECTRA).slice(0, cfg.rounds);
+    // 老刻度回访：从第 2 局起，最多 cfg.revisit 条刻度取自「你们有暗号/暗号候选」的刻度
+    if (cfg.revisit && cfg.codes && cfg.modeling) {
+      var cs = {}; Object.keys(M.codes).forEach(function (k) { var c = M.codes[k]; cs[c.spec] = (cs[c.spec] || 0) + (c.ok ? 2 : 1); });
+      var pool = r.shuffle(Object.keys(cs)).sort(function (a, b) { return cs[b] - cs[a]; }).slice(0, cfg.revisit);
+      pool.forEach(function (id) {
+        if (specs.some(function (s) { return s.id === id; })) return;
+        var slot = r.int(specs.length), tries = 0;
+        while (pool.indexOf(specs[slot].id) >= 0 && tries++ < 20) slot = r.int(specs.length);
+        specs[slot] = SPEC_BY_ID[id];
+      });
+    }
+    specs.forEach(function (s) { if (M.seen.indexOf(s.id) < 0) M.seen.push(s.id); });
     var G = { seed: seed, r: r, cfg: cfg, P: P, M: M, specs: specs, round: 0, score: 0, cards: { ask: 1, band: 1 },
       used: {}, history: [], cur: null, over: false, syncStart: M.sync };
     startRound(G);
@@ -187,6 +245,8 @@
       for (var i = 0; i < 6; i++) { var seg = sorted.slice(Math.floor(i * k), Math.floor((i + 1) * k)); hand.push(r.pick(seg)); }
       cur.hand = r.shuffle(hand).map(function (e) { return handInfo(G, spec, e); });
     }
+    cur.codes = G.cfg.codes && G.cfg.modeling ? codesFor(G.M, spec.id).map(function (c) { return { w: c.w, pos: c.pos, ok: c.ok && G.M.trust >= 0.5, n: c.n, uses: c.uses || 0, fresh: Math.max(0, (G.cfg.codeBonus || 0) - Math.floor((c.uses || 0) / 2)) }; }) : [];
+    cur.revisit = cur.codes.length > 0;
     G.cur = cur;
     return cur;
   }
@@ -195,7 +255,8 @@
     var known = memOf(G.M, G.cfg, 'u', wkey(spec, e.w)) != null && G.cfg.modeling;
     var sd = predictReading(G.M, G.cfg, v, wkey(spec, e.w), e.s, 'u').sd;
     var fam = sd <= 11 ? 3 : sd <= 15 ? 2 : 1;
-    return { w: e.w, c: e.c, s: e.s, v: v, fam: fam, known: known };
+    var code = codeOf(G.M, G.cfg, wkey(spec, e.w)), tv = taughtOf(G.M, G.cfg, wkey(spec, e.w));
+    return { w: e.w, c: e.c, s: e.s, v: v, fam: fam, known: known, code: code ? code.pos : null, taught: tv != null ? Math.round(tv / 5) * 5 : null };
   }
 
   // ---- 自由输入词的解析（本地：字面匹配/近义回退） ----
@@ -243,14 +304,30 @@
   // ---- AI 出题（本地） ----
   function candidates(G) {
     var cur = G.cur, spec = cur.spec;
-    return spec.words.filter(function (e) { return !G.used[wkey(spec, e.w)]; }).map(function (e) {
+    var out = spec.words.filter(function (e) { return !G.used[wkey(spec, e.w)]; }).map(function (e) {
       var v = aiVal(G.P, spec, e), k = wkey(spec, e.w);
       var pr = predictReading(G.M, G.cfg, v, k, e.s, 'r');
-      return { e: e, v: v, key: k, mu: pr.mu, sd: pr.sd };
+      return { e: e, v: v, key: k, mu: pr.mu, sd: pr.sd, code: !!pr.code, taught: !!pr.taught };
     });
+    // 词库外的暗号（玩家自创词）也能被 AI 拿来出题
+    codesFor(G.M, spec.id, true).forEach(function (c) {
+      var k = wkey(spec, c.w);
+      if (G.used[k] || !codeOf(G.M, G.cfg, k) || spec.words.some(function (e) { return e.w === c.w; })) return;
+      out.push({ e: { w: c.w, c: null, s: 4 }, v: c.pos, key: k, mu: c.pos, sd: G.cfg.codeSd || 4, code: true });
+    });
+    // 还没确立的暗号候选：AI 可能在出题时「试用」一次（你接住了就算一次确认）
+    if (G.cfg.codes && G.cfg.modeling && G.M.trust >= 0.5) codesFor(G.M, spec.id).forEach(function (c) {
+      var k = wkey(spec, c.w); if (c.ok || G.used[k]) return;
+      var lex = spec.words.filter(function (e) { return e.w === c.w; })[0];
+      out.push({ e: lex || { w: c.w, c: null, s: 9 }, v: lex ? aiVal(G.P, spec, lex) : c.pos, key: k, mu: c.pos, sd: 9, test: true });
+    });
+    return out;
   }
   function styleBonus(G, cd) {
     var st = G.P.style;
+    if (cd.code) return G.cfg.codeLike || 0;
+    if (cd.test) return 0.5 * (G.cfg.codeLike || 0);
+    if (cd.taught && G.cfg.teach) return 0.6; // 反教型：爱用教过你的词
     if (st === 'safe') return -0.06 * cd.sd;
     if (st === 'vivid') return 0.012 * Math.abs(cd.v - 50);
     return 0.9 * hu('odd' + G.seed + cd.key); // 墨墨：每局不同的"偏爱"
@@ -262,8 +339,8 @@
       var loss = (cd.mu - T) * (cd.mu - T) + 0.5 * cd.sd * cd.sd;
       return Math.exp(-loss / (2 * tau * tau) + styleBonus(G, cd));
     });
-    var line = pickLine(G, pick.sd > 13 ? 'risky' : 'sure');
-    return { word: pick.e.w, v: pick.v, s: pick.e.s, c: pick.e.c, mu: Math.round(pick.mu), sd: pick.sd, key: pick.key, line: line };
+    var line = pick.code ? G.P.voice.useCode + '「' + pick.e.w + '」！' : pick.test ? '试试你上次教我的「' + pick.e.w + '」？' : pickLine(G, pick.sd > 13 ? 'risky' : 'sure');
+    return { word: pick.e.w, v: pick.v, s: pick.e.s, c: pick.e.c, mu: Math.round(pick.mu), sd: pick.sd, key: pick.key, line: line, isCode: pick.code, codePos: pick.code || pick.test ? Math.round(pick.mu) : null, taught: pick.taught, test: !!pick.test };
   }
   function pickLine(G, kind) { var V = G.P.voice; return G.r.pick(V.pre) + V[kind]; }
   function setAIClue(G, clue, src) {
@@ -281,7 +358,7 @@
       var l = Math.pow((c1.mu + cd.mu) / 2 - T, 2) + (c1.sd * c1.sd + cd.sd * cd.sd) / 4 + 2 * Math.abs(G.r() * G.P.quirk);
       if (l < bl) { bl = l; best = cd; }
     });
-    var c2 = { word: best.e.w, v: best.v, s: best.e.s, c: best.e.c, mu: Math.round(best.mu), sd: best.sd, key: best.key };
+    var c2 = { word: best.e.w, v: best.v, s: best.e.s, c: best.e.c, mu: Math.round(best.mu), sd: best.sd, key: best.key, isCode: best.code, codePos: best.code ? Math.round(best.mu) : null, taught: best.taught };
     G.cur.clues.push(c2); G.used[c2.key] = 1;
     return c2;
   }
@@ -318,14 +395,19 @@
       var x = resolveWord(G, cur.spec, w); if (x) res.push(x);
     });
     if (!res.length) return null;
+    res.forEach(function (x) {
+      x.ckey = wkey(cur.spec, x.word);
+      var cd = codeOf(G.M, G.cfg, x.ckey);
+      if (cd) { x.isCode = true; x.note = '暗号「' + x.word + '」= ' + cd.pos; }
+    });
     cur.clues = res;
     return res;
   }
   function aiGuessLocal(G) {
     var cur = G.cur, num = 0, den = 0, sds = [];
     cur.clues.forEach(function (cl) {
-      var pr = predictReading(G.M, G.cfg, cl.v, cl.key, cl.s, 'u');
-      var read = pr.mu + gauss(G.r) * cl.s * G.cfg.readNoise;
+      var pr = predictReading(G.M, G.cfg, cl.v, cl.isCode ? cl.ckey : cl.key, cl.s, 'u');
+      var read = pr.mu + gauss(G.r) * (pr.code ? 2 : cl.s * G.cfg.readNoise);
       var w = 1 / (pr.sd * pr.sd); num += read * w; den += w; sds.push(pr.sd);
     });
     var sd = Math.sqrt(1 / den);
@@ -333,6 +415,7 @@
   }
   function guessThought(G, sd) {
     var cl = G.cur.clues[0];
+    if (cl.isCode) return G.P.voice.useCode + '「' + cl.word + '」= ' + codeOf(G.M, G.cfg, cl.ckey).pos + '，我记得！';
     if (cl.kind === 'unknown') return '「' + cl.word + '」我没把握，凭感觉吧。';
     if (cl.kind === 'near') return cl.note + '。';
     var mem = G.cfg.modeling ? memOf(G.M, G.cfg, 'u', cl.key) : null;
@@ -355,14 +438,39 @@
     var cur = G.cur, cfg = G.cfg, spec = cur.spec, T = cur.target;
     if (cur.type === 'ai') cur.guess = c100(playerGuess);
     var d = Math.abs(cur.guess - T), pts = scoreOf(d, cfg);
-    G.score += pts;
-    var predErr = null, refl;
+    // 暗号加成：本轮用了（揭晓前就已确立的）暗号且误差 ≤12
+    var usedCode = cfg.codes && cur.clues.some(function (c) { return c.isCode; });
+    // 暗号加成随「新鲜度」递减：每个暗号前 2 次 +2，再 2 次 +1，之后 0（老梗用烂了）——鼓励不断发明新暗号，而不是重复同一个套路
+    var bonus = 0, stale = false;
+    if (usedCode) cur.clues.forEach(function (c) {
+      var C = c.isCode && G.M.codes[c.ckey || c.key]; if (!C) return;
+      var fresh = Math.max(0, (cfg.codeBonus || 0) - Math.floor((C.uses || 0) / 2));
+      if (d <= 12) { bonus = Math.max(bonus, fresh); if (!fresh) stale = true; }
+      C.uses = (C.uses || 0) + 1;
+    });
+    G.score += pts + bonus;
+    var predErr = null, refl, ev = null;
     if (cur.type === 'player') {
       // 揭晓：玩家用这些词表示了 T —— 学习
       // 两个词时目标在两词之间：用平均理解值作一条观测（不写单词记忆），避免把 A 压扁
       var vAvg = cur.clues.reduce(function (s, x) { return s + x.v; }, 0) / cur.clues.length;
-      predErr = learn(G.M, cfg, 'u', vAvg, T, cur.clues.length === 1 ? cur.clues[0].key : null, cfg.uW);
-      refl = reflectPlayer(G, cur.clues[0], T);
+      var cl0 = cur.clues[0], wU = cfg.uW;
+      if (cfg.codes && cfg.modeling && cur.clues.length === 1) {
+        ev = codeLearn(G, cl0, T);
+        if (ev.free || cl0.isCode) wU = 0; // 自创词/暗号不代表你的整体尺子
+        else if (ev.off) wU *= cfg.outlierW; // 「非标准用法」：固执/谨慎的队友不让它带偏整体刻度；轻信的会全盘接受（反噬）
+      } else if (cfg.codes && cfg.modeling && cur.clues.length === 2) {
+        // 「释义」：追问卡给两个词，一个是它认识的词、一个是你自创的新词 → 它按认识的词猜，并把新词记作暗号候选
+        var isFree = function (c) { return c.kind === 'unknown' || c.kind === 'near'; };
+        var fr = cur.clues.filter(isFree), kn = cur.clues.filter(function (c) { return !isFree(c); });
+        if (fr.length === 1 && kn.length === 1 && !fr[0].isCode) {
+          ev = codeLearn(G, fr[0], T); vAvg = kn[0].v; cl0 = kn[0];
+          if (ev.line) ev.line = '「' + fr[0].word + '」≈「' + kn[0].word + '」那一带？' + ev.line;
+        }
+      }
+      predErr = learn(G.M, cfg, 'u', vAvg, T, cur.clues.length === 1 && !cl0.isCode ? cl0.key : null, wU);
+      refl = reflectPlayer(G, cl0, T);
+      if (ev && ev.line) refl = ev.line;
     } else {
       var avgV = cur.clues.reduce(function (s, x) { return s + x.v; }, 0) / cur.clues.length;
       var useHint = cur.band && cur.band.hint;
@@ -372,14 +480,65 @@
       var gm = gh.reduce(function (s, x) { return s + x; }, 0) / gh.length;
       var gsd = Math.sqrt(gh.reduce(function (s, x) { return s + (x - gm) * (x - gm); }, 0) / gh.length);
       var flat = cfg.flatGuard && gh.length >= 3 && gsd < 8;
-      predErr = learn(G.M, cfg, 'r', avgV, y, cur.clues.length === 1 ? cur.clues[0].key : null, cfg.guessObsW * (flat ? 0.1 : 1));
+      var anyCode = cur.clues.some(function (c) { return c.isCode || c.taught || c.test; });
+      var tc = cur.clues[0].test && G.M.codes[cur.clues[0].key];
+      if (tc) { // AI 在出题轮试用你的暗号候选：你接住了 = 一次确认
+        if (Math.abs(cur.guess - T) <= 10) {
+          tc.n++; if (tc.n >= (cfg.codeNeed || 2)) { tc.ok = true; ev = { type: 'code' }; } else ev = { type: 'cand' };
+        } else { delete G.M.codes[cur.clues[0].key]; ev = { type: 'drop' }; }
+      }
+      predErr = learn(G.M, cfg, 'r', avgV, y, cur.clues.length === 1 ? cur.clues[0].key : null, anyCode ? 0 : cfg.guessObsW * (flat ? 0.1 : 1));
       refl = flat ? G.r.pick(['你好像总往中间猜……放心大胆按词的感觉拨！', '我的词你都拨到差不多的位置，是不是没信我？']) : reflectGuess(G, cur.clues[0], cur.guess, T);
+      if (tc) refl = ev.type === 'code' ? '你接住了！「' + tc.w + '」= ' + tc.pos + ' 正式成为我们的暗号。' : ev.type === 'cand' ? '你接住了「' + tc.w + '」，再确认一次就算暗号。（' + tc.n + '/' + (cfg.codeNeed || 2) + '）' : '看来「' + cur.clues[0].word + '」不是这个意思……这个暗号候选我划掉了。';
+    }
+    if (bonus) refl = G.P.voice.hit + '（暗号 +' + bonus + '）' + refl;
+    else if (stale) refl = '这个暗号我们都用烂了，没新鲜感了（不再加分）。' + refl;
+    // 反教型：揭晓后告诉你它自己的尺子
+    var teachLine = '';
+    if (cfg.teach) {
+      cur.clues.forEach(function (c) {
+        if (!c.key || c.isCode || c.kind && c.kind !== 'exact') return;
+        var tv = c.v; G.M.taught[c.key] = tv;
+        teachLine = '记住：在我这儿「' + c.word + '」≈ ' + (Math.round(tv / 5) * 5) + '。';
+      });
+      if (teachLine) refl += ' ' + teachLine;
     }
     var sync = updateSync(G.M, pts, predErr);
-    var rec = { n: cur.n, type: cur.type, spec: spec.id, l: spec.l, r: spec.r, target: T, guess: cur.guess, d: d, pts: pts,
-      clues: cur.clues.map(function (c) { return c.word; }), src: cur.src, cards: cur.cardsUsed.slice(), refl: refl, sync: sync, predErr: Math.round(predErr) };
+    var rec = { n: cur.n, type: cur.type, spec: spec.id, l: spec.l, r: spec.r, target: T, guess: cur.guess, d: d, pts: pts, bonus: bonus,
+      clues: cur.clues.map(function (c) { return c.word; }), src: cur.src, cards: cur.cardsUsed.slice(), refl: refl, sync: sync, predErr: Math.round(predErr),
+      code: usedCode, ev: ev ? ev.type : null, trust: Math.round(G.M.trust * 100) / 100, revisit: !!cur.revisit };
     G.history.push(rec);
     return rec;
+  }
+  var CAND_FREE = '「{w}」？没听过这个词——原来你说的是 {p}？我先记下，再这么用就算我们的暗号。（候选 {n}/{need}）';
+  /** 暗号学习：玩家出题轮揭晓后调用。返回 {type: null|cand|code|codeHit|betray, off, free, line} */
+  function codeLearn(G, cl, T) {
+    var M = G.M, cfg = G.cfg, k = cl.ckey, V = G.P.voice, need = cfg.codeNeed || 2;
+    var free = cl.kind === 'unknown' || cl.kind === 'near';
+    var mu0 = free ? null : predictReading(M, cfg, cl.v, null, 0, 'u', true).mu;
+    var off = free || Math.abs(T - mu0) >= cfg.offStd;
+    var C = M.codes[k], type = null, line = '';
+    function fill(t, p0) { return t.replace(/\{w\}/g, cl.word).replace(/\{p\}/g, T).replace(/\{p0\}/g, p0).replace(/\{n\}/g, C ? C.n : 1).replace(/\{need\}/g, need); }
+    if (C) {
+      if (Math.abs(T - C.pos) <= cfg.codeTol) {
+        C.n++; C.pos = Math.round((1 - cfg.memAlpha) * C.pos + cfg.memAlpha * T);
+        M.trust = Math.min(1, M.trust + 0.1);
+        if (!C.ok && C.n >= need) { C.ok = true; type = 'code'; line = fill(V.code); }
+        else if (!C.ok) { type = 'cand'; line = fill(V.cand); }
+        else { type = 'codeHit'; line = '我们的暗号「' + cl.word + '」——就是 ' + T + ' 附近，没错。'; }
+      } else if (!C.ok) { // 只是候选，被你的正常用法推翻：静默划掉/重新开始，不扣信任
+        if (off) { C.pos = T; C.n = 1; type = 'cand'; line = fill(free ? CAND_FREE : V.cand); } else { delete M.codes[k]; type = 'drop'; line = '哦，「' + cl.word + '」还是正常意思啊——那个暗号候选我划掉了。'; }
+      } else {
+        var p0 = C.pos; type = 'betray';
+        M.trust = Math.max(0, M.trust - cfg.betrayCost * (cfg.memAlpha >= 1 ? 0.4 : 1));
+        if (off && cfg.memAlpha >= 1) { C.pos = T; C.n = 1; } else delete M.codes[k]; // 轻信型直接改写暗号；其他人设作废
+        line = fill(V.betray, p0) + (M.trust < 0.5 ? '（它现在不太信你的暗号了）' : '');
+      }
+    } else if (off && M.trust >= 0.25) {
+      C = M.codes[k] = { w: cl.word, spec: G.cur.spec.id, l: G.cur.spec.l, r: G.cur.spec.r, pos: T, n: 1, ok: need <= 1, g: M.games };
+      type = C.ok ? 'code' : 'cand'; line = fill(C.ok ? V.code : free ? CAND_FREE : V.cand);
+    }
+    return { type: type, off: off, free: free, line: line };
   }
   function reflectPlayer(G, cl, T) {
     var spec = G.cur.spec, R = spec.r, Lp = spec.l, w = cl.word, delta = T - cl.v, r = G.r;
@@ -420,6 +579,16 @@
     });
     return out.length ? out.join('；') : '暂无';
   }
+  function codeLine(G) {
+    var cs = codesFor(G.M, G.cur.spec.id, true).filter(function (c) { return codeOf(G.M, G.cfg, wkey(G.cur.spec, c.w)); });
+    if (!cs.length) return '';
+    return '你们俩在这条刻度上的私有暗号（队友自己教你的，非公认含义，但对你们俩来说很准）：' + cs.map(function (c) { return '「' + c.w + '」=' + c.pos; }).join('，') + '。\n';
+  }
+  /** 暗号本（给 UI 展示） */
+  function codeBook(M) {
+    return Object.keys((M && M.codes) || {}).map(function (k) { var c = M.codes[k]; return { w: c.w, spec: c.spec, l: c.l, r: c.r, pos: c.pos, ok: c.ok, n: c.n }; })
+      .sort(function (a, b) { return (b.ok - a.ok) || a.spec.localeCompare(b.spec); });
+  }
   function personaSys(G) {
     return '你在合作猜词游戏「默契频道」里扮演玩家的 AI 队友「' + G.P.name + '」（' + G.P.tag + '）。游戏用 0~100 的语义刻度。只输出 JSON，不要多余文字。';
   }
@@ -430,7 +599,7 @@
       '请给队友一个中文线索词（2~6 个字，常见事物/形容/场景均可），让 TA 能把指针拨到 ' + T + ' 附近。\n' +
       '禁止：直接用「' + spec.l + '」「' + spec.r + '」本身；含数字；' + (usedW.length ? '本局用过的词（' + usedW.join('、') + '）；' : '') + '解释性长句。\n' +
       '你对队友的了解：' + describeModel(G.M, G.cfg, spec, '队友') + '队友过去的用词：' + historyLines(G) + '。\n' +
-      '参考（按你对队友的了解，TA 大概会把这些词读到的位置）：' + anchorsFor(G, T, 6) + '。\n' +
+      '参考（按你对队友的了解，TA 大概会把这些词读到的位置）：' + anchorsFor(G, T, 6) + '。\n' + codeLine(G) +
       '输出 JSON：{"word":"线索词","pos":你认为队友会把它读到的位置(0~100整数),"line":"一句不超过20字、符合你人设的话"}';
     return [{ role: 'system', content: personaSys(G) }, { role: 'user', content: u }];
   }
@@ -455,6 +624,8 @@
     if (Math.abs(pos - T) > 25) return null; // 自评都离目标很远——视为跑偏
     var lex = spec.words.filter(function (e) { return e.w === w; })[0];
     var p = post(G.M, G.cfg, 'r'), mu, v, s, key = null;
+    var cd = codeOf(G.M, G.cfg, wkey(spec, w));
+    if (cd) return { word: w, v: lex ? aiVal(G.P, spec, lex) : cd.pos, s: 4, c: lex ? lex.c : null, mu: cd.pos, sd: G.cfg.codeSd || 4, key: wkey(spec, w), inLex: !!lex, llmPos: Math.round(pos), isCode: true, codePos: cd.pos, line: cleanLine(j.line, 30) || G.P.voice.useCode };
     if (lex) {
       v = aiVal(G.P, spec, lex); key = wkey(spec, w); s = lex.s;
       var pr = predictReading(G.M, G.cfg, v, key, s, 'r');
@@ -470,7 +641,7 @@
     var ws = cur.clues.map(function (c) { return '「' + c.word + '」'; }).join(' 和 ');
     var u = '刻度：0=「' + spec.l + '」，100=「' + spec.r + '」。队友看到了秘密目标，给出的线索是：' + ws + (cur.clues.length > 1 ? '（目标大致在两个词之间）' : '') + '。\n' +
       '你对队友的了解：' + describeModel(G.M, G.cfg, spec, '队友') + '队友过去的用词：' + historyLines(G) + '。\n' +
-      '参考（按你对队友的了解，TA 会把这些词读到的位置）：' + anchorsFor(G, cur.clues[0].kind === 'unknown' ? 50 : cur.clues[0].v, 6, 'u') + '。\n' +
+      '参考（按你对队友的了解，TA 会把这些词读到的位置）：' + anchorsFor(G, cur.clues[0].kind === 'unknown' ? 50 : cur.clues[0].v, 6, 'u') + '。\n' + codeLine(G) +
       '请推测秘密目标位置。输出 JSON：{"guess":0~100整数,"thought":"一句不超过20字的推理，符合你的人设"}';
     return [{ role: 'system', content: personaSys(G) }, { role: 'user', content: u }];
   }
@@ -508,15 +679,25 @@
       }
       tot += G.score; M = G.M;
     }
+    // 暗号：小镜（codeNeed=2）连续两次把自创词用在同一位置 → 确立暗号
+    var G3 = newGame({ seed: 11, persona: 'jing' }), sp = SPECTRA[0];
+    G3.cur = { n: 2, type: 'player', spec: sp, target: 60, clues: [], cardsUsed: [], src: {}, codes: [] };
+    playerGiveClue(G3, ['老地方']); setAIGuess(G3, 50, 'local'); var e1 = finishRound(G3).ev;
+    G3.cur = { n: 4, type: 'player', spec: sp, target: 63, clues: [], cardsUsed: [], src: {}, codes: [] };
+    playerGiveClue(G3, ['老地方']); setAIGuess(G3, 50, 'local'); var e2 = finishRound(G3).ev;
+    G3.cur = { n: 6, type: 'player', spec: sp, target: 62, clues: [], cardsUsed: [], src: {}, codes: [] };
+    playerGiveClue(G3, ['老地方']); var g3 = aiGuessLocal(G3).guess;
+    var codeOk = e1 === 'cand' && e2 === 'code' && Math.abs(g3 - 62) <= 8;
     // 云端解析的校验路径
     var G2 = newGame({ seed: 3 }); setAIClue(G2, aiClueLocal(G2), 'local');
     var bad = parseClue(G2, '{"word":"' + G2.cur.spec.r + '","pos":50}');
     var msgs = buildCluePrompt(G2);
-    return { ok: rounds === 16 && bad === null && msgs.length === 2, rounds: rounds, avgScore: tot / 2, spectra: SPECTRA.length, minWords: Math.min.apply(null, SPECTRA.map(function (s) { return s.words.length; })) };
+    return { ok: rounds === 16 && bad === null && msgs.length === 2 && codeOk, codeOk: codeOk, rounds: rounds, avgScore: tot / 2, spectra: SPECTRA.length, minWords: Math.min.apply(null, SPECTRA.map(function (s) { return s.words.length; })) };
   }
 
   return {
-    SPECTRA: SPECTRA, PERSONAS: PERSONAS, CFG: CFG, CFG_V0: CFG_V0, CFG_V1: CFG_V1,
+    SPECTRA: SPECTRA, PERSONAS: PERSONAS, PERSONA_ORDER_V1: PERSONA_ORDER_V1, CFG: CFG, CFG_V0: CFG_V0, CFG_V1: CFG_V1, CFG_V2: CFG_V2,
+    codeOf: codeOf, codesFor: codesFor, codeBook: codeBook, fixModel: fixModel,
     newModel: newModel, newGame: newGame, startRound: startRound, nextRound: nextRound,
     aiClueLocal: aiClueLocal, setAIClue: setAIClue, askSecond: askSecond, useBand: useBand, bandText: bandText,
     playerGiveClue: playerGiveClue, resolveWord: resolveWord, aiGuessLocal: aiGuessLocal, setAIGuess: setAIGuess, nudge: nudge,

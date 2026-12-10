@@ -1,0 +1,1216 @@
+{
+  "when": "2026-12-10T19:46:09.817Z",
+  "N": 400,
+  "brains": {
+    "rule": {
+      "profiles": {
+        "摆烂": {
+          "n": 400,
+          "stars": 3.2,
+          "win10": 0,
+          "winCI": [
+            0,
+            0
+          ],
+          "lvAcc": [
+            0.682,
+            0.76,
+            0.655,
+            0.641,
+            0.657
+          ],
+          "lvZero": [
+            0.505,
+            0.195,
+            0.575,
+            0.652,
+            0.595
+          ],
+          "usedMean": 5.2,
+          "total": 349.4,
+          "quality": 0.683,
+          "rightRule": 0,
+          "attribution": {
+            "errors": 12844,
+            "attributable": 8538,
+            "defied": 0,
+            "unfixable": 4306,
+            "rate": 0.665
+          }
+        },
+        "随机": {
+          "n": 400,
+          "stars": 2.75,
+          "win10": 0,
+          "winCI": [
+            0,
+            0
+          ],
+          "lvAcc": [
+            0.645,
+            0.724,
+            0.642,
+            0.616,
+            0.635
+          ],
+          "lvZero": [
+            0.593,
+            0.29,
+            0.59,
+            0.7,
+            0.647
+          ],
+          "usedMean": 4.2,
+          "total": 349.5,
+          "quality": 0.647,
+          "rightRule": 0,
+          "attribution": {
+            "errors": 13896,
+            "attributable": 10188,
+            "defied": 0,
+            "unfixable": 3708,
+            "rate": 0.733
+          }
+        },
+        "只给正例": {
+          "n": 400,
+          "stars": 0,
+          "win10": 0,
+          "winCI": [
+            0,
+            0
+          ],
+          "lvAcc": [
+            0.5,
+            0.316,
+            0.5,
+            0.5,
+            0.497
+          ],
+          "lvZero": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "usedMean": 4.61,
+          "total": 253,
+          "quality": 0.647,
+          "rightRule": 0,
+          "attribution": {
+            "errors": 21495,
+            "attributable": 18765,
+            "defied": 0,
+            "unfixable": 2730,
+            "rate": 0.873
+          }
+        },
+        "贪心多样": {
+          "n": 400,
+          "stars": 3.85,
+          "win10": 0,
+          "winCI": [
+            0,
+            0
+          ],
+          "lvAcc": [
+            0.696,
+            0.758,
+            0.689,
+            0.701,
+            0.69
+          ],
+          "lvZero": [
+            0.44,
+            0.215,
+            0.422,
+            0.407,
+            0.417
+          ],
+          "usedMean": 5.2,
+          "total": 363.4,
+          "quality": 0.699,
+          "rightRule": 0,
+          "attribution": {
+            "errors": 11725,
+            "attributable": 7550,
+            "defied": 0,
+            "unfixable": 4175,
+            "rate": 0.644
+          }
+        },
+        "对照教学": {
+          "n": 400,
+          "stars": 5.99,
+          "win10": 0.033,
+          "winCI": [
+            0.015,
+            0.05
+          ],
+          "lvAcc": [
+            0.817,
+            0.679,
+            0.792,
+            0.855,
+            0.714
+          ],
+          "lvZero": [
+            0.14,
+            0.475,
+            0.145,
+            0.02,
+            0.35
+          ],
+          "usedMean": 5.2,
+          "total": 385.8,
+          "quality": 0.8,
+          "rightRule": 0,
+          "attribution": {
+            "errors": 9133,
+            "attributable": 6183,
+            "defied": 0,
+            "unfixable": 2950,
+            "rate": 0.677
+          }
+        },
+        "信息最优": {
+          "n": 200,
+          "stars": 7.92,
+          "win10": 0.165,
+          "winCI": [
+            0.114,
+            0.216
+          ],
+          "lvAcc": [
+            0.857,
+            0.845,
+            0.798,
+            0.928,
+            0.748
+          ],
+          "lvZero": [
+            0.045,
+            0.035,
+            0.12,
+            0,
+            0.27
+          ],
+          "usedMean": 4.67,
+          "total": 428.4,
+          "quality": 0.904,
+          "rightRule": 0,
+          "attribution": {
+            "errors": 3293,
+            "attributable": 1998,
+            "defied": 0,
+            "unfixable": 1295,
+            "rate": 0.607
+          }
+        },
+        "最优教师": {
+          "n": 150,
+          "stars": 12.84,
+          "win10": 0.967,
+          "winCI": [
+            0.938,
+            0.995
+          ],
+          "lvAcc": [
+            1,
+            0.998,
+            0.945,
+            0.922,
+            0.912
+          ],
+          "lvZero": [
+            0,
+            0,
+            0.013,
+            0.047,
+            0.04
+          ],
+          "usedMean": 3.96,
+          "total": 503.3,
+          "quality": 0.736,
+          "rightRule": 0,
+          "attribution": {
+            "errors": 671,
+            "attributable": 435,
+            "defied": 0,
+            "unfixable": 236,
+            "rate": 0.648
+          }
+        }
+      },
+      "gap": [
+        {
+          "level": "L1",
+          "random": 0.645,
+          "contrast": 0.817,
+          "info": 0.857,
+          "opt": 1,
+          "gapContrast": 0.172,
+          "gapInfo": 0.212,
+          "gapOpt": 0.355
+        },
+        {
+          "level": "L2",
+          "random": 0.724,
+          "contrast": 0.679,
+          "info": 0.845,
+          "opt": 0.998,
+          "gapContrast": -0.045,
+          "gapInfo": 0.121,
+          "gapOpt": 0.274
+        },
+        {
+          "level": "L3",
+          "random": 0.642,
+          "contrast": 0.792,
+          "info": 0.798,
+          "opt": 0.945,
+          "gapContrast": 0.15,
+          "gapInfo": 0.156,
+          "gapOpt": 0.303
+        },
+        {
+          "level": "L4",
+          "random": 0.616,
+          "contrast": 0.855,
+          "info": 0.928,
+          "opt": 0.922,
+          "gapContrast": 0.239,
+          "gapInfo": 0.312,
+          "gapOpt": 0.306
+        },
+        {
+          "level": "L5",
+          "random": 0.635,
+          "contrast": 0.714,
+          "info": 0.748,
+          "opt": 0.912,
+          "gapContrast": 0.079,
+          "gapInfo": 0.113,
+          "gapOpt": 0.277
+        }
+      ],
+      "attribution": {
+        "errors": 73057,
+        "attributable": 53657,
+        "defied": 0,
+        "unfixable": 19400,
+        "rate": 0.734,
+        "defiedRate": 0,
+        "unfixableRate": 0.266
+      },
+      "qualityCorr": {
+        "all": 0.523,
+        "perTier": [
+          0.496,
+          0.557,
+          0.6,
+          0.704,
+          0.432
+        ]
+      }
+    },
+    "literal": {
+      "profiles": {
+        "摆烂": {
+          "n": 400,
+          "stars": 6.24,
+          "win10": 0.092,
+          "winCI": [
+            0.064,
+            0.121
+          ],
+          "lvAcc": [
+            0.853,
+            0.777,
+            0.751,
+            0.658,
+            0.678
+          ],
+          "lvZero": [
+            0.268,
+            0.282,
+            0.275,
+            0.613,
+            0.542
+          ],
+          "usedMean": 5.2,
+          "total": 381.7,
+          "quality": 0.683,
+          "rightRule": 0.28,
+          "attribution": {
+            "errors": 10266,
+            "attributable": 9676,
+            "defied": 0,
+            "unfixable": 590,
+            "rate": 0.943
+          }
+        },
+        "随机": {
+          "n": 400,
+          "stars": 4.59,
+          "win10": 0.018,
+          "winCI": [
+            0.005,
+            0.03
+          ],
+          "lvAcc": [
+            0.731,
+            0.716,
+            0.72,
+            0.633,
+            0.643
+          ],
+          "lvZero": [
+            0.51,
+            0.415,
+            0.323,
+            0.67,
+            0.642
+          ],
+          "usedMean": 4.2,
+          "total": 367.7,
+          "quality": 0.65,
+          "rightRule": 0.18,
+          "attribution": {
+            "errors": 12458,
+            "attributable": 11986,
+            "defied": 0,
+            "unfixable": 472,
+            "rate": 0.962
+          }
+        },
+        "只给正例": {
+          "n": 400,
+          "stars": 4.24,
+          "win10": 0.025,
+          "winCI": [
+            0.01,
+            0.04
+          ],
+          "lvAcc": [
+            0.718,
+            0.799,
+            0.515,
+            0.553,
+            0.728
+          ],
+          "lvZero": [
+            0.552,
+            0.245,
+            0.953,
+            0.863,
+            0.338
+          ],
+          "usedMean": 4.61,
+          "total": 353,
+          "quality": 0.647,
+          "rightRule": 0.195,
+          "attribution": {
+            "errors": 13496,
+            "attributable": 12861,
+            "defied": 0,
+            "unfixable": 635,
+            "rate": 0.953
+          }
+        },
+        "贪心多样": {
+          "n": 400,
+          "stars": 7.25,
+          "win10": 0.235,
+          "winCI": [
+            0.193,
+            0.277
+          ],
+          "lvAcc": [
+            0.856,
+            0.797,
+            0.76,
+            0.721,
+            0.723
+          ],
+          "lvZero": [
+            0.275,
+            0.21,
+            0.325,
+            0.495,
+            0.41
+          ],
+          "usedMean": 5.2,
+          "total": 395.7,
+          "quality": 0.699,
+          "rightRule": 0.358,
+          "attribution": {
+            "errors": 9146,
+            "attributable": 8390,
+            "defied": 0,
+            "unfixable": 756,
+            "rate": 0.917
+          }
+        },
+        "对照教学": {
+          "n": 400,
+          "stars": 11.34,
+          "win10": 0.805,
+          "winCI": [
+            0.766,
+            0.844
+          ],
+          "lvAcc": [
+            0.995,
+            0.896,
+            0.917,
+            0.89,
+            0.826
+          ],
+          "lvZero": [
+            0.005,
+            0.077,
+            0.077,
+            0.155,
+            0.19
+          ],
+          "usedMean": 5.2,
+          "total": 452.4,
+          "quality": 0.8,
+          "rightRule": 0.65,
+          "attribution": {
+            "errors": 3811,
+            "attributable": 2829,
+            "defied": 0,
+            "unfixable": 982,
+            "rate": 0.742
+          }
+        },
+        "信息最优": {
+          "n": 200,
+          "stars": 13.23,
+          "win10": 0.955,
+          "winCI": [
+            0.926,
+            0.984
+          ],
+          "lvAcc": [
+            1,
+            0.944,
+            0.969,
+            0.969,
+            0.897
+          ],
+          "lvZero": [
+            0,
+            0.015,
+            0.01,
+            0.025,
+            0.09
+          ],
+          "usedMean": 4.67,
+          "total": 488.7,
+          "quality": 0.904,
+          "rightRule": 0.807,
+          "attribution": {
+            "errors": 881,
+            "attributable": 285,
+            "defied": 0,
+            "unfixable": 596,
+            "rate": 0.323
+          }
+        },
+        "最优教师": {
+          "n": 150,
+          "stars": 14.19,
+          "win10": 1,
+          "winCI": [
+            1,
+            1
+          ],
+          "lvAcc": [
+            1,
+            0.989,
+            0.983,
+            0.985,
+            0.944
+          ],
+          "lvZero": [
+            0,
+            0.007,
+            0,
+            0.007,
+            0.047
+          ],
+          "usedMean": 4.75,
+          "total": 503.1,
+          "quality": 0.89,
+          "rightRule": 0.904,
+          "attribution": {
+            "errors": 296,
+            "attributable": 98,
+            "defied": 0,
+            "unfixable": 198,
+            "rate": 0.331
+          }
+        }
+      },
+      "gap": [
+        {
+          "level": "L1",
+          "random": 0.731,
+          "contrast": 0.995,
+          "info": 1,
+          "opt": 1,
+          "gapContrast": 0.264,
+          "gapInfo": 0.269,
+          "gapOpt": 0.269
+        },
+        {
+          "level": "L2",
+          "random": 0.716,
+          "contrast": 0.896,
+          "info": 0.944,
+          "opt": 0.989,
+          "gapContrast": 0.18,
+          "gapInfo": 0.228,
+          "gapOpt": 0.273
+        },
+        {
+          "level": "L3",
+          "random": 0.72,
+          "contrast": 0.917,
+          "info": 0.969,
+          "opt": 0.983,
+          "gapContrast": 0.197,
+          "gapInfo": 0.249,
+          "gapOpt": 0.263
+        },
+        {
+          "level": "L4",
+          "random": 0.633,
+          "contrast": 0.89,
+          "info": 0.969,
+          "opt": 0.985,
+          "gapContrast": 0.257,
+          "gapInfo": 0.336,
+          "gapOpt": 0.352
+        },
+        {
+          "level": "L5",
+          "random": 0.643,
+          "contrast": 0.826,
+          "info": 0.897,
+          "opt": 0.944,
+          "gapContrast": 0.183,
+          "gapInfo": 0.254,
+          "gapOpt": 0.301
+        }
+      ],
+      "attribution": {
+        "errors": 50354,
+        "attributable": 46125,
+        "defied": 0,
+        "unfixable": 4229,
+        "rate": 0.916,
+        "defiedRate": 0,
+        "unfixableRate": 0.084
+      },
+      "qualityCorr": {
+        "all": 0.616,
+        "perTier": [
+          0.537,
+          0.466,
+          0.771,
+          0.695,
+          0.678
+        ]
+      }
+    },
+    "model": {
+      "profiles": {
+        "摆烂": {
+          "n": 400,
+          "stars": 6.33,
+          "win10": 0.09,
+          "winCI": [
+            0.062,
+            0.118
+          ],
+          "lvAcc": [
+            0.855,
+            0.773,
+            0.763,
+            0.659,
+            0.686
+          ],
+          "lvZero": [
+            0.27,
+            0.285,
+            0.253,
+            0.605,
+            0.495
+          ],
+          "usedMean": 5.2,
+          "total": 383.7,
+          "quality": 0.683,
+          "rightRule": 0.283,
+          "attribution": {
+            "errors": 10107,
+            "attributable": 9385,
+            "defied": 19,
+            "unfixable": 703,
+            "rate": 0.929
+          }
+        },
+        "随机": {
+          "n": 400,
+          "stars": 4.58,
+          "win10": 0.02,
+          "winCI": [
+            0.006,
+            0.034
+          ],
+          "lvAcc": [
+            0.73,
+            0.731,
+            0.711,
+            0.62,
+            0.648
+          ],
+          "lvZero": [
+            0.517,
+            0.362,
+            0.333,
+            0.7,
+            0.585
+          ],
+          "usedMean": 4.2,
+          "total": 367.5,
+          "quality": 0.65,
+          "rightRule": 0.178,
+          "attribution": {
+            "errors": 12473,
+            "attributable": 11856,
+            "defied": 96,
+            "unfixable": 521,
+            "rate": 0.951
+          }
+        },
+        "只给正例": {
+          "n": 400,
+          "stars": 4.58,
+          "win10": 0.003,
+          "winCI": [
+            -0.002,
+            0.007
+          ],
+          "lvAcc": [
+            0.629,
+            0.939,
+            0.506,
+            0.498,
+            0.768
+          ],
+          "lvZero": [
+            0.733,
+            0.025,
+            0.98,
+            0.98,
+            0.265
+          ],
+          "usedMean": 4.61,
+          "total": 355.6,
+          "quality": 0.647,
+          "rightRule": 0.235,
+          "attribution": {
+            "errors": 13285,
+            "attributable": 12544,
+            "defied": 0,
+            "unfixable": 741,
+            "rate": 0.944
+          }
+        },
+        "贪心多样": {
+          "n": 400,
+          "stars": 7.72,
+          "win10": 0.28,
+          "winCI": [
+            0.236,
+            0.324
+          ],
+          "lvAcc": [
+            0.851,
+            0.843,
+            0.762,
+            0.744,
+            0.724
+          ],
+          "lvZero": [
+            0.282,
+            0.135,
+            0.325,
+            0.458,
+            0.37
+          ],
+          "usedMean": 5.2,
+          "total": 402.4,
+          "quality": 0.699,
+          "rightRule": 0.393,
+          "attribution": {
+            "errors": 8605,
+            "attributable": 7654,
+            "defied": 13,
+            "unfixable": 938,
+            "rate": 0.889
+          }
+        },
+        "对照教学": {
+          "n": 400,
+          "stars": 11.71,
+          "win10": 0.843,
+          "winCI": [
+            0.807,
+            0.878
+          ],
+          "lvAcc": [
+            0.998,
+            0.937,
+            0.886,
+            0.909,
+            0.849
+          ],
+          "lvZero": [
+            0.003,
+            0.03,
+            0.092,
+            0.125,
+            0.138
+          ],
+          "usedMean": 5.2,
+          "total": 458,
+          "quality": 0.8,
+          "rightRule": 0.68,
+          "attribution": {
+            "errors": 3358,
+            "attributable": 2002,
+            "defied": 279,
+            "unfixable": 1077,
+            "rate": 0.596
+          }
+        },
+        "信息最优": {
+          "n": 200,
+          "stars": 12.81,
+          "win10": 0.925,
+          "winCI": [
+            0.888,
+            0.962
+          ],
+          "lvAcc": [
+            1,
+            0.947,
+            0.907,
+            0.973,
+            0.901
+          ],
+          "lvZero": [
+            0,
+            0.02,
+            0.015,
+            0.025,
+            0.105
+          ],
+          "usedMean": 4.67,
+          "total": 483.6,
+          "quality": 0.904,
+          "rightRule": 0.767,
+          "attribution": {
+            "errors": 1086,
+            "attributable": 149,
+            "defied": 249,
+            "unfixable": 688,
+            "rate": 0.137
+          }
+        },
+        "最优教师": {
+          "n": 60,
+          "stars": 14.47,
+          "win10": 1,
+          "winCI": [
+            1,
+            1
+          ],
+          "lvAcc": [
+            1,
+            0.994,
+            0.977,
+            0.994,
+            0.971
+          ],
+          "lvZero": [
+            0,
+            0,
+            0,
+            0,
+            0.017
+          ],
+          "usedMean": 4.45,
+          "total": 512,
+          "quality": 0.814,
+          "rightRule": 0.923,
+          "attribution": {
+            "errors": 76,
+            "attributable": 12,
+            "defied": 0,
+            "unfixable": 64,
+            "rate": 0.158
+          }
+        }
+      },
+      "gap": [
+        {
+          "level": "L1",
+          "random": 0.73,
+          "contrast": 0.998,
+          "info": 1,
+          "opt": 1,
+          "gapContrast": 0.268,
+          "gapInfo": 0.27,
+          "gapOpt": 0.27
+        },
+        {
+          "level": "L2",
+          "random": 0.731,
+          "contrast": 0.937,
+          "info": 0.947,
+          "opt": 0.994,
+          "gapContrast": 0.206,
+          "gapInfo": 0.216,
+          "gapOpt": 0.263
+        },
+        {
+          "level": "L3",
+          "random": 0.711,
+          "contrast": 0.886,
+          "info": 0.907,
+          "opt": 0.977,
+          "gapContrast": 0.175,
+          "gapInfo": 0.196,
+          "gapOpt": 0.266
+        },
+        {
+          "level": "L4",
+          "random": 0.62,
+          "contrast": 0.909,
+          "info": 0.973,
+          "opt": 0.994,
+          "gapContrast": 0.289,
+          "gapInfo": 0.353,
+          "gapOpt": 0.374
+        },
+        {
+          "level": "L5",
+          "random": 0.648,
+          "contrast": 0.849,
+          "info": 0.901,
+          "opt": 0.971,
+          "gapContrast": 0.201,
+          "gapInfo": 0.253,
+          "gapOpt": 0.323
+        }
+      ],
+      "attribution": {
+        "errors": 48990,
+        "attributable": 43602,
+        "defied": 656,
+        "unfixable": 4732,
+        "rate": 0.89,
+        "defiedRate": 0.013,
+        "unfixableRate": 0.097
+      },
+      "qualityCorr": {
+        "all": 0.587,
+        "perTier": [
+          0.523,
+          0.356,
+          0.695,
+          0.756,
+          0.654
+        ]
+      }
+    },
+    "cloud": {
+      "n": "3 局 × 5 关 × 3 种老师 = 45 次学习（qwen-plus）",
+      "model": "qwen-plus",
+      "profiles": {
+        "对照教学": {
+          "n": 3,
+          "stars": 10,
+          "win10": 0.333,
+          "lvAcc": [
+            0.817,
+            0.933,
+            0.883,
+            0.833,
+            0.833
+          ],
+          "quality": 0.825,
+          "validRate": 0.4,
+          "meanCorrect": 17.2,
+          "localModelSameEx": 18.52,
+          "localRuleSameEx": 15.07,
+          "localLiteralSameEx": 18.77,
+          "attribution": {
+            "errors": 42,
+            "attributable": 30,
+            "defied": 7,
+            "unfixable": 5,
+            "rate": 0.714
+          }
+        },
+        "随机": {
+          "n": 3,
+          "stars": 2,
+          "win10": 0,
+          "lvAcc": [
+            0.633,
+            0.717,
+            0.517,
+            0.5,
+            0.583
+          ],
+          "quality": 0.638,
+          "validRate": 0.6,
+          "meanCorrect": 11.8,
+          "localModelSameEx": 12.54,
+          "localRuleSameEx": 12.93,
+          "localLiteralSameEx": 12.6,
+          "attribution": {
+            "errors": 123,
+            "attributable": 123,
+            "defied": 0,
+            "unfixable": 0,
+            "rate": 1
+          }
+        },
+        "只给正例": {
+          "n": 3,
+          "stars": 5.33,
+          "win10": 0,
+          "lvAcc": [
+            0.833,
+            0.967,
+            0.483,
+            0.517,
+            0.7
+          ],
+          "quality": 0.661,
+          "validRate": 0.8,
+          "meanCorrect": 14,
+          "localModelSameEx": 12.8,
+          "localRuleSameEx": 9.27,
+          "localLiteralSameEx": 13.02,
+          "attribution": {
+            "errors": 90,
+            "attributable": 85,
+            "defied": 0,
+            "unfixable": 5,
+            "rate": 0.944
+          }
+        }
+      },
+      "gap": [
+        {
+          "level": "L1",
+          "random": 0.633,
+          "contrast": 0.817,
+          "info": null,
+          "opt": null,
+          "gapContrast": 0.184,
+          "gapInfo": null,
+          "gapOpt": null
+        },
+        {
+          "level": "L2",
+          "random": 0.717,
+          "contrast": 0.933,
+          "info": null,
+          "opt": null,
+          "gapContrast": 0.216,
+          "gapInfo": null,
+          "gapOpt": null
+        },
+        {
+          "level": "L3",
+          "random": 0.517,
+          "contrast": 0.883,
+          "info": null,
+          "opt": null,
+          "gapContrast": 0.366,
+          "gapInfo": null,
+          "gapOpt": null
+        },
+        {
+          "level": "L4",
+          "random": 0.5,
+          "contrast": 0.833,
+          "info": null,
+          "opt": null,
+          "gapContrast": 0.333,
+          "gapInfo": null,
+          "gapOpt": null
+        },
+        {
+          "level": "L5",
+          "random": 0.583,
+          "contrast": 0.833,
+          "info": null,
+          "opt": null,
+          "gapContrast": 0.25,
+          "gapInfo": null,
+          "gapOpt": null
+        }
+      ],
+      "attribution": {
+        "errors": 255,
+        "attributable": 238,
+        "defied": 7,
+        "unfixable": 10,
+        "rate": 0.933,
+        "defiedRate": 0.027,
+        "unfixableRate": 0.039
+      },
+      "qualityCorr": {
+        "all": 0.584
+      },
+      "validRate": 0.6,
+      "syntaxBadRate": 0.044,
+      "contradictRate": 0.311,
+      "personalityDiffersRate": 0.481,
+      "cloudVsLocalSameEx": {
+        "cloudValidOnly": 14.19,
+        "model": 14.57,
+        "literal": 14.48,
+        "rule": 11.89
+      },
+      "unconstrained": {
+        "n": 15,
+        "valid": 15,
+        "meanCorrect": 13.6,
+        "constrainedSameEx": 14.87,
+        "byTeach": {
+          "对照教学": {
+            "unconstrained": 14.8,
+            "constrained": 19
+          },
+          "随机": {
+            "unconstrained": 10.4,
+            "constrained": 10.6
+          },
+          "只给正例": {
+            "unconstrained": 15.6,
+            "constrained": 15
+          }
+        }
+      },
+      "mouth": {
+        "n": 8,
+        "valid": 8,
+        "samples": [
+          "只认红色的，别的颜色，免谈！",
+          "只收小号的！别的再好看我也不理～",
+          "绿色的，或者纯色的——都收！别的甭废话。",
+          "不是三角形的就要！别的都换着来，就这一个规矩！",
+          "只要三角形的，别的都无所谓！"
+        ]
+      },
+      "latency": {
+        "meanMs": 2092,
+        "maxMs": 3717
+      },
+      "cloudCalls": 45
+    }
+  },
+  "note": "同种子配对；最优教师按各自学生大脑搜索，局数较少",
+  "personality": {
+    "rule": {
+      "对照教学": 0,
+      "随机": 0
+    },
+    "literal": {
+      "对照教学": 0.077,
+      "随机": 0.15
+    },
+    "model": {
+      "对照教学": 0.089,
+      "随机": 0.15
+    }
+  },
+  "learner": {
+    "rule": {
+      "n": 300,
+      "changedRate": 1,
+      "g1": 2.38,
+      "g2Learner": 5.98,
+      "g2Control": 2.31,
+      "payoff": 3.67,
+      "chose": {
+        "不改": 0,
+        "对照": 300,
+        "多样": 0
+      },
+      "payoffBy": {
+        "直觉": null,
+        "对照": 3.67,
+        "多样": null
+      }
+    },
+    "literal": {
+      "n": 300,
+      "changedRate": 0.68,
+      "g1": 8.14,
+      "g2Learner": 9.92,
+      "g2Control": 8.12,
+      "payoff": 1.81,
+      "chose": {
+        "不改": 96,
+        "对照": 165,
+        "多样": 39
+      },
+      "payoffBy": {
+        "直觉": 0,
+        "对照": 3.41,
+        "多样": -0.54
+      }
+    },
+    "model": {
+      "n": 300,
+      "changedRate": 0.593,
+      "g1": 8.93,
+      "g2Learner": 10.06,
+      "g2Control": 8.93,
+      "payoff": 1.13,
+      "chose": {
+        "不改": 122,
+        "对照": 124,
+        "多样": 54
+      },
+      "payoffBy": {
+        "直觉": 0,
+        "对照": 2.91,
+        "多样": -0.41
+      }
+    }
+  },
+  "cloudSource": "research/data/04-teach-bot-cloud.json（2026-12-10T19:43:39.983Z）",
+  "meta": {
+    "defaultCondition": "model",
+    "conditions": {
+      "rule": "最近邻学生",
+      "model": "教学性推理学生（网页默认）",
+      "cloud": "受约束云端 LLM 学生（抽象代号 + 规则语法 + 代码执行性格与分拣）"
+    }
+  }
+}

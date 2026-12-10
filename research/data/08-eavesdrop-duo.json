@@ -1,0 +1,2743 @@
+{
+  "when": "2026-12-10T19:58:36.614Z",
+  "version": "v1",
+  "N": 150,
+  "GAMES": 6,
+  "cells": {
+    "feng|precise|standard": {
+      "win": 62.2,
+      "ci": [
+        59.1,
+        65.4
+      ],
+      "winByGame": [
+        48.7,
+        62,
+        62,
+        69.3,
+        64.7,
+        66.7
+      ],
+      "T": 14.2,
+      "E": 10.4,
+      "stealRate": 40.8,
+      "teamPtsNoSteal": 14.2,
+      "youKinds": {
+        "lex": 84.3,
+        "book": 15.8,
+        "coin": 0
+      },
+      "book6": 39.2,
+      "byMate": {
+        "wen": 69,
+        "yan": 61.7,
+        "mo": 56
+      },
+      "roundWin": {
+        "you": 45.5,
+        "mate": 62.7
+      }
+    },
+    "feng|precise|private": {
+      "win": 80.9,
+      "ci": [
+        78.3,
+        83.5
+      ],
+      "winByGame": [
+        54.7,
+        72,
+        79.3,
+        92,
+        90.7,
+        96.7
+      ],
+      "T": 16.1,
+      "E": 6.4,
+      "stealRate": 29.4,
+      "teamPtsNoSteal": 16.1,
+      "youKinds": {
+        "lex": 66.2,
+        "book": 33.8,
+        "coin": 0
+      },
+      "book6": 34.7,
+      "byMate": {
+        "wen": 84.3,
+        "yan": 81.3,
+        "mo": 77
+      },
+      "roundWin": {
+        "you": 66.5,
+        "mate": 59.7
+      }
+    },
+    "feng|precise|coiner": {
+      "win": 81.3,
+      "ci": [
+        78.8,
+        83.9
+      ],
+      "winByGame": [
+        54,
+        74.7,
+        81.3,
+        84.7,
+        98.7,
+        94.7
+      ],
+      "T": 16.4,
+      "E": 5.7,
+      "stealRate": 26.3,
+      "teamPtsNoSteal": 16.4,
+      "youKinds": {
+        "lex": 53.2,
+        "book": 32.4,
+        "coin": 14.4
+      },
+      "book6": 34.4,
+      "byMate": {
+        "wen": 83,
+        "yan": 82.7,
+        "mo": 78.3
+      },
+      "roundWin": {
+        "you": 65.3,
+        "mate": 62.8
+      }
+    },
+    "feng|precise|noread": {
+      "win": 78.6,
+      "ci": [
+        75.9,
+        81.2
+      ],
+      "winByGame": [
+        47.3,
+        69.3,
+        85.3,
+        82.7,
+        92,
+        94.7
+      ],
+      "T": 16.1,
+      "E": 6.5,
+      "stealRate": 29.5,
+      "teamPtsNoSteal": 16.1,
+      "youKinds": {
+        "lex": 67,
+        "book": 33,
+        "coin": 0
+      },
+      "book6": 34.5,
+      "byMate": {
+        "wen": 80,
+        "yan": 81.7,
+        "mo": 74
+      },
+      "roundWin": {
+        "you": 67.2,
+        "mate": 59.5
+      }
+    },
+    "feng|precise|onetrick": {
+      "win": 67,
+      "ci": [
+        63.9,
+        70.1
+      ],
+      "winByGame": [
+        39.3,
+        60.7,
+        66,
+        73.3,
+        80,
+        82.7
+      ],
+      "T": 14.1,
+      "E": 8.2,
+      "stealRate": 33.8,
+      "teamPtsNoSteal": 14.1,
+      "youKinds": {
+        "lex": 39.4,
+        "book": 36.4,
+        "coin": 24.2
+      },
+      "book6": 34,
+      "byMate": {
+        "wen": 71,
+        "yan": 66.3,
+        "mo": 63.7
+      },
+      "roundWin": {
+        "you": 48.4,
+        "mate": 61
+      }
+    },
+    "feng|precise|random": {
+      "win": 15.1,
+      "ci": [
+        12.8,
+        17.5
+      ],
+      "winByGame": [
+        10.7,
+        12.7,
+        10.7,
+        20,
+        14.7,
+        22
+      ],
+      "T": 7.1,
+      "E": 6.6,
+      "stealRate": 30.9,
+      "teamPtsNoSteal": 7.1,
+      "youKinds": {
+        "lex": 86,
+        "book": 14,
+        "coin": 0
+      },
+      "book6": 38.6,
+      "byMate": {
+        "wen": 15.3,
+        "yan": 13.7,
+        "mo": 16.3
+      },
+      "roundWin": {
+        "you": 26.1,
+        "mate": 31.7
+      }
+    },
+    "feng|precise|lazy": {
+      "win": 19.7,
+      "ci": [
+        17.1,
+        22.3
+      ],
+      "winByGame": [
+        12,
+        17.3,
+        19.3,
+        22.7,
+        21.3,
+        25.3
+      ],
+      "T": 7.8,
+      "E": 6.8,
+      "stealRate": 31,
+      "teamPtsNoSteal": 7.8,
+      "youKinds": {
+        "lex": 86.4,
+        "book": 13.6,
+        "coin": 0
+      },
+      "book6": 39,
+      "byMate": {
+        "wen": 22.3,
+        "yan": 18.7,
+        "mo": 18
+      },
+      "roundWin": {
+        "you": 27.6,
+        "mate": 36.9
+      }
+    },
+    "feng|precise|learner": {
+      "win": 74.6,
+      "ci": [
+        71.7,
+        77.4
+      ],
+      "winByGame": [
+        54.7,
+        66.7,
+        74,
+        78,
+        83.3,
+        90.7
+      ],
+      "T": 15.4,
+      "E": 7.8,
+      "stealRate": 32.8,
+      "teamPtsNoSteal": 15.4,
+      "youKinds": {
+        "lex": 64.8,
+        "book": 27.5,
+        "coin": 7.8
+      },
+      "book6": 36.1,
+      "byMate": {
+        "wen": 75.3,
+        "yan": 77.3,
+        "mo": 71
+      },
+      "roundWin": {
+        "you": 58.4,
+        "mate": 61.5
+      },
+      "learner": {
+        "n": 150,
+        "switchedRate": 74,
+        "g1win": 54.7,
+        "g2winSwitched": 70.3,
+        "g2winStayed": 56.4,
+        "g1winSwitched": 38.7
+      }
+    },
+    "feng|biased|standard": {
+      "win": 77.7,
+      "ci": [
+        74.9,
+        80.4
+      ],
+      "winByGame": [
+        61.3,
+        80.7,
+        82.7,
+        76.7,
+        82.7,
+        82
+      ],
+      "T": 16.2,
+      "E": 8.8,
+      "stealRate": 34.4,
+      "teamPtsNoSteal": 16.2,
+      "youKinds": {
+        "lex": 83.7,
+        "book": 16.3,
+        "coin": 0
+      },
+      "book6": 39.1,
+      "byMate": {
+        "wen": 84,
+        "yan": 83,
+        "mo": 66
+      },
+      "roundWin": {
+        "you": 53,
+        "mate": 68.6
+      }
+    },
+    "feng|biased|private": {
+      "win": 87.3,
+      "ci": [
+        85.2,
+        89.5
+      ],
+      "winByGame": [
+        62,
+        84.7,
+        88.7,
+        92.7,
+        96.7,
+        99.3
+      ],
+      "T": 17.5,
+      "E": 5.5,
+      "stealRate": 24.6,
+      "teamPtsNoSteal": 17.5,
+      "youKinds": {
+        "lex": 67.4,
+        "book": 32.6,
+        "coin": 0
+      },
+      "book6": 34.8,
+      "byMate": {
+        "wen": 95.3,
+        "yan": 89,
+        "mo": 77.7
+      },
+      "roundWin": {
+        "you": 67.9,
+        "mate": 67.6
+      }
+    },
+    "feng|biased|coiner": {
+      "win": 85.4,
+      "ci": [
+        83.1,
+        87.7
+      ],
+      "winByGame": [
+        58.7,
+        80.7,
+        88,
+        91.3,
+        96,
+        98
+      ],
+      "T": 17.4,
+      "E": 5.1,
+      "stealRate": 22.9,
+      "teamPtsNoSteal": 17.4,
+      "youKinds": {
+        "lex": 56.3,
+        "book": 31.5,
+        "coin": 12.1
+      },
+      "book6": 35.2,
+      "byMate": {
+        "wen": 91.7,
+        "yan": 89.7,
+        "mo": 75
+      },
+      "roundWin": {
+        "you": 66.6,
+        "mate": 67.9
+      }
+    },
+    "feng|biased|noread": {
+      "win": 84.3,
+      "ci": [
+        82,
+        86.7
+      ],
+      "winByGame": [
+        60,
+        78,
+        83.3,
+        93.3,
+        94.7,
+        96.7
+      ],
+      "T": 17.2,
+      "E": 5.9,
+      "stealRate": 25.7,
+      "teamPtsNoSteal": 17.2,
+      "youKinds": {
+        "lex": 66.2,
+        "book": 33.8,
+        "coin": 0
+      },
+      "book6": 34.7,
+      "byMate": {
+        "wen": 88,
+        "yan": 89.7,
+        "mo": 75.3
+      },
+      "roundWin": {
+        "you": 67.5,
+        "mate": 65.3
+      }
+    },
+    "feng|biased|onetrick": {
+      "win": 73.3,
+      "ci": [
+        70.4,
+        76.2
+      ],
+      "winByGame": [
+        50,
+        63.3,
+        72.7,
+        80,
+        86.7,
+        87.3
+      ],
+      "T": 14.9,
+      "E": 7.3,
+      "stealRate": 30,
+      "teamPtsNoSteal": 14.9,
+      "youKinds": {
+        "lex": 35.3,
+        "book": 40.5,
+        "coin": 24.1
+      },
+      "book6": 32.8,
+      "byMate": {
+        "wen": 78.3,
+        "yan": 79,
+        "mo": 62.7
+      },
+      "roundWin": {
+        "you": 50.5,
+        "mate": 64.9
+      }
+    },
+    "feng|biased|random": {
+      "win": 13.4,
+      "ci": [
+        11.2,
+        15.7
+      ],
+      "winByGame": [
+        12.7,
+        12.7,
+        8,
+        14.7,
+        16.7,
+        16
+      ],
+      "T": 6.9,
+      "E": 7,
+      "stealRate": 32.2,
+      "teamPtsNoSteal": 6.9,
+      "youKinds": {
+        "lex": 85.9,
+        "book": 14.1,
+        "coin": 0
+      },
+      "book6": 38.7,
+      "byMate": {
+        "wen": 14,
+        "yan": 14.7,
+        "mo": 11.7
+      },
+      "roundWin": {
+        "you": 25.5,
+        "mate": 31.2
+      }
+    },
+    "feng|biased|lazy": {
+      "win": 20.7,
+      "ci": [
+        18,
+        23.3
+      ],
+      "winByGame": [
+        13.3,
+        18,
+        17.3,
+        23.3,
+        28,
+        24
+      ],
+      "T": 8.2,
+      "E": 6.7,
+      "stealRate": 30.9,
+      "teamPtsNoSteal": 8.2,
+      "youKinds": {
+        "lex": 85.5,
+        "book": 14.5,
+        "coin": 0
+      },
+      "book6": 38.5,
+      "byMate": {
+        "wen": 22,
+        "yan": 20.3,
+        "mo": 19.7
+      },
+      "roundWin": {
+        "you": 28.8,
+        "mate": 38.6
+      }
+    },
+    "feng|biased|learner": {
+      "win": 83.2,
+      "ci": [
+        80.8,
+        85.7
+      ],
+      "winByGame": [
+        66.7,
+        82.7,
+        83.3,
+        86.7,
+        88.7,
+        91.3
+      ],
+      "T": 17.1,
+      "E": 6.7,
+      "stealRate": 27.8,
+      "teamPtsNoSteal": 17.1,
+      "youKinds": {
+        "lex": 67.7,
+        "book": 26.1,
+        "coin": 6.2
+      },
+      "book6": 36.8,
+      "byMate": {
+        "wen": 90.7,
+        "yan": 84.3,
+        "mo": 74.7
+      },
+      "roundWin": {
+        "you": 62.2,
+        "mate": 68.2
+      },
+      "learner": {
+        "n": 150,
+        "switchedRate": 64,
+        "g1win": 66.7,
+        "g2winSwitched": 86.5,
+        "g2winStayed": 75.9,
+        "g1winSwitched": 50
+      }
+    },
+    "feng|human|standard": {
+      "win": 68.3,
+      "ci": [
+        65.3,
+        71.4
+      ],
+      "winByGame": [
+        58,
+        65.3,
+        66,
+        72.7,
+        70.7,
+        77.3
+      ],
+      "T": 14.7,
+      "E": 9.5,
+      "stealRate": 38.4,
+      "teamPtsNoSteal": 14.7,
+      "youKinds": {
+        "lex": 83.5,
+        "book": 16.5,
+        "coin": 0
+      },
+      "book6": 39,
+      "byMate": {
+        "wen": 74,
+        "yan": 71.7,
+        "mo": 59.3
+      },
+      "roundWin": {
+        "you": 49.3,
+        "mate": 62.2
+      }
+    },
+    "feng|human|private": {
+      "win": 81.8,
+      "ci": [
+        79.3,
+        84.3
+      ],
+      "winByGame": [
+        53.3,
+        73.3,
+        87.3,
+        89.3,
+        91.3,
+        96
+      ],
+      "T": 16.4,
+      "E": 5.9,
+      "stealRate": 27.1,
+      "teamPtsNoSteal": 16.4,
+      "youKinds": {
+        "lex": 67.4,
+        "book": 32.6,
+        "coin": 0
+      },
+      "book6": 34.6,
+      "byMate": {
+        "wen": 85,
+        "yan": 81.3,
+        "mo": 79
+      },
+      "roundWin": {
+        "you": 63.9,
+        "mate": 62.7
+      }
+    },
+    "feng|human|coiner": {
+      "win": 78.6,
+      "ci": [
+        75.9,
+        81.2
+      ],
+      "winByGame": [
+        44,
+        73.3,
+        79.3,
+        88.7,
+        93.3,
+        92.7
+      ],
+      "T": 16.1,
+      "E": 5.7,
+      "stealRate": 26.2,
+      "teamPtsNoSteal": 16.1,
+      "youKinds": {
+        "lex": 54.2,
+        "book": 32.1,
+        "coin": 13.7
+      },
+      "book6": 34.9,
+      "byMate": {
+        "wen": 81.3,
+        "yan": 77.3,
+        "mo": 77
+      },
+      "roundWin": {
+        "you": 63,
+        "mate": 61.9
+      }
+    },
+    "feng|human|noread": {
+      "win": 78.7,
+      "ci": [
+        76,
+        81.3
+      ],
+      "winByGame": [
+        44,
+        72,
+        81.3,
+        88,
+        92,
+        94.7
+      ],
+      "T": 16,
+      "E": 6.3,
+      "stealRate": 28.8,
+      "teamPtsNoSteal": 16,
+      "youKinds": {
+        "lex": 67,
+        "book": 33,
+        "coin": 0
+      },
+      "book6": 34.5,
+      "byMate": {
+        "wen": 81.3,
+        "yan": 76.7,
+        "mo": 78
+      },
+      "roundWin": {
+        "you": 63.1,
+        "mate": 60.6
+      }
+    },
+    "feng|human|onetrick": {
+      "win": 66.6,
+      "ci": [
+        63.5,
+        69.6
+      ],
+      "winByGame": [
+        39.3,
+        59.3,
+        64.7,
+        76,
+        78.7,
+        81.3
+      ],
+      "T": 14.3,
+      "E": 7.9,
+      "stealRate": 32.8,
+      "teamPtsNoSteal": 14.3,
+      "youKinds": {
+        "lex": 36.6,
+        "book": 39.1,
+        "coin": 24.3
+      },
+      "book6": 33.3,
+      "byMate": {
+        "wen": 70,
+        "yan": 67.7,
+        "mo": 62
+      },
+      "roundWin": {
+        "you": 49,
+        "mate": 60
+      }
+    },
+    "feng|human|random": {
+      "win": 13.9,
+      "ci": [
+        11.6,
+        16.1
+      ],
+      "winByGame": [
+        7.3,
+        18,
+        16,
+        17.3,
+        10,
+        14.7
+      ],
+      "T": 6.9,
+      "E": 6.6,
+      "stealRate": 31,
+      "teamPtsNoSteal": 6.9,
+      "youKinds": {
+        "lex": 86.1,
+        "book": 13.9,
+        "coin": 0
+      },
+      "book6": 38.8,
+      "byMate": {
+        "wen": 13,
+        "yan": 13.7,
+        "mo": 15
+      },
+      "roundWin": {
+        "you": 25.9,
+        "mate": 30.3
+      }
+    },
+    "feng|human|lazy": {
+      "win": 18.8,
+      "ci": [
+        16.2,
+        21.3
+      ],
+      "winByGame": [
+        12.7,
+        18,
+        20.7,
+        20,
+        23.3,
+        18
+      ],
+      "T": 7.7,
+      "E": 6.7,
+      "stealRate": 30.9,
+      "teamPtsNoSteal": 7.7,
+      "youKinds": {
+        "lex": 85.7,
+        "book": 14.3,
+        "coin": 0
+      },
+      "book6": 38.5,
+      "byMate": {
+        "wen": 21.3,
+        "yan": 16.3,
+        "mo": 18.7
+      },
+      "roundWin": {
+        "you": 26,
+        "mate": 38.3
+      }
+    },
+    "feng|human|learner": {
+      "win": 75.1,
+      "ci": [
+        72.3,
+        77.9
+      ],
+      "winByGame": [
+        55.3,
+        68,
+        78,
+        78.7,
+        85.3,
+        85.3
+      ],
+      "T": 15.5,
+      "E": 7.1,
+      "stealRate": 30.6,
+      "teamPtsNoSteal": 15.5,
+      "youKinds": {
+        "lex": 66.9,
+        "book": 25.5,
+        "coin": 7.6
+      },
+      "book6": 36.6,
+      "byMate": {
+        "wen": 79,
+        "yan": 76.3,
+        "mo": 70
+      },
+      "roundWin": {
+        "you": 57.8,
+        "mate": 61.5
+      },
+      "learner": {
+        "n": 150,
+        "switchedRate": 70,
+        "g1win": 55.3,
+        "g2winSwitched": 72.4,
+        "g2winStayed": 57.8,
+        "g1winSwitched": 41.9
+      }
+    },
+    "ba|precise|standard": {
+      "win": 51.6,
+      "ci": [
+        48.3,
+        54.8
+      ],
+      "winByGame": [
+        46,
+        47.3,
+        50.7,
+        52.7,
+        52,
+        60.7
+      ],
+      "T": 12.7,
+      "E": 11.3,
+      "stealRate": 44.6,
+      "teamPtsNoSteal": 12.7,
+      "youKinds": {
+        "lex": 84.7,
+        "book": 15.3,
+        "coin": 0
+      },
+      "book6": 40.8,
+      "byMate": {
+        "wen": 55.7,
+        "yan": 51.7,
+        "mo": 47.3
+      },
+      "roundWin": {
+        "you": 45.5,
+        "mate": 53.4
+      }
+    },
+    "ba|precise|private": {
+      "win": 66.8,
+      "ci": [
+        63.7,
+        69.9
+      ],
+      "winByGame": [
+        51.3,
+        54,
+        60.7,
+        74,
+        76.7,
+        84
+      ],
+      "T": 14.1,
+      "E": 8,
+      "stealRate": 34.8,
+      "teamPtsNoSteal": 14.1,
+      "youKinds": {
+        "lex": 70.1,
+        "book": 29.9,
+        "coin": 0
+      },
+      "book6": 37.4,
+      "byMate": {
+        "wen": 67,
+        "yan": 66.7,
+        "mo": 66.7
+      },
+      "roundWin": {
+        "you": 60.5,
+        "mate": 52.1
+      }
+    },
+    "ba|precise|coiner": {
+      "win": 69.4,
+      "ci": [
+        66.4,
+        72.5
+      ],
+      "winByGame": [
+        49.3,
+        60.7,
+        68.7,
+        70.7,
+        83.3,
+        84
+      ],
+      "T": 14.2,
+      "E": 7.3,
+      "stealRate": 32,
+      "teamPtsNoSteal": 14.2,
+      "youKinds": {
+        "lex": 56.5,
+        "book": 27.3,
+        "coin": 16.3
+      },
+      "book6": 37.6,
+      "byMate": {
+        "wen": 73,
+        "yan": 69.3,
+        "mo": 66
+      },
+      "roundWin": {
+        "you": 58.8,
+        "mate": 55.5
+      }
+    },
+    "ba|precise|noread": {
+      "win": 64.3,
+      "ci": [
+        61.2,
+        67.5
+      ],
+      "winByGame": [
+        43.3,
+        63.3,
+        64,
+        63.3,
+        75.3,
+        76.7
+      ],
+      "T": 13.8,
+      "E": 8.3,
+      "stealRate": 36,
+      "teamPtsNoSteal": 13.8,
+      "youKinds": {
+        "lex": 69.9,
+        "book": 30.1,
+        "coin": 0
+      },
+      "book6": 37.4,
+      "byMate": {
+        "wen": 61,
+        "yan": 66.7,
+        "mo": 65.3
+      },
+      "roundWin": {
+        "you": 60.2,
+        "mate": 51
+      }
+    },
+    "ba|precise|onetrick": {
+      "win": 54.7,
+      "ci": [
+        51.4,
+        57.9
+      ],
+      "winByGame": [
+        41.3,
+        51.3,
+        48.7,
+        56,
+        59.3,
+        71.3
+      ],
+      "T": 12.5,
+      "E": 9.6,
+      "stealRate": 39,
+      "teamPtsNoSteal": 12.5,
+      "youKinds": {
+        "lex": 37.9,
+        "book": 37.8,
+        "coin": 24.3
+      },
+      "book6": 35.1,
+      "byMate": {
+        "wen": 56.7,
+        "yan": 56.3,
+        "mo": 51
+      },
+      "roundWin": {
+        "you": 43.6,
+        "mate": 54.3
+      }
+    },
+    "ba|precise|random": {
+      "win": 14.8,
+      "ci": [
+        12.5,
+        17.1
+      ],
+      "winByGame": [
+        10.7,
+        10,
+        14.7,
+        18.7,
+        17.3,
+        17.3
+      ],
+      "T": 6.9,
+      "E": 7.3,
+      "stealRate": 33.5,
+      "teamPtsNoSteal": 6.9,
+      "youKinds": {
+        "lex": 86,
+        "book": 14,
+        "coin": 0
+      },
+      "book6": 40.5,
+      "byMate": {
+        "wen": 13.7,
+        "yan": 12.7,
+        "mo": 18
+      },
+      "roundWin": {
+        "you": 25.3,
+        "mate": 30.1
+      }
+    },
+    "ba|precise|lazy": {
+      "win": 20.3,
+      "ci": [
+        17.7,
+        23
+      ],
+      "winByGame": [
+        12,
+        20,
+        18,
+        22,
+        24.7,
+        25.3
+      ],
+      "T": 8,
+      "E": 7.1,
+      "stealRate": 32.1,
+      "teamPtsNoSteal": 8,
+      "youKinds": {
+        "lex": 85.9,
+        "book": 14.1,
+        "coin": 0
+      },
+      "book6": 40.4,
+      "byMate": {
+        "wen": 23.7,
+        "yan": 19.7,
+        "mo": 17.7
+      },
+      "roundWin": {
+        "you": 28.8,
+        "mate": 37.4
+      }
+    },
+    "ba|precise|learner": {
+      "win": 62.4,
+      "ci": [
+        59.3,
+        65.6
+      ],
+      "winByGame": [
+        47.3,
+        56,
+        60.7,
+        66,
+        70,
+        74.7
+      ],
+      "T": 13.7,
+      "E": 8.9,
+      "stealRate": 37.1,
+      "teamPtsNoSteal": 13.7,
+      "youKinds": {
+        "lex": 65.9,
+        "book": 24.9,
+        "coin": 9.2
+      },
+      "book6": 38.7,
+      "byMate": {
+        "wen": 67.3,
+        "yan": 63.7,
+        "mo": 56.3
+      },
+      "roundWin": {
+        "you": 54.8,
+        "mate": 53.1
+      },
+      "learner": {
+        "n": 150,
+        "switchedRate": 78,
+        "g1win": 47.3,
+        "g2winSwitched": 56.4,
+        "g2winStayed": 54.5,
+        "g1winSwitched": 35
+      }
+    },
+    "ba|biased|standard": {
+      "win": 77.9,
+      "ci": [
+        75.2,
+        80.6
+      ],
+      "winByGame": [
+        64.7,
+        80.7,
+        82,
+        86,
+        76.7,
+        77.3
+      ],
+      "T": 16.2,
+      "E": 8.5,
+      "stealRate": 32.9,
+      "teamPtsNoSteal": 16.2,
+      "youKinds": {
+        "lex": 83,
+        "book": 17,
+        "coin": 0
+      },
+      "book6": 40.4,
+      "byMate": {
+        "wen": 84,
+        "yan": 84.3,
+        "mo": 65.3
+      },
+      "roundWin": {
+        "you": 54.6,
+        "mate": 68.1
+      }
+    },
+    "ba|biased|private": {
+      "win": 85.9,
+      "ci": [
+        83.6,
+        88.2
+      ],
+      "winByGame": [
+        68,
+        85.3,
+        83.3,
+        92,
+        94,
+        92.7
+      ],
+      "T": 17.8,
+      "E": 5.8,
+      "stealRate": 24.2,
+      "teamPtsNoSteal": 17.8,
+      "youKinds": {
+        "lex": 70.4,
+        "book": 29.6,
+        "coin": 0
+      },
+      "book6": 37.8,
+      "byMate": {
+        "wen": 96,
+        "yan": 92.7,
+        "mo": 69
+      },
+      "roundWin": {
+        "you": 66.6,
+        "mate": 69.4
+      }
+    },
+    "ba|biased|coiner": {
+      "win": 87.4,
+      "ci": [
+        85.3,
+        89.6
+      ],
+      "winByGame": [
+        70,
+        84.7,
+        87.3,
+        92,
+        93.3,
+        97.3
+      ],
+      "T": 17.8,
+      "E": 5,
+      "stealRate": 21.2,
+      "teamPtsNoSteal": 17.8,
+      "youKinds": {
+        "lex": 60.2,
+        "book": 25.4,
+        "coin": 14.5
+      },
+      "book6": 38.7,
+      "byMate": {
+        "wen": 96,
+        "yan": 95,
+        "mo": 71.3
+      },
+      "roundWin": {
+        "you": 66.7,
+        "mate": 69.6
+      }
+    },
+    "ba|biased|noread": {
+      "win": 83.4,
+      "ci": [
+        81,
+        85.9
+      ],
+      "winByGame": [
+        66,
+        80,
+        87.3,
+        84,
+        88.7,
+        94.7
+      ],
+      "T": 17.1,
+      "E": 6.1,
+      "stealRate": 25.6,
+      "teamPtsNoSteal": 17.1,
+      "youKinds": {
+        "lex": 71.6,
+        "book": 28.4,
+        "coin": 0
+      },
+      "book6": 38,
+      "byMate": {
+        "wen": 92.3,
+        "yan": 91.7,
+        "mo": 66.3
+      },
+      "roundWin": {
+        "you": 66.8,
+        "mate": 65.6
+      }
+    },
+    "ba|biased|onetrick": {
+      "win": 69.7,
+      "ci": [
+        66.7,
+        72.7
+      ],
+      "winByGame": [
+        52.7,
+        65.3,
+        72,
+        69.3,
+        81.3,
+        77.3
+      ],
+      "T": 14.4,
+      "E": 8.1,
+      "stealRate": 32.5,
+      "teamPtsNoSteal": 14.4,
+      "youKinds": {
+        "lex": 35,
+        "book": 41.1,
+        "coin": 23.9
+      },
+      "book6": 34.8,
+      "byMate": {
+        "wen": 78,
+        "yan": 81,
+        "mo": 50
+      },
+      "roundWin": {
+        "you": 48.1,
+        "mate": 62.3
+      }
+    },
+    "ba|biased|random": {
+      "win": 12.8,
+      "ci": [
+        10.6,
+        15
+      ],
+      "winByGame": [
+        10,
+        9.3,
+        12,
+        12.7,
+        18,
+        14.7
+      ],
+      "T": 6.9,
+      "E": 7.1,
+      "stealRate": 32.7,
+      "teamPtsNoSteal": 6.9,
+      "youKinds": {
+        "lex": 85.8,
+        "book": 14.2,
+        "coin": 0
+      },
+      "book6": 40.6,
+      "byMate": {
+        "wen": 11.7,
+        "yan": 14,
+        "mo": 12.7
+      },
+      "roundWin": {
+        "you": 25.9,
+        "mate": 30.7
+      }
+    },
+    "ba|biased|lazy": {
+      "win": 22.4,
+      "ci": [
+        19.7,
+        25.2
+      ],
+      "winByGame": [
+        18,
+        22,
+        22,
+        25.3,
+        22.7,
+        24.7
+      ],
+      "T": 8.4,
+      "E": 7,
+      "stealRate": 31.6,
+      "teamPtsNoSteal": 8.4,
+      "youKinds": {
+        "lex": 85.8,
+        "book": 14.2,
+        "coin": 0
+      },
+      "book6": 40.2,
+      "byMate": {
+        "wen": 23.7,
+        "yan": 22.3,
+        "mo": 21.3
+      },
+      "roundWin": {
+        "you": 29.4,
+        "mate": 39.7
+      }
+    },
+    "ba|biased|learner": {
+      "win": 84.4,
+      "ci": [
+        82.1,
+        86.8
+      ],
+      "winByGame": [
+        73.3,
+        82.7,
+        84,
+        86,
+        90,
+        90.7
+      ],
+      "T": 17.1,
+      "E": 7,
+      "stealRate": 28.1,
+      "teamPtsNoSteal": 17.1,
+      "youKinds": {
+        "lex": 72.7,
+        "book": 21,
+        "coin": 6.3
+      },
+      "book6": 39.9,
+      "byMate": {
+        "wen": 91.7,
+        "yan": 88,
+        "mo": 73.7
+      },
+      "roundWin": {
+        "you": 60.9,
+        "mate": 68.4
+      },
+      "learner": {
+        "n": 150,
+        "switchedRate": 54,
+        "g1win": 73.3,
+        "g2winSwitched": 82.7,
+        "g2winStayed": 82.6,
+        "g1winSwitched": 51.9
+      }
+    },
+    "ba|human|standard": {
+      "win": 57.4,
+      "ci": [
+        54.2,
+        60.7
+      ],
+      "winByGame": [
+        54,
+        59.3,
+        54.7,
+        54,
+        59.3,
+        63.3
+      ],
+      "T": 13.6,
+      "E": 10,
+      "stealRate": 40.5,
+      "teamPtsNoSteal": 13.6,
+      "youKinds": {
+        "lex": 83.2,
+        "book": 16.8,
+        "coin": 0
+      },
+      "book6": 40.6,
+      "byMate": {
+        "wen": 61.7,
+        "yan": 60.3,
+        "mo": 50.3
+      },
+      "roundWin": {
+        "you": 48.8,
+        "mate": 54.1
+      }
+    },
+    "ba|human|private": {
+      "win": 73.9,
+      "ci": [
+        71,
+        76.8
+      ],
+      "winByGame": [
+        50,
+        74.7,
+        79.3,
+        74,
+        79.3,
+        86
+      ],
+      "T": 15,
+      "E": 7,
+      "stealRate": 30.6,
+      "teamPtsNoSteal": 15,
+      "youKinds": {
+        "lex": 71.8,
+        "book": 28.2,
+        "coin": 0
+      },
+      "book6": 37.6,
+      "byMate": {
+        "wen": 77.7,
+        "yan": 78.7,
+        "mo": 65.3
+      },
+      "roundWin": {
+        "you": 59.4,
+        "mate": 58.7
+      }
+    },
+    "ba|human|coiner": {
+      "win": 73.3,
+      "ci": [
+        70.4,
+        76.2
+      ],
+      "winByGame": [
+        46.7,
+        68.7,
+        71.3,
+        84,
+        82,
+        87.3
+      ],
+      "T": 14.8,
+      "E": 6.6,
+      "stealRate": 29.2,
+      "teamPtsNoSteal": 14.8,
+      "youKinds": {
+        "lex": 57.3,
+        "book": 26.8,
+        "coin": 15.9
+      },
+      "book6": 38.1,
+      "byMate": {
+        "wen": 78,
+        "yan": 69.3,
+        "mo": 72.7
+      },
+      "roundWin": {
+        "you": 58.8,
+        "mate": 57.7
+      }
+    },
+    "ba|human|noread": {
+      "win": 70.4,
+      "ci": [
+        67.5,
+        73.4
+      ],
+      "winByGame": [
+        48.7,
+        64,
+        71.3,
+        80,
+        75.3,
+        83.3
+      ],
+      "T": 14.5,
+      "E": 7.3,
+      "stealRate": 32.3,
+      "teamPtsNoSteal": 14.5,
+      "youKinds": {
+        "lex": 71,
+        "book": 29,
+        "coin": 0
+      },
+      "book6": 37.8,
+      "byMate": {
+        "wen": 75,
+        "yan": 68.7,
+        "mo": 67.7
+      },
+      "roundWin": {
+        "you": 59.8,
+        "mate": 54.9
+      }
+    },
+    "ba|human|onetrick": {
+      "win": 57.7,
+      "ci": [
+        54.4,
+        60.9
+      ],
+      "winByGame": [
+        48.7,
+        56.7,
+        51.3,
+        62,
+        63.3,
+        64
+      ],
+      "T": 12.9,
+      "E": 9.1,
+      "stealRate": 36.8,
+      "teamPtsNoSteal": 12.9,
+      "youKinds": {
+        "lex": 35.1,
+        "book": 40.9,
+        "coin": 24.1
+      },
+      "book6": 34.9,
+      "byMate": {
+        "wen": 56.7,
+        "yan": 60,
+        "mo": 56.3
+      },
+      "roundWin": {
+        "you": 44.1,
+        "mate": 55.5
+      }
+    },
+    "ba|human|random": {
+      "win": 11.8,
+      "ci": [
+        9.7,
+        13.9
+      ],
+      "winByGame": [
+        2.7,
+        16,
+        9.3,
+        18,
+        10.7,
+        14
+      ],
+      "T": 6.7,
+      "E": 7.2,
+      "stealRate": 33.2,
+      "teamPtsNoSteal": 6.7,
+      "youKinds": {
+        "lex": 86.1,
+        "book": 13.9,
+        "coin": 0
+      },
+      "book6": 40.7,
+      "byMate": {
+        "wen": 9.7,
+        "yan": 12.3,
+        "mo": 13.3
+      },
+      "roundWin": {
+        "you": 25.2,
+        "mate": 29.4
+      }
+    },
+    "ba|human|lazy": {
+      "win": 18.4,
+      "ci": [
+        15.9,
+        21
+      ],
+      "winByGame": [
+        14,
+        20,
+        20,
+        21.3,
+        18.7,
+        16.7
+      ],
+      "T": 7.8,
+      "E": 7,
+      "stealRate": 32,
+      "teamPtsNoSteal": 7.8,
+      "youKinds": {
+        "lex": 85.9,
+        "book": 14.1,
+        "coin": 0
+      },
+      "book6": 40.3,
+      "byMate": {
+        "wen": 21,
+        "yan": 16.3,
+        "mo": 18
+      },
+      "roundWin": {
+        "you": 27.8,
+        "mate": 37.3
+      }
+    },
+    "ba|human|learner": {
+      "win": 68.8,
+      "ci": [
+        65.8,
+        71.8
+      ],
+      "winByGame": [
+        54.7,
+        65.3,
+        66.7,
+        70,
+        75.3,
+        80.7
+      ],
+      "T": 14.5,
+      "E": 7.7,
+      "stealRate": 32.7,
+      "teamPtsNoSteal": 14.5,
+      "youKinds": {
+        "lex": 67.3,
+        "book": 22.7,
+        "coin": 10.1
+      },
+      "book6": 39,
+      "byMate": {
+        "wen": 73,
+        "yan": 69,
+        "mo": 64.3
+      },
+      "roundWin": {
+        "you": 55.7,
+        "mate": 57.4
+      },
+      "learner": {
+        "n": 150,
+        "switchedRate": 78,
+        "g1win": 54.7,
+        "g2winSwitched": 66.7,
+        "g2winStayed": 60.6,
+        "g1winSwitched": 43.6
+      }
+    },
+    "none|precise|standard": {
+      "win": 100,
+      "ci": [
+        100,
+        100
+      ],
+      "winByGame": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "T": 25.7,
+      "E": 0,
+      "stealRate": 0,
+      "teamPtsNoSteal": 25.7,
+      "youKinds": {
+        "lex": 84.9,
+        "book": 15.1,
+        "coin": 0
+      },
+      "book6": 40.4,
+      "byMate": {
+        "wen": 100,
+        "yan": 100,
+        "mo": 100
+      },
+      "roundWin": {
+        "you": 94.4,
+        "mate": 97.8
+      }
+    },
+    "none|precise|private": {
+      "win": 100,
+      "ci": [
+        100,
+        100
+      ],
+      "winByGame": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "T": 26.2,
+      "E": 0,
+      "stealRate": 0,
+      "teamPtsNoSteal": 26.2,
+      "youKinds": {
+        "lex": 63.5,
+        "book": 36.5,
+        "coin": 0
+      },
+      "book6": 35.1,
+      "byMate": {
+        "wen": 100,
+        "yan": 100,
+        "mo": 100
+      },
+      "roundWin": {
+        "you": 97.4,
+        "mate": 97.4
+      }
+    },
+    "none|precise|coiner": {
+      "win": 100,
+      "ci": [
+        100,
+        100
+      ],
+      "winByGame": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "T": 26.4,
+      "E": 0,
+      "stealRate": 0,
+      "teamPtsNoSteal": 26.4,
+      "youKinds": {
+        "lex": 63.4,
+        "book": 35.6,
+        "coin": 1
+      },
+      "book6": 35.3,
+      "byMate": {
+        "wen": 100,
+        "yan": 100,
+        "mo": 100
+      },
+      "roundWin": {
+        "you": 97.4,
+        "mate": 97.4
+      }
+    },
+    "none|precise|noread": {
+      "win": 100,
+      "ci": [
+        100,
+        100
+      ],
+      "winByGame": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "T": 26.4,
+      "E": 0,
+      "stealRate": 0,
+      "teamPtsNoSteal": 26.4,
+      "youKinds": {
+        "lex": 64.6,
+        "book": 35.4,
+        "coin": 0
+      },
+      "book6": 35.2,
+      "byMate": {
+        "wen": 100,
+        "yan": 100,
+        "mo": 100
+      },
+      "roundWin": {
+        "you": 97.7,
+        "mate": 97.4
+      }
+    },
+    "none|precise|onetrick": {
+      "win": 99.9,
+      "ci": [
+        99.7,
+        100.1
+      ],
+      "winByGame": [
+        99.3,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "T": 23.8,
+      "E": 0,
+      "stealRate": 0,
+      "teamPtsNoSteal": 23.8,
+      "youKinds": {
+        "lex": 46.2,
+        "book": 28.9,
+        "coin": 24.9
+      },
+      "book6": 37.1,
+      "byMate": {
+        "wen": 100,
+        "yan": 100,
+        "mo": 99.7
+      },
+      "roundWin": {
+        "you": 82.3,
+        "mate": 97.7
+      }
+    },
+    "none|precise|random": {
+      "win": 28.9,
+      "ci": [
+        25.9,
+        31.9
+      ],
+      "winByGame": [
+        29.3,
+        26,
+        24.7,
+        32,
+        30.7,
+        30.7
+      ],
+      "T": 9.1,
+      "E": 0,
+      "stealRate": 0,
+      "teamPtsNoSteal": 9.1,
+      "youKinds": {
+        "lex": 85.1,
+        "book": 14.9,
+        "coin": 0
+      },
+      "book6": 39.3,
+      "byMate": {
+        "wen": 28,
+        "yan": 25.3,
+        "mo": 33.3
+      },
+      "roundWin": {
+        "you": 40.8,
+        "mate": 37.1
+      }
+    },
+    "none|precise|lazy": {
+      "win": 35.1,
+      "ci": [
+        32,
+        38.2
+      ],
+      "winByGame": [
+        30.7,
+        36,
+        37.3,
+        34,
+        34.7,
+        38
+      ],
+      "T": 9.9,
+      "E": 0,
+      "stealRate": 0,
+      "teamPtsNoSteal": 9.9,
+      "youKinds": {
+        "lex": 86.3,
+        "book": 13.8,
+        "coin": 0
+      },
+      "book6": 38.9,
+      "byMate": {
+        "wen": 35.3,
+        "yan": 38.3,
+        "mo": 31.7
+      },
+      "roundWin": {
+        "you": 42.6,
+        "mate": 43.2
+      }
+    },
+    "none|precise|learner": {
+      "win": 100,
+      "ci": [
+        100,
+        100
+      ],
+      "winByGame": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "T": 25.6,
+      "E": 0,
+      "stealRate": 0,
+      "teamPtsNoSteal": 25.6,
+      "youKinds": {
+        "lex": 83.2,
+        "book": 16.8,
+        "coin": 0
+      },
+      "book6": 39.8,
+      "byMate": {
+        "wen": 100,
+        "yan": 100,
+        "mo": 100
+      },
+      "roundWin": {
+        "you": 94.7,
+        "mate": 97.9
+      },
+      "learner": {
+        "n": 150,
+        "switchedRate": 0,
+        "g1win": 100,
+        "g2winSwitched": null,
+        "g2winStayed": 100,
+        "g1winSwitched": null
+      }
+    },
+    "none|biased|standard": {
+      "win": 100,
+      "ci": [
+        100,
+        100
+      ],
+      "winByGame": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "T": 24.9,
+      "E": 0,
+      "stealRate": 0,
+      "teamPtsNoSteal": 24.9,
+      "youKinds": {
+        "lex": 84,
+        "book": 16,
+        "coin": 0
+      },
+      "book6": 40,
+      "byMate": {
+        "wen": 100,
+        "yan": 100,
+        "mo": 100
+      },
+      "roundWin": {
+        "you": 94,
+        "mate": 96.7
+      }
+    },
+    "none|biased|private": {
+      "win": 100,
+      "ci": [
+        100,
+        100
+      ],
+      "winByGame": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "T": 25.8,
+      "E": 0,
+      "stealRate": 0,
+      "teamPtsNoSteal": 25.8,
+      "youKinds": {
+        "lex": 63.6,
+        "book": 36.4,
+        "coin": 0
+      },
+      "book6": 35.1,
+      "byMate": {
+        "wen": 100,
+        "yan": 100,
+        "mo": 100
+      },
+      "roundWin": {
+        "you": 96,
+        "mate": 97
+      }
+    },
+    "none|biased|coiner": {
+      "win": 100,
+      "ci": [
+        100,
+        100
+      ],
+      "winByGame": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "T": 25.8,
+      "E": 0,
+      "stealRate": 0,
+      "teamPtsNoSteal": 25.8,
+      "youKinds": {
+        "lex": 62.7,
+        "book": 36.4,
+        "coin": 0.9
+      },
+      "book6": 35.3,
+      "byMate": {
+        "wen": 100,
+        "yan": 100,
+        "mo": 100
+      },
+      "roundWin": {
+        "you": 96.4,
+        "mate": 96.6
+      }
+    },
+    "none|biased|noread": {
+      "win": 100,
+      "ci": [
+        100,
+        100
+      ],
+      "winByGame": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "T": 25.8,
+      "E": 0,
+      "stealRate": 0,
+      "teamPtsNoSteal": 25.8,
+      "youKinds": {
+        "lex": 63.1,
+        "book": 36.9,
+        "coin": 0
+      },
+      "book6": 35.1,
+      "byMate": {
+        "wen": 100,
+        "yan": 100,
+        "mo": 100
+      },
+      "roundWin": {
+        "you": 96.1,
+        "mate": 96.8
+      }
+    },
+    "none|biased|onetrick": {
+      "win": 99.8,
+      "ci": [
+        99.5,
+        100.1
+      ],
+      "winByGame": [
+        98.7,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "T": 23.3,
+      "E": 0,
+      "stealRate": 0,
+      "teamPtsNoSteal": 23.3,
+      "youKinds": {
+        "lex": 41.3,
+        "book": 34.1,
+        "coin": 24.6
+      },
+      "book6": 35.5,
+      "byMate": {
+        "wen": 100,
+        "yan": 100,
+        "mo": 99.3
+      },
+      "roundWin": {
+        "you": 80.9,
+        "mate": 96.4
+      }
+    },
+    "none|biased|random": {
+      "win": 29.7,
+      "ci": [
+        26.7,
+        32.7
+      ],
+      "winByGame": [
+        24,
+        33.3,
+        29.3,
+        31.3,
+        32.7,
+        27.3
+      ],
+      "T": 9.2,
+      "E": 0,
+      "stealRate": 0,
+      "teamPtsNoSteal": 9.2,
+      "youKinds": {
+        "lex": 85.8,
+        "book": 14.2,
+        "coin": 0
+      },
+      "book6": 39.8,
+      "byMate": {
+        "wen": 29.7,
+        "yan": 28,
+        "mo": 31.3
+      },
+      "roundWin": {
+        "you": 40.7,
+        "mate": 39
+      }
+    },
+    "none|biased|lazy": {
+      "win": 34,
+      "ci": [
+        30.9,
+        37.1
+      ],
+      "winByGame": [
+        33.3,
+        31.3,
+        28.7,
+        36.7,
+        36,
+        38
+      ],
+      "T": 9.9,
+      "E": 0,
+      "stealRate": 0,
+      "teamPtsNoSteal": 9.9,
+      "youKinds": {
+        "lex": 86.5,
+        "book": 13.5,
+        "coin": 0
+      },
+      "book6": 39,
+      "byMate": {
+        "wen": 35.3,
+        "yan": 33.3,
+        "mo": 33.3
+      },
+      "roundWin": {
+        "you": 42.2,
+        "mate": 43.1
+      }
+    },
+    "none|biased|learner": {
+      "win": 99.9,
+      "ci": [
+        99.7,
+        100.1
+      ],
+      "winByGame": [
+        99.3,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "T": 24.9,
+      "E": 0,
+      "stealRate": 0,
+      "teamPtsNoSteal": 24.9,
+      "youKinds": {
+        "lex": 83,
+        "book": 17,
+        "coin": 0
+      },
+      "book6": 40,
+      "byMate": {
+        "wen": 100,
+        "yan": 100,
+        "mo": 99.7
+      },
+      "roundWin": {
+        "you": 93.6,
+        "mate": 96.4
+      },
+      "learner": {
+        "n": 150,
+        "switchedRate": 0,
+        "g1win": 99.3,
+        "g2winSwitched": null,
+        "g2winStayed": 100,
+        "g1winSwitched": null
+      }
+    },
+    "none|human|standard": {
+      "win": 99.9,
+      "ci": [
+        99.7,
+        100.1
+      ],
+      "winByGame": [
+        99.3,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "T": 23.6,
+      "E": 0,
+      "stealRate": 0,
+      "teamPtsNoSteal": 23.6,
+      "youKinds": {
+        "lex": 83.4,
+        "book": 16.6,
+        "coin": 0
+      },
+      "book6": 39.9,
+      "byMate": {
+        "wen": 99.7,
+        "yan": 100,
+        "mo": 100
+      },
+      "roundWin": {
+        "you": 91.1,
+        "mate": 92.7
+      }
+    },
+    "none|human|private": {
+      "win": 99.9,
+      "ci": [
+        99.7,
+        100.1
+      ],
+      "winByGame": [
+        99.3,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "T": 24.3,
+      "E": 0,
+      "stealRate": 0,
+      "teamPtsNoSteal": 24.3,
+      "youKinds": {
+        "lex": 62.6,
+        "book": 37.4,
+        "coin": 0
+      },
+      "book6": 34.8,
+      "byMate": {
+        "wen": 100,
+        "yan": 100,
+        "mo": 99.7
+      },
+      "roundWin": {
+        "you": 94.1,
+        "mate": 92.4
+      }
+    },
+    "none|human|coiner": {
+      "win": 100,
+      "ci": [
+        100,
+        100
+      ],
+      "winByGame": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "T": 24.6,
+      "E": 0,
+      "stealRate": 0,
+      "teamPtsNoSteal": 24.6,
+      "youKinds": {
+        "lex": 60.1,
+        "book": 38.3,
+        "coin": 1.6
+      },
+      "book6": 34.7,
+      "byMate": {
+        "wen": 100,
+        "yan": 100,
+        "mo": 100
+      },
+      "roundWin": {
+        "you": 94.5,
+        "mate": 92.9
+      }
+    },
+    "none|human|noread": {
+      "win": 100,
+      "ci": [
+        100,
+        100
+      ],
+      "winByGame": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "T": 24.6,
+      "E": 0,
+      "stealRate": 0,
+      "teamPtsNoSteal": 24.6,
+      "youKinds": {
+        "lex": 61.3,
+        "book": 38.7,
+        "coin": 0
+      },
+      "book6": 34.6,
+      "byMate": {
+        "wen": 100,
+        "yan": 100,
+        "mo": 100
+      },
+      "roundWin": {
+        "you": 94.3,
+        "mate": 93.1
+      }
+    },
+    "none|human|onetrick": {
+      "win": 99.7,
+      "ci": [
+        99.3,
+        100
+      ],
+      "winByGame": [
+        99.3,
+        100,
+        100,
+        99.3,
+        99.3,
+        100
+      ],
+      "T": 22,
+      "E": 0,
+      "stealRate": 0,
+      "teamPtsNoSteal": 22,
+      "youKinds": {
+        "lex": 43.6,
+        "book": 31.8,
+        "coin": 24.6
+      },
+      "book6": 36.2,
+      "byMate": {
+        "wen": 100,
+        "yan": 100,
+        "mo": 99
+      },
+      "roundWin": {
+        "you": 79.4,
+        "mate": 92.8
+      }
+    },
+    "none|human|random": {
+      "win": 28.6,
+      "ci": [
+        25.6,
+        31.5
+      ],
+      "winByGame": [
+        20,
+        28,
+        32.7,
+        32,
+        25.3,
+        33.3
+      ],
+      "T": 9,
+      "E": 0,
+      "stealRate": 0,
+      "teamPtsNoSteal": 9,
+      "youKinds": {
+        "lex": 85.8,
+        "book": 14.2,
+        "coin": 0
+      },
+      "book6": 39.7,
+      "byMate": {
+        "wen": 26,
+        "yan": 30.7,
+        "mo": 29
+      },
+      "roundWin": {
+        "you": 40.8,
+        "mate": 37.2
+      }
+    },
+    "none|human|lazy": {
+      "win": 31.9,
+      "ci": [
+        28.8,
+        34.9
+      ],
+      "winByGame": [
+        29.3,
+        30.7,
+        36.7,
+        33.3,
+        31.3,
+        30
+      ],
+      "T": 9.5,
+      "E": 0,
+      "stealRate": 0,
+      "teamPtsNoSteal": 9.5,
+      "youKinds": {
+        "lex": 86.1,
+        "book": 13.9,
+        "coin": 0
+      },
+      "book6": 38.7,
+      "byMate": {
+        "wen": 34,
+        "yan": 27,
+        "mo": 34.7
+      },
+      "roundWin": {
+        "you": 40.1,
+        "mate": 42.5
+      }
+    },
+    "none|human|learner": {
+      "win": 99.8,
+      "ci": [
+        99.5,
+        100.1
+      ],
+      "winByGame": [
+        99.3,
+        99.3,
+        100,
+        100,
+        100,
+        100
+      ],
+      "T": 23.4,
+      "E": 0,
+      "stealRate": 0,
+      "teamPtsNoSteal": 23.4,
+      "youKinds": {
+        "lex": 83.9,
+        "book": 16.1,
+        "coin": 0
+      },
+      "book6": 40,
+      "byMate": {
+        "wen": 100,
+        "yan": 100,
+        "mo": 99.3
+      },
+      "roundWin": {
+        "you": 89.7,
+        "mate": 93.4
+      },
+      "learner": {
+        "n": 150,
+        "switchedRate": 0,
+        "g1win": 99.3,
+        "g2winSwitched": null,
+        "g2winStayed": 99.3,
+        "g1winSwitched": null
+      }
+    }
+  },
+  "devalue": {
+    "feng": {
+      "byStatus": [
+        {
+          "k": "fresh",
+          "n": 13240,
+          "keep": 93.4,
+          "stolen": 5.7
+        },
+        {
+          "k": "dossier",
+          "n": 0,
+          "keep": null,
+          "stolen": null
+        },
+        {
+          "k": "seen",
+          "n": 2801,
+          "keep": 57.8,
+          "stolen": 40.3
+        }
+      ],
+      "byUse": [
+        {
+          "k": 2,
+          "n": 4449,
+          "keep": 85.9,
+          "stolen": 13.3
+        },
+        {
+          "k": 3,
+          "n": 1148,
+          "keep": 86.9,
+          "stolen": 12.2
+        },
+        {
+          "k": 4,
+          "n": 244,
+          "keep": 84,
+          "stolen": 15.2
+        },
+        {
+          "k": 5,
+          "n": 40,
+          "keep": 85,
+          "stolen": 12.5
+        },
+        {
+          "k": 6,
+          "n": 13,
+          "keep": 76.9,
+          "stolen": 15.4
+        }
+      ]
+    },
+    "ba": {
+      "byStatus": [
+        {
+          "k": "fresh",
+          "n": 0,
+          "keep": null,
+          "stolen": null
+        },
+        {
+          "k": "dossier",
+          "n": 9607,
+          "keep": 76.8,
+          "stolen": 22
+        },
+        {
+          "k": "seen",
+          "n": 3585,
+          "keep": 71.6,
+          "stolen": 27.3
+        }
+      ],
+      "byUse": [
+        {
+          "k": 2,
+          "n": 3365,
+          "keep": 72.7,
+          "stolen": 26.2
+        },
+        {
+          "k": 3,
+          "n": 716,
+          "keep": 69.1,
+          "stolen": 29.7
+        },
+        {
+          "k": 4,
+          "n": 124,
+          "keep": 73.4,
+          "stolen": 25.8
+        },
+        {
+          "k": 5,
+          "n": 17,
+          "keep": 70.6,
+          "stolen": 29.4
+        },
+        {
+          "k": 6,
+          "n": 5,
+          "keep": 100,
+          "stolen": 0
+        }
+      ]
+    }
+  },
+  "byKind": {
+    "feng": [
+      {
+        "kind": "lex",
+        "type": "you",
+        "n": 59140,
+        "keep": 46,
+        "stolen": 33
+      },
+      {
+        "kind": "lex",
+        "type": "mate",
+        "n": 65768,
+        "keep": 51.7,
+        "stolen": 36.7
+      },
+      {
+        "kind": "book",
+        "type": "you",
+        "n": 22421,
+        "keep": 70.9,
+        "stolen": 21.5
+      },
+      {
+        "kind": "book",
+        "type": "mate",
+        "n": 19719,
+        "keep": 72.9,
+        "stolen": 14.6
+      },
+      {
+        "kind": "coin",
+        "type": "you",
+        "n": 4839,
+        "keep": 21,
+        "stolen": 22.6
+      },
+      {
+        "kind": "coin",
+        "type": "mate",
+        "n": 913,
+        "keep": 11.7,
+        "stolen": 6.2
+      }
+    ],
+    "ba": [
+      {
+        "kind": "lex",
+        "type": "you",
+        "n": 60446,
+        "keep": 47.2,
+        "stolen": 32.1
+      },
+      {
+        "kind": "lex",
+        "type": "mate",
+        "n": 72287,
+        "keep": 52.5,
+        "stolen": 35.4
+      },
+      {
+        "kind": "book",
+        "type": "you",
+        "n": 20759,
+        "keep": 61,
+        "stolen": 29.8
+      },
+      {
+        "kind": "book",
+        "type": "mate",
+        "n": 12967,
+        "keep": 57.5,
+        "stolen": 31.9
+      },
+      {
+        "kind": "coin",
+        "type": "you",
+        "n": 5195,
+        "keep": 21.8,
+        "stolen": 22.1
+      },
+      {
+        "kind": "coin",
+        "type": "mate",
+        "n": 1146,
+        "keep": 12.1,
+        "stolen": 8.1
+      }
+    ]
+  },
+  "diversity": {
+    "eavesLines": 2370,
+    "eavesLineEntropy": 11.204,
+    "eavesBasis": {
+      "lex": 90.3,
+      "seen": 4.8,
+      "dossier": 4.3,
+      "near": 0,
+      "blind": 0.7
+    },
+    "mateClueCells": 137,
+    "mateClueEntropyPerCell": 1.84
+  },
+  "minutes": 3.3,
+  "wallSec": 25
+}

@@ -1,5 +1,6 @@
 {
-  "when": "2026-12-10T19:15:46.243Z",
+  "when": "2026-12-10T19:53:47.806Z",
+  "version": "v2",
   "N": 2000,
   "CFG": {
     "floors": 7,
@@ -26,1628 +27,910 @@
     "relicValue": 30,
     "lootChance": 0.35,
     "observeBonus": 2,
-    "returnOilPer": 3
+    "returnOilPer": 3,
+    "insightFloor": 4
   },
+  "winDef": "活着回来且（拿到遗物或得分≥15）",
   "profiles": {
     "random": {
       "desc": "随机选卡，15% 概率随时撤退",
       "n": 2000,
-      "survival": 0.612,
-      "survivalCI": [
-        0.591,
-        0.633
+      "score": 6.34,
+      "sd": 11.5,
+      "se": 0.26,
+      "median": 2,
+      "win": 0.123,
+      "winCI": [
+        0.109,
+        0.137
       ],
-      "relicRate": 0.117,
-      "score": {
-        "n": 2000,
-        "mean": 6.226,
-        "sd": 11.508,
-        "min": 0,
-        "p25": 0,
-        "p50": 1,
-        "p75": 7,
-        "max": 61
-      },
-      "depth": {
-        "n": 2000,
-        "mean": 4.364,
-        "sd": 2.199,
-        "min": 1,
-        "p25": 2,
-        "p50": 5,
-        "p75": 7,
-        "max": 7
-      },
-      "minutes": {
-        "n": 2000,
-        "mean": 3.304,
-        "sd": 1.693,
-        "min": 0.75,
-        "p25": 1.5,
-        "p50": 3.75,
-        "p75": 5.25,
-        "max": 6.75
-      },
-      "retreatHist": {
-        "1": 308,
-        "2": 247,
-        "3": 201,
-        "4": 175,
-        "5": 129,
-        "6": 60
-      },
+      "survival": 0.618,
+      "relic": 0.105,
+      "depth": 4.36,
+      "minutes": 3.28,
+      "full": 0.386,
+      "setsPerGame": 0,
+      "kindEntropy": 0,
+      "keyEntropy": 0,
+      "distinctKeys": 0,
+      "kinds": {},
+      "staleRate": 0,
+      "noveltyRate": 0,
+      "settingCardFull": null,
+      "gmEvents": {},
       "deathDepth": {
         "3": 4,
         "4": 27,
         "5": 97,
         "6": 252,
-        "7": 396
+        "7": 384
       },
-      "darkRate": 0.172,
-      "capped": 0,
-      "cleverness": {
-        "0": 6603,
-        "1": 1157,
-        "2": 932,
-        "3": 118
-      },
-      "tiers": {
-        "full": 3383,
-        "fail": 3268,
-        "partial": 2159
-      },
-      "setsPerGame": 0,
-      "scoreHist": {
-        "0": 1621,
-        "10": 226,
-        "20": 47,
-        "30": 12,
-        "40": 43,
-        "50": 46,
-        "60": 5
-      }
+      "darkRate": 0.131,
+      "capped": 0
     },
     "brute": {
       "desc": "永远硬闯，HP/油不够才撤",
       "n": 2000,
-      "survival": 0.963,
-      "survivalCI": [
-        0.955,
-        0.971
+      "score": 8.91,
+      "sd": 8.29,
+      "se": 0.19,
+      "median": 8,
+      "win": 0.206,
+      "winCI": [
+        0.188,
+        0.224
       ],
-      "relicRate": 0.013,
-      "score": {
-        "n": 2000,
-        "mean": 8.854,
-        "sd": 7.984,
-        "min": 0,
-        "p25": 3,
-        "p50": 8,
-        "p75": 13,
-        "max": 60
-      },
-      "depth": {
-        "n": 2000,
-        "mean": 4.351,
-        "sd": 1.187,
-        "min": 2,
-        "p25": 4,
-        "p50": 4,
-        "p75": 5,
-        "max": 7
-      },
-      "minutes": {
-        "n": 2000,
-        "mean": 3.272,
-        "sd": 0.914,
-        "min": 1.5,
-        "p25": 3,
-        "p50": 3,
-        "p75": 3.75,
-        "max": 6
-      },
-      "retreatHist": {
-        "2": 155,
-        "3": 331,
-        "4": 509,
-        "5": 659,
-        "6": 255
-      },
+      "survival": 0.96,
+      "relic": 0.012,
+      "depth": 4.37,
+      "minutes": 3.28,
+      "full": 0.354,
+      "setsPerGame": 0,
+      "kindEntropy": 0,
+      "keyEntropy": 0,
+      "distinctKeys": 0,
+      "kinds": {},
+      "staleRate": 0,
+      "noveltyRate": 0,
+      "settingCardFull": null,
+      "gmEvents": {},
       "deathDepth": {
         "4": 9,
         "5": 30,
         "6": 13,
-        "7": 22
+        "7": 28
       },
-      "darkRate": 0.012,
-      "capped": 0,
-      "cleverness": {
-        "0": 8331,
-        "1": 390,
-        "2": 4
-      },
-      "tiers": {
-        "full": 3093,
-        "fail": 3466,
-        "partial": 2166
-      },
-      "setsPerGame": 0,
-      "scoreHist": {
-        "0": 1193,
-        "10": 641,
-        "20": 141,
-        "30": 8,
-        "40": 3,
-        "50": 13,
-        "60": 1
-      }
-    },
-    "reader": {
-      "desc": "典型玩家：读出 60% 弱点，选最巧的卡，会用灵感，合理撤退",
-      "n": 2000,
-      "survival": 0.967,
-      "survivalCI": [
-        0.959,
-        0.975
-      ],
-      "relicRate": 0.068,
-      "score": {
-        "n": 2000,
-        "mean": 15.753,
-        "sd": 12.575,
-        "min": 0,
-        "p25": 8,
-        "p50": 13,
-        "p75": 20,
-        "max": 65
-      },
-      "depth": {
-        "n": 2000,
-        "mean": 5.139,
-        "sd": 1.025,
-        "min": 2,
-        "p25": 4,
-        "p50": 5,
-        "p75": 6,
-        "max": 7
-      },
-      "minutes": {
-        "n": 2000,
-        "mean": 4.3,
-        "sd": 0.906,
-        "min": 1.5,
-        "p25": 3.75,
-        "p50": 4.25,
-        "p75": 5,
-        "max": 8.25
-      },
-      "retreatHist": {
-        "2": 13,
-        "3": 96,
-        "4": 391,
-        "5": 757,
-        "6": 553
-      },
-      "deathDepth": {
-        "4": 4,
-        "5": 5,
-        "6": 11,
-        "7": 46
-      },
-      "darkRate": 0.025,
-      "capped": 0,
-      "cleverness": {
-        "0": 2784,
-        "1": 3011,
-        "2": 4023,
-        "3": 545
-      },
-      "tiers": {
-        "full": 5316,
-        "fail": 2499,
-        "partial": 2548
-      },
-      "setsPerGame": 1.66,
-      "scoreHist": {
-        "0": 650,
-        "10": 838,
-        "20": 347,
-        "30": 42,
-        "40": 24,
-        "50": 70,
-        "60": 29
-      }
-    },
-    "diversity": {
-      "commentEntropy": 5.256,
-      "distinctComments": 91,
-      "outcomeEntropy": 5.816,
-      "distinctOutcomes": 57,
-      "personas": {
-        "keeper": 655,
-        "cellar": 666,
-        "teller": 679
-      },
-      "clevernessEntropy": 1.781
-    },
-    "oracle": {
-      "desc": "全知贪心：知道全部弱点/反效果，合理撤退（上限）",
-      "n": 2000,
-      "survival": 0.972,
-      "survivalCI": [
-        0.964,
-        0.979
-      ],
-      "relicRate": 0.096,
-      "score": {
-        "n": 2000,
-        "mean": 17.649,
-        "sd": 13.847,
-        "min": 0,
-        "p25": 9,
-        "p50": 15,
-        "p75": 21,
-        "max": 67
-      },
-      "depth": {
-        "n": 2000,
-        "mean": 5.325,
-        "sd": 0.984,
-        "min": 2,
-        "p25": 5,
-        "p50": 5,
-        "p75": 6,
-        "max": 7
-      },
-      "minutes": {
-        "n": 2000,
-        "mean": 4.356,
-        "sd": 0.879,
-        "min": 1.75,
-        "p25": 3.75,
-        "p50": 4.25,
-        "p75": 5,
-        "max": 7.5
-      },
-      "retreatHist": {
-        "2": 4,
-        "3": 62,
-        "4": 315,
-        "5": 735,
-        "6": 653
-      },
-      "deathDepth": {
-        "4": 2,
-        "6": 7,
-        "7": 48
-      },
-      "darkRate": 0.027,
-      "capped": 0,
-      "cleverness": {
-        "0": 2012,
-        "1": 3249,
-        "2": 4944,
-        "3": 543
-      },
-      "tiers": {
-        "full": 5688,
-        "partial": 2662,
-        "fail": 2398
-      },
-      "setsPerGame": 1.3,
-      "scoreHist": {
-        "0": 550,
-        "10": 840,
-        "20": 383,
-        "30": 53,
-        "40": 27,
-        "50": 112,
-        "60": 35
-      }
-    },
-    "cautious": {
-      "desc": "保守：reader 打法，第 3 层后必撤",
-      "n": 2000,
-      "survival": 1,
-      "survivalCI": [
-        1,
-        1
-      ],
-      "relicRate": 0,
-      "score": {
-        "n": 2000,
-        "mean": 7.833,
-        "sd": 3.393,
-        "min": 0,
-        "p25": 5,
-        "p50": 8,
-        "p75": 10,
-        "max": 18
-      },
-      "depth": {
-        "n": 2000,
-        "mean": 2.994,
-        "sd": 0.08,
-        "min": 2,
-        "p25": 3,
-        "p50": 3,
-        "p75": 3,
-        "max": 3
-      },
-      "minutes": {
-        "n": 2000,
-        "mean": 2.525,
-        "sd": 0.196,
-        "min": 1.5,
-        "p25": 2.5,
-        "p50": 2.5,
-        "p75": 2.75,
-        "max": 3
-      },
-      "retreatHist": {
-        "2": 13,
-        "3": 1987
-      },
-      "deathDepth": {},
-      "darkRate": 0.001,
-      "capped": 0,
-      "cleverness": {
-        "0": 1309,
-        "1": 1621,
-        "2": 2703,
-        "3": 354
-      },
-      "tiers": {
-        "full": 3506,
-        "fail": 1060,
-        "partial": 1421
-      },
-      "setsPerGame": 1.12,
-      "scoreHist": {
-        "0": 1353,
-        "10": 647
-      }
-    },
-    "aggressive": {
-      "desc": "激进：reader 打法，绝不撤退直到遗物",
-      "n": 2000,
-      "survival": 0.344,
-      "survivalCI": [
-        0.323,
-        0.364
-      ],
-      "relicRate": 0.522,
-      "score": {
-        "n": 2000,
-        "mean": 17.473,
-        "sd": 24.44,
-        "min": 0,
-        "p25": 0,
-        "p50": 0,
-        "p75": 48,
-        "max": 66
-      },
-      "depth": {
-        "n": 2000,
-        "mean": 6.812,
-        "sd": 0.479,
-        "min": 3,
-        "p25": 7,
-        "p50": 7,
-        "p75": 7,
-        "max": 7
-      },
-      "minutes": {
-        "n": 2000,
-        "mean": 5.75,
-        "sd": 0.559,
-        "min": 2.75,
-        "p25": 5.75,
-        "p50": 5.75,
-        "p75": 6,
-        "max": 8.25
-      },
-      "retreatHist": {},
-      "deathDepth": {
-        "3": 1,
-        "4": 8,
-        "5": 47,
-        "6": 254,
-        "7": 1003
-      },
-      "darkRate": 0.242,
-      "capped": 0,
-      "cleverness": {
-        "0": 4195,
-        "1": 4216,
-        "2": 4838,
-        "3": 761
-      },
-      "tiers": {
-        "full": 6398,
-        "fail": 4158,
-        "partial": 3454
-      },
-      "setsPerGame": 1.98,
-      "scoreHist": {
-        "0": 1313,
-        "30": 34,
-        "40": 239,
-        "50": 353,
-        "60": 61
-      }
+      "darkRate": 0,
+      "capped": 0
     },
     "noset": {
-      "desc": "对照：reader 打法但从不立设定",
+      "desc": "读出 60% 弱点、选最巧的卡、合理撤退，从不立设定",
       "n": 2000,
-      "survival": 0.963,
-      "survivalCI": [
-        0.955,
-        0.971
+      "score": 14.45,
+      "sd": 13.15,
+      "se": 0.29,
+      "median": 12,
+      "win": 0.388,
+      "winCI": [
+        0.367,
+        0.409
       ],
-      "relicRate": 0.058,
-      "score": {
-        "n": 2000,
-        "mean": 14.094,
-        "sd": 12.244,
-        "min": 0,
-        "p25": 6,
-        "p50": 12,
-        "p75": 18,
-        "max": 65
-      },
-      "depth": {
-        "n": 2000,
-        "mean": 5.03,
-        "sd": 1.048,
-        "min": 2,
-        "p25": 4,
-        "p50": 5,
-        "p75": 6,
-        "max": 7
-      },
-      "minutes": {
-        "n": 2000,
-        "mean": 3.805,
-        "sd": 0.863,
-        "min": 1.5,
-        "p25": 3,
-        "p50": 3.75,
-        "p75": 4.5,
-        "max": 6.75
-      },
-      "retreatHist": {
-        "2": 22,
-        "3": 122,
-        "4": 422,
-        "5": 766,
-        "6": 494
-      },
+      "survival": 0.957,
+      "relic": 0.067,
+      "depth": 5.09,
+      "minutes": 3.83,
+      "full": 0.457,
+      "setsPerGame": 0,
+      "kindEntropy": 0,
+      "keyEntropy": 0,
+      "distinctKeys": 0,
+      "kinds": {},
+      "staleRate": 0,
+      "noveltyRate": 0,
+      "settingCardFull": null,
+      "gmEvents": {},
       "deathDepth": {
-        "4": 3,
+        "4": 6,
         "5": 15,
         "6": 10,
-        "7": 46
-      },
-      "darkRate": 0.025,
-      "capped": 0,
-      "cleverness": {
-        "0": 5092,
-        "1": 2337,
-        "2": 2374,
-        "3": 343
-      },
-      "tiers": {
-        "full": 4635,
-        "partial": 2477,
-        "fail": 3034
-      },
-      "setsPerGame": 0,
-      "scoreHist": {
-        "0": 780,
-        "10": 807,
-        "20": 282,
-        "30": 31,
-        "40": 9,
-        "50": 73,
-        "60": 18
-      }
-    },
-    "inspired": {
-      "desc": "灵感狂用：一有灵感就立随机设定",
-      "n": 2000,
-      "survival": 0.972,
-      "survivalCI": [
-        0.964,
-        0.979
-      ],
-      "relicRate": 0.056,
-      "score": {
-        "n": 2000,
-        "mean": 13.335,
-        "sd": 11.77,
-        "min": 0,
-        "p25": 5,
-        "p50": 11,
-        "p75": 17,
-        "max": 64
-      },
-      "depth": {
-        "n": 2000,
-        "mean": 4.891,
-        "sd": 1.121,
-        "min": 2,
-        "p25": 4,
-        "p50": 5,
-        "p75": 6,
-        "max": 7
-      },
-      "minutes": {
-        "n": 2000,
-        "mean": 4.231,
-        "sd": 0.917,
-        "min": 2,
-        "p25": 3.5,
-        "p50": 4.25,
-        "p75": 5,
-        "max": 7.5
-      },
-      "retreatHist": {
-        "2": 41,
-        "3": 178,
-        "4": 456,
-        "5": 742,
-        "6": 428
-      },
-      "deathDepth": {
-        "4": 1,
-        "5": 4,
-        "6": 10,
-        "7": 42
-      },
-      "darkRate": 0.023,
-      "capped": 0,
-      "cleverness": {
-        "0": 4160,
-        "1": 2409,
-        "2": 2459,
-        "3": 416
-      },
-      "tiers": {
-        "full": 4371,
-        "partial": 2333,
-        "fail": 2740
-      },
-      "setsPerGame": 2.15,
-      "scoreHist": {
-        "0": 863,
-        "10": 760,
-        "20": 254,
-        "30": 26,
-        "40": 22,
-        "50": 65,
-        "60": 10
-      }
-    },
-    "bold": {
-      "desc": "大胆：reader 打法，只在 HP≤2 或油不够回程时撤（含遗物厅失败后）",
-      "n": 2000,
-      "survival": 0.822,
-      "survivalCI": [
-        0.805,
-        0.839
-      ],
-      "relicRate": 0.177,
-      "score": {
-        "n": 2000,
-        "mean": 18.897,
-        "sd": 17.723,
-        "min": 0,
-        "p25": 5,
-        "p50": 15,
-        "p75": 24,
-        "max": 65
-      },
-      "depth": {
-        "n": 2000,
-        "mean": 5.902,
-        "sd": 0.929,
-        "min": 2,
-        "p25": 5,
-        "p50": 6,
-        "p75": 7,
-        "max": 7
-      },
-      "minutes": {
-        "n": 2000,
-        "mean": 4.895,
-        "sd": 0.768,
-        "min": 1.75,
-        "p25": 4.25,
-        "p50": 5,
-        "p75": 5.5,
-        "max": 6.75
-      },
-      "retreatHist": {
-        "2": 2,
-        "3": 20,
-        "4": 125,
-        "5": 355,
-        "6": 698,
-        "7": 92
-      },
-      "deathDepth": {
-        "4": 15,
-        "5": 55,
-        "6": 167,
-        "7": 119
-      },
-      "darkRate": 0.117,
-      "capped": 0,
-      "cleverness": {
-        "0": 3339,
-        "1": 3474,
-        "2": 4403,
-        "3": 623
-      },
-      "tiers": {
-        "full": 5850,
-        "fail": 3057,
-        "partial": 2932
-      },
-      "setsPerGame": 1.82,
-      "scoreHist": {
-        "0": 690,
-        "10": 593,
-        "20": 333,
-        "30": 43,
-        "40": 94,
-        "50": 199,
-        "60": 48
-      }
-    },
-    "explorer": {
-      "desc": "探索型：没把握(最佳卡<2)时先观察(1 油)再选",
-      "n": 2000,
-      "survival": 0.991,
-      "survivalCI": [
-        0.987,
-        0.995
-      ],
-      "relicRate": 0.021,
-      "score": {
-        "n": 2000,
-        "mean": 13.137,
-        "sd": 8.99,
-        "min": 0,
-        "p25": 7,
-        "p50": 12,
-        "p75": 17,
-        "max": 65
-      },
-      "depth": {
-        "n": 2000,
-        "mean": 4.188,
-        "sd": 1.039,
-        "min": 2,
-        "p25": 3,
-        "p50": 4,
-        "p75": 5,
-        "max": 7
-      },
-      "minutes": {
-        "n": 2000,
-        "mean": 4.193,
-        "sd": 0.957,
-        "min": 1.75,
-        "p25": 3.5,
-        "p50": 4,
-        "p75": 4.75,
-        "max": 8
-      },
-      "retreatHist": {
-        "2": 6,
-        "3": 573,
-        "4": 749,
-        "5": 423,
-        "6": 196
-      },
-      "deathDepth": {
-        "4": 2,
-        "6": 7,
-        "7": 9
-      },
-      "darkRate": 0.072,
-      "capped": 0,
-      "cleverness": {
-        "0": 1847,
-        "1": 2365,
-        "2": 3725,
-        "3": 455
-      },
-      "tiers": {
-        "full": 5184,
-        "fail": 1347,
-        "partial": 1861
-      },
-      "setsPerGame": 1.35,
-      "scoreHist": {
-        "0": 741,
-        "10": 944,
-        "20": 249,
-        "30": 31,
-        "40": 1,
-        "50": 17,
-        "60": 17
-      }
-    },
-    "fixed1": {
-      "desc": "reader 打法，第 1 层后撤退",
-      "n": 2000,
-      "survival": 1,
-      "survivalCI": [
-        1,
-        1
-      ],
-      "relicRate": 0,
-      "score": {
-        "n": 2000,
-        "mean": 2.303,
-        "sd": 1.408,
-        "min": 0,
-        "p25": 1,
-        "p50": 3,
-        "p75": 3,
-        "max": 5
-      },
-      "depth": {
-        "n": 2000,
-        "mean": 1,
-        "sd": 0,
-        "min": 1,
-        "p25": 1,
-        "p50": 1,
-        "p75": 1,
-        "max": 1
-      },
-      "minutes": {
-        "n": 2000,
-        "mean": 0.857,
-        "sd": 0.124,
-        "min": 0.75,
-        "p25": 0.75,
-        "p50": 0.75,
-        "p75": 1,
-        "max": 1
-      },
-      "retreatHist": {
-        "1": 2000
-      },
-      "deathDepth": {},
-      "darkRate": 0,
-      "capped": 0,
-      "cleverness": {
-        "0": 365,
-        "1": 505,
-        "2": 983,
-        "3": 147
-      },
-      "tiers": {
-        "full": 1318,
-        "fail": 258,
-        "partial": 424
-      },
-      "setsPerGame": 0.43,
-      "scoreHist": {
-        "0": 2000
-      }
-    },
-    "fixed2": {
-      "desc": "reader 打法，第 2 层后撤退",
-      "n": 2000,
-      "survival": 1,
-      "survivalCI": [
-        1,
-        1
-      ],
-      "relicRate": 0,
-      "score": {
-        "n": 2000,
-        "mean": 4.99,
-        "sd": 2.396,
-        "min": 0,
-        "p25": 3,
-        "p50": 5,
-        "p75": 7,
-        "max": 11
-      },
-      "depth": {
-        "n": 2000,
-        "mean": 2,
-        "sd": 0,
-        "min": 2,
-        "p25": 2,
-        "p50": 2,
-        "p75": 2,
-        "max": 2
-      },
-      "minutes": {
-        "n": 2000,
-        "mean": 1.699,
-        "sd": 0.173,
-        "min": 1.5,
-        "p25": 1.5,
-        "p50": 1.75,
-        "p75": 1.75,
-        "max": 2
-      },
-      "retreatHist": {
-        "2": 2000
-      },
-      "deathDepth": {},
-      "darkRate": 0,
-      "capped": 0,
-      "cleverness": {
-        "0": 804,
-        "1": 1032,
-        "2": 1915,
-        "3": 249
-      },
-      "tiers": {
-        "full": 2480,
-        "fail": 575,
-        "partial": 945
-      },
-      "setsPerGame": 0.8,
-      "scoreHist": {
-        "0": 1990,
-        "10": 10
-      }
-    },
-    "fixed3": {
-      "desc": "reader 打法，第 3 层后撤退",
-      "n": 2000,
-      "survival": 1,
-      "survivalCI": [
-        0.999,
-        1
-      ],
-      "relicRate": 0,
-      "score": {
-        "n": 2000,
-        "mean": 7.851,
-        "sd": 3.364,
-        "min": 0,
-        "p25": 5,
-        "p50": 8,
-        "p75": 10,
-        "max": 18
-      },
-      "depth": {
-        "n": 2000,
-        "mean": 3,
-        "sd": 0,
-        "min": 3,
-        "p25": 3,
-        "p50": 3,
-        "p75": 3,
-        "max": 3
-      },
-      "minutes": {
-        "n": 2000,
-        "mean": 2.53,
-        "sd": 0.187,
-        "min": 2.25,
-        "p25": 2.5,
-        "p50": 2.5,
-        "p75": 2.75,
-        "max": 3
-      },
-      "retreatHist": {
-        "3": 1999
-      },
-      "deathDepth": {
-        "3": 1
+        "7": 56
       },
       "darkRate": 0.001,
-      "capped": 0,
-      "cleverness": {
-        "0": 1316,
-        "1": 1623,
-        "2": 2707,
-        "3": 354
+      "capped": 0
+    },
+    "nosetBold": {
+      "desc": "同 noset，但只在 HP≤2/油不够回程时撤（不立设定里的最强撤退策略）",
+      "n": 2000,
+      "score": 17.09,
+      "sd": 18.99,
+      "se": 0.42,
+      "median": 11,
+      "win": 0.413,
+      "winCI": [
+        0.391,
+        0.435
+      ],
+      "survival": 0.746,
+      "relic": 0.21,
+      "depth": 5.88,
+      "minutes": 4.43,
+      "full": 0.44,
+      "setsPerGame": 0,
+      "kindEntropy": 0,
+      "keyEntropy": 0,
+      "distinctKeys": 0,
+      "kinds": {},
+      "staleRate": 0,
+      "noveltyRate": 0,
+      "settingCardFull": null,
+      "gmEvents": {},
+      "deathDepth": {
+        "4": 13,
+        "5": 84,
+        "6": 186,
+        "7": 225
       },
-      "tiers": {
-        "full": 3512,
-        "fail": 1064,
-        "partial": 1424
+      "darkRate": 0.006,
+      "capped": 0
+    },
+    "smart": {
+      "desc": "情境型：按局势选设定类型（危急→换代价、早期→伏笔、没好卡→改写弱点、深层缺油→退路…），避开看得见的陈旧设定",
+      "n": 2000,
+      "score": 20.46,
+      "sd": 17.72,
+      "se": 0.4,
+      "median": 14,
+      "win": 0.493,
+      "winCI": [
+        0.471,
+        0.515
+      ],
+      "survival": 0.967,
+      "relic": 0.218,
+      "depth": 5.65,
+      "minutes": 6.09,
+      "full": 0.49,
+      "setsPerGame": 3.05,
+      "kindEntropy": 1.716,
+      "keyEntropy": 3.747,
+      "distinctKeys": 19,
+      "kinds": {
+        "foreshadow": 2000,
+        "rewrite": 3020,
+        "route": 470,
+        "shortcut": 515,
+        "ward": 62,
+        "cache": 25
       },
-      "setsPerGame": 1.12,
-      "scoreHist": {
-        "0": 1353,
-        "10": 647
-      }
+      "staleRate": 0.006,
+      "noveltyRate": 0,
+      "settingCardFull": 0.576,
+      "gmEvents": {},
+      "deathDepth": {
+        "4": 1,
+        "5": 5,
+        "6": 44,
+        "7": 16
+      },
+      "darkRate": 0,
+      "capped": 0
+    },
+    "smartDive": {
+      "desc": "情境型·冲遗物：伏笔优先，其次危急换代价/护身/退路（看局势，但目标是遗物）",
+      "n": 2000,
+      "score": 22.28,
+      "sd": 19.48,
+      "se": 0.44,
+      "median": 13,
+      "win": 0.474,
+      "winCI": [
+        0.452,
+        0.496
+      ],
+      "survival": 0.978,
+      "relic": 0.333,
+      "depth": 5.92,
+      "minutes": 6.53,
+      "full": 0.434,
+      "setsPerGame": 3.1,
+      "kindEntropy": 1.801,
+      "keyEntropy": 2.572,
+      "distinctKeys": 20,
+      "kinds": {
+        "foreshadow": 2000,
+        "ward": 1993,
+        "route": 1962,
+        "rewrite": 205,
+        "cache": 44,
+        "swap": 6
+      },
+      "staleRate": 0,
+      "noveltyRate": 0,
+      "settingCardFull": 0.594,
+      "gmEvents": {},
+      "deathDepth": {
+        "5": 6,
+        "6": 24,
+        "7": 15
+      },
+      "darkRate": 0.008,
+      "capped": 0
+    },
+    "trickRewrite": {
+      "desc": "一招鲜：没好卡时永远立\"这里有一条地下河\"",
+      "n": 2000,
+      "score": 16.27,
+      "sd": 13.29,
+      "se": 0.3,
+      "median": 13,
+      "win": 0.46,
+      "winCI": [
+        0.438,
+        0.481
+      ],
+      "survival": 0.965,
+      "relic": 0.076,
+      "depth": 5.28,
+      "minutes": 5.93,
+      "full": 0.484,
+      "setsPerGame": 2.94,
+      "kindEntropy": 0,
+      "keyEntropy": 0,
+      "distinctKeys": 1,
+      "kinds": {
+        "rewrite": 5882
+      },
+      "staleRate": 0.66,
+      "noveltyRate": 0,
+      "settingCardFull": 0.586,
+      "gmEvents": {},
+      "deathDepth": {
+        "4": 3,
+        "5": 10,
+        "6": 6,
+        "7": 51
+      },
+      "darkRate": 0.001,
+      "capped": 0
+    },
+    "trickSwap": {
+      "desc": "一招鲜：没好卡时永远\"硬扛过去，受点伤也认了\"（换代价·生命）",
+      "n": 2000,
+      "score": 10.16,
+      "sd": 5.31,
+      "se": 0.12,
+      "median": 10,
+      "win": 0.16,
+      "winCI": [
+        0.144,
+        0.176
+      ],
+      "survival": 0.998,
+      "relic": 0.003,
+      "depth": 4.15,
+      "minutes": 4.93,
+      "full": 0.595,
+      "setsPerGame": 2.73,
+      "kindEntropy": 0.014,
+      "keyEntropy": 0.014,
+      "distinctKeys": 2,
+      "kinds": {
+        "swap": 5448,
+        "rewrite": 7
+      },
+      "staleRate": 0.632,
+      "noveltyRate": 0,
+      "settingCardFull": 0.286,
+      "gmEvents": {},
+      "deathDepth": {
+        "5": 2,
+        "7": 2
+      },
+      "darkRate": 0,
+      "capped": 0
+    },
+    "formula": {
+      "desc": "固定套路：每局按同一顺序立 伏笔·光 → 护身 → 退路（不看局势，只要有灵感就立）",
+      "n": 2000,
+      "score": 21.96,
+      "sd": 19.13,
+      "se": 0.43,
+      "median": 13,
+      "win": 0.467,
+      "winCI": [
+        0.445,
+        0.489
+      ],
+      "survival": 0.978,
+      "relic": 0.322,
+      "depth": 5.92,
+      "minutes": 6.46,
+      "full": 0.429,
+      "setsPerGame": 2.99,
+      "kindEntropy": 1.585,
+      "keyEntropy": 1.585,
+      "distinctKeys": 3,
+      "kinds": {
+        "foreshadow": 2000,
+        "ward": 2000,
+        "route": 1989
+      },
+      "staleRate": 0,
+      "noveltyRate": 0,
+      "settingCardFull": 0.608,
+      "gmEvents": {},
+      "deathDepth": {
+        "5": 6,
+        "6": 27,
+        "7": 12
+      },
+      "darkRate": 0.008,
+      "capped": 0
+    },
+    "randomSet": {
+      "desc": "一有灵感就随机点一条建议设定",
+      "n": 2000,
+      "score": 18.91,
+      "sd": 17.3,
+      "se": 0.39,
+      "median": 13,
+      "win": 0.435,
+      "winCI": [
+        0.413,
+        0.457
+      ],
+      "survival": 0.964,
+      "relic": 0.213,
+      "depth": 5.8,
+      "minutes": 6.21,
+      "full": 0.455,
+      "setsPerGame": 3.09,
+      "kindEntropy": 2.631,
+      "keyEntropy": 4.269,
+      "distinctKeys": 32,
+      "kinds": {
+        "rewrite": 2093,
+        "swap": 724,
+        "route": 690,
+        "shortcut": 631,
+        "cache": 770,
+        "ward": 654,
+        "foreshadow": 627
+      },
+      "staleRate": 0.06,
+      "noveltyRate": 0,
+      "settingCardFull": 0.628,
+      "gmEvents": {},
+      "deathDepth": {
+        "5": 3,
+        "6": 19,
+        "7": 51
+      },
+      "darkRate": 0.006,
+      "capped": 0
+    },
+    "oracle": {
+      "desc": "全知 + 情境型设定（上限）",
+      "n": 2000,
+      "score": 23.37,
+      "sd": 18.86,
+      "se": 0.42,
+      "median": 16,
+      "win": 0.546,
+      "winCI": [
+        0.524,
+        0.568
+      ],
+      "survival": 0.974,
+      "relic": 0.294,
+      "depth": 5.89,
+      "minutes": 6.21,
+      "full": 0.514,
+      "setsPerGame": 3.09,
+      "kindEntropy": 1.915,
+      "keyEntropy": 3.715,
+      "distinctKeys": 19,
+      "kinds": {
+        "foreshadow": 2000,
+        "shortcut": 765,
+        "rewrite": 2578,
+        "route": 724,
+        "ward": 86,
+        "cache": 34
+      },
+      "staleRate": 0.006,
+      "noveltyRate": 0,
+      "settingCardFull": 0.583,
+      "gmEvents": {},
+      "deathDepth": {
+        "5": 2,
+        "6": 32,
+        "7": 19
+      },
+      "darkRate": 0.002,
+      "capped": 0
+    },
+    "cautious": {
+      "desc": "smart，第 3 层后必撤",
+      "n": 2000,
+      "score": 7.09,
+      "sd": 3.74,
+      "se": 0.08,
+      "median": 7,
+      "win": 0.011,
+      "winCI": [
+        0.006,
+        0.016
+      ],
+      "survival": 1,
+      "relic": 0,
+      "depth": 3.26,
+      "minutes": 3.6,
+      "full": 0.532,
+      "setsPerGame": 2.02,
+      "kindEntropy": 1.423,
+      "keyEntropy": 3.368,
+      "distinctKeys": 18,
+      "kinds": {
+        "foreshadow": 2000,
+        "rewrite": 1529,
+        "shortcut": 511,
+        "ward": 4,
+        "cache": 1
+      },
+      "staleRate": 0,
+      "noveltyRate": 0,
+      "settingCardFull": 0.613,
+      "gmEvents": {},
+      "deathDepth": {},
+      "darkRate": 0,
+      "capped": 0
+    },
+    "aggressive": {
+      "desc": "smart，绝不撤退直到遗物",
+      "n": 2000,
+      "score": 27.88,
+      "sd": 24.15,
+      "se": 0.54,
+      "median": 39,
+      "win": 0.587,
+      "winCI": [
+        0.565,
+        0.608
+      ],
+      "survival": 0.596,
+      "relic": 0.737,
+      "depth": 6.87,
+      "minutes": 7.05,
+      "full": 0.48,
+      "setsPerGame": 3.12,
+      "kindEntropy": 1.812,
+      "keyEntropy": 3.822,
+      "distinctKeys": 24,
+      "kinds": {
+        "foreshadow": 2000,
+        "rewrite": 3042,
+        "route": 492,
+        "shortcut": 515,
+        "swap": 68,
+        "cache": 48,
+        "ward": 65
+      },
+      "staleRate": 0.006,
+      "noveltyRate": 0,
+      "settingCardFull": 0.568,
+      "gmEvents": {},
+      "deathDepth": {
+        "4": 1,
+        "5": 15,
+        "6": 219,
+        "7": 574
+      },
+      "darkRate": 0.149,
+      "capped": 0
+    },
+    "explorer": {
+      "desc": "smart + 没把握(最佳卡<2)时先观察(1 油)",
+      "n": 2000,
+      "score": 14.1,
+      "sd": 10.74,
+      "se": 0.24,
+      "median": 13,
+      "win": 0.413,
+      "winCI": [
+        0.392,
+        0.435
+      ],
+      "survival": 0.995,
+      "relic": 0.05,
+      "depth": 4.69,
+      "minutes": 5.88,
+      "full": 0.577,
+      "setsPerGame": 2.93,
+      "kindEntropy": 1.796,
+      "keyEntropy": 3.731,
+      "distinctKeys": 19,
+      "kinds": {
+        "foreshadow": 2000,
+        "shortcut": 641,
+        "rewrite": 2647,
+        "route": 476,
+        "cache": 18,
+        "ward": 74
+      },
+      "staleRate": 0.006,
+      "noveltyRate": 0,
+      "settingCardFull": 0.658,
+      "gmEvents": {},
+      "deathDepth": {
+        "4": 1,
+        "5": 1,
+        "6": 7,
+        "7": 2
+      },
+      "darkRate": 0.001,
+      "capped": 0
+    },
+    "fixed3": {
+      "desc": "smart 打法，第 3 层后撤退",
+      "n": 2000,
+      "score": 7.1,
+      "sd": 3.73,
+      "se": 0.08,
+      "median": 7,
+      "win": 0.011,
+      "winCI": [
+        0.006,
+        0.016
+      ],
+      "survival": 1,
+      "relic": 0,
+      "depth": 3.26,
+      "minutes": 3.6,
+      "full": 0.532,
+      "setsPerGame": 2.02,
+      "kindEntropy": 1.428,
+      "keyEntropy": 3.373,
+      "distinctKeys": 19,
+      "kinds": {
+        "foreshadow": 2000,
+        "rewrite": 1529,
+        "shortcut": 511,
+        "ward": 4,
+        "cache": 1,
+        "swap": 2
+      },
+      "staleRate": 0,
+      "noveltyRate": 0,
+      "settingCardFull": 0.613,
+      "gmEvents": {},
+      "deathDepth": {},
+      "darkRate": 0,
+      "capped": 0
     },
     "fixed4": {
-      "desc": "reader 打法，第 4 层后撤退",
+      "desc": "smart 打法，第 4 层后撤退",
       "n": 2000,
-      "survival": 0.988,
-      "survivalCI": [
-        0.983,
-        0.993
+      "score": 10.02,
+      "sd": 5.24,
+      "se": 0.12,
+      "median": 10,
+      "win": 0.234,
+      "winCI": [
+        0.215,
+        0.253
       ],
-      "relicRate": 0,
-      "score": {
-        "n": 2000,
-        "mean": 11.039,
-        "sd": 4.559,
-        "min": 0,
-        "p25": 8,
-        "p50": 11,
-        "p75": 15,
-        "max": 26
+      "survival": 0.999,
+      "relic": 0,
+      "depth": 4.01,
+      "minutes": 4.66,
+      "full": 0.536,
+      "setsPerGame": 2.77,
+      "kindEntropy": 1.736,
+      "keyEntropy": 3.766,
+      "distinctKeys": 23,
+      "kinds": {
+        "foreshadow": 2000,
+        "rewrite": 2576,
+        "route": 350,
+        "shortcut": 511,
+        "ward": 44,
+        "swap": 54,
+        "cache": 1
       },
-      "depth": {
-        "n": 2000,
-        "mean": 3.999,
-        "sd": 0.022,
-        "min": 3,
-        "p25": 4,
-        "p50": 4,
-        "p75": 4,
-        "max": 4
-      },
-      "minutes": {
-        "n": 2000,
-        "mean": 3.348,
-        "sd": 0.187,
-        "min": 2.75,
-        "p25": 3.25,
-        "p50": 3.5,
-        "p75": 3.5,
-        "max": 3.75
-      },
-      "retreatHist": {
-        "4": 1976
-      },
+      "staleRate": 0.005,
+      "noveltyRate": 0,
+      "settingCardFull": 0.585,
+      "gmEvents": {},
       "deathDepth": {
-        "3": 1,
-        "4": 23
+        "4": 3
       },
-      "darkRate": 0.007,
-      "capped": 0,
-      "cleverness": {
-        "0": 1952,
-        "1": 2251,
-        "2": 3361,
-        "3": 435
-      },
-      "tiers": {
-        "full": 4418,
-        "fail": 1641,
-        "partial": 1940
-      },
-      "setsPerGame": 1.39,
-      "scoreHist": {
-        "0": 725,
-        "10": 1233,
-        "20": 42
-      }
+      "darkRate": 0,
+      "capped": 0
     },
     "fixed5": {
-      "desc": "reader 打法，第 5 层后撤退",
+      "desc": "smart 打法，第 5 层后撤退",
       "n": 2000,
-      "survival": 0.939,
-      "survivalCI": [
-        0.929,
-        0.949
+      "score": 13.09,
+      "sd": 6.48,
+      "se": 0.14,
+      "median": 13,
+      "win": 0.406,
+      "winCI": [
+        0.384,
+        0.428
       ],
-      "relicRate": 0,
-      "score": {
-        "n": 2000,
-        "mean": 13.94,
-        "sd": 6.441,
-        "min": 0,
-        "p25": 10,
-        "p50": 15,
-        "p75": 19,
-        "max": 31
+      "survival": 0.969,
+      "relic": 0.002,
+      "depth": 5,
+      "minutes": 5.6,
+      "full": 0.506,
+      "setsPerGame": 3.05,
+      "kindEntropy": 1.761,
+      "keyEntropy": 3.78,
+      "distinctKeys": 23,
+      "kinds": {
+        "foreshadow": 2000,
+        "rewrite": 2989,
+        "route": 478,
+        "shortcut": 515,
+        "swap": 65,
+        "ward": 57,
+        "cache": 5
       },
-      "depth": {
-        "n": 2000,
-        "mean": 4.995,
-        "sd": 0.077,
-        "min": 3,
-        "p25": 5,
-        "p50": 5,
-        "p75": 5,
-        "max": 5
-      },
-      "minutes": {
-        "n": 2000,
-        "mean": 4.153,
-        "sd": 0.186,
-        "min": 2.75,
-        "p25": 4,
-        "p50": 4.25,
-        "p75": 4.25,
-        "max": 4.75
-      },
-      "retreatHist": {
-        "5": 1878
-      },
+      "staleRate": 0.005,
+      "noveltyRate": 0,
+      "settingCardFull": 0.576,
+      "gmEvents": {},
       "deathDepth": {
-        "3": 1,
-        "4": 8,
-        "5": 113
+        "4": 1,
+        "5": 61
       },
-      "darkRate": 0.063,
-      "capped": 0,
-      "cleverness": {
-        "0": 2687,
-        "1": 2867,
-        "2": 3927,
-        "3": 509
-      },
-      "tiers": {
-        "full": 5242,
-        "fail": 2312,
-        "partial": 2436
-      },
-      "setsPerGame": 1.63,
-      "scoreHist": {
-        "0": 462,
-        "10": 1137,
-        "20": 400,
-        "30": 1
-      }
+      "darkRate": 0.001,
+      "capped": 0
     },
     "fixed6": {
-      "desc": "reader 打法，第 6 层后撤退",
+      "desc": "smart 打法，第 6 层后撤退",
       "n": 2000,
-      "survival": 0.756,
-      "survivalCI": [
-        0.738,
-        0.775
+      "score": 14.35,
+      "sd": 9.5,
+      "se": 0.21,
+      "median": 16,
+      "win": 0.538,
+      "winCI": [
+        0.516,
+        0.56
       ],
-      "relicRate": 0,
-      "score": {
-        "n": 2000,
-        "mean": 14.773,
-        "sd": 10.085,
-        "min": 0,
-        "p25": 3,
-        "p50": 17,
-        "p75": 22,
-        "max": 39
+      "survival": 0.806,
+      "relic": 0.002,
+      "depth": 5.99,
+      "minutes": 6.37,
+      "full": 0.467,
+      "setsPerGame": 3.1,
+      "kindEntropy": 1.772,
+      "keyEntropy": 3.795,
+      "distinctKeys": 24,
+      "kinds": {
+        "foreshadow": 2000,
+        "rewrite": 3042,
+        "route": 492,
+        "shortcut": 515,
+        "swap": 68,
+        "ward": 65,
+        "cache": 8
       },
-      "depth": {
-        "n": 2000,
-        "mean": 5.967,
-        "sd": 0.207,
-        "min": 3,
-        "p25": 6,
-        "p50": 6,
-        "p75": 6,
-        "max": 6
-      },
-      "minutes": {
-        "n": 2000,
-        "mean": 4.934,
-        "sd": 0.227,
-        "min": 2.75,
-        "p25": 5,
-        "p50": 5,
-        "p75": 5,
-        "max": 5.5
-      },
-      "retreatHist": {
-        "6": 1513
-      },
+      "staleRate": 0.006,
+      "noveltyRate": 0,
+      "settingCardFull": 0.572,
+      "gmEvents": {},
       "deathDepth": {
-        "3": 1,
-        "4": 8,
-        "5": 47,
-        "6": 431
+        "4": 1,
+        "5": 15,
+        "6": 372
       },
-      "darkRate": 0.183,
-      "capped": 0,
-      "cleverness": {
-        "0": 3451,
-        "1": 3495,
-        "2": 4409,
-        "3": 576
-      },
-      "tiers": {
-        "full": 5878,
-        "fail": 3123,
-        "partial": 2930
-      },
-      "setsPerGame": 1.84,
-      "scoreHist": {
-        "0": 580,
-        "10": 655,
-        "20": 669,
-        "30": 96
-      }
-    },
-    "fixed7": {
-      "desc": "reader 打法，第 7 层后撤退",
-      "n": 2000,
-      "survival": 0.344,
-      "survivalCI": [
-        0.323,
-        0.364
-      ],
-      "relicRate": 0.522,
-      "score": {
-        "n": 2000,
-        "mean": 17.473,
-        "sd": 24.44,
-        "min": 0,
-        "p25": 0,
-        "p50": 0,
-        "p75": 48,
-        "max": 66
-      },
-      "depth": {
-        "n": 2000,
-        "mean": 6.812,
-        "sd": 0.479,
-        "min": 3,
-        "p25": 7,
-        "p50": 7,
-        "p75": 7,
-        "max": 7
-      },
-      "minutes": {
-        "n": 2000,
-        "mean": 5.75,
-        "sd": 0.559,
-        "min": 2.75,
-        "p25": 5.75,
-        "p50": 5.75,
-        "p75": 6,
-        "max": 8.25
-      },
-      "retreatHist": {},
-      "deathDepth": {
-        "3": 1,
-        "4": 8,
-        "5": 47,
-        "6": 254,
-        "7": 1003
-      },
-      "darkRate": 0.242,
-      "capped": 0,
-      "cleverness": {
-        "0": 4195,
-        "1": 4216,
-        "2": 4838,
-        "3": 761
-      },
-      "tiers": {
-        "full": 6398,
-        "fail": 4158,
-        "partial": 3454
-      },
-      "setsPerGame": 1.98,
-      "scoreHist": {
-        "0": 1313,
-        "30": 34,
-        "40": 239,
-        "50": 353,
-        "60": 61
-      }
+      "darkRate": 0.034,
+      "capped": 0
     }
   },
   "table": [
     {
       "画像": "random",
-      "存活": "61.2%",
-      "遗物": "11.7%",
-      "均分": "6.2",
-      "中位分": 1,
-      "均深": "4.36",
-      "灯灭局": "17%",
-      "分钟": "3.3",
-      "全成功": "38%"
+      "存活": "61.8%",
+      "遗物": "10.5%",
+      "胜率": "12.3%",
+      "均分": 6.34,
+      "中位分": 2,
+      "均深": 4.36,
+      "设定次数": 0,
+      "分钟": 3.28
     },
     {
       "画像": "brute",
-      "存活": "96.3%",
-      "遗物": "1.3%",
-      "均分": "8.9",
+      "存活": "96.0%",
+      "遗物": "1.2%",
+      "胜率": "20.6%",
+      "均分": 8.91,
       "中位分": 8,
-      "均深": "4.35",
-      "灯灭局": "1%",
-      "分钟": "3.3",
-      "全成功": "35%"
+      "均深": 4.37,
+      "设定次数": 0,
+      "分钟": 3.28
     },
     {
-      "画像": "reader",
+      "画像": "noset",
+      "存活": "95.7%",
+      "遗物": "6.7%",
+      "胜率": "38.8%",
+      "均分": 14.45,
+      "中位分": 12,
+      "均深": 5.09,
+      "设定次数": 0,
+      "分钟": 3.83
+    },
+    {
+      "画像": "nosetBold",
+      "存活": "74.6%",
+      "遗物": "21.0%",
+      "胜率": "41.3%",
+      "均分": 17.09,
+      "中位分": 11,
+      "均深": 5.88,
+      "设定次数": 0,
+      "分钟": 4.43
+    },
+    {
+      "画像": "smart",
       "存活": "96.7%",
-      "遗物": "6.8%",
-      "均分": "15.8",
+      "遗物": "21.8%",
+      "胜率": "49.3%",
+      "均分": 20.46,
+      "中位分": 14,
+      "均深": 5.65,
+      "设定次数": 3.05,
+      "分钟": 6.09
+    },
+    {
+      "画像": "smartDive",
+      "存活": "97.8%",
+      "遗物": "33.3%",
+      "胜率": "47.4%",
+      "均分": 22.28,
       "中位分": 13,
-      "均深": "5.14",
-      "灯灭局": "3%",
-      "分钟": "4.3",
-      "全成功": "51%"
+      "均深": 5.92,
+      "设定次数": 3.1,
+      "分钟": 6.53
+    },
+    {
+      "画像": "trickRewrite",
+      "存活": "96.5%",
+      "遗物": "7.6%",
+      "胜率": "46.0%",
+      "均分": 16.27,
+      "中位分": 13,
+      "均深": 5.28,
+      "设定次数": 2.94,
+      "分钟": 5.93
+    },
+    {
+      "画像": "trickSwap",
+      "存活": "99.8%",
+      "遗物": "0.3%",
+      "胜率": "16.0%",
+      "均分": 10.16,
+      "中位分": 10,
+      "均深": 4.15,
+      "设定次数": 2.73,
+      "分钟": 4.93
+    },
+    {
+      "画像": "formula",
+      "存活": "97.8%",
+      "遗物": "32.2%",
+      "胜率": "46.7%",
+      "均分": 21.96,
+      "中位分": 13,
+      "均深": 5.92,
+      "设定次数": 2.99,
+      "分钟": 6.46
+    },
+    {
+      "画像": "randomSet",
+      "存活": "96.4%",
+      "遗物": "21.3%",
+      "胜率": "43.5%",
+      "均分": 18.91,
+      "中位分": 13,
+      "均深": 5.8,
+      "设定次数": 3.09,
+      "分钟": 6.21
     },
     {
       "画像": "oracle",
-      "存活": "97.2%",
-      "遗物": "9.6%",
-      "均分": "17.6",
-      "中位分": 15,
-      "均深": "5.33",
-      "灯灭局": "3%",
-      "分钟": "4.4",
-      "全成功": "53%"
+      "存活": "97.4%",
+      "遗物": "29.4%",
+      "胜率": "54.6%",
+      "均分": 23.37,
+      "中位分": 16,
+      "均深": 5.89,
+      "设定次数": 3.09,
+      "分钟": 6.21
     },
     {
       "画像": "cautious",
       "存活": "100.0%",
       "遗物": "0.0%",
-      "均分": "7.8",
-      "中位分": 8,
-      "均深": "2.99",
-      "灯灭局": "0%",
-      "分钟": "2.5",
-      "全成功": "59%"
+      "胜率": "1.1%",
+      "均分": 7.09,
+      "中位分": 7,
+      "均深": 3.26,
+      "设定次数": 2.02,
+      "分钟": 3.6
     },
     {
       "画像": "aggressive",
-      "存活": "34.4%",
-      "遗物": "52.2%",
-      "均分": "17.5",
-      "中位分": 0,
-      "均深": "6.81",
-      "灯灭局": "24%",
-      "分钟": "5.7",
-      "全成功": "46%"
-    },
-    {
-      "画像": "noset",
-      "存活": "96.3%",
-      "遗物": "5.8%",
-      "均分": "14.1",
-      "中位分": 12,
-      "均深": "5.03",
-      "灯灭局": "3%",
-      "分钟": "3.8",
-      "全成功": "46%"
-    },
-    {
-      "画像": "inspired",
-      "存活": "97.2%",
-      "遗物": "5.6%",
-      "均分": "13.3",
-      "中位分": 11,
-      "均深": "4.89",
-      "灯灭局": "2%",
-      "分钟": "4.2",
-      "全成功": "46%"
-    },
-    {
-      "画像": "bold",
-      "存活": "82.2%",
-      "遗物": "17.8%",
-      "均分": "18.9",
-      "中位分": 15,
-      "均深": "5.90",
-      "灯灭局": "12%",
-      "分钟": "4.9",
-      "全成功": "49%"
+      "存活": "59.6%",
+      "遗物": "73.7%",
+      "胜率": "58.7%",
+      "均分": 27.88,
+      "中位分": 39,
+      "均深": 6.87,
+      "设定次数": 3.12,
+      "分钟": 7.05
     },
     {
       "画像": "explorer",
-      "存活": "99.1%",
-      "遗物": "2.1%",
-      "均分": "13.1",
-      "中位分": 12,
-      "均深": "4.19",
-      "灯灭局": "7%",
-      "分钟": "4.2",
-      "全成功": "62%"
-    },
-    {
-      "画像": "fixed1",
-      "存活": "100.0%",
-      "遗物": "0.0%",
-      "均分": "2.3",
-      "中位分": 3,
-      "均深": "1.00",
-      "灯灭局": "0%",
-      "分钟": "0.9",
-      "全成功": "66%"
-    },
-    {
-      "画像": "fixed2",
-      "存活": "100.0%",
-      "遗物": "0.0%",
-      "均分": "5.0",
-      "中位分": 5,
-      "均深": "2.00",
-      "灯灭局": "0%",
-      "分钟": "1.7",
-      "全成功": "62%"
+      "存活": "99.5%",
+      "遗物": "5.0%",
+      "胜率": "41.3%",
+      "均分": 14.1,
+      "中位分": 13,
+      "均深": 4.69,
+      "设定次数": 2.93,
+      "分钟": 5.88
     },
     {
       "画像": "fixed3",
       "存活": "100.0%",
       "遗物": "0.0%",
-      "均分": "7.9",
-      "中位分": 8,
-      "均深": "3.00",
-      "灯灭局": "0%",
-      "分钟": "2.5",
-      "全成功": "59%"
+      "胜率": "1.1%",
+      "均分": 7.1,
+      "中位分": 7,
+      "均深": 3.26,
+      "设定次数": 2.02,
+      "分钟": 3.6
     },
     {
       "画像": "fixed4",
-      "存活": "98.8%",
+      "存活": "99.9%",
       "遗物": "0.0%",
-      "均分": "11.0",
-      "中位分": 11,
-      "均深": "4.00",
-      "灯灭局": "1%",
-      "分钟": "3.3",
-      "全成功": "55%"
+      "胜率": "23.4%",
+      "均分": 10.02,
+      "中位分": 10,
+      "均深": 4.01,
+      "设定次数": 2.77,
+      "分钟": 4.66
     },
     {
       "画像": "fixed5",
-      "存活": "93.9%",
-      "遗物": "0.0%",
-      "均分": "13.9",
-      "中位分": 15,
-      "均深": "5.00",
-      "灯灭局": "6%",
-      "分钟": "4.2",
-      "全成功": "52%"
+      "存活": "96.9%",
+      "遗物": "0.2%",
+      "胜率": "40.6%",
+      "均分": 13.09,
+      "中位分": 13,
+      "均深": 5,
+      "设定次数": 3.05,
+      "分钟": 5.6
     },
     {
       "画像": "fixed6",
-      "存活": "75.6%",
-      "遗物": "0.0%",
-      "均分": "14.8",
-      "中位分": 17,
-      "均深": "5.97",
-      "灯灭局": "18%",
-      "分钟": "4.9",
-      "全成功": "49%"
-    },
-    {
-      "画像": "fixed7",
-      "存活": "34.4%",
-      "遗物": "52.2%",
-      "均分": "17.5",
-      "中位分": 0,
-      "均深": "6.81",
-      "灯灭局": "24%",
-      "分钟": "5.7",
-      "全成功": "46%"
+      "存活": "80.6%",
+      "遗物": "0.2%",
+      "胜率": "53.8%",
+      "均分": 14.35,
+      "中位分": 16,
+      "均深": 5.99,
+      "设定次数": 3.1,
+      "分钟": 6.37
     }
   ],
-  "judgeSpread": {
-    "g_force": {
-      "0": 434,
-      "1": 63,
-      "2": 3
-    },
-    "i_bread": {
-      "0": 422,
-      "1": 21,
-      "2": 54,
-      "3": 3
-    },
-    "i_mirror": {
-      "0": 310,
-      "1": 44,
-      "2": 120,
-      "3": 26
-    },
-    "i_bell": {
-      "0": 249,
-      "1": 41,
-      "2": 175,
-      "3": 35
-    }
-  },
-  "before": {
-    "CFG": {
-      "floors": 7,
-      "startHp": 7,
-      "maxHp": 8,
-      "startOil": 10,
-      "maxOil": 14,
-      "startInsight": 2,
-      "maxInsight": 3,
-      "maxItems": 3,
-      "baseDc": 9,
-      "relicDc": 2,
-      "darkDc": 5,
-      "bonus": [
-        -2,
-        1,
-        4,
-        7
-      ],
-      "partialMargin": 5,
-      "failDmg": 2,
-      "deepFailDmg": 1,
-      "deepFrom": 5,
-      "relicValue": 25,
-      "lootChance": 0.35,
-      "returnOilPer": 2
-    },
-    "table": [
-      {
-        "画像": "random",
-        "存活": "55.5%",
-        "遗物": "7.1%",
-        "均分": "4.5",
-        "中位分": 0,
-        "均深": "4.21",
-        "灯灭局": "5%",
-        "分钟": "3.2",
-        "全成功": "39%"
-      },
-      {
-        "画像": "brute",
-        "存活": "92.2%",
-        "遗物": "0.5%",
-        "均分": "7.4",
-        "中位分": 6,
-        "均深": "4.01",
-        "灯灭局": "0%",
-        "分钟": "3.0",
-        "全成功": "36%"
-      },
-      {
-        "画像": "reader",
-        "存活": "92.3%",
-        "遗物": "5.8%",
-        "均分": "13.6",
-        "中位分": 12,
-        "均深": "4.82",
-        "灯灭局": "0%",
-        "分钟": "4.0",
-        "全成功": "52%"
-      },
-      {
-        "画像": "oracle",
-        "存活": "91.9%",
-        "遗物": "7.8%",
-        "均分": "14.9",
-        "中位分": 14,
-        "均深": "5.06",
-        "灯灭局": "1%",
-        "分钟": "4.2",
-        "全成功": "53%"
-      },
-      {
-        "画像": "cautious",
-        "存活": "100.0%",
-        "遗物": "0.0%",
-        "均分": "7.7",
-        "中位分": 8,
-        "均深": "2.96",
-        "灯灭局": "0%",
-        "分钟": "2.5",
-        "全成功": "59%"
-      },
-      {
-        "画像": "aggressive",
-        "存活": "20.5%",
-        "遗物": "37.5%",
-        "均分": "9.7",
-        "中位分": 0,
-        "均深": "6.58",
-        "灯灭局": "9%",
-        "分钟": "5.5",
-        "全成功": "46%"
-      },
-      {
-        "画像": "inspired",
-        "存活": "92.3%",
-        "遗物": "4.3%",
-        "均分": "11.3",
-        "中位分": 10,
-        "均深": "4.59",
-        "灯灭局": "1%",
-        "分钟": "4.0",
-        "全成功": "47%"
-      },
-      {
-        "画像": "explorer",
-        "存活": "95.4%",
-        "遗物": "0.4%",
-        "均分": "10.5",
-        "中位分": 10,
-        "均深": "4.01",
-        "灯灭局": "4%",
-        "分钟": "4.2",
-        "全成功": "56%"
-      },
-      {
-        "画像": "fixed1",
-        "存活": "100.0%",
-        "遗物": "0.0%",
-        "均分": "2.3",
-        "中位分": 3,
-        "均深": "1.00",
-        "灯灭局": "0%",
-        "分钟": "0.9",
-        "全成功": "66%"
-      },
-      {
-        "画像": "fixed2",
-        "存活": "100.0%",
-        "遗物": "0.0%",
-        "均分": "5.0",
-        "中位分": 5,
-        "均深": "2.00",
-        "灯灭局": "0%",
-        "分钟": "1.7",
-        "全成功": "62%"
-      },
-      {
-        "画像": "fixed3",
-        "存活": "99.8%",
-        "遗物": "0.0%",
-        "均分": "7.8",
-        "中位分": 8,
-        "均深": "3.00",
-        "灯灭局": "0%",
-        "分钟": "2.5",
-        "全成功": "58%"
-      },
-      {
-        "画像": "fixed4",
-        "存活": "98.0%",
-        "遗物": "0.0%",
-        "均分": "11.0",
-        "中位分": 11,
-        "均深": "4.00",
-        "灯灭局": "0%",
-        "分钟": "3.3",
-        "全成功": "55%"
-      },
-      {
-        "画像": "fixed5",
-        "存活": "82.3%",
-        "遗物": "0.0%",
-        "均分": "12.8",
-        "中位分": 14,
-        "均深": "4.98",
-        "灯灭局": "2%",
-        "分钟": "4.1",
-        "全成功": "52%"
-      },
-      {
-        "画像": "fixed6",
-        "存活": "59.2%",
-        "遗物": "0.0%",
-        "均分": "12.3",
-        "中位分": 15,
-        "均深": "5.87",
-        "灯灭局": "6%",
-        "分钟": "4.9",
-        "全成功": "50%"
-      },
-      {
-        "画像": "fixed7",
-        "存活": "20.5%",
-        "遗物": "37.5%",
-        "均分": "9.7",
-        "中位分": 0,
-        "均深": "6.58",
-        "灯灭局": "9%",
-        "分钟": "5.5",
-        "全成功": "46%"
-      }
-    ]
-  }
+  "r1": "research/data/07-lantern-gm-r1.json"
 }

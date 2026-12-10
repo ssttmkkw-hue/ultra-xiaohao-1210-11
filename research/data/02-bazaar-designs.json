@@ -1,0 +1,118 @@
+{
+ "note": "v2 设计探索：每个设计 × 每画像 300 局（种子 1000~1299；网格 300 局种子 50000+）。BZ_CFG 覆盖 logic CFG 默认值。",
+ "designs": {
+  "A_default": {
+   "reader": 161.98,
+   "oracle": 165.87,
+   "halving": 132.133,
+   "fixedGridBest": 137.25,
+   "numericBest": "网格最优·开价行情比(阈0.8/宰0.35/实0.78)",
+   "numericBestMean": 157.357,
+   "twoRule": 157.903,
+   "readerBlind": 135.807,
+   "gapVsHalving": 29.8,
+   "gapVsBestNumeric": 4.6,
+   "profitRatioVsBestNumeric": 1.08,
+   "cfg": {}
+  },
+  "B_accurate_appraisal": {
+   "reader": 161.393,
+   "oracle": 163.127,
+   "halving": 135.173,
+   "fixedGridBest": 139.623,
+   "numericBest": "网格最优·按行情比例出价(0.5×行情/步0.06)",
+   "numericBestMean": 161.847,
+   "twoRule": 157.633,
+   "readerBlind": 137.973,
+   "gapVsHalving": 26.2,
+   "gapVsBestNumeric": -0.5,
+   "profitRatioVsBestNumeric": 0.99,
+   "cfg": {
+    "apprNoise": 0.1,
+    "apprBand": 0.1
+   }
+  },
+  "C_noisier_appraisal": {
+   "reader": 161.523,
+   "oracle": 163.703,
+   "halving": 129.233,
+   "fixedGridBest": 133.02,
+   "numericBest": "网格最优·开价行情比(阈0.8/宰0.35/实0.78)",
+   "numericBestMean": 151.713,
+   "twoRule": 154.373,
+   "readerBlind": 132.98,
+   "gapVsHalving": 32.3,
+   "gapVsBestNumeric": 9.8,
+   "profitRatioVsBestNumeric": 1.19,
+   "cfg": {
+    "apprNoise": 0.6,
+    "apprBand": 0.4
+   }
+  },
+  "D_weak_mood": {
+   "reader": 163.07,
+   "oracle": 168.59,
+   "halving": 135.187,
+   "fixedGridBest": 139.257,
+   "numericBest": "网格最优·开价行情比(阈0.8/宰0.35/实0.78)",
+   "numericBestMean": 163.407,
+   "twoRule": 161.533,
+   "readerBlind": 140.96,
+   "gapVsHalving": 27.9,
+   "gapVsBestNumeric": -0.3,
+   "profitRatioVsBestNumeric": 0.99,
+   "cfg": {
+    "greed": 0.08,
+    "moodK": 0.04
+   }
+  },
+  "E_ask_indep_floor_cheap_goods": {
+   "reader": 161.263,
+   "oracle": 176.86,
+   "halving": 144.823,
+   "fixedGridBest": 153.27,
+   "numericBest": "网格最优·按行情比例出价(0.5×行情/步0.1)",
+   "numericBestMean": 156.597,
+   "twoRule": 150.72,
+   "readerBlind": 140.807,
+   "gapVsHalving": 16.4,
+   "gapVsBestNumeric": 4.7,
+   "profitRatioVsBestNumeric": 1.08,
+   "cfg": {
+    "askMode": "v",
+    "floorMode": "type",
+    "valueMul": 0.7,
+    "apprNoise": 0.15,
+    "apprBand": 0.15,
+    "rumorR": 0.08,
+    "rumorFace": 25,
+    "rumorAsk": 0.1
+   }
+  },
+  "F_ask_indep_floor_full_value": {
+   "reader": 158.36,
+   "oracle": 178.633,
+   "halving": 141.36,
+   "fixedGridBest": 155.893,
+   "numericBest": "网格最优·开价行情比(阈0.7/宰0.35/实0.7)",
+   "numericBestMean": 171.28,
+   "twoRule": 155.397,
+   "readerBlind": 138.387,
+   "gapVsHalving": 17,
+   "gapVsBestNumeric": -12.9,
+   "profitRatioVsBestNumeric": 0.82,
+   "cfg": {
+    "askMode": "v",
+    "floorMode": "type",
+    "floorHon": [
+     0.6,
+     0.85
+    ],
+    "floorPad": [
+     0.3,
+     0.5
+    ]
+   }
+  }
+ }
+}

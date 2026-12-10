@@ -4,6 +4,8 @@ import { RNG, summary, winCI, entropy, counts, saveData, table, mean, require } 
 const L = require('../prototypes/04-teach-bot/logic.js');
 
 const N = +process.argv[2] || 600;
+// 第二轮：学生大脑可选（网页默认 model=揣摩型；literal=第一轮学生；rule=最近邻）。BRAIN=literal 可复现第一轮口径。
+const BRAIN = process.env.BRAIN || 'model';
 const lab = (lv, id) => L.labelOf(lv, id);
 const ham = (a, b) => L.obj(a).f.reduce((s, v, i) => s + (v !== L.obj(b).f[i]), 0);
 
@@ -59,17 +61,17 @@ const PROFILES = {
       let ex = [];
       for (let step = 0; step < lv.K; step++) {
         let bi = null, bv = -1;
-        for (const id of lv.pool) { if (ex.includes(id)) continue; const v = L.expectedAcc(lv, [...ex, id], hint); if (v > bv) { bv = v; bi = id; } }
+        for (const id of lv.pool) { if (ex.includes(id)) continue; const v = L.expectedAccFor(BRAIN, lv, [...ex, id], hint); if (v > bv) { bv = v; bi = id; } }
         ex.push(bi);
         if (bv >= 0.999) break;
       }
-      let cur = L.expectedAcc(lv, ex, hint);
+      let cur = L.expectedAccFor(BRAIN, lv, ex, hint);
       for (let i = 0; i < ex.length && cur < 0.999; i++) for (const id of lv.pool) {
-        if (ex.includes(id)) continue; const t = ex.slice(); t[i] = id; const v = L.expectedAcc(lv, t, hint);
+        if (ex.includes(id)) continue; const t = ex.slice(); t[i] = id; const v = L.expectedAccFor(BRAIN, lv, t, hint);
         if (v > cur + 1e-9) { cur = v; ex = t; }
       }
       // 尝试缩短（省示例格加分）
-      while (ex.length > 1) { const t = ex.slice(1); const v = L.expectedAcc(lv, t, hint); if (v >= cur - 1e-9) { ex = t; cur = v; } else break; }
+      while (ex.length > 1) { const t = ex.slice(1); const v = L.expectedAccFor(BRAIN, lv, t, hint); if (v >= cur - 1e-9) { ex = t; cur = v; } else break; }
       if (!best || cur > best.v + 0.01) best = { ex, hint, v: cur };
     }
     lv._optGain = best.v - (best.hint === -1 ? best.v : 0);
@@ -84,11 +86,11 @@ function playGame(seed, prof) {
   for (const lv of g.levels) {
     let { ex, hint } = PROFILES[prof](lv, rng, g);
     if (hint >= 0) { if (g.hints > 0) g.hints--; else hint = -1; }
-    const exp = L.expectedAcc(lv, ex, hint);
-    const r = L.robotLearn(lv, ex, hint, rng);
+    const exp = L.expectedAccFor(BRAIN, lv, ex, hint);
+    const r = L.studentLearn(BRAIN, lv, ex, hint, rng);
     const ev = L.evaluate(lv, r.labels, ex.length, false);
     g.results.push(ev);
-    out.push({ tier: lv.tier, robot: lv.robot.kind, used: ex.length, hint, exp, correct: ev.correct, stars: ev.stars, score: ev.score, said: r.hyp.text, rightRule: r.hyp === lv.rule, sayType: r.hyp.type });
+    out.push({ tier: lv.tier, robot: lv.robot.kind, used: ex.length, hint, exp, correct: ev.correct, stars: ev.stars, score: ev.score, said: r.hyp ? r.hyp.text : '(NN)', rightRule: r.hyp === lv.rule, sayType: r.hyp ? r.hyp.type : 'nn' });
   }
   const f = L.finalScore(g);
   return { levels: out, stars: f.stars, total: f.total };
@@ -97,7 +99,7 @@ function playGame(seed, prof) {
 function runAll(label, n) {
   const rows = [], perLevel = [], data = {};
   for (const prof of Object.keys(PROFILES)) {
-    const nn = prof === '最优教师' ? Math.min(n, 300) : n;
+    const nn = prof === '最优教师' ? Math.min(n, BRAIN === 'model' ? 100 : 300) : n;
     const games = [];
     for (let i = 0; i < nn; i++) games.push(playGame(1000 + i, prof));
     const st = games.map(x => x.stars), tot = games.map(x => x.total);
@@ -123,9 +125,9 @@ const CUR_LEVELS = JSON.parse(JSON.stringify(L.LEVELS));
 const CUR_ROBOTS = JSON.parse(JSON.stringify(L.ROBOTS));
 const CUR_CONFIG = JSON.parse(JSON.stringify(L.CONFIG));
 // 初版参数（v0）：L3=健忘(记3个)、L4=死板、反例完全随机。默认总是跑一遍做对照；V0=none 跳过。
-const V0 = process.env.V0 === 'none' ? null : process.env.V0 ? JSON.parse(process.env.V0)
+const V0 = (process.env.V0 === 'none' || (!process.env.V0 && BRAIN !== 'literal')) ? null : process.env.V0 ? JSON.parse(process.env.V0)
   : { LEVELS: [{}, {}, { robot: 'forgetful' }, { robot: 'rigid' }, {}], ROBOTS: { forgetful: { memory: 3 } }, CONFIG: { nearMiss: 0 } };
-const result = { when: new Date().toISOString(), N, versions: {} };
+const result = { when: new Date().toISOString(), N, brain: BRAIN, versions: {} };
 if (V0) {
   if (V0.LEVELS) V0.LEVELS.forEach((x, i) => Object.assign(L.LEVELS[i], x));
   if (V0.ROBOTS) for (const k in V0.ROBOTS) Object.assign(L.ROBOTS[k], V0.ROBOTS[k]);
@@ -158,10 +160,10 @@ const extra = [0, 1, 2, 3, 4].map(t => {
   for (let i = 0; i < 200; i++) {
     const g = L.newGame(5000 + i), lv = g.levels[t], rng = RNG.make(i);
     const { ex } = PROFILES['对照教学'](lv, rng, { hints: 0 });
-    dNone.push(L.expectedAcc(lv, ex, -1));
-    dHint.push(L.expectedAcc(lv, ex, lv.rule.feats[0]));
-    dWrong.push(L.expectedAcc(lv, ex, [0, 1, 2, 3].find(f => !lv.rule.feats.includes(f))));
-    const said = new Set(); for (let k = 0; k < 20; k++) said.add(L.robotLearn(lv, ex, -1, rng).hyp.text); distinct.push(said.size);
+    dNone.push(L.expectedAccFor(BRAIN, lv, ex, -1));
+    dHint.push(L.expectedAccFor(BRAIN, lv, ex, lv.rule.feats[0]));
+    dWrong.push(L.expectedAccFor(BRAIN, lv, ex, [0, 1, 2, 3].find(f => !lv.rule.feats.includes(f))));
+    const said = new Set(); for (let k = 0; k < 20; k++) said.add(L.studentLearn(BRAIN, lv, ex, -1, rng).ruleText); distinct.push(said.size);
   }
   return { 关: 'L' + (t + 1), '不用卡': (mean(dNone) * 100).toFixed(1), '提示对的特征': (mean(dHint) * 100).toFixed(1), '提示无关特征': (mean(dWrong) * 100).toFixed(1), '同示例重学20次·不同自述数': mean(distinct).toFixed(2) };
 });

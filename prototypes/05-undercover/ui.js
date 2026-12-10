@@ -23,7 +23,7 @@
     var me = P(0);
     $('#me').innerHTML = '<div class="row"><div class="grow"><div class="small dim">你的词</div><div class="myword">' + esc(me.word) + '</div></div>' +
       '<div><span class="role ' + me.role + '">' + (me.role === 'spy' ? '🕵️ 你是卧底' : '🙂 你是平民') + '</span>' +
-      '<div class="small dim" style="margin-top:4px">' + (me.role === 'spy' ? '别人的词和你相近但不同——先听再说，往两边都沾的说。' : '找出那个词不一样的人。别说太直白，卧底在偷听。') + '</div></div></div>' +
+      '<div class="small dim" style="margin-top:4px">' + (me.role === 'spy' ? '别人的词和你相近但不同——先听再说，往两边都沾的说。撑过第 2 轮的投票才有翻盘猜词权。' : '找出那个词不一样的人。别说太直白，卧底在偷听。') + '</div></div></div>' +
       '<div class="small dim">第 ' + st.round + ' / ' + st.maxRounds + ' 轮 · 存活 ' + L.alive(st).length + ' 人' + (me.alive ? '' : ' · <b class="bad">你已出局（旁观）</b>') + '</div>';
   }
   function renderSeats() {
@@ -181,9 +181,11 @@
         var t = L.pendingTalker(st);
         if (t === 0) { busy = false; render(); return Promise.resolve(); }
         busy = nm(t) + ' 在组织语言……'; render();
+        // 指认谁、为什么由本地语义层决定（plan）；云端只把它说成一句符合性格的话（泄词/改指别人 → 回退本地模板）
+        var plan = L.localTalk(st, t);
         return wait(450).then(function () {
-          return AI.decide({ messages: AI.isCloud() ? L.buildTalkPrompt(st, t) : null, parse: function (x) { return L.parseTalk(st, t, x); },
-            local: function () { return L.localTalk(st, t); }, temperature: 0.9, max_tokens: 150, timeoutMs: 12000 });
+          return AI.decide({ messages: AI.isCloud() ? L.buildTalkPrompt(st, t, plan) : null, parse: function (x) { return L.parseTalk(st, t, x, plan); },
+            local: function () { return plan; }, temperature: 0.9, max_tokens: 150, timeoutMs: 12000 });
         }).then(function (r) {
           if (g !== gen) return;
           var rec = L.commitTalk(st, t, r.value, r.source);

@@ -1,22 +1,31 @@
-/* 一盏灯下 · UI。只调用 GameLogic 的 API。 */
+/* 一盏灯下 · UI（v2：设定=受限规则效果；规则 GM / 会记人的 GM / 云端 GM）。只调用 GameLogic 的 API。 */
 (function () {
   'use strict';
   var L = window.GameLogic, AI = window.AI;
   var $ = function (id) { return document.getElementById(id); };
-  var S = null, busy = false, fast = false;
+  var S = null, busy = false, fast = false, pending = null;
   var SRC = { local: '本地 GM', cloud: '云端 GM', fallback: '云端失败·回退本地' };
   var TIER = { full: '全成功', partial: '有代价的成功', fail: '失败' };
+  var MEM_KEY = 'ux11.lantern.mem', MODE_KEY = 'ux11.lantern.gm';
 
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function src(s) { return '<span class="src">[' + (SRC[s] || s) + ']</span>'; }
   function wait(ms) { return fast ? Promise.resolve() : new Promise(function (r) { setTimeout(r, ms); }); }
+  function loadMem() { try { return JSON.parse(localStorage.getItem(MEM_KEY) || 'null'); } catch (e) { return null; } }
+  function saveMem(m) { try { localStorage.setItem(MEM_KEY, JSON.stringify(m)); } catch (e) {} }
+  function gmMode() { return $('gmMode').value; }
+  function cloudOn() { return AI.settings && AI.settings.mode === 'cloud'; }
+  function gmLabel() { return (gmMode() === 'model' ? '会记人的' : '规则') + (cloudOn() ? '·云端' : '') + ' GM'; }
 
   function newGame() {
-    S = L.newGame((Date.now() ^ (Math.random() * 1e9)) >>> 0);
+    var mode = gmMode();
+    S = L.newGame((Date.now() ^ (Math.random() * 1e9)) >>> 0, { gm: mode === 'model' ? (cloudOn() ? 'cloud' : 'model') : 'rule', memory: mode === 'model' ? loadMem() : null });
+    S._memSaved = false;
     $('log').innerHTML = '';
     $('result').classList.add('hidden');
     $('endModal').classList.add('hidden');
-    logEntry('', '今晚掌灯的 GM 是<b>「' + L.PERSONAS[S.persona].name + '」</b>。你提着一盏油灯，走下了第一级台阶。');
+    logEntry('', '今晚掌灯的是<b>「' + L.PERSONAS[S.persona].name + '」</b>（' + gmLabel() + '）。你提着一盏油灯，走下了第一级台阶。' +
+      (S.dcAdj ? ' <span class="dim">GM 根据你前几局的表现，把这局的难度调了 ' + (S.dcAdj > 0 ? '+' : '') + S.dcAdj + '。</span>' : ''));
     render();
   }
 
@@ -35,18 +44,28 @@
     $('insight').innerHTML = ins;
     $('treasure').textContent = S.treasure;
     $('relicMark').classList.toggle('hidden', !S.relic);
-    $('items').innerHTML = S.items.length ? S.items.map(function (i) { return '<span class="tag" title="' + L.tagNames(L.ITEMS[i].tags).join('/') + '">' + L.ITEMS[i].name + '</span>'; }).join('') : '<span class="dim">空</span>';
+    $('items').innerHTML = S.items.length ? S.items.map(function (i) { return '<span class="tag" title="' + L.tagNames(L.ITEMS[i].tags).join('/') + '">' + L.ITEMS[i].name + '<span class="dim small">·' + L.tagNames(L.ITEMS[i].tags).join('/') + '</span></span>'; }).join('') : '<span class="dim">空</span>';
     var d = '';
     for (var n = 1; n <= L.CFG.floors; n++) d += '<span class="' + (n < S.depth ? 'done' : n === S.depth ? 'cur' : '') + (n === L.CFG.floors ? ' relicf' : '') + '"></span>';
     $('depth').innerHTML = d + '<em>第 ' + S.depth + '/' + L.CFG.floors + ' 层</em>';
+    var buffs = [];
+    if (S.foreshadow) buffs.push('<span class="chip buff">伏笔：遗物厅怕' + L.TAGS[S.foreshadow.tag] + '（卡 ' + S.foreshadow.clev + '）</span>');
+    if (S.ward) buffs.push('<span class="chip buff">护身：下次失败不掉血</span>');
+    if (S.routeCost != null) buffs.push('<span class="chip buff">退路：回程 ' + S.routeCost + ' 油</span>');
+    if (S.returnExtra) buffs.push('<span class="chip no">密道单向：回程 +' + S.returnExtra + ' 油</span>');
+    if (S.dcAdj) buffs.push('<span class="chip gm">GM 难度 ' + (S.dcAdj > 0 ? '+' : '') + S.dcAdj + '</span>');
+    $('buffs').innerHTML = buffs.join('');
+    renderNotebook();
 
     $('floor').textContent = r.relic ? '最底层' : '第 ' + S.depth + ' 层';
     $('roomName').textContent = r.name;
-    $('gmName').textContent = 'GM：' + L.PERSONAS[S.persona].name;
+    $('gmName').textContent = 'GM：' + L.PERSONAS[S.persona].name + ' · ' + gmLabel();
     $('roomDesc').textContent = r.desc;
     var chips = r.revealed.map(function (t) { return '<span class="chip">弱点：' + L.TAGS[t] + '</span>'; });
     (r.observedResist || []).forEach(function (t) { chips.push('<span class="chip no">忌：' + L.TAGS[t] + '</span>'); });
     r.settings.forEach(function (t) { chips.push('<span class="chip set">设定：' + esc(t) + '</span>'); });
+    (r.gmNotes || []).forEach(function (t) { chips.push('<span class="chip gm">GM ' + esc(t) + '</span>'); });
+    if (r.gotInsight) chips.push('<span class="chip set">走到半程：灵感 +1</span>');
     $('chips').innerHTML = chips.join('');
 
     var inRoom = S.phase === 'room' && !S.over, between = S.phase === 'between' && !S.over;
@@ -56,8 +75,8 @@
       $('dc').textContent = L.dcOf(S) + (S.observedHere ? '（观察 +2）' : '');
       $('darkWarn').classList.toggle('hidden', !L.isDark(S));
       $('cards').innerHTML = S.cards.map(function (c, i) {
-        var k = c.item ? '用' + L.ITEMS[c.item].name + (L.ITEMS[c.item].consumable ? '（会用掉）' : '') : '通用动作';
-        return '<button class="card" data-i="' + i + '"><span class="t">' + esc(c.text) + '</span><span class="k">' + k + '</span></button>';
+        var k = c.setting ? '设定卡 · 巧妙度固定 ' + c.fixedClev : c.item ? '用' + L.ITEMS[c.item].name + (L.ITEMS[c.item].consumable ? '（会用掉）' : '') : '通用动作';
+        return '<button class="card' + (c.setting ? ' setcard' : '') + '" data-i="' + i + '"><span class="t">' + esc(c.text) + '</span><span class="k">' + k + '</span></button>';
       }).join('');
       $('btnObserve').disabled = S.observedHere;
       $('btnSet').disabled = !L.canSet(S);
@@ -69,11 +88,20 @@
       var rc = L.returnCost(S);
       $('btnDown').textContent = S.depth + 1 >= L.CFG.floors ? '下到最底层：遗物厅' : '继续下行（第 ' + (S.depth + 1) + ' 层）';
       $('btnUp').textContent = '带着 ' + S.treasure + ' 财宝回地面';
-      $('betweenHint').innerHTML = '现在回程要烧 <b>' + rc + '</b> 油（每 3 层 1 油），你有 ' + S.oil + ' 油。' +
+      $('betweenHint').innerHTML = '现在回程要烧 <b>' + rc + '</b> 油' + (S.routeCost != null ? '（有退路）' : '（每 3 层 1 油' + (S.returnExtra ? '，密道 +' + S.returnExtra : '') + '）') + '，你有 ' + S.oil + ' 油。' +
         (S.oil < rc ? '<span class="bad"> 油不够，回程会在黑暗里摸索受伤。</span>' : '') +
         ' 越往下，回程越远；死在下面一无所有。';
     }
     setBusy(busy);
+  }
+  function renderNotebook() {
+    var nb = $('notebook');
+    if (S.gm === 'rule') { $('nbSum').textContent = '（规则 GM 不记人）'; $('nbLines').innerHTML = '<li>规则 GM 只按这一局的规则判，不看你以前怎么玩。</li>'; return; }
+    var lines = L.memoryLines(S.mem, S);
+    var ev = S.gmEvents.map(function (e) { var p = e.split(':'); return (p[0] === 'echo' ? '本局呼应了你以前的设定：' : '本局提防了你的老套路：') + L.TAGS[p[1]]; });
+    $('nbSum').textContent = S.mem && S.mem.games ? '（已记住 ' + S.mem.games + ' 局）' : '（新玩家）';
+    $('nbLines').innerHTML = lines.concat(ev).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    nb.classList.remove('hidden');
   }
   function setBusy(b) {
     busy = b;
@@ -83,7 +111,7 @@
       Array.prototype.forEach.call(document.querySelectorAll('#roomPanel button, #setModal button'), function (x) { x.disabled = false; });
       if (S.phase === 'room') { $('btnObserve').disabled = S.observedHere; $('btnSet').disabled = !L.canSet(S); }
     }
-    $('freeText').disabled = b;
+    $('freeText').disabled = b; $('setText').disabled = b;
   }
   function logEntry(cls, html) {
     var p = document.createElement('div');
@@ -96,14 +124,17 @@
     if (busy || S.over || S.phase !== 'room') return;
     setBusy(true);
     var r;
-    try {
-      r = await AI.decide({
-        messages: L.buildJudgePrompt(S, plan),
-        parse: function (t) { return L.parseJudge(t, S, plan); },
-        local: function () { return L.localJudge(S, plan); },
-        temperature: 0.7, max_tokens: 420
-      });
-    } catch (e) { r = { value: L.localJudge(S, plan), source: 'fallback' }; }
+    if (plan.fixedClev != null) r = { value: L.localJudge(S, plan), source: 'local' }; // 设定卡巧妙度由规则固定，不问 LLM
+    else {
+      try {
+        r = await AI.decide({
+          messages: L.buildJudgePrompt(S, plan),
+          parse: function (t) { return L.parseJudge(t, S, plan); },
+          local: function () { return L.localJudge(S, plan); },
+          temperature: 0.7, max_tokens: 420
+        });
+      } catch (e) { r = { value: L.localJudge(S, plan), source: 'fallback' }; }
+    }
     var j = r.value, roomName = S.room.name, depth = S.depth;
     var res = L.resolve(S, j, plan);
     var box = $('result');
@@ -137,45 +168,56 @@
     render();
   }
 
+  // ---------- 立设定：写一句 → GM 收编（预览）→ 确认 ----------
   function openSet() {
     if (!L.canSet(S) || busy) return;
-    $('setCards').innerHTML = L.settingCards(S).map(function (c) {
-      return '<button data-id="' + c.id + '">「' + esc(c.name) + '」</button>';
-    }).join('');
+    pending = null;
+    $('setCards').innerHTML = L.settingCards(S).map(function (c) { return '<button data-t="' + esc(c.name) + '">「' + esc(c.name) + '」</button>'; }).join('');
     $('setText').value = '';
+    $('setPreview').classList.add('hidden');
+    $('setConfirm').classList.add('hidden');
     $('setModal').classList.remove('hidden');
   }
-  async function doSet(input, isCard) {
-    if (!L.canSet(S) || busy) return;
-    var text = isCard ? L.SETTINGS.filter(function (x) { return x.id === input; })[0].name : input;
+  async function compileSet(text) {
+    if (!L.canSet(S) || busy) return null;
     setBusy(true);
     var r;
     try {
       r = await AI.decide({
         messages: L.buildSettingPrompt(S, text),
-        parse: function (t) {
-          var v = L.parseSetting(t, S, text);
-          if (v && isCard && v.effect !== input) v.effect = input; // 选卡时效果以卡为准，云端只负责转折与叙述
-          return v;
-        },
-        local: function () { return L.localSetting(S, isCard ? input : text); },
-        temperature: 0.8, max_tokens: 260
+        parse: function (t) { return L.parseSetting(t, S, text); },
+        local: function () { return L.localSetting(S, text); },
+        temperature: 0.7, max_tokens: 260
       });
-    } catch (e) { r = { value: L.localSetting(S, isCard ? input : text), source: 'fallback' }; }
-    $('setModal').classList.add('hidden');
-    var res = L.applySetting(S, r.value);
-    $('result').classList.remove('hidden');
-    $('result').innerHTML = '<p class="narr">' + esc(r.value.narration) + src(r.source) + '</p><div class="fx">' + esc(res.effects.join('；')) + '</div>';
-    logEntry('set', '<b>立设定</b>　「' + esc(text) + '」<br>' + esc(r.value.narration) + src(r.source) + '<br><span class="dim">' + esc(res.effects.join('；')) + '</span>');
+    } catch (e) { r = { value: L.localSetting(S, text), source: 'fallback' }; }
     setBusy(false);
+    pending = { text: text, eff: r.value, source: r.source };
+    var e = r.value;
+    $('setPreview').classList.remove('hidden');
+    $('setPreview').innerHTML = '<div><span class="kind">' + esc(L.KINDS[e.kind].name) + (e.tag ? '·' + L.TAGS[e.tag] : '') + '</span>' + src(r.source) + '</div>' +
+      '<p class="narr">' + esc(e.narration) + '</p><ul class="preview-lines">' + e.lines.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+    $('setConfirm').classList.remove('hidden');
+    return pending;
+  }
+  function confirmSet() {
+    if (!pending || !L.canSet(S) || busy) return null;
+    var p = pending; pending = null;
+    $('setModal').classList.add('hidden');
+    var depth0 = S.depth;
+    var res = L.applySetting(S, p.eff);
+    $('result').classList.remove('hidden');
+    $('result').innerHTML = '<p class="narr">' + esc(p.eff.narration) + src(p.source) + '</p><div class="fx">' + esc(res.effects.join('；')) + '</div>';
+    logEntry('set', '<b>第' + depth0 + '层 · 立设定</b>　「' + esc(p.text) + '」→ ' + esc(L.KINDS[p.eff.kind].name) + '<br>' + esc(p.eff.narration) + src(p.source) + '<br><span class="dim">' + esc(res.effects.join('；')) + '</span>');
     render();
     if (res.ended) end();
+    return res;
   }
 
   function onDown() { if (busy) return; L.descend(S); $('result').classList.add('hidden'); render(); window.scrollTo({ top: $('roomPanel').offsetTop - 8, behavior: fast ? 'auto' : 'smooth' }); }
   function onUp() { if (busy) return; var trip = L.retreat(S); render(); end(trip); }
 
   function end(trip) {
+    if (S.gm !== 'rule' && !S._memSaved) { S._memSaved = true; saveMem(L.updateMemory(S.mem, S)); }
     render();
     var t = $('endTitle'), x = $('endText');
     var tripText = trip ? '回程烧掉 ' + trip.need + ' 油' + (trip.short ? '，其中 ' + trip.short + ' 段路在黑暗里摸索（每段 -1 生命' + (trip.lostTreasure ? '，掉了 ' + trip.lostTreasure + ' 财宝' : '') + '）' : '') + '。' : '';
@@ -185,7 +227,8 @@
     $('endScore').textContent = S.score;
     var hs = S.history.filter(function (h) { return h.cleverness != null; });
     var avg = hs.length ? (hs.reduce(function (a, h) { return a + h.cleverness; }, 0) / hs.length).toFixed(1) : '-';
-    $('endStats').textContent = '深度 ' + S.depth + ' 层 · 平均巧妙度 ' + avg + ' · 全成功 ' + hs.filter(function (h) { return h.tier === 'full'; }).length + ' 次 · GM：' + L.PERSONAS[S.persona].name;
+    var sets = S.settingLog.map(function (x) { return L.keyName(x.key); }).join('、');
+    $('endStats').textContent = '深度 ' + S.depth + ' 层 · 平均巧妙度 ' + avg + ' · 设定 ' + (sets || '无') + ' · ' + gmLabel() + (S.gm !== 'rule' ? '（已记进笔记本）' : '');
     logEntry(S.alive ? 'full' : 'fail', '<b>结局：' + t.textContent + '</b>　得分 ' + S.score);
     $('endModal').classList.remove('hidden');
   }
@@ -198,13 +241,18 @@
   $('btnSet').onclick = openSet;
   $('btnRefill').onclick = function () { if (L.refill(S)) { logEntry('', '你把油瓶倒进了灯里，灯焰重新明亮起来（灯油 +3）。'); render(); } };
   $('btnRelicLeave').onclick = onUp;
-  $('setCards').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) doSet(b.dataset.id, true); });
-  $('setGo').onclick = function () { var t = $('setText').value.trim(); if (t) doSet(t, false); };
-  $('setCancel').onclick = function () { $('setModal').classList.add('hidden'); };
+  $('setCards').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { $('setText').value = b.dataset.t; compileSet(b.dataset.t); } });
+  $('setGo').onclick = function () { var t = $('setText').value.trim(); if (t) compileSet(t); };
+  $('setText').addEventListener('keydown', function (e) { if (e.key === 'Enter') { var t = $('setText').value.trim(); if (t) compileSet(t); } });
+  $('setConfirm').onclick = confirmSet;
+  $('setCancel').onclick = function () { pending = null; $('setModal').classList.add('hidden'); };
   $('btnDown').onclick = onDown;
   $('btnUp').onclick = onUp;
   $('btnAgain').onclick = newGame;
   $('btnClose').onclick = function () { $('endModal').classList.add('hidden'); };
+  $('btnForget').onclick = function () { try { localStorage.removeItem(MEM_KEY); } catch (e) {} if (S && S.gm !== 'rule') { S.mem = L.newMemory(); S.dcAdj = 0; } render(); logEntry('', 'GM 合上了笔记本：「……你是谁来着？」'); };
+  try { var m0 = localStorage.getItem(MODE_KEY); if (m0) $('gmMode').value = m0; } catch (e) {}
+  $('gmMode').onchange = function () { try { localStorage.setItem(MODE_KEY, gmMode()); } catch (e) {} newGame(); };
 
   AI.mountToggle('#ai-toggle');
   try { if (!localStorage.getItem('ux11.lantern.seen')) { $('help').open = true; localStorage.setItem('ux11.lantern.seen', '1'); } } catch (e) { $('help').open = true; }
@@ -213,16 +261,21 @@
   // ---------- 冒烟 ----------
   window.__smoke = async function () {
     fast = true;
-    var steps = 0, sets = 0;
-    while (!S.over && steps < 20) {
+    var steps = 0, sets = 0, kinds = [];
+    while (!S.over && steps < 24) {
       steps++;
       if (S.phase === 'between') { if (S.hp <= 3) onUp(); else onDown(); continue; }
-      if (L.canSet(S) && S.depth === 2) { openSet(); await doSet(L.settingCards(S)[0].id, true); sets++; if (S.over || S.phase !== 'room') continue; }
+      if (L.canSet(S) && (S.depth === 1 || S.depth === 2)) {
+        openSet();
+        await compileSet(S.depth === 1 ? '传说遗物厅的守护者怕光' : L.settingCards(S)[0].name);
+        var res = confirmSet(); if (res) { sets++; kinds.push(res.kind); }
+        if (S.over || S.phase !== 'room') continue;
+      }
       if (S.depth === 3 && !S.observedHere) onObserve();
       if (steps === 1) { $('freeText').value = '我掏出一把加特林扫射'; await onFree(); continue; }
       await play(L.bestCard(S, S.room.revealed, S.room.observedResist || []));
     }
-    var out = { over: S.over, outcome: S.outcome, depth: S.depth, hp: S.hp, oil: S.oil, score: S.score, steps: steps, sets: sets, persona: S.persona };
+    var out = { over: S.over, outcome: S.outcome, depth: S.depth, hp: S.hp, oil: S.oil, score: S.score, steps: steps, sets: sets, kinds: kinds.join(','), gm: S.gm, persona: S.persona };
     fast = false;
     return out;
   };

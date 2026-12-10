@@ -14,7 +14,7 @@
     <h1>一盏灯下</h1>
     <p class="sub">往下走七层地窖取回遗物。你出主意，GM 判它巧不巧。</p>
   </div>
-  <div id="ai-toggle"></div>
+  <div class="hdr-r"><div id="ai-toggle"></div><label class="gmsel">GM：<select id="gmMode"><option value="model">会记人的 GM</option><option value="rule">规则 GM（不记人）</option></select></label></div>
 </header>
 
 <details id="help" class="panel help">
@@ -22,7 +22,8 @@
   <ol>
     <li>每层是一个障碍。读描述找线索，选一张<b>方案卡</b>或<b>自己写方案</b>。GM 判定方案的<b>巧妙度 0~3</b>，越巧掷骰加值越高（-2 / +1 / +4 / +7）。</li>
     <li>d20 + 加值 对比难度：全成功 / 有代价的成功 / 失败。每间房间都会烧灯油；<b>灯灭了</b>难度 +5、每间多掉血。</li>
-    <li>花 1 点<b>灵感</b>可以<b>立设定</b>（"这里有一条地下河"）：GM 必须采纳，但会附加一个转折。巧妙度 3 的全成功会回 1 点灵感。</li>
+    <li>花 1 点<b>灵感</b>可以<b>立设定</b>：随便写一句（"这里有一条地下河""墙后有密道""传说遗物厅的守护者怕光"）。GM 会把它<b>收编成一条真实规则</b>——改写弱点 / 用代价换掉掷骰 / 开捷径 / 留退路 / 护身 / 给遗物厅埋伏笔 / 补给——你先看到效果和转折，再决定要不要。走到第 4 层、或巧妙度 3 的全成功，各回 1 点灵感。</li>
+    <li>"会记人的 GM"会跨局记住你：连着两局用同一招会打折，没用过的新招免转折；你最爱的做法会被提防，你以前立过的设定会在后面的房间里"成真"。</li>
     <li>每过一层都可以<b>带着财宝撤退</b>，回程也要烧油。死在下面就一无所有；取回遗物 +30 分。</li>
   </ol>
 </details>
@@ -39,7 +40,14 @@
     <div class="stat"><span class="dim">背包</span><span id="items" class="items"></span></div>
   </div>
   <div class="depth" id="depth" aria-label="层数"></div>
+  <div class="chips" id="buffs"></div>
 </section>
+
+<details class="panel notebook" id="notebook">
+  <summary>GM 的笔记本 <span class="dim small" id="nbSum"></span></summary>
+  <ul id="nbLines"></ul>
+  <button class="ghost small" id="btnForget">让 GM 忘掉我</button>
+</details>
 
 <section class="panel room" id="roomPanel">
   <div class="room-head">
@@ -85,13 +93,14 @@
 <div class="modal hidden" id="setModal">
   <div class="panel">
     <h2>立设定</h2>
-    <p class="sub">消耗 1 点灵感，宣布一条关于这一层的事实。GM 必须采纳——但地窖总会讨点什么回去。</p>
+    <p class="sub">宣布一条关于地窖的事实。GM 会把它收编成一条规则，先给你看效果和转折；确认才花 1 点灵感。</p>
     <div class="set-cards" id="setCards"></div>
     <div class="free">
       <input type="text" id="setText" maxlength="40" placeholder="自己写：这里其实是一座废弃神殿">
       <button class="primary" id="setGo">宣布</button>
     </div>
-    <div class="row" style="justify-content:flex-end;margin-top:8px"><button class="ghost" id="setCancel">算了</button></div>
+    <div id="setPreview" class="result hidden"></div>
+    <div class="row" style="justify-content:flex-end;margin-top:8px;gap:8px"><button class="primary hidden" id="setConfirm">就这么定（灵感 -1）</button><button class="ghost" id="setCancel">算了</button></div>
   </div>
 </div>
 

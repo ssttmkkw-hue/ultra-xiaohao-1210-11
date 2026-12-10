@@ -1,0 +1,1625 @@
+{
+  "when": "2026-12-10T19:53:47.808Z",
+  "sess": 400,
+  "games": 5,
+  "winDef": "活着回来且（拿到遗物或得分≥15）",
+  "profiles": [
+    "noset",
+    "nosetBold",
+    "smart",
+    "smartDive",
+    "trickRewrite",
+    "trickSwap",
+    "formula",
+    "randomSet",
+    "learner"
+  ],
+  "local": {
+    "rule": {
+      "noset": {
+        "desc": "读出 60% 弱点、选最巧的卡、合理撤退，从不立设定",
+        "all": {
+          "n": 2000,
+          "score": 15.3,
+          "sd": 13.05,
+          "se": 0.29,
+          "median": 13,
+          "win": 0.423,
+          "winCI": [
+            0.401,
+            0.445
+          ],
+          "survival": 0.967,
+          "relic": 0.071,
+          "depth": 5.15,
+          "minutes": 3.88,
+          "full": 0.468,
+          "setsPerGame": 0,
+          "kindEntropy": 0,
+          "keyEntropy": 0,
+          "distinctKeys": 0,
+          "kinds": {},
+          "staleRate": 0,
+          "noveltyRate": 0,
+          "settingCardFull": null,
+          "gmEvents": {}
+        },
+        "byGame": [
+          {
+            "score": 15.59,
+            "win": 0.417,
+            "staleRate": 0,
+            "setsPerGame": 0
+          },
+          {
+            "score": 15.87,
+            "win": 0.44,
+            "staleRate": 0,
+            "setsPerGame": 0
+          },
+          {
+            "score": 16.11,
+            "win": 0.44,
+            "staleRate": 0,
+            "setsPerGame": 0
+          },
+          {
+            "score": 14.04,
+            "win": 0.403,
+            "staleRate": 0,
+            "setsPerGame": 0
+          },
+          {
+            "score": 14.88,
+            "win": 0.415,
+            "staleRate": 0,
+            "setsPerGame": 0
+          }
+        ]
+      },
+      "nosetBold": {
+        "desc": "同 noset，但只在 HP≤2/油不够回程时撤（不立设定里的最强撤退策略）",
+        "all": {
+          "n": 2000,
+          "score": 17.53,
+          "sd": 19.09,
+          "se": 0.43,
+          "median": 12,
+          "win": 0.432,
+          "winCI": [
+            0.41,
+            0.454
+          ],
+          "survival": 0.735,
+          "relic": 0.216,
+          "depth": 5.98,
+          "minutes": 4.51,
+          "full": 0.449,
+          "setsPerGame": 0,
+          "kindEntropy": 0,
+          "keyEntropy": 0,
+          "distinctKeys": 0,
+          "kinds": {},
+          "staleRate": 0,
+          "noveltyRate": 0,
+          "settingCardFull": null,
+          "gmEvents": {}
+        },
+        "byGame": [
+          {
+            "score": 17.51,
+            "win": 0.41,
+            "staleRate": 0,
+            "setsPerGame": 0
+          },
+          {
+            "score": 17.01,
+            "win": 0.432,
+            "staleRate": 0,
+            "setsPerGame": 0
+          },
+          {
+            "score": 20.12,
+            "win": 0.482,
+            "staleRate": 0,
+            "setsPerGame": 0
+          },
+          {
+            "score": 15.57,
+            "win": 0.38,
+            "staleRate": 0,
+            "setsPerGame": 0
+          },
+          {
+            "score": 17.42,
+            "win": 0.455,
+            "staleRate": 0,
+            "setsPerGame": 0
+          }
+        ]
+      },
+      "smart": {
+        "desc": "情境型：按局势选设定类型（危急→换代价、早期→伏笔、没好卡→改写弱点、深层缺油→退路…），避开看得见的陈旧设定",
+        "all": {
+          "n": 2000,
+          "score": 21.42,
+          "sd": 17.9,
+          "se": 0.4,
+          "median": 15,
+          "win": 0.532,
+          "winCI": [
+            0.51,
+            0.554
+          ],
+          "survival": 0.975,
+          "relic": 0.226,
+          "depth": 5.7,
+          "minutes": 6.14,
+          "full": 0.501,
+          "setsPerGame": 3.07,
+          "kindEntropy": 1.718,
+          "keyEntropy": 3.735,
+          "distinctKeys": 19,
+          "kinds": {
+            "foreshadow": 2000,
+            "rewrite": 3057,
+            "route": 497,
+            "shortcut": 496,
+            "cache": 27,
+            "ward": 64
+          },
+          "staleRate": 0.007,
+          "noveltyRate": 0,
+          "settingCardFull": 0.58,
+          "gmEvents": {}
+        },
+        "byGame": [
+          {
+            "score": 21.71,
+            "win": 0.532,
+            "staleRate": 0.008,
+            "setsPerGame": 3.06
+          },
+          {
+            "score": 21.8,
+            "win": 0.525,
+            "staleRate": 0.01,
+            "setsPerGame": 3.09
+          },
+          {
+            "score": 21.57,
+            "win": 0.56,
+            "staleRate": 0.01,
+            "setsPerGame": 3.09
+          },
+          {
+            "score": 22.08,
+            "win": 0.53,
+            "staleRate": 0.004,
+            "setsPerGame": 3.06
+          },
+          {
+            "score": 19.94,
+            "win": 0.512,
+            "staleRate": 0.006,
+            "setsPerGame": 3.06
+          }
+        ]
+      },
+      "smartDive": {
+        "desc": "情境型·冲遗物：伏笔优先，其次危急换代价/护身/退路（看局势，但目标是遗物）",
+        "all": {
+          "n": 2000,
+          "score": 23.45,
+          "sd": 19.66,
+          "se": 0.44,
+          "median": 14,
+          "win": 0.495,
+          "winCI": [
+            0.474,
+            0.517
+          ],
+          "survival": 0.985,
+          "relic": 0.357,
+          "depth": 6,
+          "minutes": 6.61,
+          "full": 0.436,
+          "setsPerGame": 3.13,
+          "kindEntropy": 1.818,
+          "keyEntropy": 2.582,
+          "distinctKeys": 19,
+          "kinds": {
+            "foreshadow": 2000,
+            "ward": 1995,
+            "route": 1970,
+            "rewrite": 225,
+            "cache": 59,
+            "swap": 3
+          },
+          "staleRate": 0,
+          "noveltyRate": 0,
+          "settingCardFull": 0.528,
+          "gmEvents": {}
+        },
+        "byGame": [
+          {
+            "score": 23.32,
+            "win": 0.475,
+            "staleRate": 0,
+            "setsPerGame": 3.12
+          },
+          {
+            "score": 22.63,
+            "win": 0.475,
+            "staleRate": 0,
+            "setsPerGame": 3.14
+          },
+          {
+            "score": 24.65,
+            "win": 0.512,
+            "staleRate": 0.001,
+            "setsPerGame": 3.15
+          },
+          {
+            "score": 23.4,
+            "win": 0.502,
+            "staleRate": 0,
+            "setsPerGame": 3.08
+          },
+          {
+            "score": 23.23,
+            "win": 0.512,
+            "staleRate": 0,
+            "setsPerGame": 3.15
+          }
+        ]
+      },
+      "trickRewrite": {
+        "desc": "一招鲜：没好卡时永远立\"这里有一条地下河\"",
+        "all": {
+          "n": 2000,
+          "score": 16.51,
+          "sd": 13.38,
+          "se": 0.3,
+          "median": 14,
+          "win": 0.468,
+          "winCI": [
+            0.446,
+            0.489
+          ],
+          "survival": 0.965,
+          "relic": 0.083,
+          "depth": 5.27,
+          "minutes": 5.92,
+          "full": 0.491,
+          "setsPerGame": 2.93,
+          "kindEntropy": 0,
+          "keyEntropy": 0,
+          "distinctKeys": 1,
+          "kinds": {
+            "rewrite": 5867
+          },
+          "staleRate": 0.659,
+          "noveltyRate": 0,
+          "settingCardFull": 0.593,
+          "gmEvents": {}
+        },
+        "byGame": [
+          {
+            "score": 16.57,
+            "win": 0.472,
+            "staleRate": 0.663,
+            "setsPerGame": 2.96
+          },
+          {
+            "score": 17.67,
+            "win": 0.49,
+            "staleRate": 0.662,
+            "setsPerGame": 2.96
+          },
+          {
+            "score": 16.57,
+            "win": 0.468,
+            "staleRate": 0.661,
+            "setsPerGame": 2.95
+          },
+          {
+            "score": 16.01,
+            "win": 0.455,
+            "staleRate": 0.657,
+            "setsPerGame": 2.92
+          },
+          {
+            "score": 15.74,
+            "win": 0.453,
+            "staleRate": 0.653,
+            "setsPerGame": 2.88
+          }
+        ]
+      },
+      "trickSwap": {
+        "desc": "一招鲜：没好卡时永远\"硬扛过去，受点伤也认了\"（换代价·生命）",
+        "all": {
+          "n": 2000,
+          "score": 10.45,
+          "sd": 5.77,
+          "se": 0.13,
+          "median": 10,
+          "win": 0.17,
+          "winCI": [
+            0.153,
+            0.186
+          ],
+          "survival": 0.998,
+          "relic": 0.004,
+          "depth": 4.18,
+          "minutes": 4.96,
+          "full": 0.625,
+          "setsPerGame": 2.74,
+          "kindEntropy": 0.023,
+          "keyEntropy": 0.023,
+          "distinctKeys": 2,
+          "kinds": {
+            "swap": 5468,
+            "rewrite": 12
+          },
+          "staleRate": 0.633,
+          "noveltyRate": 0,
+          "settingCardFull": 0.5,
+          "gmEvents": {}
+        },
+        "byGame": [
+          {
+            "score": 10.64,
+            "win": 0.188,
+            "staleRate": 0.63,
+            "setsPerGame": 2.72
+          },
+          {
+            "score": 10.76,
+            "win": 0.182,
+            "staleRate": 0.635,
+            "setsPerGame": 2.76
+          },
+          {
+            "score": 10.54,
+            "win": 0.165,
+            "staleRate": 0.637,
+            "setsPerGame": 2.77
+          },
+          {
+            "score": 10.31,
+            "win": 0.163,
+            "staleRate": 0.633,
+            "setsPerGame": 2.73
+          },
+          {
+            "score": 9.99,
+            "win": 0.15,
+            "staleRate": 0.63,
+            "setsPerGame": 2.71
+          }
+        ]
+      },
+      "formula": {
+        "desc": "固定套路：每局按同一顺序立 伏笔·光 → 护身 → 退路（不看局势，只要有灵感就立）",
+        "all": {
+          "n": 2000,
+          "score": 23.24,
+          "sd": 19.54,
+          "se": 0.44,
+          "median": 14,
+          "win": 0.486,
+          "winCI": [
+            0.465,
+            0.508
+          ],
+          "survival": 0.985,
+          "relic": 0.348,
+          "depth": 6,
+          "minutes": 6.52,
+          "full": 0.434,
+          "setsPerGame": 2.99,
+          "kindEntropy": 1.585,
+          "keyEntropy": 1.585,
+          "distinctKeys": 3,
+          "kinds": {
+            "foreshadow": 2000,
+            "ward": 2000,
+            "route": 1988
+          },
+          "staleRate": 0,
+          "noveltyRate": 0,
+          "settingCardFull": 0.552,
+          "gmEvents": {}
+        },
+        "byGame": [
+          {
+            "score": 22.66,
+            "win": 0.465,
+            "staleRate": 0,
+            "setsPerGame": 3
+          },
+          {
+            "score": 22.53,
+            "win": 0.468,
+            "staleRate": 0,
+            "setsPerGame": 3
+          },
+          {
+            "score": 24.86,
+            "win": 0.51,
+            "staleRate": 0,
+            "setsPerGame": 3
+          },
+          {
+            "score": 23.43,
+            "win": 0.502,
+            "staleRate": 0,
+            "setsPerGame": 2.99
+          },
+          {
+            "score": 22.7,
+            "win": 0.487,
+            "staleRate": 0,
+            "setsPerGame": 3
+          }
+        ]
+      },
+      "randomSet": {
+        "desc": "一有灵感就随机点一条建议设定",
+        "all": {
+          "n": 2000,
+          "score": 18.54,
+          "sd": 16.86,
+          "se": 0.38,
+          "median": 13,
+          "win": 0.421,
+          "winCI": [
+            0.4,
+            0.443
+          ],
+          "survival": 0.967,
+          "relic": 0.208,
+          "depth": 5.77,
+          "minutes": 6.17,
+          "full": 0.453,
+          "setsPerGame": 3.09,
+          "kindEntropy": 2.647,
+          "keyEntropy": 4.292,
+          "distinctKeys": 32,
+          "kinds": {
+            "rewrite": 2027,
+            "route": 659,
+            "foreshadow": 640,
+            "ward": 667,
+            "swap": 791,
+            "cache": 737,
+            "shortcut": 653
+          },
+          "staleRate": 0.05,
+          "noveltyRate": 0,
+          "settingCardFull": 0.627,
+          "gmEvents": {}
+        },
+        "byGame": [
+          {
+            "score": 16.86,
+            "win": 0.375,
+            "staleRate": 0.062,
+            "setsPerGame": 3.08
+          },
+          {
+            "score": 18.63,
+            "win": 0.425,
+            "staleRate": 0.058,
+            "setsPerGame": 3.08
+          },
+          {
+            "score": 20.52,
+            "win": 0.482,
+            "staleRate": 0.037,
+            "setsPerGame": 3.1
+          },
+          {
+            "score": 17.16,
+            "win": 0.398,
+            "staleRate": 0.05,
+            "setsPerGame": 3.07
+          },
+          {
+            "score": 19.5,
+            "win": 0.427,
+            "staleRate": 0.045,
+            "setsPerGame": 3.1
+          }
+        ]
+      },
+      "learner": {
+        "desc": "学习型：第 1 局用一招鲜（地下河）；若上一局被判\"陈旧\"或得分<12，下一局改用情境型",
+        "all": {
+          "n": 2000,
+          "score": 20.38,
+          "sd": 17.24,
+          "se": 0.39,
+          "median": 15,
+          "win": 0.519,
+          "winCI": [
+            0.498,
+            0.541
+          ],
+          "survival": 0.971,
+          "relic": 0.196,
+          "depth": 5.62,
+          "minutes": 6.11,
+          "full": 0.499,
+          "setsPerGame": 3.05,
+          "kindEntropy": 1.552,
+          "keyEntropy": 3.577,
+          "distinctKeys": 19,
+          "kinds": {
+            "rewrite": 3638,
+            "foreshadow": 1596,
+            "shortcut": 399,
+            "route": 396,
+            "cache": 23,
+            "ward": 51
+          },
+          "staleRate": 0.136,
+          "noveltyRate": 0,
+          "settingCardFull": 0.574,
+          "gmEvents": {}
+        },
+        "byGame": [
+          {
+            "score": 16.57,
+            "win": 0.472,
+            "staleRate": 0.663,
+            "setsPerGame": 2.96
+          },
+          {
+            "score": 21.75,
+            "win": 0.522,
+            "staleRate": 0.015,
+            "setsPerGame": 3.08
+          },
+          {
+            "score": 21.57,
+            "win": 0.56,
+            "staleRate": 0.01,
+            "setsPerGame": 3.09
+          },
+          {
+            "score": 22.08,
+            "win": 0.53,
+            "staleRate": 0.004,
+            "setsPerGame": 3.06
+          },
+          {
+            "score": 19.94,
+            "win": 0.512,
+            "staleRate": 0.006,
+            "setsPerGame": 3.06
+          }
+        ],
+        "learning": {
+          "switchedBy2": 0.99,
+          "switchedEver": 1,
+          "reasons": {
+            "stale": 400
+          },
+          "g1Score": 16.57,
+          "g2Score": 21.75,
+          "g2ScoreSwitched": 21.84,
+          "g2ScoreKept": 13,
+          "g1ScoreOfSwitched": 16.45
+        }
+      }
+    },
+    "model": {
+      "noset": {
+        "desc": "读出 60% 弱点、选最巧的卡、合理撤退，从不立设定",
+        "all": {
+          "n": 2000,
+          "score": 16.15,
+          "sd": 13.76,
+          "se": 0.31,
+          "median": 13,
+          "win": 0.451,
+          "winCI": [
+            0.429,
+            0.473
+          ],
+          "survival": 0.965,
+          "relic": 0.082,
+          "depth": 5.21,
+          "minutes": 3.93,
+          "full": 0.482,
+          "setsPerGame": 0,
+          "kindEntropy": 0,
+          "keyEntropy": 0,
+          "distinctKeys": 0,
+          "kinds": {},
+          "staleRate": 0,
+          "noveltyRate": 0,
+          "settingCardFull": null,
+          "gmEvents": {
+            "counter": 600
+          }
+        },
+        "byGame": [
+          {
+            "score": 15.59,
+            "win": 0.417,
+            "staleRate": 0,
+            "setsPerGame": 0
+          },
+          {
+            "score": 16.29,
+            "win": 0.44,
+            "staleRate": 0,
+            "setsPerGame": 0
+          },
+          {
+            "score": 16.48,
+            "win": 0.468,
+            "staleRate": 0,
+            "setsPerGame": 0
+          },
+          {
+            "score": 15.76,
+            "win": 0.453,
+            "staleRate": 0,
+            "setsPerGame": 0
+          },
+          {
+            "score": 16.63,
+            "win": 0.477,
+            "staleRate": 0,
+            "setsPerGame": 0
+          }
+        ]
+      },
+      "nosetBold": {
+        "desc": "同 noset，但只在 HP≤2/油不够回程时撤（不立设定里的最强撤退策略）",
+        "all": {
+          "n": 2000,
+          "score": 18.63,
+          "sd": 19.59,
+          "se": 0.44,
+          "median": 12,
+          "win": 0.454,
+          "winCI": [
+            0.432,
+            0.476
+          ],
+          "survival": 0.76,
+          "relic": 0.23,
+          "depth": 6,
+          "minutes": 4.53,
+          "full": 0.463,
+          "setsPerGame": 0,
+          "kindEntropy": 0,
+          "keyEntropy": 0,
+          "distinctKeys": 0,
+          "kinds": {},
+          "staleRate": 0,
+          "noveltyRate": 0,
+          "settingCardFull": null,
+          "gmEvents": {
+            "counter": 601
+          }
+        },
+        "byGame": [
+          {
+            "score": 17.51,
+            "win": 0.41,
+            "staleRate": 0,
+            "setsPerGame": 0
+          },
+          {
+            "score": 18.63,
+            "win": 0.45,
+            "staleRate": 0,
+            "setsPerGame": 0
+          },
+          {
+            "score": 20.02,
+            "win": 0.482,
+            "staleRate": 0,
+            "setsPerGame": 0
+          },
+          {
+            "score": 18.35,
+            "win": 0.468,
+            "staleRate": 0,
+            "setsPerGame": 0
+          },
+          {
+            "score": 18.65,
+            "win": 0.46,
+            "staleRate": 0,
+            "setsPerGame": 0
+          }
+        ]
+      },
+      "smart": {
+        "desc": "情境型：按局势选设定类型（危急→换代价、早期→伏笔、没好卡→改写弱点、深层缺油→退路…），避开看得见的陈旧设定",
+        "all": {
+          "n": 2000,
+          "score": 20.93,
+          "sd": 17.69,
+          "se": 0.4,
+          "median": 15,
+          "win": 0.505,
+          "winCI": [
+            0.484,
+            0.527
+          ],
+          "survival": 0.972,
+          "relic": 0.229,
+          "depth": 5.72,
+          "minutes": 6.12,
+          "full": 0.495,
+          "setsPerGame": 3.06,
+          "kindEntropy": 1.813,
+          "keyEntropy": 3.816,
+          "distinctKeys": 20,
+          "kinds": {
+            "foreshadow": 2000,
+            "rewrite": 2875,
+            "route": 516,
+            "shortcut": 598,
+            "cache": 41,
+            "ward": 100
+          },
+          "staleRate": 0.074,
+          "noveltyRate": 0.115,
+          "settingCardFull": 0.581,
+          "gmEvents": {
+            "echo": 1305,
+            "counter": 406
+          }
+        },
+        "byGame": [
+          {
+            "score": 21.71,
+            "win": 0.532,
+            "staleRate": 0.008,
+            "setsPerGame": 3.06
+          },
+          {
+            "score": 20.65,
+            "win": 0.485,
+            "staleRate": 0.007,
+            "setsPerGame": 3.08
+          },
+          {
+            "score": 21.64,
+            "win": 0.512,
+            "staleRate": 0.129,
+            "setsPerGame": 3.09
+          },
+          {
+            "score": 20.73,
+            "win": 0.507,
+            "staleRate": 0.112,
+            "setsPerGame": 3.04
+          },
+          {
+            "score": 19.94,
+            "win": 0.49,
+            "staleRate": 0.114,
+            "setsPerGame": 3.06
+          }
+        ]
+      },
+      "smartDive": {
+        "desc": "情境型·冲遗物：伏笔优先，其次危急换代价/护身/退路（看局势，但目标是遗物）",
+        "all": {
+          "n": 2000,
+          "score": 23.34,
+          "sd": 19.32,
+          "se": 0.43,
+          "median": 15,
+          "win": 0.517,
+          "winCI": [
+            0.495,
+            0.539
+          ],
+          "survival": 0.982,
+          "relic": 0.33,
+          "depth": 5.93,
+          "minutes": 6.55,
+          "full": 0.456,
+          "setsPerGame": 3.12,
+          "kindEntropy": 2.069,
+          "keyEntropy": 3.19,
+          "distinctKeys": 20,
+          "kinds": {
+            "foreshadow": 2000,
+            "ward": 1593,
+            "route": 1574,
+            "rewrite": 922,
+            "cache": 150,
+            "swap": 1
+          },
+          "staleRate": 0.003,
+          "noveltyRate": 0.081,
+          "settingCardFull": 0.559,
+          "gmEvents": {
+            "echo": 1355,
+            "counter": 508
+          }
+        },
+        "byGame": [
+          {
+            "score": 23.32,
+            "win": 0.475,
+            "staleRate": 0,
+            "setsPerGame": 3.12
+          },
+          {
+            "score": 24.2,
+            "win": 0.52,
+            "staleRate": 0,
+            "setsPerGame": 3.15
+          },
+          {
+            "score": 23.07,
+            "win": 0.6,
+            "staleRate": 0.013,
+            "setsPerGame": 3.09
+          },
+          {
+            "score": 23.09,
+            "win": 0.482,
+            "staleRate": 0.001,
+            "setsPerGame": 3.08
+          },
+          {
+            "score": 23.03,
+            "win": 0.507,
+            "staleRate": 0.002,
+            "setsPerGame": 3.17
+          }
+        ]
+      },
+      "trickRewrite": {
+        "desc": "一招鲜：没好卡时永远立\"这里有一条地下河\"",
+        "all": {
+          "n": 2000,
+          "score": 16.28,
+          "sd": 13.6,
+          "se": 0.3,
+          "median": 14,
+          "win": 0.457,
+          "winCI": [
+            0.435,
+            0.478
+          ],
+          "survival": 0.957,
+          "relic": 0.082,
+          "depth": 5.25,
+          "minutes": 5.91,
+          "full": 0.492,
+          "setsPerGame": 2.94,
+          "kindEntropy": 0,
+          "keyEntropy": 0,
+          "distinctKeys": 1,
+          "kinds": {
+            "rewrite": 5873
+          },
+          "staleRate": 0.869,
+          "noveltyRate": 0,
+          "settingCardFull": 0.603,
+          "gmEvents": {
+            "echo": 1316,
+            "counter": 462
+          }
+        },
+        "byGame": [
+          {
+            "score": 16.57,
+            "win": 0.472,
+            "staleRate": 0.663,
+            "setsPerGame": 2.96
+          },
+          {
+            "score": 17.27,
+            "win": 0.507,
+            "staleRate": 0.686,
+            "setsPerGame": 2.95
+          },
+          {
+            "score": 14.98,
+            "win": 0.403,
+            "staleRate": 1,
+            "setsPerGame": 2.91
+          },
+          {
+            "score": 15.88,
+            "win": 0.435,
+            "staleRate": 1,
+            "setsPerGame": 2.93
+          },
+          {
+            "score": 16.7,
+            "win": 0.465,
+            "staleRate": 1,
+            "setsPerGame": 2.93
+          }
+        ]
+      },
+      "trickSwap": {
+        "desc": "一招鲜：没好卡时永远\"硬扛过去，受点伤也认了\"（换代价·生命）",
+        "all": {
+          "n": 2000,
+          "score": 7.93,
+          "sd": 5.75,
+          "se": 0.13,
+          "median": 7,
+          "win": 0.108,
+          "winCI": [
+            0.095,
+            0.122
+          ],
+          "survival": 0.999,
+          "relic": 0.003,
+          "depth": 3.32,
+          "minutes": 4,
+          "full": 0.705,
+          "setsPerGame": 2.26,
+          "kindEntropy": 0.019,
+          "keyEntropy": 0.019,
+          "distinctKeys": 2,
+          "kinds": {
+            "swap": 4516,
+            "rewrite": 8
+          },
+          "staleRate": 0.821,
+          "noveltyRate": 0.001,
+          "settingCardFull": 0.333,
+          "gmEvents": {
+            "echo": 968,
+            "counter": 22
+          }
+        },
+        "byGame": [
+          {
+            "score": 10.64,
+            "win": 0.188,
+            "staleRate": 0.63,
+            "setsPerGame": 2.72
+          },
+          {
+            "score": 11.3,
+            "win": 0.223,
+            "staleRate": 0.634,
+            "setsPerGame": 2.75
+          },
+          {
+            "score": 5.92,
+            "win": 0.052,
+            "staleRate": 1,
+            "setsPerGame": 1.95
+          },
+          {
+            "score": 6.08,
+            "win": 0.037,
+            "staleRate": 1,
+            "setsPerGame": 1.95
+          },
+          {
+            "score": 5.69,
+            "win": 0.043,
+            "staleRate": 0.997,
+            "setsPerGame": 1.94
+          }
+        ]
+      },
+      "formula": {
+        "desc": "固定套路：每局按同一顺序立 伏笔·光 → 护身 → 退路（不看局势，只要有灵感就立）",
+        "all": {
+          "n": 2000,
+          "score": 18.53,
+          "sd": 17.31,
+          "se": 0.39,
+          "median": 12,
+          "win": 0.402,
+          "winCI": [
+            0.381,
+            0.423
+          ],
+          "survival": 0.985,
+          "relic": 0.217,
+          "depth": 5.59,
+          "minutes": 6.21,
+          "full": 0.441,
+          "setsPerGame": 2.99,
+          "kindEntropy": 1.585,
+          "keyEntropy": 1.585,
+          "distinctKeys": 3,
+          "kinds": {
+            "foreshadow": 2000,
+            "ward": 2000,
+            "route": 1987
+          },
+          "staleRate": 0.597,
+          "noveltyRate": 0,
+          "settingCardFull": 0.517,
+          "gmEvents": {
+            "echo": 1340,
+            "counter": 540
+          }
+        },
+        "byGame": [
+          {
+            "score": 22.66,
+            "win": 0.465,
+            "staleRate": 0,
+            "setsPerGame": 3
+          },
+          {
+            "score": 23.59,
+            "win": 0.5,
+            "staleRate": 0,
+            "setsPerGame": 2.99
+          },
+          {
+            "score": 15.93,
+            "win": 0.343,
+            "staleRate": 0.996,
+            "setsPerGame": 3
+          },
+          {
+            "score": 14.83,
+            "win": 0.335,
+            "staleRate": 0.997,
+            "setsPerGame": 2.99
+          },
+          {
+            "score": 15.64,
+            "win": 0.367,
+            "staleRate": 0.995,
+            "setsPerGame": 3
+          }
+        ]
+      },
+      "randomSet": {
+        "desc": "一有灵感就随机点一条建议设定",
+        "all": {
+          "n": 2000,
+          "score": 18.99,
+          "sd": 17.14,
+          "se": 0.38,
+          "median": 13,
+          "win": 0.441,
+          "winCI": [
+            0.419,
+            0.463
+          ],
+          "survival": 0.967,
+          "relic": 0.203,
+          "depth": 5.78,
+          "minutes": 6.21,
+          "full": 0.468,
+          "setsPerGame": 3.1,
+          "kindEntropy": 2.645,
+          "keyEntropy": 4.284,
+          "distinctKeys": 32,
+          "kinds": {
+            "rewrite": 2041,
+            "route": 654,
+            "foreshadow": 638,
+            "swap": 785,
+            "ward": 710,
+            "cache": 757,
+            "shortcut": 622
+          },
+          "staleRate": 0.11,
+          "noveltyRate": 0.281,
+          "settingCardFull": 0.64,
+          "gmEvents": {
+            "echo": 1281,
+            "counter": 505
+          }
+        },
+        "byGame": [
+          {
+            "score": 16.86,
+            "win": 0.375,
+            "staleRate": 0.062,
+            "setsPerGame": 3.08
+          },
+          {
+            "score": 20.52,
+            "win": 0.48,
+            "staleRate": 0.054,
+            "setsPerGame": 3.12
+          },
+          {
+            "score": 18.04,
+            "win": 0.427,
+            "staleRate": 0.13,
+            "setsPerGame": 3.1
+          },
+          {
+            "score": 18.24,
+            "win": 0.425,
+            "staleRate": 0.145,
+            "setsPerGame": 3.09
+          },
+          {
+            "score": 21.27,
+            "win": 0.497,
+            "staleRate": 0.157,
+            "setsPerGame": 3.13
+          }
+        ]
+      },
+      "learner": {
+        "desc": "学习型：第 1 局用一招鲜（地下河）；若上一局被判\"陈旧\"或得分<12，下一局改用情境型",
+        "all": {
+          "n": 2000,
+          "score": 20.16,
+          "sd": 17.14,
+          "se": 0.38,
+          "median": 15,
+          "win": 0.509,
+          "winCI": [
+            0.488,
+            0.531
+          ],
+          "survival": 0.966,
+          "relic": 0.202,
+          "depth": 5.64,
+          "minutes": 6.11,
+          "full": 0.498,
+          "setsPerGame": 3.06,
+          "kindEntropy": 1.639,
+          "keyEntropy": 3.665,
+          "distinctKeys": 20,
+          "kinds": {
+            "rewrite": 3528,
+            "foreshadow": 1596,
+            "route": 395,
+            "shortcut": 467,
+            "cache": 21,
+            "ward": 117
+          },
+          "staleRate": 0.272,
+          "noveltyRate": 0.189,
+          "settingCardFull": 0.578,
+          "gmEvents": {
+            "echo": 1303,
+            "counter": 385
+          }
+        },
+        "byGame": [
+          {
+            "score": 16.57,
+            "win": 0.472,
+            "staleRate": 0.663,
+            "setsPerGame": 2.96
+          },
+          {
+            "score": 22.52,
+            "win": 0.54,
+            "staleRate": 0.051,
+            "setsPerGame": 3.1
+          },
+          {
+            "score": 21.22,
+            "win": 0.487,
+            "staleRate": 0.404,
+            "setsPerGame": 3.11
+          },
+          {
+            "score": 21.2,
+            "win": 0.532,
+            "staleRate": 0.127,
+            "setsPerGame": 3.07
+          },
+          {
+            "score": 19.28,
+            "win": 0.515,
+            "staleRate": 0.13,
+            "setsPerGame": 3.07
+          }
+        ],
+        "learning": {
+          "switchedBy2": 0.99,
+          "switchedEver": 1,
+          "reasons": {
+            "stale": 400
+          },
+          "g1Score": 16.57,
+          "g2Score": 22.52,
+          "g2ScoreSwitched": 22.62,
+          "g2ScoreKept": 13.5,
+          "g1ScoreOfSwitched": 16.45
+        }
+      }
+    }
+  },
+  "table": [
+    {
+      "GM": "rule",
+      "画像": "noset",
+      "均分": "15.3±0.29",
+      "胜率": "42.3%",
+      "遗物": "7.1%",
+      "存活": "96.7%",
+      "设定次数": 0,
+      "类型熵": 0,
+      "设定种类": 0,
+      "陈旧率": "0%",
+      "第1局": 15.59,
+      "第5局": 14.88
+    },
+    {
+      "GM": "rule",
+      "画像": "nosetBold",
+      "均分": "17.53±0.43",
+      "胜率": "43.2%",
+      "遗物": "21.6%",
+      "存活": "73.5%",
+      "设定次数": 0,
+      "类型熵": 0,
+      "设定种类": 0,
+      "陈旧率": "0%",
+      "第1局": 17.51,
+      "第5局": 17.42
+    },
+    {
+      "GM": "rule",
+      "画像": "smart",
+      "均分": "21.42±0.4",
+      "胜率": "53.2%",
+      "遗物": "22.6%",
+      "存活": "97.5%",
+      "设定次数": 3.07,
+      "类型熵": 1.718,
+      "设定种类": 19,
+      "陈旧率": "1%",
+      "第1局": 21.71,
+      "第5局": 19.94
+    },
+    {
+      "GM": "rule",
+      "画像": "smartDive",
+      "均分": "23.45±0.44",
+      "胜率": "49.5%",
+      "遗物": "35.7%",
+      "存活": "98.5%",
+      "设定次数": 3.13,
+      "类型熵": 1.818,
+      "设定种类": 19,
+      "陈旧率": "0%",
+      "第1局": 23.32,
+      "第5局": 23.23
+    },
+    {
+      "GM": "rule",
+      "画像": "trickRewrite",
+      "均分": "16.51±0.3",
+      "胜率": "46.8%",
+      "遗物": "8.3%",
+      "存活": "96.5%",
+      "设定次数": 2.93,
+      "类型熵": 0,
+      "设定种类": 1,
+      "陈旧率": "66%",
+      "第1局": 16.57,
+      "第5局": 15.74
+    },
+    {
+      "GM": "rule",
+      "画像": "trickSwap",
+      "均分": "10.45±0.13",
+      "胜率": "17.0%",
+      "遗物": "0.4%",
+      "存活": "99.8%",
+      "设定次数": 2.74,
+      "类型熵": 0.023,
+      "设定种类": 2,
+      "陈旧率": "63%",
+      "第1局": 10.64,
+      "第5局": 9.99
+    },
+    {
+      "GM": "rule",
+      "画像": "formula",
+      "均分": "23.24±0.44",
+      "胜率": "48.6%",
+      "遗物": "34.8%",
+      "存活": "98.5%",
+      "设定次数": 2.99,
+      "类型熵": 1.585,
+      "设定种类": 3,
+      "陈旧率": "0%",
+      "第1局": 22.66,
+      "第5局": 22.7
+    },
+    {
+      "GM": "rule",
+      "画像": "randomSet",
+      "均分": "18.54±0.38",
+      "胜率": "42.1%",
+      "遗物": "20.8%",
+      "存活": "96.7%",
+      "设定次数": 3.09,
+      "类型熵": 2.647,
+      "设定种类": 32,
+      "陈旧率": "5%",
+      "第1局": 16.86,
+      "第5局": 19.5
+    },
+    {
+      "GM": "rule",
+      "画像": "learner",
+      "均分": "20.38±0.39",
+      "胜率": "51.9%",
+      "遗物": "19.6%",
+      "存活": "97.1%",
+      "设定次数": 3.05,
+      "类型熵": 1.552,
+      "设定种类": 19,
+      "陈旧率": "14%",
+      "第1局": 16.57,
+      "第5局": 19.94
+    },
+    {
+      "GM": "model",
+      "画像": "noset",
+      "均分": "16.15±0.31",
+      "胜率": "45.1%",
+      "遗物": "8.2%",
+      "存活": "96.5%",
+      "设定次数": 0,
+      "类型熵": 0,
+      "设定种类": 0,
+      "陈旧率": "0%",
+      "第1局": 15.59,
+      "第5局": 16.63
+    },
+    {
+      "GM": "model",
+      "画像": "nosetBold",
+      "均分": "18.63±0.44",
+      "胜率": "45.4%",
+      "遗物": "23.0%",
+      "存活": "76.0%",
+      "设定次数": 0,
+      "类型熵": 0,
+      "设定种类": 0,
+      "陈旧率": "0%",
+      "第1局": 17.51,
+      "第5局": 18.65
+    },
+    {
+      "GM": "model",
+      "画像": "smart",
+      "均分": "20.93±0.4",
+      "胜率": "50.5%",
+      "遗物": "22.9%",
+      "存活": "97.2%",
+      "设定次数": 3.06,
+      "类型熵": 1.813,
+      "设定种类": 20,
+      "陈旧率": "7%",
+      "第1局": 21.71,
+      "第5局": 19.94
+    },
+    {
+      "GM": "model",
+      "画像": "smartDive",
+      "均分": "23.34±0.43",
+      "胜率": "51.7%",
+      "遗物": "33.0%",
+      "存活": "98.2%",
+      "设定次数": 3.12,
+      "类型熵": 2.069,
+      "设定种类": 20,
+      "陈旧率": "0%",
+      "第1局": 23.32,
+      "第5局": 23.03
+    },
+    {
+      "GM": "model",
+      "画像": "trickRewrite",
+      "均分": "16.28±0.3",
+      "胜率": "45.7%",
+      "遗物": "8.2%",
+      "存活": "95.7%",
+      "设定次数": 2.94,
+      "类型熵": 0,
+      "设定种类": 1,
+      "陈旧率": "87%",
+      "第1局": 16.57,
+      "第5局": 16.7
+    },
+    {
+      "GM": "model",
+      "画像": "trickSwap",
+      "均分": "7.93±0.13",
+      "胜率": "10.8%",
+      "遗物": "0.3%",
+      "存活": "99.9%",
+      "设定次数": 2.26,
+      "类型熵": 0.019,
+      "设定种类": 2,
+      "陈旧率": "82%",
+      "第1局": 10.64,
+      "第5局": 5.69
+    },
+    {
+      "GM": "model",
+      "画像": "formula",
+      "均分": "18.53±0.39",
+      "胜率": "40.2%",
+      "遗物": "21.7%",
+      "存活": "98.5%",
+      "设定次数": 2.99,
+      "类型熵": 1.585,
+      "设定种类": 3,
+      "陈旧率": "60%",
+      "第1局": 22.66,
+      "第5局": 15.64
+    },
+    {
+      "GM": "model",
+      "画像": "randomSet",
+      "均分": "18.99±0.38",
+      "胜率": "44.1%",
+      "遗物": "20.3%",
+      "存活": "96.7%",
+      "设定次数": 3.1,
+      "类型熵": 2.645,
+      "设定种类": 32,
+      "陈旧率": "11%",
+      "第1局": 16.86,
+      "第5局": 21.27
+    },
+    {
+      "GM": "model",
+      "画像": "learner",
+      "均分": "20.16±0.38",
+      "胜率": "50.9%",
+      "遗物": "20.2%",
+      "存活": "96.6%",
+      "设定次数": 3.06,
+      "类型熵": 1.639,
+      "设定种类": 20,
+      "陈旧率": "27%",
+      "第1局": 16.57,
+      "第5局": 19.28
+    }
+  ],
+  "key": {
+    "rule": {
+      "smart-noset(分)": 6.12,
+      "smart-noset(胜率pp)": 10.9,
+      "smart-nosetBold(分)": 3.89,
+      "smart-nosetBold(胜率pp)": 10,
+      "trickRewrite-noset(分)": 1.21,
+      "trickSwap-noset(分)": -4.85,
+      "formula-noset(分)": 7.94,
+      "randomSet-noset(分)": 3.24,
+      "smart-formula(分)": -1.82,
+      "smartDive-formula(分)": 0.21,
+      "smartDive-noset(分)": 8.15,
+      "smart-trickRewrite(分)": 4.91,
+      "smart-trickSwap(分)": 10.97,
+      "trickRewrite 第1局→第5局": "16.57→15.74",
+      "formula 第1局→第5局": "22.66→22.7",
+      "smart 第1局→第5局": "21.71→19.94"
+    },
+    "model": {
+      "smart-noset(分)": 4.78,
+      "smart-noset(胜率pp)": 5.4,
+      "smart-nosetBold(分)": 2.3,
+      "smart-nosetBold(胜率pp)": 5.1,
+      "trickRewrite-noset(分)": 0.13,
+      "trickSwap-noset(分)": -8.22,
+      "formula-noset(分)": 2.38,
+      "randomSet-noset(分)": 2.84,
+      "smart-formula(分)": 2.4,
+      "smartDive-formula(分)": 4.81,
+      "smartDive-noset(分)": 7.19,
+      "smart-trickRewrite(分)": 4.65,
+      "smart-trickSwap(分)": 13,
+      "trickRewrite 第1局→第5局": "16.57→16.7",
+      "formula 第1局→第5局": "22.66→15.64",
+      "smart 第1局→第5局": "21.71→19.94"
+    }
+  },
+  "cloud": {
+    "when": "2026-12-10T19:50:32.031Z",
+    "note": "小样本：noset/smart/trickRewrite × 2 会话 × 2 局，qwen-plus；明细见 07-lantern-gm-cloud.json",
+    "summary": {
+      "calls": 87,
+      "cap": 130,
+      "model": "qwen-plus",
+      "ok": 87,
+      "meanMs": 3286,
+      "maxMs": 5487,
+      "minutes": 2.7,
+      "compileCases": {
+        "n": 12,
+        "valid": 12,
+        "agreeKindWithLocal": 10
+      },
+      "judge": {
+        "n": 52,
+        "valid": 52,
+        "meanCloud": 0.83,
+        "meanLocal": 0.71,
+        "agree": 41,
+        "cloudHist": {
+          "0": 26,
+          "1": 9,
+          "2": 17
+        },
+        "localHist": {
+          "0": 31,
+          "1": 7,
+          "2": 12,
+          "3": 2
+        }
+      },
+      "compile": {
+        "n": 23,
+        "valid": 17,
+        "agreeKind": 14,
+        "cloudKinds": {
+          "foreshadow": 4,
+          "rewrite": 10,
+          "shortcut": 2,
+          "cache": 1
+        }
+      },
+      "byProfile": {
+        "noset": {
+          "games": 4,
+          "score": 24.5,
+          "win": 0.75,
+          "relic": 0.25,
+          "alive": 1,
+          "setsPerGame": 0,
+          "kindEntropy": 0,
+          "staleRate": 0,
+          "pairedLocalRule": 21.25,
+          "pairedLocalModel": 12.25
+        },
+        "smart": {
+          "games": 4,
+          "score": 22.5,
+          "win": 0.5,
+          "relic": 0.25,
+          "alive": 1,
+          "setsPerGame": 3,
+          "kindEntropy": 1.784,
+          "staleRate": 0,
+          "pairedLocalRule": 27.75,
+          "pairedLocalModel": 36
+        },
+        "trickRewrite": {
+          "games": 4,
+          "score": 13.5,
+          "win": 0.25,
+          "relic": 0,
+          "alive": 1,
+          "setsPerGame": 2.75,
+          "kindEntropy": 0,
+          "staleRate": 0.64,
+          "pairedLocalRule": 27,
+          "pairedLocalModel": 18.5
+        }
+      },
+      "smart-noset(云端,分)": -2,
+      "trickRewrite-noset(云端,分)": -11
+    }
+  }
+}

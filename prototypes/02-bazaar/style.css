@@ -87,3 +87,7 @@ input[type=range]{width:100%;margin:8px 0 2px;accent-color:var(--acc)}
 .notes{margin-top:8px;font-size:12px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
 .note{background:var(--panel2);border-radius:6px;padding:1px 6px}
 .note b{color:var(--good);font-weight:600}
+.presets{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 2px}
+.preset{display:flex;flex-direction:column;align-items:center;padding:6px 2px;font-size:13px;line-height:1.25;min-width:0}
+.preset b{font-size:16px;color:var(--acc)}
+.mood{max-width:46%}

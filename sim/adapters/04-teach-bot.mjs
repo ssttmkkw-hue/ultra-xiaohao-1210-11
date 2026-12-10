@@ -1,0 +1,120 @@
+// 04 教它分拣 · 文字化 UI 适配器（三种学生大脑：rule 最近邻 / model 揣摩型（网页默认）/ cloud 受约束云端 LLM 学生）
+import { require, RNG } from '../lib.mjs';
+const L = require('../prototypes/04-teach-bot/logic.js');
+
+export const meta = {
+  id: '04-teach-bot', title: '教它分拣',
+  rules: '每一单有一条订单规则，只有你看得见；机器人只能看你挑的示例（✔要/✘不要，自动标好）。\n' +
+    '从候选池里挑 ≤K 个示例（顺序有意义：健忘型只记最后 4 个），可花一张提示卡（整局 2 张）让它「注意」某个特征。\n' +
+    '机器人说出它猜的规则，然后在 20 件新货上独立分拣：20 对 3 星、≥17 2 星、≥14 1 星。5 单满分 15 星。\n' +
+    '三种性格：死板（爱最简单的解释）、爱脑补（爱加条件）、健忘（只记最后几个）。分错时会告诉你是哪个示例没教到。\n' +
+    '省下的示例格 +4 分/格；分错后可「补课」重挑一次（-15 分）。',
+  conditions: {
+    rule: '最近邻学生（照猫画虎）：不总结规律，新货最像哪个示例就跟它分',
+    model: '揣摩型学生（网页默认）：贝叶斯归纳 + 推断"老师为什么挑这个示例"（教学性推理）',
+    cloud: '受约束云端 LLM 学生：只看抽象代号、用规定语法给候选规则，代码校验与示例不矛盾并按性格挑选、执行分拣；不合法回退揣摩型',
+  },
+  defaultCondition: 'model',
+};
+
+export async function createSession({ seed, condition = 'model', carry, cloud }) {
+  const G = L.newGame(seed);
+  const brain = ['rule', 'model', 'cloud'].includes(condition) ? condition : 'model';
+  let S = null, phase = 'teach', fb = '';
+  const sources = [], log = [];
+  function start() { S = { lv: G.levels[G.cur], sel: [], hint: -1, retaught: false, learned: null, ev: null, src: 'local' }; phase = 'teach'; }
+  start();
+  const name = id => L.objText(L.obj(id));
+  const hud = () => `第 ${G.cur + 1}/5 单 · 星 ${G.results.reduce((a, r) => a + (r ? r.stars : 0), 0)}/15 · 提示卡 ${G.hints}`;
+  function robotLine(lv) { const r = lv.robot; return `机器人：${r.name}（${r.title}）—— ${r.kind === 'forgetful' ? '只记得最后选的 ' + r.memory + ' 个示例，顺序很重要' : r.desc} 天生偏爱看：${L.FEATURES[r.bias].name}`; }
+  async function learn() {
+    const lv = S.lv, ex = S.sel.slice(), hint = S.hint;
+    let v = null, src = 'local';
+    if (brain === 'cloud') {
+      const r = await cloud(L.buildCloudStudentMessages(lv, ex, hint), { temperature: 0.7, max_tokens: 320 });
+      v = r.ok ? L.parseCloudStudent(lv, ex, r.text) : null; src = v ? 'cloud' : 'fallback';
+    }
+    S.learned = v || L.studentLearn(brain === 'rule' ? 'rule' : 'model', lv, ex, hint, G.rng);
+    S.src = src; sources.push(src);
+  }
+  return {
+    async view() {
+      const lv = S.lv;
+      if (phase === 'teach') {
+        const mem = lv.robot.memory;
+        const poolTxt = lv.pool.map((id, i) => {
+          const k = S.sel.indexOf(id), forgot = k >= 0 && S.sel.length - k > mem;
+          return `  [${i}] ${name(id)} ${L.labelOf(lv, id) ? '✔要' : '✘不要'}${k >= 0 ? ` ← 已选第${k + 1}个${forgot ? '（它已经忘了）' : ''}` : ''}`;
+        }).join('\n');
+        const acts = lv.pool.map((id, i) => ({ id: 'p' + i, label: (S.sel.includes(id) ? '取消选择 ' : '选择示例 ') + `[${i}] ${name(id)}` }));
+        L.FEATURES.forEach((f, fi) => { if (S.hint === fi) acts.push({ id: 'h' + fi, label: `收回提示卡「注意${f.name}」` }); else if (G.hints > 0 || S.hint >= 0) acts.push({ id: 'h' + fi, label: `用提示卡「注意${f.name}」` }); });
+        if (S.sel.length) acts.push({ id: 'go', label: `交给 ${lv.robot.name} 学习（已选 ${S.sel.length}/${lv.K}）` });
+        return { text: `${hud()}\n${lv.title}（${lv.tierName}）\n🔒 订单（只有你看得见）：${lv.orderText}\n${robotLine(lv)}\n候选池（最多选 ${lv.K} 个）：\n${poolTxt}` +
+          (S.hint >= 0 ? `\n提示卡：注意${L.FEATURES[S.hint].name}` : '') + (S.retaught ? '\n（补课中，本关 -15 分）' : ''), actions: acts };
+      }
+      if (phase === 'learned') {
+        const R = S.learned;
+        const acts = [{ id: 'run', label: '上岗分拣！' }];
+        if (!S.retaught) acts.push({ id: 'redo', label: '补课：改示例（-15 分，仅一次）' });
+        return { text: `${hud()}\n${lv.robot.name} 说：${R.speech}` + (R.note ? `\n💭 ${R.note}` : '') +
+          (R.alts && R.alts.length ? `\n（也犹豫过：${R.alts.map(a => a.text + (a.p != null ? ' ' + a.p + '%' : '')).join('；')}）` : '') +
+          `\n🔒 真正的订单：${lv.orderText}\n它学了 ${Math.min(S.sel.length, lv.robot.memory)} 个示例` + (S.hint >= 0 ? `，提示卡：注意${L.FEATURES[S.hint].name}` : ''), actions: acts };
+      }
+      if (phase === 'result') return { text: fb, actions: [{ id: 'next', label: G.cur < 4 ? '下一单 →' : '看总成绩' }], trivial: true };
+      return { text: fb || '游戏结束', actions: [{ id: 'next', label: '结束' }], trivial: true };
+    },
+    async act({ id }) {
+      const lv = S.lv;
+      if (phase === 'teach') {
+        if (/^p\d+$/.test(id)) {
+          const pid = lv.pool[+id.slice(1)]; if (pid == null) return { text: '没有这个示例' };
+          const k = S.sel.indexOf(pid);
+          if (k >= 0) { S.sel.splice(k, 1); return { text: `取消了 ${name(pid)}` }; }
+          if (S.sel.length >= lv.K) return { text: `最多只能选 ${lv.K} 个，先取消一个` };
+          S.sel.push(pid); return { text: `选了 ${name(pid)}（${L.labelOf(lv, pid) ? '✔要' : '✘不要'}），已选 ${S.sel.length}/${lv.K}` };
+        }
+        if (/^h\d$/.test(id)) {
+          const h = +id.slice(1);
+          if (S.hint === h) { S.hint = -1; G.hints++; return { text: '收回了提示卡' }; }
+          if (S.hint < 0) { if (G.hints <= 0) return { text: '提示卡用完了' }; G.hints--; }
+          S.hint = h; return { text: `提示卡：注意${L.FEATURES[h].name}` };
+        }
+        if (id === 'go') {
+          if (!S.sel.length) return { text: '至少选一个示例' };
+          await learn(); phase = 'learned';
+          return { text: `${lv.robot.name} 学完了。` };
+        }
+        return { text: '无效操作' };
+      }
+      if (phase === 'learned') {
+        if (id === 'redo' && !S.retaught) { S.retaught = true; S.learned = null; phase = 'teach'; return { text: '补课：重新挑示例（本关 -15 分）' }; }
+        if (id !== 'run') return { text: '无效操作' };
+        const R = S.learned;
+        S.ev = L.evaluate(lv, R.labels, S.sel.length, S.retaught);
+        G.results[G.cur] = S.ev;
+        const wrong = S.ev.res.filter(r => r.got !== r.truth);
+        const why = L.explainText(lv, S.sel, R);
+        log.push({ level: G.cur + 1, correct: S.ev.correct, errors: why.e.errors, attributable: why.e.attributable, kind: why.e.kind, used: S.sel.length, hint: S.hint, q: +L.teachQuality(lv, S.sel).toFixed(3) });
+        fb = `传送带结果：${S.ev.correct}/20 分对，${'★'.repeat(S.ev.stars)}${'☆'.repeat(3 - S.ev.stars)}，本关 ${S.ev.score} 分。\n${lv.robot.name}：${R.ruleText} ${S.ev.react}\n真正的订单：${lv.orderText}` +
+          (why.text ? `\n🔍 为什么错？${why.text}` : '') +
+          (wrong.length ? `\n分错的：${wrong.slice(0, 8).map(r => name(r.id) + (r.truth ? '（该要）' : '（不该要）')).join('、')}${wrong.length > 8 ? ' 等 ' + wrong.length + ' 件' : ''}` : '');
+        phase = 'result';
+        return { text: fb };
+      }
+      if (phase === 'result') {
+        G.cur++;
+        if (G.cur >= G.levels.length) { const f = L.finalScore(G); phase = 'over'; fb = `🏁 ${f.grade} · ${f.stars}/15 星 · 总分 ${f.total}`; return { text: fb }; }
+        start(); return { text: '' };
+      }
+      return { text: '' };
+    },
+    get over() { return phase === 'over'; },
+    result() {
+      const f = L.finalScore(G);
+      const errs = log.reduce((s, x) => s + x.errors, 0), att = log.reduce((s, x) => s + x.attributable, 0);
+      return { win: f.stars >= 10, score: f.stars, text: `${f.grade} ${f.stars}/15 星（≥10 星算赢）总分 ${f.total}，学生大脑：${L.BRAINS[brain].name}`,
+        metrics: { brain, sources, levels: log, attributableRate: errs ? +(att / errs).toFixed(2) : null, meanQuality: +(log.reduce((s, x) => s + x.q, 0) / Math.max(1, log.length)).toFixed(3) } };
+    },
+    carry() { return { prevStars: L.finalScore(G).stars }; },
+  };
+}
