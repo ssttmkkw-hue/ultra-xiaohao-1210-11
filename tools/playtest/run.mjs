@@ -20,6 +20,8 @@ const personas = opt('personas', PERSONA_KEYS.join(',')).split(',');
 const GAMES = +opt('games', 2), SEED = +opt('seed', 100), CONC = +opt('conc', 5), MAXSTEPS = +opt('maxSteps', 60);
 const TESTER = opt('tester', 'qwen-plus'), AIMODEL = opt('aimodel', 'qwen-plus');
 const OUT = opt('out', name + '.json');
+// 第四轮：--hist all = 每局开局时把之前所有局的结果和自己的一句话都告诉试玩者（默认只给上一局的想法）。连玩 5~6 局时用来检验"会不会厌倦"
+const HIST = opt('hist', 'last');
 
 export async function chat(messages, o = {}) {
   for (let k = 0; k < 4; k++) {
@@ -117,13 +119,14 @@ async function playOne({ P, cond, seed, carry, gameNo, prevNotes }) {
 async function session(pk, cond, idx) {
   const P = PERSONAS[pk];
   const games = [];
-  let carry = null, notes = '';
+  let carry = null, notes = ''; const past = [];
   for (let g = 1; g <= GAMES; g++) {
     const seed = SEED + idx * 101 + g * 7;
     const t0 = Date.now();
     const r = await playOne({ P, cond, seed, carry, gameNo: g, prevNotes: notes });
     carry = r.carry; delete r.carry;
     notes = [r.interview.strategyNext, r.interview.oneLine].filter(Boolean).join('；');
+    if (HIST === 'all') { past.push(`第${g}局：${cut(r.result.text, 40)}；好玩${r.interview.fun}/想再来${r.interview.again}；你说：${cut(r.interview.oneLine, 40)}`); notes = `你已经连续玩了 ${g} 局。\n` + past.join('\n') + `\n上一局后你打算：${cut(r.interview.strategyNext, 60)}`; }
     r.wallSec = Math.round((Date.now() - t0) / 1000);
     games.push(r);
     console.log(`[${name}] ${cond} ${P.short} 第${g}局 步数${r.steps.length} ${r.result.text.slice(0, 50)} | fun ${r.interview.fun} again ${r.interview.again} | ${cut(r.interview.oneLine, 50)}`);
@@ -167,11 +170,12 @@ function agg(list) {
     winRate: avg(gs.map(g => g.result.win ? 1 : 0)),
     score: avg(gs.map(g => g.result.score).filter(x => typeof x === 'number')),
     freeUse: avg(gs.map(g => g.steps.filter(x => x.free).length)),
+    curve: Array.from({ length: GAMES }, (_, k) => { const gk = gs.filter(g => g.gameNo === k + 1); return gk.length ? { g: k + 1, n: gk.length, fun: avg(gk.map(g => +g.interview.fun).filter(x => x)), again: avg(gk.map(g => +g.interview.again).filter(x => x)), wantNext: `${gk.filter(g => g.interview.wantNext === true).length}/${gk.length}`, bored: avg([gk.flatMap(g => g.steps).filter(x => x.bored).length / Math.max(1, gk.flatMap(g => g.steps).length)]), win: avg(gk.map(g => g.result.win ? 1 : 0)) } : null; }).filter(Boolean),
   };
 }
 const byCond = {}; for (const c of conds) byCond[c] = agg(out.filter(s => s.cond === c));
 const byPersona = {}; for (const p of personas) byPersona[p] = agg(out.filter(s => s.persona === p));
-const res = { proto: name, when: new Date().toISOString(), tester: TESTER, aiModel: AIMODEL, note: 'LLM 扮演的试玩者，不是真人数据', conds, personas, games: GAMES,
+const res = { hist: HIST, proto: name, when: new Date().toISOString(), tester: TESTER, aiModel: AIMODEL, note: 'LLM 扮演的试玩者，不是真人数据', conds, personas, games: GAMES,
   wallMin: +((Date.now() - t0) / 60000).toFixed(1), aiCloud: { ...aiStats, meanMs: aiStats.ok ? Math.round(aiStats.ms / aiStats.ok) : null }, byCond, byPersona, sessions: out };
 const f = path.join(ROOT, 'research/data/playtest', OUT);
 fs.mkdirSync(path.dirname(f), { recursive: true });

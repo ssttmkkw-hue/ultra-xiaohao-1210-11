@@ -13,8 +13,10 @@ export const meta = {
 export const WIN = s => s.alive && (s.relic || s.score >= 15);
 
 export async function createSession({ seed, condition = 'model', carry, cloud }) {
+  // 第四轮（评审 B）：条件可带 @noclue = 关掉"描述里必有一条弱点线索"（= 第三轮 v3b 的描述），用于配对对照
+  const [cond0, ver] = String(condition).split('@'); condition = cond0;
   const gm = condition === 'rule' ? 'rule' : condition;
-  const S = L.newGame(seed, { gm, memory: gm === 'rule' ? null : carry?.mem || null });
+  const S = L.newGame(seed, { gm, memory: gm === 'rule' ? null : carry?.mem || null, clueRate: ver === 'noclue' ? 0 : undefined });
   const sources = [], effects = [];
   let pending = null, fb = '', memSaved = false, freePlans = 0;
   const seen = new Set();
@@ -142,6 +144,8 @@ export async function createSession({ seed, condition = 'model', carry, cloud })
       return { win: WIN(S), score: S.score,
         text: `${S.outcome === 'dead' ? '死亡' : S.relic ? '取回遗物' : '撤退'} @第${S.depth}层，得分 ${S.score}${WIN(S) ? '（赢）' : '（输）'}，设定 ${effects.length} 次（${effects.map(e => L.keyName(e.key)).join('、') || '无'}）`,
         metrics: { gm, outcome: S.outcome, depth: S.depth, relic: S.relic, sets: effects.length, effects, staleSets: effects.filter(e => e.stale > 0).length,
+          clueRooms: plays.filter(h => h.clue).length, clueHit: plays.filter(h => h.clue && (h.planTags || []).includes(h.clue)).length,
+          weakHit: plays.filter(h => (h.planTags || []).some(t => h.weak.includes(t))).length, plays: plays.length, clev0: plays.filter(h => h.cleverness === 0).length,
           avgClev: plays.length ? +(plays.reduce((a, h) => a + h.cleverness, 0) / plays.length).toFixed(2) : null, freePlans,
           gmEvents: S.gmEvents.slice(), sources } };
     },

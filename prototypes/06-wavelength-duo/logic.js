@@ -97,7 +97,8 @@
     { id: 2, name: '标准频段', bands: [[5, 4], [12, 3], [20, 2]], goal0: 17, gMin: 16, gMax: 26 },
     { id: 3, name: '高手频段', bands: [[4, 4], [9, 3], [15, 2]], goal0: 17, gMin: 16, gMax: 26 }];
   var CFG_V3 = Object.assign({}, CFG_V2, { name: 'v3', adaptive: true, anchors: true, clarity: true, staged: true });
-  var CFG = CFG_V3;
+  var CFG_V4 = Object.assign({}, CFG_V3, { name: 'v4', season: true });
+  var CFG = CFG_V4;
 
   function gauss(r) { var u = 1 - r(), v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
 
@@ -192,7 +193,7 @@
     var R = spec ? '「' + spec.r + '」' : '刻度右边那头', Lp = spec ? '「' + spec.l + '」' : '刻度左边那头';
     var parts = [];
     if (M.n < 2) return '我还在了解' + who + '的用词习惯。';
-    if ((cfg || CFG).name !== 'v3') { // 第二轮旧措辞（A/B 复现用）
+    if (['v3', 'v4'].indexOf((cfg || CFG).name) < 0) { // 第二轮旧措辞（A/B 复现用）
       if (Math.abs(p.B) >= 3) parts.push('整体比我偏' + (p.B > 0 ? (spec ? spec.r : '右端') : (spec ? spec.l : '左端')) + '约 ' + Math.round(Math.abs(p.B)) + ' 格');
       if (p.A > 1.08) parts.push('同一个词你会拨得比我更靠两头'); else if (p.A < 0.92) parts.push('同一个词你会拨得比我更靠中间');
       return parts.length ? who + '的刻度：' + parts.join('，') + '。' : who + '的刻度和我很接近。';
@@ -247,6 +248,108 @@
     M.lvl = lv; M.goal = goal;
     return { lvl: lv, levelName: LEVELS[lv].name, goal: goal, why: why };
   }
+  // ---------------- v4（第四轮，评审 A）：搭档季 = 6 局连玩 ----------------
+  // 一季 6 局：每局结束给出「我对你的了解」（它猜你的误差 / 你猜它的误差 / 它记住的词，与上局对比）、
+  // 下一局的「复赛挑战」（把本局偏得最多的那条刻度放进下一局，看它/你有没有学会——研究报告 02 的 H2 应用窗口 + H3 留一个问题），
+  // 跨局成就与季目标，第 6 局结束给出结局。只读取已有的玩家模型，不改变得分规则。
+  var SEASON_LEN = 6;
+  var SEASON_GOAL = '搭档季 6 局：赢 4 局，并让它猜你的词平均误差降到 10 格以内 → 结局「心有灵犀」';
+  var ACH = [
+    { id: 'bull', name: '初次同频', desc: '第一次正中' },
+    { id: 'readyou', name: '它读懂你了', desc: '一局里它猜你的词平均误差 ≤ 8' },
+    { id: 'readit', name: '你读懂它了', desc: '一局里你猜它的词平均误差 ≤ 8' },
+    { id: 'words10', name: '它的小本本', desc: '它记住了你用过的 10 个词' },
+    { id: 'code', name: '心照不宣', desc: '确立第一个暗号' },
+    { id: 'rematch', name: '复赛成功', desc: '完成一次复赛挑战' },
+    { id: 'streak3', name: '三连胜', desc: '连续 3 局达标' },
+    { id: 'level', name: '更上一档', desc: '升到「标准频段」或更高' },
+    { id: 'four', name: '一局四中', desc: '一局里正中 4 次' }
+  ];
+  var ACH_BY_ID = {}; ACH.forEach(function (a) { ACH_BY_ID[a.id] = a; });
+  function meanOf(a) { return a.length ? Math.round(a.reduce(function (s, x) { return s + x; }, 0) / a.length) : null; }
+  function newSeason(old) { return { no: old ? old.no + 1 : 1, len: SEASON_LEN, games: [], ach: old ? old.ach.slice() : [], challenge: null, done: false }; }
+  /** 「我对你的了解」：本局的具体数字 + 它记得最清楚、和它自己的尺子差最多的两个词 */
+  function knowledge(G) {
+    var M = G.M, H = G.history;
+    var uErr = meanOf(H.filter(function (h) { return h.type === 'player'; }).map(function (h) { return h.d; }));
+    var rErr = meanOf(H.filter(function (h) { return h.type === 'ai'; }).map(function (h) { return h.d; }));
+    var facts = [];
+    Object.keys(M.words).forEach(function (k) {
+      var p = k.split('|'), spec = SEC_SPEC(p[0]); if (!spec) return;
+      var e = spec.words.filter(function (x) { return x.w === p[1]; })[0]; if (!e) return;
+      var mine = aiVal(G.P, spec, e), yours = M.words[k];
+      facts.push({ w: p[1], l: spec.l, r: spec.r, mine: mine, yours: yours, gap: yours - mine });
+    });
+    facts.sort(function (a, b) { return Math.abs(b.gap) - Math.abs(a.gap); });
+    var pb = post(M, G.cfg, 'r').B;
+    return { uErr: uErr, rErr: rErr, words: Object.keys(M.words).length, codes: codeBook(M).filter(function (c) { return c.ok; }).length,
+      bias: Math.round(pb), facts: facts.slice(0, 2) };
+  }
+  function SEC_SPEC(id) { return SPEC_BY_ID[id]; }
+  function pickChallenge(G) {
+    var pl = G.history.filter(function (h) { return h.type === 'player'; }).sort(function (a, b) { return b.d - a.d; })[0];
+    var ai = G.history.filter(function (h) { return h.type === 'ai'; }).sort(function (a, b) { return b.d - a.d; })[0];
+    // 优先「它没懂你」的那一轮（玩家能主动做点什么：用同一个词验证它学会没有，或换个更准的词）
+    if (pl && pl.d > 8) return { kind: 'player', spec: pl.spec, l: pl.l, r: pl.r, word: pl.clues[0], target: pl.target, guess: pl.guess, d: pl.d,
+      text: '复赛挑战：上局你用「' + pl.clues[0] + '」指 ' + pl.target + '，它猜到 ' + pl.guess + '（差 ' + pl.d + '）。它已经记下了你的用法——这局「' + pl.l + '↔' + pl.r + '」会在你出题时再出现，让它猜到误差 ≤ 8。' };
+    if (ai && ai.d > 8) return { kind: 'ai', spec: ai.spec, l: ai.l, r: ai.r, word: ai.clues[0], target: ai.target, guess: ai.guess, d: ai.d,
+      text: '复赛挑战：上局它说「' + ai.clues[0] + '」想让你拨到 ' + ai.target + '，你拨到 ' + ai.guess + '（差 ' + ai.d + '）。这局「' + ai.l + '↔' + ai.r + '」会在它出题时再出现，把误差压到 ≤ 8。' };
+    return null;
+  }
+  /** 把复赛刻度放进本局对应类型的回合（玩家出题 = 第 2/4/6/8 轮，AI 出题 = 第 1/3/5/7 轮；放在第 2 或第 3 轮，第一局之后马上就能用上） */
+  function placeChallenge(G, ch) {
+    var slot = ch.kind === 'player' ? 1 : 2, spec = SPEC_BY_ID[ch.spec]; if (!spec) return;
+    var at = G.specs.indexOf(spec);
+    if (at >= 0) { G.specs[at] = G.specs[slot]; }
+    G.specs[slot] = spec;
+  }
+  function seasonAfterGame(G) {
+    var M = G.M, S = M.season; if (!S) return null;
+    var k = knowledge(G), prev = S.games[S.games.length - 1] || null, H = G.history;
+    var ch = G.challenge, chDone = null;
+    if (ch) { var hr = H.filter(function (h) { return h.spec === ch.spec && h.type === ch.kind; })[0]; chDone = !!(hr && hr.d <= 8); ch.result = hr ? { d: hr.d, done: chDone } : null; }
+    var rec = { g: S.games.length + 1, score: G.score, goal: G.cfg.goal, win: !!G.result.win, uErr: k.uErr, rErr: k.rErr, words: k.words, codes: k.codes, level: M.lvl || 1, challenge: ch ? { text: ch.text, done: chDone } : null };
+    S.games.push(rec);
+    var got = [];
+    function earn(id, cond) { if (cond && S.ach.indexOf(id) < 0) { S.ach.push(id); got.push(ACH_BY_ID[id]); } }
+    earn('bull', H.some(function (h) { return h.pts === G.cfg.bands[0][1]; }));
+    earn('readyou', k.uErr != null && k.uErr <= 8);
+    earn('readit', k.rErr != null && k.rErr <= 8);
+    earn('words10', k.words >= 10);
+    earn('code', k.codes >= 1);
+    earn('rematch', chDone === true);
+    var last3 = S.games.slice(-3); earn('streak3', last3.length === 3 && last3.every(function (x) { return x.win; }));
+    earn('level', (M.lvl || 1) >= 2);
+    earn('four', H.filter(function (h) { return h.pts === G.cfg.bands[0][1]; }).length >= 4);
+    var delta = prev ? { uErr: k.uErr != null && prev.uErr != null ? k.uErr - prev.uErr : null, rErr: k.rErr != null && prev.rErr != null ? k.rErr - prev.rErr : null, words: k.words - prev.words } : null;
+    var out = { no: S.no, g: rec.g, len: S.len, k: k, delta: delta, got: got, achCount: S.ach.length, achTotal: ACH.length, wins: S.games.filter(function (x) { return x.win; }).length };
+    if (rec.g >= S.len) { S.done = true; S.challenge = null; out.ending = seasonEnding(S); }
+    else { S.challenge = pickChallenge(G); out.challenge = S.challenge; }
+    return out;
+  }
+  function seasonEnding(S) {
+    var gs = S.games, wins = gs.filter(function (x) { return x.win; }).length;
+    var u = gs.map(function (x) { return x.uErr; }).filter(function (x) { return x != null; }), r = gs.map(function (x) { return x.rErr; }).filter(function (x) { return x != null; });
+    var u0 = meanOf(u.slice(0, 2)), u1 = meanOf(u.slice(-2)), r0 = meanOf(r.slice(0, 2)), r1 = meanOf(r.slice(-2));
+    var title, line;
+    if (wins >= 4 && u1 != null && u1 <= 10) { title = '心有灵犀'; line = '六局下来，它已经能读懂你的词了。'; }
+    else if (wins >= 3) { title = '老搭档'; line = '赢多输少，还有几条刻度上没对齐。'; }
+    else if ((u0 - u1) >= 5 || (r0 - r1) >= 5) { title = '渐入佳境'; line = '分数还不够，但你们越来越懂对方。'; }
+    else { title = '还在磨合'; line = '这一季没对上频道，下一季它会带着对你的记忆重新开始。'; }
+    return { title: title, line: line, wins: wins, len: gs.length, uFrom: u0, uTo: u1, rFrom: r0, rTo: r1, ach: S.ach.length, achTotal: ACH.length,
+      table: gs.map(function (x) { return { g: x.g, score: x.score, goal: x.goal, win: x.win, uErr: x.uErr, rErr: x.rErr }; }) };
+  }
+  /** 「我对你的了解」变化的文字版（UI 与试玩适配器共用） */
+  function knowledgeText(P, sa) {
+    var k = sa.k, d = sa.delta, out = [];
+    function arrow(v) { return v == null ? '' : v < 0 ? '（比上局 ↓' + (-v) + '，更准了）' : v > 0 ? '（比上局 ↑' + v + '）' : '（和上局一样）'; }
+    if (k.uErr != null) out.push('我猜你的词，平均差 ' + k.uErr + ' 格' + arrow(d && d.uErr));
+    if (k.rErr != null) out.push('你猜我的词，平均差 ' + k.rErr + ' 格' + arrow(d && d.rErr));
+    out.push('我记住了你用过的 ' + k.words + ' 个词' + (d && d.words > 0 ? '（新增 ' + d.words + '）' : '') + (k.codes ? '，暗号 ' + k.codes + ' 个' : ''));
+    k.facts.forEach(function (f) { if (Math.abs(f.gap) >= 6) out.push('你的「' + f.w + '」≈ ' + f.yours + '，我原来以为 ' + f.mine + '（' + f.l + '↔' + f.r + '）'); });
+    return out;
+  }
+
   /** v3：本局玩家读 AI 词的平均误差 → AI 出题时对"歧义大的词"加罚（越读不准，越挑直白的词） */
   function clarityK(G) {
     if (!G.cfg.clarity) return 0;
@@ -295,9 +398,12 @@
       });
     }
     specs.forEach(function (s) { if (M.seen.indexOf(s.id) < 0) M.seen.push(s.id); });
+    var challenge = null;
+    if (cfg.season) { if (!M.season || M.season.done) M.season = newSeason(M.season); challenge = M.season.challenge ? JSON.parse(JSON.stringify(M.season.challenge)) : null; }
     var nc = stage >= 2 ? 1 : 0;
     var G = { seed: seed, r: r, cfg: cfg, P: P, M: M, specs: specs, round: 0, score: 0, cards: { ask: nc, band: nc }, stage: stage,
-      used: {}, history: [], cur: null, over: false, syncStart: M.sync };
+      used: {}, history: [], cur: null, over: false, syncStart: M.sync, challenge: challenge, seasonGame: cfg.season ? M.season.games.length + 1 : null };
+    if (challenge) placeChallenge(G, challenge);
     startRound(G);
     return G;
   }
@@ -312,6 +418,12 @@
       var sorted = spec.words.slice().sort(function (a, b) { return a.c - b.c; });
       var hand = [], k = sorted.length / 6;
       for (var i = 0; i < 6; i++) { var seg = sorted.slice(Math.floor(i * k), Math.floor((i + 1) * k)); hand.push(r.pick(seg)); }
+      // v4 复赛挑战：上局那个词一定在手牌里（可以用同一个词验证它学会没有，也可以换词）
+      var ch = G.challenge;
+      if (ch && ch.kind === 'player' && ch.spec === spec.id) {
+        var ce = spec.words.filter(function (e) { return e.w === ch.word; })[0];
+        if (ce && hand.indexOf(ce) < 0) { var ri = 0, bd = -1; hand.forEach(function (e, i) { var dd = Math.abs(e.c - ce.c); if (bd < 0 || dd < bd) { bd = dd; ri = i; } }); hand[ri] = ce; }
+      }
       cur.hand = r.shuffle(hand).map(function (e) { return handInfo(G, spec, e); });
     }
     cur.codes = G.cfg.codes && G.cfg.modeling ? codesFor(G.M, spec.id).map(function (c) { return { w: c.w, pos: c.pos, ok: c.ok && G.M.trust >= 0.5, n: c.n, uses: c.uses || 0, fresh: Math.max(0, (G.cfg.codeBonus || 0) - Math.floor((c.uses || 0) / 2)) }; }) : [];
@@ -635,6 +747,7 @@
       var re = G.history.filter(function (h) { return h.type === 'ai'; }).map(function (h) { return h.d; });
       if (re.length) G.M.readErr = Math.round(re.reduce(function (s, x) { return s + x; }, 0) / re.length);
       if (G.cfg.adaptive) G.result.next = adaptAfterGame(G.M, G.score, G.cfg);
+      if (G.cfg.season) G.result.season = seasonAfterGame(G);
       return null;
     }
     return startRound(G);
@@ -773,7 +886,7 @@
   }
 
   return {
-    SPECTRA: SPECTRA, PERSONAS: PERSONAS, PERSONA_ORDER_V1: PERSONA_ORDER_V1, CFG: CFG, CFG_V0: CFG_V0, CFG_V1: CFG_V1, CFG_V2: CFG_V2, CFG_V3: CFG_V3, LEVELS: LEVELS,
+    SPECTRA: SPECTRA, PERSONAS: PERSONAS, PERSONA_ORDER_V1: PERSONA_ORDER_V1, CFG: CFG, CFG_V0: CFG_V0, CFG_V1: CFG_V1, CFG_V2: CFG_V2, CFG_V3: CFG_V3, CFG_V4: CFG_V4, LEVELS: LEVELS, ACH: ACH, SEASON_LEN: SEASON_LEN, SEASON_GOAL: SEASON_GOAL, knowledge: knowledge, knowledgeText: knowledgeText, seasonEnding: seasonEnding,
     roundNote: roundNote, anchorWords: anchorWords, anchorText: anchorText, bandsText: bandsText, adaptAfterGame: adaptAfterGame, clarityK: clarityK,
     codeOf: codeOf, codesFor: codesFor, codeBook: codeBook, fixModel: fixModel,
     newModel: newModel, newGame: newGame, startRound: startRound, nextRound: nextRound,

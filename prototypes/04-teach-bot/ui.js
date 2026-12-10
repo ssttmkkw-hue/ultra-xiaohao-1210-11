@@ -16,6 +16,9 @@
   try { var sb = localStorage.getItem('ux11.04.tier'); if (TIER_KEYS.indexOf(sb) >= 0) BRAIN = sb; } catch (e) {}
   function tierOf(k) { return L.TIERS.filter(function (t) { return t.brain === k; })[0] || L.TIERS[0]; }
   var instant = false; // __smoke 用：跳过动画
+  // 第四轮（评审 C）：默认「推荐 4 个」视图；可切「看全部候选」（记住选择）
+  var VIEW = 'batch';
+  try { if (localStorage.getItem('ux11.04.view') === 'all') VIEW = 'all'; } catch (e) {}
 
   // ---------- 绘制物件 ----------
   function starPts(cx, cy, R, r) {
@@ -69,7 +72,7 @@
   }
   function startLevel() {
     var lv = G.levels[G.cur];
-    S = { lv: lv, sel: [], hint: -1, retaught: false, learned: null, ev: null, src: null };
+    S = { lv: lv, sel: [], hint: -1, retaught: false, learned: null, ev: null, src: null, mode: VIEW, shown: [], batch: null };
     renderHud(); renderTeach();
   }
 
@@ -86,18 +89,32 @@
       '<div class="row"><h2 class="grow">' + esc(lv.title) + ' <span class="tag">' + lv.tierName + '</span></h2></div>' +
       '<div class="order"><span class="lock">🔒 只有你看得见</span><div class="otext">订单：' + esc(lv.orderText) + '</div></div>' +
       robotCard(lv) + '</section>';
-    html += '<section class="panel"><div class="row"><h3 class="grow">① 挑示例 <span class="dim small">（点选，最多 ' + K + ' 个；数字 = 教的顺序）</span></h3>' +
-      '<span class="tag ' + (S.sel.length === K ? 'full' : '') + '">' + S.sel.length + ' / ' + K + '</span></div><div class="pool">';
-    lv.pool.forEach(function (id) {
-      var i = S.sel.indexOf(id), y = L.labelOf(lv, id);
-      var forgotten = i >= 0 && S.sel.length - i > mem;
-      html += '<button class="tile ' + (i >= 0 ? 'on' : '') + (forgotten ? ' forgot' : '') + '" data-id="' + id + '" title="' + L.objText(L.obj(id)) + '">' +
-        itemSVG(id) + '<span class="lab ' + (y ? 'yes' : 'no') + '">' + (y ? '✔' : '✘') + '</span>' + (i >= 0 ? '<span class="ord">' + (i + 1) + '</span>' : '') + '</button>';
-    });
-    html += '</div>';
+    if (S.mode === 'batch') {
+      if (!S.batch) { S.batch = L.suggestBatch(lv, BRAIN, S.sel, S.hint, { exclude: S.shown }); S.batch.forEach(function (c) { if (S.shown.indexOf(c.id) < 0) S.shown.push(c.id); }); }
+      html += '<section class="panel"><div class="row"><h3 class="grow">① 挑示例 <span class="dim small">（每次推荐 4 个，标出它能教什么；最多选 ' + K + ' 个）</span></h3>' +
+        '<span class="tag ' + (S.sel.length === K ? 'full' : '') + '">' + S.sel.length + ' / ' + K + '</span></div>';
+      if (S.sel.length) html += '<div class="chosen">已选（点一下取消）：' + S.sel.map(function (id, i) {
+        var forgotten = S.sel.length - i > mem;
+        return '<button class="tile sm on' + (forgotten ? ' forgot' : '') + '" data-id="' + id + '" title="' + L.objText(L.obj(id)) + '">' + itemSVG(id) + '<span class="lab ' + (L.labelOf(lv, id) ? 'yes' : 'no') + '">' + (L.labelOf(lv, id) ? '✔' : '✘') + '</span><span class="ord">' + (i + 1) + '</span></button>';
+      }).join('') + '</div>';
+      html += '<div class="batch">' + S.batch.map(function (c) {
+        return '<button class="cand" data-add="' + c.id + '"' + (S.sel.length >= K ? ' disabled' : '') + '><span class="tile">' + itemSVG(c.id) + '<span class="lab ' + (c.yes ? 'yes' : 'no') + '">' + (c.yes ? '✔' : '✘') + '</span></span>' +
+          '<span class="ct"><b>' + esc(c.text) + '</b> ' + (c.yes ? '<span class="good">要</span>' : '<span class="bad">不要</span>') + '<br><span class="small">' + esc(c.teach) + '</span>' + (c.cmp ? '<br><span class="small acc">' + esc(c.cmp) + '</span>' : '') + '</span></button>';
+      }).join('') + '</div><div class="row"><button class="ghost" id="more">换一批 🔄</button><button class="ghost" id="all">看全部 ' + lv.pool.length + ' 个候选</button></div>';
+    } else {
+      html += '<section class="panel"><div class="row"><h3 class="grow">① 挑示例 <span class="dim small">（点选，最多 ' + K + ' 个；数字 = 教的顺序）</span></h3>' +
+        '<span class="tag ' + (S.sel.length === K ? 'full' : '') + '">' + S.sel.length + ' / ' + K + '</span></div><div class="pool">';
+      lv.pool.forEach(function (id) {
+        var i = S.sel.indexOf(id), y = L.labelOf(lv, id);
+        var forgotten = i >= 0 && S.sel.length - i > mem;
+        html += '<button class="tile ' + (i >= 0 ? 'on' : '') + (forgotten ? ' forgot' : '') + '" data-id="' + id + '" title="' + L.objText(L.obj(id)) + '">' +
+          itemSVG(id) + '<span class="lab ' + (y ? 'yes' : 'no') + '">' + (y ? '✔' : '✘') + '</span>' + (i >= 0 ? '<span class="ord">' + (i + 1) + '</span>' : '') + '</button>';
+      });
+      html += '</div><div class="row"><button class="ghost" id="bview">只看推荐的 4 个</button></div>';
+    }
     if (lv.robot.kind === 'forgetful' && S.sel.length > mem) html += '<p class="small acc">⚠ ' + lv.robot.name + ' 已经忘了前 ' + (S.sel.length - mem) + ' 个（变灰的那些）。</p>';
     html += '</section>';
-    if (G.cur === 0) html += '<div class="coach">💡 点几个示例（✔ = 订单要的，✘ = 不要的），再点「交给它学习」。它会自己总结规律，去分 20 件没见过的货。</div>';
+    if (G.cur === 0) html += '<div class="coach">💡 ' + (S.mode === 'batch' ? '从推荐里挑一个加进去（✔ = 订单要的，✘ = 不要的），每个下面写着它能教什么。挑够了点「交给它学习」，它会去分 20 件没见过的货。' : '点几个示例（✔ = 订单要的，✘ = 不要的），再点「交给它学习」。它会自己总结规律，去分 20 件没见过的货。') + '</div>';
     if (G.cur > 0) html += '<section class="panel"><h3>② 提示卡 <span class="dim small">（可选，整局剩 ' + G.hints + ' 张；用了让它更「注意」该特征）</span></h3><div class="row hints">';
     L.FEATURES.forEach(function (f, fi) {
       var dis = S.hint !== fi && G.hints <= 0;
@@ -107,16 +124,23 @@
     html += '<div class="actions"><button class="primary big" id="go"' + (S.sel.length ? '' : ' disabled') + '>交给 ' + esc(lv.robot.name) + ' 学习 →</button>' +
       (S.retaught ? '<span class="small dim">补课中（本关 -15 分）</span>' : '') + '</div>';
     stage.innerHTML = html;
-    stage.querySelectorAll('.tile').forEach(function (b) { b.onclick = function () { toggleSel(+b.dataset.id); }; });
+    stage.querySelectorAll('button.tile').forEach(function (b) { b.onclick = function () { toggleSel(+b.dataset.id); }; });
+    stage.querySelectorAll('.cand').forEach(function (b) { b.onclick = function () { toggleSel(+b.dataset.add); }; });
+    var mo = $('#more'); if (mo) mo.onclick = function () { S.batch = null; renderTeach(); };
+    var al = $('#all'); if (al) al.onclick = function () { setView('all'); };
+    var bv = $('#bview'); if (bv) bv.onclick = function () { setView('batch'); };
     stage.querySelectorAll('.hint').forEach(function (b) { b.onclick = function () { toggleHint(+b.dataset.h); }; });
     $('#go').onclick = learn;
   }
+  function setView(v) { VIEW = S.mode = v; S.batch = null; try { localStorage.setItem('ux11.04.view', v); } catch (e) {} renderTeach(); }
   function toggleSel(id) {
+    S.batch = null; // 选择变了，推荐要重算
     var i = S.sel.indexOf(id);
     if (i >= 0) S.sel.splice(i, 1); else if (S.sel.length < S.lv.K) S.sel.push(id); else return;
     renderTeach();
   }
   function toggleHint(h) {
+    S.batch = null;
     if (S.hint === h) { S.hint = -1; G.hints++; }
     else { if (S.hint < 0) { if (G.hints <= 0) return; G.hints--; } S.hint = h; }
     renderHud(); renderTeach();

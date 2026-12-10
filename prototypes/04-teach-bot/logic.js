@@ -668,6 +668,45 @@
   }
 
   // ---------- 整局 ----------
+  // ---------------- 第四轮（评审 C）：小批量推荐 + 对比 ----------------
+  // 新手的卡点是"14 个候选不知道挑哪几个"。改成每次只看 4 个候选，每个标出"它能教什么"：
+  //   ① 能排除它现在的哪个错误想法（按学生当前的字面后验，取概率最高、且和订单不符的想法）；② 和已选示例的对比（只差一个特征时点明）。
+  // 4 个候选按"选了之后学生的期望准确率"排序后取 最好/次好/中间/最差 混在一起（含一个教不了新东西的），决策仍然要玩家自己做；
+  // 标签只陈述事实（它会排除什么），不显示分数。排序用独立随机源，不影响学生的抽样。
+  function hamming(a, b) { var d = 0, fd = -1; for (var f = 0; f < NF; f++) if (OBJS[a].f[f] !== OBJS[b].f[f]) { d++; fd = f; } return { d: d, f: fd }; }
+  function teachNote(level, sel, x, hint, gain) {
+    var mem = memOf(level.robot, sel), labs = mem.map(function (id) { return labelOf(level, id); });
+    var d = learnDist(level.robot, mem, labs, hint), truth = level.rule.ext[x];
+    var wrong = d.filter(function (e) { return e.p > 0.003 && accOn(e.h, level) < 0.95; }).slice(0, 15);
+    var kill = wrong.filter(function (e) { return e.h.ext[x] !== truth; })[0];
+    var teach = kill ? '能排除它现在的想法「' + kill.h.text + '」' : gain != null && gain > 0.03 ? '排除不了新想法，但会让它更相信对的那条' : '它现在的几种想法都符合这个——教不了新东西';
+    var cmp = '', best = null;
+    sel.forEach(function (y, i) { var h = hamming(x, y); if (h.d === 1 && (!best || (labelOf(level, y) !== truth && labelOf(level, best.y) === truth))) best = { y: y, i: i, f: h.f }; });
+    if (best) cmp = labelOf(level, best.y) !== truth ? '和你选的第 ' + (best.i + 1) + ' 个只差' + FEATURES[best.f].name + '、结果相反 → 告诉它' + FEATURES[best.f].name + '要紧'
+      : '和你选的第 ' + (best.i + 1) + ' 个只差' + FEATURES[best.f].name + '、结果一样 → 告诉它' + FEATURES[best.f].name + '无所谓';
+    return { teach: teach, kills: !!kill, cmp: cmp };
+  }
+  function suggestBatch(level, brain, sel, hint, opt) {
+    opt = opt || {};
+    var n = opt.n || 4, excl = opt.exclude || [];
+    var rest = level.pool.filter(function (x) { return sel.indexOf(x) < 0; });
+    var fresh = rest.filter(function (x) { return excl.indexOf(x) < 0; });
+    if (fresh.length < n) fresh = rest; // 看完一轮就从头再来
+    var base = expectedAccFor(brain === 'rule' ? 'rule' : brain, level, sel, hint);
+    var sc = fresh.map(function (x) { return { id: x, gain: expectedAccFor(brain === 'rule' ? 'rule' : brain, level, sel.concat([x]), hint) - base }; })
+      .sort(function (a, b) { return b.gain - a.gain || a.id - b.id; });
+    var pickIdx = sc.length <= n ? sc.map(function (_, i) { return i; }) : [0, 1, Math.floor(sc.length / 2), sc.length - 1];
+    var out = pickIdx.map(function (i) { return sc[i]; });
+    // 尽量 ✔✘ 都有
+    var hasY = out.some(function (c) { return labelOf(level, c.id); }), hasN = out.some(function (c) { return !labelOf(level, c.id); });
+    if ((!hasY || !hasN) && sc.length > n) {
+      var want = hasY ? 0 : 1, alt = sc.filter(function (c) { return labelOf(level, c.id) === want && out.indexOf(c) < 0; })[0];
+      if (alt) out[2] = alt;
+    }
+    var r = RNG.make(((level.ruleIdx + 1) * 7919 + sel.length * 131 + excl.length * 17 + (hint + 2)) >>> 0);
+    return r.shuffle(out).map(function (c) { var t = teachNote(level, sel, c.id, hint, c.gain); return { id: c.id, yes: labelOf(level, c.id), text: objText(OBJS[c.id]), teach: t.teach, cmp: t.cmp, kills: t.kills, gain: c.gain }; });
+  }
+
   function newGame(seed) {
     var s = seed == null ? (Math.random() * 4294967296) >>> 0 : seed >>> 0;
     var rng = RNG.make(s);
@@ -713,6 +752,6 @@
     BRAINS: BRAINS, PED: PED, TIERS: TIERS, creditText: creditText, flatten: flatten, studentLearn: studentLearn, expectedAccFor: expectedAccFor, learnDistPed: learnDistPed, nnLearn: nnLearn,
     teachQuality: teachQuality, explainErrors: explainErrors, explainText: explainText, codebook: codebook, codeItem: codeItem,
     buildCloudStudentMessages: buildCloudStudentMessages, parseCloudStudent: parseCloudStudent, parseRuleDSL: parseRuleDSL, decodeText: decodeText,
-    personalityPick: personalityPick, buildMouthMessages: buildMouthMessages, parseMouth: parseMouth, memOf: memOf
+    personalityPick: personalityPick, suggestBatch: suggestBatch, teachNote: teachNote, buildMouthMessages: buildMouthMessages, parseMouth: parseMouth, memOf: memOf
   };
 });

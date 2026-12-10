@@ -16,7 +16,8 @@ export async function createSession({ seed, condition = 'model', carry, cloud })
   const [cond0, ver] = String(condition).split('@'); condition = cond0;
   const persona = carry?.persona || PERS[seed % PERS.length];
   // model@v3fixed：第三轮的一切改动保留，只关掉自适应目标/频段（固定标准频段、目标 22）——研究报告 02 的 H1 实验
-  const cfgX = ver === 'v2' ? L.CFG_V2 : ver === 'v3fixed' ? Object.assign({}, L.CFG_V3, { adaptive: false, goal: 22, bands: L.CFG_V2.bands, levelName: '标准频段' }) : undefined;
+  // model@v3 = 第三轮单局版（无搭档季），第四轮 A 的对照组
+  const cfgX = ver === 'v2' ? L.CFG_V2 : ver === 'v3' ? L.CFG_V3 : ver === 'v3fixed' ? Object.assign({}, L.CFG_V3, { adaptive: false, goal: 22, bands: L.CFG_V2.bands, levelName: '标准频段' }) : undefined;
   const G = L.newGame({ seed, persona, modeling: condition !== 'rule', model: carry?.M || undefined, cfg: cfgX });
   const sources = [];
   let phase = 'start'; // start → (ai: clue → guess) / (player: pick → [pick2] → guessed) → reveal
@@ -45,10 +46,11 @@ export async function createSession({ seed, condition = 'model', carry, cloud })
     if (G.cur.type === 'ai') { await aiClue(); phase = 'guess'; } else phase = 'pick';
   }
   await begin();
-  const isV3 = G.cfg.name === 'v3';
+  const isV3 = G.cfg.name === 'v3' || G.cfg.name === 'v4';
+  const isV4 = !!G.cfg.season;
   const firstGame = isV3 && G.stage === 1;
   const hud = () => isV3
-    ? `第 ${G.cur.n}/8 轮 · 分数 ${G.score} / 目标 ${G.cfg.goal}（${G.cfg.levelName}：${L.bandsText(G.cfg)}）· 队友 ${G.P.name}（${G.P.tag}）` + (G.stage >= 2 ? ` · 技能卡：追问×${G.cards.ask} 对表×${G.cards.band}` : '')
+    ? (isV4 ? `搭档季 第 ${G.seasonGame}/${L.SEASON_LEN} 局 · ` : '') + `第 ${G.cur.n}/8 轮 · 分数 ${G.score} / 目标 ${G.cfg.goal}（${G.cfg.levelName}：${L.bandsText(G.cfg)}）· 队友 ${G.P.name}（${G.P.tag}）` + (G.stage >= 2 ? ` · 技能卡：追问×${G.cards.ask} 对表×${G.cards.band}` : '')
     : `第 ${G.cur.n}/8 轮 · 分数 ${G.score}（目标 22）· 队友 ${G.P.name}（${G.P.tag}；${G.P.learnTag}）· 默契度 ${G.M.sync} · 技能卡：追问×${G.cards.ask} 对表×${G.cards.band}`;
   const specTxt = () => `刻度：${G.cur.spec.l} 0 ←→ 100 ${G.cur.spec.r}` + codeBar();
   // 首次出现某类界面时的一句话引导（渐进披露）
@@ -58,6 +60,20 @@ export async function createSession({ seed, condition = 'model', carry, cloud })
   const note = rec => isV3 ? L.roundNote(G, rec) : L.describeModel(G.M, G.cfg, G.cur.spec, '你');
   const codeBar = () => { const cs = G.cur?.codes || []; return cs.length ? '\n🔐 老刻度 · 你们在这条刻度上的暗号：' + cs.map(c => `「${c.w}」=${c.pos}` + (c.ok ? (c.fresh ? `(+${c.fresh})` : '(用烂了)') : `(候选 ${c.n}/${G.cfg.codeNeed})`)).join('、') : ''; };
   const codeNotes = () => G.cur.clues.filter(c => c.isCode || c.test).map(c => c.isCode ? `\n🔐 这是你们的暗号：「${c.word}」= ${c.codePos}` : `\n🔐 它在试用你教的暗号候选「${c.word}」（你教的是 ${c.codePos}）`).join('');
+  // v4：季目标与复赛挑战（第 1 轮显示；挑战刻度出现的那一轮再提示一次）
+  const seasonIntro = () => !isV4 ? '' : (G.seasonGame === 1 ? `\n🏆 ${L.SEASON_GOAL}` : '') + (G.challenge ? `\n🔁 ${G.challenge.text}` : '');
+  const chNote = () => isV4 && G.challenge && G.cur.spec.id === G.challenge.spec && G.cur.type === G.challenge.kind ? `\n🔁 这就是复赛挑战的那条刻度（上局差 ${G.challenge.d} 格，目标 ≤ 8）。` : '';
+  const seasonEnd = () => {
+    const sa = G.result.season; if (!sa) return '';
+    let t = `\n——「我对你的了解」（搭档季 第 ${sa.g}/${sa.len} 局）——\n` + L.knowledgeText(G.P, sa).map(x => '· ' + x).join('\n');
+    const ch = G.challenge && G.challenge.result;
+    if (G.challenge) t += `\n🔁 复赛挑战：${ch ? (ch.done ? `完成！这次误差 ${ch.d}` : `没完成（这次误差 ${ch.d}）`) : '这条刻度这局没出现'}`;
+    if (sa.got.length) t += `\n🏅 新成就：${sa.got.map(a => a.name + '（' + a.desc + '）').join('、')}`;
+    t += `\n季进度：赢 ${sa.wins}/${sa.g} 局 · 成就 ${sa.achCount}/${sa.achTotal}`;
+    if (sa.ending) { const e = sa.ending; t += `\n🎬 季终结局「${e.title}」：${e.line}\n6 局里赢 ${e.wins} 局；它猜你的误差 ${e.uFrom}→${e.uTo} 格，你猜它的误差 ${e.rFrom}→${e.rTo} 格。下一局开始第 2 季（它会带着对你的记忆）。`; }
+    else if (sa.challenge) t += `\n下一局 🔁 ${sa.challenge.text}`;
+    return t;
+  };
   const book = () => { const b = L.codeBook(G.M); return b.length ? '\n🔐 暗号本：' + b.map(c => `「${c.w}」(${c.l}↔${c.r})=${c.pos}${c.ok ? '' : ' 候选'}`).join('；') : ''; };
   return {
     async view() {
@@ -67,7 +83,7 @@ export async function createSession({ seed, condition = 'model', carry, cloud })
         if (G.cards.ask && cur.clues.length === 1) acts.push({ id: 'ask', label: '用技能卡「追问」：让它再给一个词' });
         if (G.cards.band && !cur.band) acts.push({ id: 'band', label: '用技能卡「对表」：让它说把握度和修正方向' });
         const anc = isV3 ? '\n' + L.anchorText(G) : '';
-        const tip = (cur.n === 1 ? unlockMsg : '') + coach('guess', `${G.P.name}看得到目标，它给了一个词。把指针拨到你觉得「${cur.clues[0].word}」在这条刻度上的位置（0=${cur.spec.l}，100=${cur.spec.r}）。上面的参考词是它心里的位置，可以对照着拨。`);
+        const tip = (cur.n === 1 ? unlockMsg + seasonIntro() : '') + chNote() + coach('guess', `${G.P.name}看得到目标，它给了一个词。把指针拨到你觉得「${cur.clues[0].word}」在这条刻度上的位置（0=${cur.spec.l}，100=${cur.spec.r}）。上面的参考词是它心里的位置，可以对照着拨。`);
         return { text: `${hud()}\n${specTxt()}${anc}\n${G.P.name}出题：「${cur.clues.map(c => c.word).join('」+「')}」${codeNotes()}\n${G.P.icon} ${cur.line || ''}` + (cur.band ? `\n🎚️ ${L.bandText(G)}` : '') + tip, actions: acts, free: 'guess 需要在 free 里写数字 0~100' };
       }
       if (phase === 'pick' || phase === 'pick2') {
@@ -79,7 +95,7 @@ export async function createSession({ seed, condition = 'model', carry, cloud })
         acts.push({ id: 'own', label: isV3 && G.stage < 3 ? '自己写一个词（写在 free 里）' : '自己写一个词（写在 free 里；自创新词 = 教它一个暗号候选）' });
         if (phase === 'pick' && G.cards.ask) acts.push({ id: 'ask', label: '用技能卡「追问」：这轮你可以给两个词（「认识的词 + 自创新词」= 释义：它按认识的词猜，同时记下新词）' });
         this._hand = hand;
-        const tip2 = coach('pick', `现在反过来：目标只有你看得到。挑一个词让${G.P.name}猜。括号里是这个词在它尺子上的位置，★ 越多它越有把握你用这个词时指的就是那儿。`);
+        const tip2 = chNote() + coach('pick', `现在反过来：目标只有你看得到。挑一个词让${G.P.name}猜。括号里是这个词在它尺子上的位置，★ 越多它越有把握你用这个词时指的就是那儿。`);
         return { text: `${hud()}\n${specTxt()}\n轮到你出题。目标在 ${cur.target}（只有你看得到）。` + tip2 + (phase === 'pick2' ? `\n已给第一个词「${cur.picked[0]}」，再选第二个词。` : '') + (cur.askOn && phase === 'pick' ? '\n（追问已开：这轮可以给两个词）' : ''), actions: acts, free: 'own 需要在 free 里写一个词' };
       }
       if (phase === 'guessed') {
@@ -134,7 +150,7 @@ export async function createSession({ seed, condition = 'model', carry, cloud })
       }
       if (phase === 'reveal') {
         L.nextRound(G);
-        if (G.over) { phase = 'over'; const r = G.result; return { text: `结束：${r.grade} ${r.title} · ${r.score}/${r.max}（目标 ${r.goal}）${r.win ? '✅' : '❌'} · 默契度 ${G.syncStart}→${G.M.sync}\n${G.P.icon} ${L.describeModel(G.M, G.cfg, null, '你')}（它会记住这些，下局继续用）${book()}` + (r.next ? `\n下一局：${r.next.levelName}，目标 ${r.next.goal}（${r.next.why}）` : '') }; }
+        if (G.over) { phase = 'over'; const r = G.result; return { text: `结束：${r.grade} ${r.title} · ${r.score}/${r.max}（目标 ${r.goal}）${r.win ? '✅' : '❌'} · 默契度 ${G.syncStart}→${G.M.sync}\n${G.P.icon} ${L.describeModel(G.M, G.cfg, null, '你')}（它会记住这些，下局继续用）${book()}` + (r.next ? `\n下一局：${r.next.levelName}，目标 ${r.next.goal}（${r.next.why}）` : '') + seasonEnd() }; }
         await begin(); return { text: '' };
       }
       return { text: '' };
@@ -146,6 +162,7 @@ export async function createSession({ seed, condition = 'model', carry, cloud })
       const avg = a => a.length ? +(a.reduce((s, x) => s + x, 0) / a.length).toFixed(1) : null;
       return { win: !!r.win, score: G.score, text: `${r.grade || '?'} ${G.score}/32 分（目标 ${G.cfg.goal}${G.cfg.levelName ? '·' + G.cfg.levelName : ''}）${r.win ? '赢' : '输'}，队友${G.P.name}`,
         metrics: { cfg: G.cfg.name, goal: G.cfg.goal, level: G.cfg.levelName || null, scoreR2Bands: G.history.reduce((t, h) => t + L.scoreOf(h.d, L.CFG_V2), 0), errWhenAIClues: avg(aiRounds.map(h => h.d)), errWhenPlayerClues: avg(plRounds.map(h => h.d)), sources, sync: G.M.sync, persona,
+          season: G.result?.season ? { g: G.result.season.g, got: G.result.season.got.map(a => a.id), ach: G.result.season.achCount, challenge: G.challenge ? { kind: G.challenge.kind, done: G.challenge.result?.done ?? null } : null, ending: G.result.season.ending?.title || null, k: G.result.season.k } : null,
           bonus: G.history.reduce((t, h) => t + (h.bonus || 0), 0), codes: L.codeBook(G.M).filter(c => c.ok).length, codeCands: L.codeBook(G.M).filter(c => !c.ok).length,
           codeEvents: G.history.map(h => h.ev).filter(Boolean), trust: G.M.trust,
           actionProfile: { ownWords: plRounds.filter(h => !G.specs.find(s => s.id === h.spec).words.some(w => w.w === h.clues[0])).length, cards: G.history.flatMap(h => h.cards) } } };

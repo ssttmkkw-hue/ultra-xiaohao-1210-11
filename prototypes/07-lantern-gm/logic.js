@@ -22,7 +22,8 @@
     lootChance: 0.35,
     observeBonus: 2,     // 观察过的房间掷骰 +2
     returnOilPer: 3,     // 回程每 3 层耗 1 油（向上取整）
-    insightFloor: 4      // v2：走到第 4 层回 1 点灵感
+    insightFloor: 4,     // v2：走到第 4 层回 1 点灵感
+    clues: true          // v4：每层描述必含一条指向隐藏弱点的线索（opts.clueRate 可在模拟里调 0~1）
   };
 
   var TAGS = {
@@ -234,6 +235,50 @@
       fail: ['亡魂发出尖啸，你被震退到大厅门口。'] }
   ];
 
+  // ---------------- v4（第四轮，评审 B）：信息结构——每层描述里必有一条看得懂的线索指向一个隐藏弱点 ----------------
+  // CLUE_WORDS：读者能直接对上某种做法的词（审计 + 模拟里"玩家读懂线索"的判定都用它）。
+  // CLUES：每个房间、每个弱点一句在世界观里的线索，句子里必含该弱点的 CLUE_WORDS、不含该房间忌讳的 CLUE_WORDS（sim/07-lantern-gm-clues.mjs 审计）。
+  var CLUE_WORDS = {
+    light: ['光', '灯', '亮', '刺眼'], sound: ['声', '响', '铃', '歌', '节拍'], food: ['饿', '饥', '吃', '干粮', '肉'],
+    climb: ['梁', '铁环', '攀', '爬', '绳', '高处', '石钉', '借力'], talk: ['说话', '谈', '讨价', '商量', '讲道理', '开口', '答案'],
+    trick: ['骗', '谎', '假', '上当', '障眼'], fire: ['火', '烧', '干燥'], water: ['水', '湿'],
+    holy: ['盐', '祷', '符', '驱邪', '经文'], stealth: ['悄悄', '轻手轻脚', '睡', '注意不到', '看不见', '溜'], force: ['脆', '朽', '松动', '一撞', '锈']
+  };
+  var CLUES = {
+    collapse: { climb: '梁木之间的缝隙够一个人攀过去。', force: '堵路的碎石已经很松动了。' },
+    dog: { food: '它饿得直舔嘴，鼻子跟着你包里的干粮转。', sound: '远处一点响动，它的耳朵就会转过去。' },
+    mirror: { trick: '它说的话真真假假——它自己也会上当。', light: '镜面一被灯照到，镜中人就眯起眼。' },
+    flood: { water: '水下有一股暗流，正往对面的出口淌。', climb: '天花板上那排铁环，一个接一个通向对岸。' },
+    merchant: { stealth: '他睡得很沉，轻手轻脚也许不会吵醒他。', talk: '他梦里还在讨价还价。' },
+    web: { fire: '蛛丝干燥得像引火绒。', stealth: '只要轻手轻脚不碰丝线，它就注意不到你。' },
+    monks: { stealth: '他们闭着眼，注意不到轻手轻脚的人。', holy: '墙上的经文前，祷告的人可以通行。' },
+    skeleton: { holy: '肋骨间的符纸一碰盐就冒青烟。', force: '它的关节又朽又脆。' },
+    fog: { sound: '敲一下墙，回声会告诉你墙在哪。', light: '雾在灯下会退开一尺。' },
+    bridge: { climb: '对岸岩壁上一排石钉，正好借力。', light: '把灯举高，就能看清断口有多宽。' },
+    rats: { food: '它们饿坏了，一块肉就能引走一大片。', fire: '它们都躲着墙上的火盆。' },
+    ferry: { talk: '他说话很慢，像是在等你开口谈价钱。', trick: '递过去的钱是真是假，他只能用手摸——很容易上当。' },
+    gears: { force: '齿缝里卡着的那截旧撬棍已经锈了，一撞就松。', sound: '齿轮跟着节拍转，节拍一乱它就卡住。' },
+    cradle: { holy: '地上那圈盐还没失效，哭声一靠近就停住。', sound: '哭声里断断续续夹着一首没唱完的歌。' },
+    gas: { water: '前人用湿布捂着口鼻才走到这里。', stealth: '毒气贴着地面流，轻手轻脚就不会搅起来。' },
+    gambler: { trick: '他的牌一看就是假的——他也不介意你出千骗他。', talk: '他更想要一个能陪他说话的人。' },
+    ice: { fire: '冰面一碰到火就冒白汽。', climb: '阶梯边的铁栏杆可以抓着往下爬。' },
+    armor: { stealth: '它只追着动静转，悄悄贴墙走它就注意不到。', trick: '它分不清真人和挂起来的假人。' },
+    bats: { light: '灯一亮，它们就乱成一团。', sound: '一点响声它们就会整群飞走。' },
+    quicksand: { climb: '房梁上垂着一截绳，够得着。', water: '沙子一湿就不流了。' },
+    ghoul: { food: '它饿疯了，扔块肉它就会扑过去。', holy: '它不敢跨过那圈发黑的盐线。' },
+    well: { talk: '它只是想听一个真心的答案。', holy: '井口刻着祷词，念出来低语就会安静。' },
+    library: { stealth: '管理员只盯着书架，注意不到贴着地走的人。', light: '地图那本书的书脊会反光，灯一照就能找到。' },
+    mushroom: { stealth: '孢子只在被碰到时炸开，轻手轻脚就没事。', water: '湿润的小径上，孢子都不会飞起来。' },
+    serpent: { sound: '一只蛇头总跟着远处的声响摇摆。', trick: '两个头互相不信任，很容易被骗得吵起来。' },
+    trapped: { climb: '网绳挂在横梁上，攀上去就能解开。', talk: '他很想和你谈条件。' },
+    statues: { light: '灯光照着的石像一动也不敢动。', holy: '石像脚下压着褪色的符纸。' },
+    golem: { stealth: '它睡得正熟，轻手轻脚就不会醒。', trick: '放个一样重的假东西，它不会发觉。', holy: '它胸口的经文封印还没完全失效。' },
+    altar: { trick: '放个一样重的假东西，机关就会上当。', climb: '高台边的浮雕可以攀上去。', light: '墙上的铜镜对着同一个点——光照过去会发生什么？' },
+    lord: { talk: '它其实只是想有人陪它说话。', holy: '王座下有人留过一圈盐。', sound: '它在等有人帮它把那首歌唱完。' }
+  };
+  /** 描述里是否已有某弱点的线索词 */
+  function clueTagsIn(text, tags) { return (tags || TAG_IDS).filter(function (t) { return CLUE_WORDS[t].some(function (w) { return text.indexOf(w) >= 0; }); }); }
+
   // 房间修饰（让同一房间每局不同）
   var MODIFIERS = [
     { id: 'echo', text: '这里回声很重。', addWeak: 'sound' },
@@ -364,7 +409,8 @@
       // v2：GM 类型与设定状态
       gm: opts.gm || 'rule', mem: opts.gm && opts.gm !== 'rule' ? clone(opts.memory || newMemory()) : null,
       gmRng: RNG.make(((seed >>> 0) ^ 0x5bd1e995) >>> 0), settingLog: [], ward: 0, foreshadow: null, routeCost: null, returnExtra: 0, shortcutUsed: false,
-      dcAdj: 0, echoDone: false, counterDone: false, gmEvents: []
+      dcAdj: 0, echoDone: false, counterDone: false, gmEvents: [],
+      clueRate: opts.clueRate != null ? opts.clueRate : (CFG.clues ? 1 : 0), clueRng: RNG.make(((seed >>> 0) ^ 0x2c1b3c6d) >>> 0)
     };
     if (s.mem) s.dcAdj = s.mem.dcAdj || 0;
     enterRoom(s);
@@ -396,6 +442,13 @@
       room.extraCards.push({ id: 'set_fs', text: '兑现伏笔：' + cut(s.foreshadow.text, 18), tags: [fT], item: null, fixedClev: s.foreshadow.clev, setting: true });
     }
     if (s.mem && !room.relic) gmShapeRoom(s, room);
+    // v4：线索必现——每层描述末尾补一句明确指向某个（尚未揭示的）弱点的线索（按 clueRate；独立随机源，不影响房间序列与骰子）
+    if (s.clueRate > 0 && s.clueRng() < s.clueRate) {
+      var CT = CLUES[tpl.id] || {};
+      var cand = room.weak.filter(function (t) { return CT[t] && room.revealed.indexOf(t) < 0; });
+      if (!cand.length) cand = room.weak.filter(function (t) { return CT[t]; });
+      if (cand.length) { var ct = cand[Math.floor(s.clueRng() * cand.length)]; room.desc += ' ' + CT[ct]; room.clue = ct; }
+    }
     if (s.depth === CFG.insightFloor) { s.insight = Math.min(CFG.maxInsight, s.insight + 1); room.gotInsight = true; }
     s.room = room; s.phase = 'room'; s.settingUsedHere = false; s.observedHere = false;
     s.cards = makeCards(s);
@@ -497,7 +550,7 @@
   /** v3b：第一局第 1 层免费揭示一个弱点（新手引导；不给掷骰加值、不耗油） */
   function firstHint(s) {
     if (s.depth !== 1 || s.turns || (s.mem && s.mem.games) || s.room.revealed.length || s._firstHint) return null;
-    var t = s.room.weak[0]; if (!t) return null;
+    var t = s.room.weak.filter(function (x) { return x !== s.room.clue; })[0] || s.room.weak[0]; if (!t) return null; // v4：优先提示线索句没说到的那个弱点
     s._firstHint = true; s.room.revealed.push(t);
     return '第一层，GM 提示你：这里怕「' + TAGS[t] + '」。挑一张带「' + TAGS[t] + '」的方案卡试试。';
   }
@@ -653,7 +706,7 @@
     if (fx.relic) s.relic = true;
     s.lastTag = (plan.tags && plan.tags[0]) || null;
     s.turns++;
-    var rec = { roomName: room.name, weak: room.weak.slice(), resist: room.resist.slice(), breakdown: judge.breakdown || null, setting: !!plan.setting, depth: s.depth, room: room.id, plan: plan.text, planTags: plan.tags, item: plan.item, cleverness: judge.cleverness, roll: roll, bonus: bonus, dc: dc, total: total, tier: tier, fx: fx, dark: wasDark, hp: s.hp, oil: s.oil };
+    var rec = { roomName: room.name, clue: room.clue || null, weak: room.weak.slice(), resist: room.resist.slice(), breakdown: judge.breakdown || null, setting: !!plan.setting, depth: s.depth, room: room.id, plan: plan.text, planTags: plan.tags, item: plan.item, cleverness: judge.cleverness, roll: roll, bonus: bonus, dc: dc, total: total, tier: tier, fx: fx, dark: wasDark, hp: s.hp, oil: s.oil };
     s.history.push(rec);
     var result = { roll: roll, bonus: bonus, dc: dc, total: total, tier: tier, fx: fx, narration: judge.outcomes[tier], comment: judge.comment, cleverness: judge.cleverness, dark: wasDark, summary: fxSummary(fx, s) };
     if (s.hp <= 0) { finish(s, 'dead'); result.ended = true; return result; }
@@ -1019,7 +1072,7 @@
   }
 
   return {
-    CFG: CFG, TAGS: TAGS, ITEMS: ITEMS, ROOMS: ROOMS, RELIC_ROOMS: RELIC_ROOMS, KINDS: KINDS, SUGGEST: SUGGEST, TWISTS: TWISTS, PERSONAS: PERSONAS,
+    CFG: CFG, CLUES: CLUES, CLUE_WORDS: CLUE_WORDS, clueTagsIn: clueTagsIn, TAGS: TAGS, ITEMS: ITEMS, ROOMS: ROOMS, RELIC_ROOMS: RELIC_ROOMS, KINDS: KINDS, SUGGEST: SUGGEST, TWISTS: TWISTS, PERSONAS: PERSONAS,
     newGame: newGame, makeCards: makeCards, parseFreePlan: parseFreePlan, localJudge: localJudge, RUBRIC: RUBRIC, tagStatus: tagStatus, firstHint: firstHint, RUBRIC_EX: RUBRIC_EX, breakdownText: breakdownText, reviewLines: reviewLines, bonusText: bonusText,
     buildJudgePrompt: buildJudgePrompt, parseJudge: parseJudge, resolve: resolve, descend: descend, retreat: retreat,
     observe: observe, refill: refill, settingCards: settingCards, canSet: canSet, localSetting: localSetting,

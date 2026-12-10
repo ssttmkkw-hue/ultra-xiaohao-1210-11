@@ -102,7 +102,7 @@ for (let n = 3; n <= 6; n++) PROFILES['fixed' + n] = { desc: `smart 打法，第
  * learnState：学习型画像的跨局状态（会被修改）
  */
 export async function playGame(prof, seed, gm, learnState = {}) {
-  const s = L.newGame(seed, { gm: gm.name, memory: gm.memory });
+  const s = L.newGame(seed, { gm: gm.name, memory: gm.memory, clueRate: gm.clueRate });
   const rng = RNG.make((seed ^ 0x9e3779b9) >>> 0);
   let extras = 0, setSec = 0, guard = 0, wentDark = false, observes = 0;
   const effects = [];
@@ -114,9 +114,9 @@ export async function playGame(prof, seed, gm, learnState = {}) {
     if (s.room.relic && s.history.length && s.history[s.history.length - 1].depth === s.depth && s.hp <= 3) { L.retreat(s); continue; }
     if (s.items.includes('oil') && s.oil <= 2) L.refill(s);
     let w = [], rs = [];
-    if (prof.pW != null) ({ w, r: rs } = perceive(s, rng, prof.pW, prof.pR));
-    if (prof.observe && !s.observedHere && s.oil > L.returnCost(s) + 1 && bestVal(s, w, rs) < 2) {
-      L.observe(s); extras++; observes++; ({ w, r: rs } = perceive(s, rng, prof.pW, prof.pR));
+    if (prof.perceiveFn) ({ w, r: rs } = prof.perceiveFn(s, rng)); else if (prof.pW != null) ({ w, r: rs } = perceive(s, rng, prof.pW, prof.pR));
+    if (prof.observe === true && !s.observedHere && s.oil > L.returnCost(s) + 1 && bestVal(s, w, rs) < 2) {
+      L.observe(s); extras++; observes++; ({ w, r: rs } = prof.perceiveFn ? prof.perceiveFn(s, rng) : perceive(s, rng, prof.pW, prof.pR));
     }
     // ---- 立设定 ----
     if (mode && L.canSet(s)) {
@@ -135,16 +135,18 @@ export async function playGame(prof, seed, gm, learnState = {}) {
         break;
       }
       if (s.over || s.phase !== 'room') continue;
-      if (prof.pW != null) ({ w, r: rs } = perceive(s, rng, prof.pW, prof.pR));
+      if (prof.perceiveFn) ({ w, r: rs } = prof.perceiveFn(s, rng)); else if (prof.pW != null) ({ w, r: rs } = perceive(s, rng, prof.pW, prof.pR));
     }
-    const c = prof.plan === 'random' ? rng.pick(s.cards) : prof.plan === 'force' ? (s.cards.find(c => c.id === 'g_force') || s.cards[0]) : L.bestCard(s, w, rs);
+    s._dec = (s._dec || 0) + 1; if (!w.length) s._blind = (s._blind || 0) + 1;
+    if (prof.observe === 'blind' && !w.length && !s.observedHere && s.oil > L.returnCost(s) + 1) { L.observe(s); extras++; observes++; ({ w, r: rs } = prof.perceiveFn(s, rng)); }
+    const c = prof.planFn ? prof.planFn(s, w, rs) : prof.plan === 'random' ? rng.pick(s.cards) : prof.plan === 'force' ? (s.cards.find(c => c.id === 'g_force') || s.cards[0]) : L.bestCard(s, w, rs);
     const j = c.fixedClev != null ? L.localJudge(s, c) : await judge(s, c);
     if (L.isDark(s)) wentDark = true;
     L.resolve(s, j, c);
   }
   const plays = s.history.filter(h => h.cleverness != null);
   return {
-    seed, score: s.score, alive: s.alive, depth: s.depth, relic: s.relic, outcome: s.outcome, turns: s.turns, capped: guard >= 60,
+    seed, blind: s._blind || 0, decisions: s._dec || 0, score: s.score, alive: s.alive, depth: s.depth, relic: s.relic, outcome: s.outcome, turns: s.turns, capped: guard >= 60,
     minutes: (s.turns * SEC_PER_ROOM + extras * SEC_PER_EXTRA + setSec) / 60, wentDark, observes, effects,
     sets: effects.length, staleSeen: effects.some(e => e.stale > 0), gmEvents: s.gmEvents.slice(),
     clev: plays.map(h => h.cleverness), tiers: plays.map(h => h.tier), settingPlays: plays.filter(h => h.setting).map(h => h.tier),
