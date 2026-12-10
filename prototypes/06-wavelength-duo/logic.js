@@ -98,7 +98,10 @@
     { id: 3, name: '高手频段', bands: [[4, 4], [9, 3], [15, 2]], goal0: 17, gMin: 16, gMax: 26 }];
   var CFG_V3 = Object.assign({}, CFG_V2, { name: 'v3', adaptive: true, anchors: true, clarity: true, staged: true });
   var CFG_V4 = Object.assign({}, CFG_V3, { name: 'v4', season: true });
-  var CFG = CFG_V4;
+  // V5（第五轮，round-4 评审待办）：自适应目标防锯齿——只在「连续两局同向」（都达标 / 都没达标）时才调整目标或频段，调整后重新计数。
+  //   第四轮发现：每局都调 → 赢了下局变难 → P(赢|上局赢)=0.38 < P(赢|上局输)=0.55，连玩时"想再来"跟着输赢一高一低。
+  var CFG_V5 = Object.assign({}, CFG_V4, { name: 'v5', adaptMode: 'hys2' });
+  var CFG = CFG_V5;
 
   function gauss(r) { var u = 1 - r(), v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
 
@@ -238,6 +241,31 @@
   function bandsText(cfg) { return cfg.bands.map(function (b) { return '误差≤' + b[0] + '得' + b[1]; }).join('，'); }
   /** v3：一局结束后调整下一局的频段与目标分（写进 M，跨局保留）。规则公开写在结算页。 */
   function adaptAfterGame(M, score, cfg) {
+    var mode = (cfg && cfg.adaptMode) || 'every';
+    if (mode !== 'every') {
+      // 第五轮：两局同向才调。M.adapt = 本档本目标下最近的达标记录（+1 达标 / -1 没达标）；调整后清空。
+      var lv0 = M.lvl || 1, g0 = M.goal || LEVELS[lv0].goal0, dir = score >= g0 ? 1 : -1;
+      var hist = (M.adapt || []).concat([{ d: dir, m: score - g0 }]).slice(-2);
+      var same = hist.length === 2 && hist[0].d === hist[1].d;
+      if (mode === 'win3') { // 备选（只在模拟里比较）：最近 3 局相对目标的平均差
+        hist = (M.adapt || []).concat([{ d: dir, m: score - g0 }]).slice(-3);
+        var mm = hist.reduce(function (s, x) { return s + x.m; }, 0) / hist.length;
+        same = hist.length >= 2 && (mm >= 0 ? 1 : -1) === dir && Math.abs(mm) >= 1;
+      }
+      if (!same) {
+        M.adapt = hist; M.lvl = lv0; M.goal = g0;
+        return { lvl: lv0, levelName: LEVELS[lv0].name, goal: g0, why: (dir > 0 ? '达标' : '没达标') + ' → 目标不变（连续两局都达标才上调、都没达标才下调）', hold: true };
+      }
+      // 两局同向：按两局里"较温和"的那一局决定调多少（避免一局爆发就跳档）
+      var mild = dir > 0 ? Math.min(hist[0].m, hist[1].m) : Math.max(hist[0].m, hist[1].m);
+      M.adapt = [];
+      var r = adaptStep(M, g0 + mild, cfg);
+      r.why = '连续两局' + (dir > 0 ? '达标' : '没达标') + '：' + r.why;
+      return r;
+    }
+    return adaptStep(M, score, cfg);
+  }
+  function adaptStep(M, score, cfg) {
     var lv = M.lvl || 1, L0 = LEVELS[lv], goal = M.goal || L0.goal0, why;
     if (score >= goal + 4 && lv < 3) { lv++; goal = LEVELS[lv].goal0; why = '超出目标 4 分以上 → 升到「' + LEVELS[lv].name + '」（得分更难拿），目标 ' + goal; }
     else if (score >= goal + 4) { goal = Math.min(L0.gMax, goal + 2); why = '超出目标 4 分以上 → 目标 +2'; }
@@ -886,7 +914,7 @@
   }
 
   return {
-    SPECTRA: SPECTRA, PERSONAS: PERSONAS, PERSONA_ORDER_V1: PERSONA_ORDER_V1, CFG: CFG, CFG_V0: CFG_V0, CFG_V1: CFG_V1, CFG_V2: CFG_V2, CFG_V3: CFG_V3, CFG_V4: CFG_V4, LEVELS: LEVELS, ACH: ACH, SEASON_LEN: SEASON_LEN, SEASON_GOAL: SEASON_GOAL, knowledge: knowledge, knowledgeText: knowledgeText, seasonEnding: seasonEnding,
+    SPECTRA: SPECTRA, PERSONAS: PERSONAS, PERSONA_ORDER_V1: PERSONA_ORDER_V1, CFG: CFG, CFG_V5: CFG_V5, CFG_V0: CFG_V0, CFG_V1: CFG_V1, CFG_V2: CFG_V2, CFG_V3: CFG_V3, CFG_V4: CFG_V4, LEVELS: LEVELS, ACH: ACH, SEASON_LEN: SEASON_LEN, SEASON_GOAL: SEASON_GOAL, knowledge: knowledge, knowledgeText: knowledgeText, seasonEnding: seasonEnding,
     roundNote: roundNote, anchorWords: anchorWords, anchorText: anchorText, bandsText: bandsText, adaptAfterGame: adaptAfterGame, clarityK: clarityK,
     codeOf: codeOf, codesFor: codesFor, codeBook: codeBook, fixModel: fixModel,
     newModel: newModel, newGame: newGame, startRound: startRound, nextRound: nextRound,

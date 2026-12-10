@@ -100,7 +100,7 @@
       html += '<div class="batch">' + S.batch.map(function (c) {
         return '<button class="cand" data-add="' + c.id + '"' + (S.sel.length >= K ? ' disabled' : '') + '><span class="tile">' + itemSVG(c.id) + '<span class="lab ' + (c.yes ? 'yes' : 'no') + '">' + (c.yes ? '✔' : '✘') + '</span></span>' +
           '<span class="ct"><b>' + esc(c.text) + '</b> ' + (c.yes ? '<span class="good">要</span>' : '<span class="bad">不要</span>') + '<br><span class="small">' + esc(c.teach) + '</span>' + (c.cmp ? '<br><span class="small acc">' + esc(c.cmp) + '</span>' : '') + '</span></button>';
-      }).join('') + '</div>' + (S.sel.length && S.batch.every(function (c) { return !c.kills && c.gain <= 0.03; }) ? '<div class="coach">✅ 这 4 个都教不了它新东西——它可能已经学会了，可以直接「交给它学习」。</div>' : '') + '<div class="row"><button class="ghost" id="more">换一批 🔄</button><button class="ghost" id="all">看全部 ' + lv.pool.length + ' 个候选</button></div>';
+      }).join('') + '</div><div class="row"><button class="ghost" id="more">换一批 🔄</button><button class="ghost" id="all">看全部 ' + lv.pool.length + ' 个候选</button></div>';
     } else {
       html += '<section class="panel"><div class="row"><h3 class="grow">① 挑示例 <span class="dim small">（点选，最多 ' + K + ' 个；数字 = 教的顺序）</span></h3>' +
         '<span class="tag ' + (S.sel.length === K ? 'full' : '') + '">' + S.sel.length + ' / ' + K + '</span></div><div class="pool">';
@@ -113,7 +113,7 @@
       html += '</div><div class="row"><button class="ghost" id="bview">只看推荐的 4 个</button></div>';
     }
     if (lv.robot.kind === 'forgetful' && S.sel.length > mem) html += '<p class="small acc">⚠ ' + lv.robot.name + ' 已经忘了前 ' + (S.sel.length - mem) + ' 个（变灰的那些）。</p>';
-    html += '</section>';
+    html += '</section>' + previewHtml(lv);
     if (G.cur === 0) html += '<div class="coach">💡 ' + (S.mode === 'batch' ? '从推荐里挑一个加进去（✔ = 订单要的，✘ = 不要的），每个下面写着它能教什么。挑够了点「交给它学习」，它会去分 20 件没见过的货。' : '点几个示例（✔ = 订单要的，✘ = 不要的），再点「交给它学习」。它会自己总结规律，去分 20 件没见过的货。') + '</div>';
     if (G.cur > 0) html += '<section class="panel"><h3>② 提示卡 <span class="dim small">（可选，整局剩 ' + G.hints + ' 张；用了让它更「注意」该特征）</span></h3><div class="row hints">';
     L.FEATURES.forEach(function (f, fi) {
@@ -131,6 +131,15 @@
     var bv = $('#bview'); if (bv) bv.onclick = function () { setView('batch'); };
     stage.querySelectorAll('.hint').forEach(function (b) { b.onclick = function () { toggleHint(+b.dataset.h); }; });
     $('#go').onclick = learn;
+  }
+  // 第五轮：实时预览「它现在会怎么分」——6 件样例货（不在考题里），对照订单标对错；6 件都有把握分对 → 可以交了
+  function previewHtml(lv) {
+    var pv = L.previewSort(lv, BRAIN, S.sel, S.hint);
+    var head = '<h3>👀 它现在会怎么分 <span class="dim small">（6 件样例货，不在考题里；随你挑的示例实时变化）</span></h3>';
+    if (!S.sel.length) return '<section class="panel preview">' + head + '<p class="small dim">还没教，它只能瞎猜。挑一个示例试试，看这里怎么变。</p></section>';
+    return '<section class="panel preview' + (pv.ready ? ' ready' : '') + '">' + head + '<div class="pvrow">' + pv.items.map(function (x) {
+      return '<div class="pv ' + (x.ok ? 'ok' : x.verdict < 0 ? 'unsure' : 'bad') + '" title="' + esc(x.text) + '"><span class="tile sm">' + itemSVG(x.id) + '</span><span class="small">' + x.verdictText + '<br>' + (x.ok ? '✔对' : x.verdict < 0 ? '？' : '✘错') + '</span></div>';
+    }).join('') + '</div><p class="small' + (pv.ready ? ' good' : '') + '">' + esc(L.previewSummary(pv)) + '</p></section>';
   }
   function setView(v) { VIEW = S.mode = v; S.batch = null; try { localStorage.setItem('ux11.04.view', v); } catch (e) {} renderTeach(); }
   function toggleSel(id) {

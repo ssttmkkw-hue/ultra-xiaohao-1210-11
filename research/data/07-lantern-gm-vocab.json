@@ -1,0 +1,22 @@
+{
+  "note": "[静态审计] 第五轮线索词与方案卡同词 + 安慰剂句",
+  "sentences": 63,
+  "hasName": 63,
+  "hasClueWord": 61,
+  "resistHit": [],
+  "otherHit": [],
+  "placebo": 30,
+  "placeboClean": 30,
+  "placeboDirty": [],
+  "meanLen": {
+    "clue5": 19.5,
+    "clue4": 15.5,
+    "placebo": 15.4
+  },
+  "pairing": {
+    "games": 200,
+    "sameRooms": 200,
+    "sameCards": 200,
+    "onlyLastSentence": 200
+  }
+}

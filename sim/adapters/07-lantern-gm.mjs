@@ -16,7 +16,9 @@ export async function createSession({ seed, condition = 'model', carry, cloud })
   // 第四轮（评审 B）：条件可带 @noclue = 关掉"描述里必有一条弱点线索"（= 第三轮 v3b 的描述），用于配对对照
   const [cond0, ver] = String(condition).split('@'); condition = cond0;
   const gm = condition === 'rule' ? 'rule' : condition;
-  const S = L.newGame(seed, { gm, memory: gm === 'rule' ? null : carry?.mem || null, clueRate: ver === 'noclue' ? 0 : undefined });
+  // 第五轮（评审待办 C）：默认 = v5（线索句与方案卡做法名同词「攀爬」）；@r4clue = 第四轮线索句；@placebo = 同位置换成不含线索的氛围句（对照）
+  const clueSet = ver === 'r4clue' || ver === 'noclue' ? 'v4' : ver === 'placebo' ? 'placebo' : 'v5'; // noclue 的方案卡也保持第四轮写法
+  const S = L.newGame(seed, { gm, memory: gm === 'rule' ? null : carry?.mem || null, clueRate: ver === 'noclue' ? 0 : undefined, clueSet });
   const sources = [], effects = [];
   let pending = null, fb = '', memSaved = false, freePlans = 0;
   const seen = new Set();
@@ -58,8 +60,8 @@ export async function createSession({ seed, condition = 'model', carry, cloud })
   }
   function roomText() {
     const r = S.room, chips = [];
-    r.revealed.forEach(t => chips.push('弱点：' + L.TAGS[t]));
-    (r.observedResist || []).forEach(t => chips.push('忌：' + L.TAGS[t]));
+    r.revealed.forEach(t => chips.push('弱点：' + L.tagName(S, t)));
+    (r.observedResist || []).forEach(t => chips.push('忌：' + L.tagName(S, t)));
     r.settings.forEach(t => chips.push('设定：' + t));
     (r.gmNotes || []).forEach(t => chips.push('GM ' + t));
     if (r.gotInsight) chips.push('走到半程：灵感 +1');

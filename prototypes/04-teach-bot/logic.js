@@ -707,6 +707,53 @@
     return r.shuffle(out).map(function (c) { var t = teachNote(level, sel, c.id, hint, c.gain); return { id: c.id, yes: labelOf(level, c.id), text: objText(OBJS[c.id]), teach: t.teach, cmp: t.cmp, kills: t.kills, gain: c.gain }; });
   }
 
+  // ---------------- 第五轮（round-4 评审待办 A）：实时预览「它现在会怎么分」 ----------------
+  // 新手的卡点是"不知道什么时候算教完"。教学时一直显示：按它现在学到的，它会怎么分 6 件样例货（不在 20 件考题里；3 件该要、3 件不该要，不该要的优先放"擦边"的）。
+  // 每件给出：它会「要 / 不要 / 拿不准」（它心里各种想法加权后 ≥75% 才算有把握），并对照订单标出对错（订单本来就只有玩家看得见）。
+  // 6 件都有把握分对 → 「可以交了」。这是玩家自己也能核对的信号，不显示任何隐藏的分数。
+  function previewItems(level, n) {
+    n = n || 6;
+    if (level._preview && level._preview.length) return level._preview;
+    var r = RNG.make(((level.ruleIdx + 1) * 104729 + level.idx * 7 + 3) >>> 0);
+    var used = {}; level.test.forEach(function (x) { used[x] = 1; });
+    var fresh = [], spare = [];
+    for (var i = 0; i < N_OBJ; i++) if (!used[i]) (level.pool.indexOf(i) < 0 ? fresh : spare).push(i);
+    function take(want, k) {
+      var c = r.shuffle(fresh.filter(function (x) { return level.rule.ext[x] === want; }));
+      if (!want) c = c.filter(function (x) { return isNearMiss(level.rule, x); }).concat(c.filter(function (x) { return !isNearMiss(level.rule, x); }));
+      if (c.length < k) c = c.concat(r.shuffle(spare.filter(function (x) { return level.rule.ext[x] === want; })));
+      return c.slice(0, k);
+    }
+    var half = Math.floor(n / 2), out = r.shuffle(take(1, half).concat(take(0, n - half)));
+    level._preview = out;
+    return out;
+  }
+  /** 学生（某档大脑）在当前示例下，对若干物件判「要」的概率 */
+  function pYesFor(brain, level, exIds, hint, ids) {
+    if (brain === 'rule') {
+      var mem = memOf(level.robot, exIds), memL = mem.map(function (id) { return labelOf(level, id); }), w = nnWeights(level.robot, hint);
+      return ids.map(function (id) { return mem.length ? nnLabel(id, mem, memL, w).label : 0.5; });
+    }
+    var d;
+    if (brain === 'literal') { var m = memOf(level.robot, exIds); d = learnDist(level.robot, m, m.map(function (id) { return labelOf(level, id); }), hint); }
+    else if (brain === 'fuzzy' || brain === 'fuzzy2') { var m2 = memOf(level.robot, exIds); d = flatten(learnDist(level.robot, m2, m2.map(function (id) { return labelOf(level, id); }), hint), brain === 'fuzzy2' ? FUZZ2 : FUZZ); }
+    else d = learnDistPed(level, exIds, hint);
+    return ids.map(function (id) { var p = 0; for (var k = 0; k < d.length; k++) if (d[k].h.ext[id]) p += d[k].p; return p; });
+  }
+  function previewSort(level, brain, exIds, hint) {
+    var ids = previewItems(level), ps = pYesFor(brain, level, exIds, hint, ids);
+    var items = ids.map(function (id, i) {
+      var p = ps[i], v = p >= 0.75 ? 1 : p <= 0.25 ? 0 : -1, truth = labelOf(level, id);
+      return { id: id, text: objText(OBJS[id]), truth: truth, p: Math.round(p * 100), verdict: v, verdictText: v === 1 ? '要' : v === 0 ? '不要' : '拿不准', ok: v === truth };
+    });
+    var sure = items.filter(function (x) { return x.ok; }).length, unsure = items.filter(function (x) { return x.verdict < 0; }).length;
+    return { items: items, sure: sure, unsure: unsure, wrong: items.length - sure - unsure, n: items.length, ready: exIds.length > 0 && sure === items.length };
+  }
+  function previewSummary(pv) {
+    return pv.ready ? '✅ ' + pv.n + ' 件它都有把握分对——可以交了（再加示例只是保险）。'
+      : '有把握分对 ' + pv.sure + '/' + pv.n + (pv.unsure ? '，拿不准 ' + pv.unsure : '') + (pv.wrong ? '，会分错 ' + pv.wrong : '') + ' → 再挑能纠正它的示例';
+  }
+
   function newGame(seed) {
     var s = seed == null ? (Math.random() * 4294967296) >>> 0 : seed >>> 0;
     var rng = RNG.make(s);
@@ -752,6 +799,6 @@
     BRAINS: BRAINS, PED: PED, TIERS: TIERS, creditText: creditText, flatten: flatten, studentLearn: studentLearn, expectedAccFor: expectedAccFor, learnDistPed: learnDistPed, nnLearn: nnLearn,
     teachQuality: teachQuality, explainErrors: explainErrors, explainText: explainText, codebook: codebook, codeItem: codeItem,
     buildCloudStudentMessages: buildCloudStudentMessages, parseCloudStudent: parseCloudStudent, parseRuleDSL: parseRuleDSL, decodeText: decodeText,
-    personalityPick: personalityPick, suggestBatch: suggestBatch, teachNote: teachNote, buildMouthMessages: buildMouthMessages, parseMouth: parseMouth, memOf: memOf
+    personalityPick: personalityPick, suggestBatch: suggestBatch, previewItems: previewItems, pYesFor: pYesFor, previewSort: previewSort, previewSummary: previewSummary, teachNote: teachNote, buildMouthMessages: buildMouthMessages, parseMouth: parseMouth, memOf: memOf
   };
 });

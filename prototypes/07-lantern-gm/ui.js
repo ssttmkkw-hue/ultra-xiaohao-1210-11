@@ -9,6 +9,8 @@
   var MEM_KEY = 'ux11.lantern.mem', MODE_KEY = 'ux11.lantern.gm';
 
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var TAGNAMES = Object.keys(L.TAGS).map(function (t) { return L.TAGS[t]; });
+  function tagMark(h) { return h.replace(/「([^」]{1,3})」/g, function (m, w) { return TAGNAMES.indexOf(w) >= 0 ? '<b class="tagw">' + w + '</b>' : m; }); }
   function src(s) { return '<span class="src">[' + (SRC[s] || s) + ']</span>'; }
   function wait(ms) { return fast ? Promise.resolve() : new Promise(function (r) { setTimeout(r, ms); }); }
   function loadMem() { try { return JSON.parse(localStorage.getItem(MEM_KEY) || 'null'); } catch (e) { return null; } }
@@ -60,7 +62,7 @@
     $('floor').textContent = r.relic ? '最底层' : '第 ' + S.depth + ' 层';
     $('roomName').textContent = r.name;
     $('gmName').textContent = 'GM：' + L.PERSONAS[S.persona].name + ' · ' + gmLabel();
-    $('roomDesc').textContent = r.desc;
+    $('roomDesc').innerHTML = tagMark(esc(r.desc)); // 第五轮：线索里的「做法名」与方案卡上的同一个词用同一个样式标出（所见即所用）
     var chips = r.revealed.map(function (t) { return '<span class="chip">弱点：' + L.TAGS[t] + '</span>'; });
     (r.observedResist || []).forEach(function (t) { chips.push('<span class="chip no">忌：' + L.TAGS[t] + '</span>'); });
     r.settings.forEach(function (t) { chips.push('<span class="chip set">设定：' + esc(t) + '</span>'); });
@@ -78,7 +80,7 @@
       $('darkWarn').classList.toggle('hidden', !L.isDark(S));
       $('cards').innerHTML = S.cards.map(function (c, i) {
         var k = c.setting ? '设定卡 · 巧妙度固定 ' + c.fixedClev : (c.item ? '用' + L.ITEMS[c.item].name + (L.ITEMS[c.item].consumable ? '（会用掉）' : '') + ' · ' : '') + '做法：' + L.tagStatus(S, c.tags || []);
-        return '<button class="card' + (c.setting ? ' setcard' : '') + '" data-i="' + i + '"><span class="t">' + esc(c.text) + '</span><span class="k">' + k + '</span></button>';
+        return '<button class="card' + (c.setting ? ' setcard' : '') + '" data-i="' + i + '"><span class="t">' + esc(c.text) + '</span><span class="k">' + tagMark(esc(k)) + '</span></button>';
       }).join('');
       $('btnObserve').disabled = S.observedHere;
       $('btnSet').disabled = !L.canSet(S);

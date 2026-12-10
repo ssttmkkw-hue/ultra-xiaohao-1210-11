@@ -73,3 +73,11 @@ table.sum td,table.sum th{padding:6px 4px;border-bottom:1px solid #2c3240;text-a
 .cand{display:flex;gap:10px;align-items:center;text-align:left;background:#151820;border:2px solid #2c3240;border-radius:12px;padding:6px;min-height:0}
 .cand:hover{border-color:var(--acc)}.cand .tile{width:64px;height:64px;flex:none;border:none}.cand .ct{flex:1;line-height:1.35}
 .chosen{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;margin:6px 0}.tile.sm{width:52px;height:52px}
+/* 第五轮：实时预览「它现在会怎么分」 */
+.preview .pvrow { display: flex; flex-wrap: wrap; gap: 6px; }
+.preview .pv { display: flex; flex-direction: column; align-items: center; width: 52px; text-align: center; border-radius: 8px; padding: 3px 0; border: 2px solid transparent; }
+.preview .pv .tile.sm { width: 40px; height: 40px; }
+.preview .pv.ok { border-color: #45b866; }
+.preview .pv.bad { border-color: #e5534b; }
+.preview .pv.unsure { border-color: #999; border-style: dashed; }
+.preview.ready { outline: 2px solid #45b866; }

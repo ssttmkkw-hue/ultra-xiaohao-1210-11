@@ -17,7 +17,8 @@ export async function createSession({ seed, condition = 'model', carry, cloud })
   const persona = carry?.persona || PERS[seed % PERS.length];
   // model@v3fixed：第三轮的一切改动保留，只关掉自适应目标/频段（固定标准频段、目标 22）——研究报告 02 的 H1 实验
   // model@v3 = 第三轮单局版（无搭档季），第四轮 A 的对照组
-  const cfgX = ver === 'v2' ? L.CFG_V2 : ver === 'v3' ? L.CFG_V3 : ver === 'v3fixed' ? Object.assign({}, L.CFG_V3, { adaptive: false, goal: 22, bands: L.CFG_V2.bands, levelName: '标准频段' }) : undefined;
+  // 第五轮：默认 v5（两局同向才调目标）；model@v4 = 第四轮搭档季（每局都调），第五轮 B 的对照组
+  const cfgX = ver === 'v2' ? L.CFG_V2 : ver === 'v3' ? L.CFG_V3 : ver === 'v4' ? L.CFG_V4 : ver === 'v3fixed' ? Object.assign({}, L.CFG_V3, { adaptive: false, goal: 22, bands: L.CFG_V2.bands, levelName: '标准频段' }) : undefined;
   const G = L.newGame({ seed, persona, modeling: condition !== 'rule', model: carry?.M || undefined, cfg: cfgX });
   const sources = [];
   let phase = 'start'; // start → (ai: clue → guess) / (player: pick → [pick2] → guessed) → reveal
@@ -46,7 +47,7 @@ export async function createSession({ seed, condition = 'model', carry, cloud })
     if (G.cur.type === 'ai') { await aiClue(); phase = 'guess'; } else phase = 'pick';
   }
   await begin();
-  const isV3 = G.cfg.name === 'v3' || G.cfg.name === 'v4';
+  const isV3 = ['v3', 'v4', 'v5'].includes(G.cfg.name); // 第五轮：漏了 v5 会让第一局失去渐进引导（第五轮自查发现并修正）
   const isV4 = !!G.cfg.season;
   const firstGame = isV3 && G.stage === 1;
   const hud = () => isV3

@@ -100,3 +100,4 @@ body.low .vignette{background:radial-gradient(ellipse at 50% 30%,rgba(0,0,0,0) 3
 .bd li.p{color:#8fd88f}.bd li.m{color:#f08a7a}.bd li.z{color:#aaa}
 .review{text-align:left;max-height:40vh;overflow:auto;margin-top:8px}
 .review li{margin:4px 0}
+.tagw{display:inline-block;padding:0 6px;margin:0 1px;border-radius:6px;background:#3a2f12;color:#f0b44c;border:1px solid #f0b44c;font-weight:700}

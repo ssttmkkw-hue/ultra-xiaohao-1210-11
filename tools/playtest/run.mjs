@@ -6,7 +6,8 @@
 //        [--seed 100] [--conc 5] [--tester qwen-plus] [--aimodel qwen-plus] [--out 文件名] [--maxSteps 60]
 import fs from 'node:fs';
 import path from 'node:path';
-import { PERSONAS, PERSONA_KEYS } from './personas.mjs';
+import { PERSONAS as OLD_PERSONAS, PERSONA_KEYS, NEW_PERSONAS, NEW_PERSONA_KEYS } from './personas.mjs';
+const PERSONAS = { ...OLD_PERSONAS, ...NEW_PERSONAS };
 import { cloudChat as rawChat } from '../cloud.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
@@ -16,12 +17,14 @@ const name = args[0];
 if (!name) { console.error('需要 adapter 名，如 06-wavelength-duo'); process.exit(1); }
 const A = await import(path.join(ROOT, 'sim/adapters', name + '.mjs'));
 const conds = opt('conds', A.meta.defaultCondition || 'default').split(',');
-const personas = opt('personas', PERSONA_KEYS.join(',')).split(',');
+// 第五轮：--personas new = 7 个新人设；all = 旧 5 + 新 7
+const personas = opt('personas', PERSONA_KEYS.join(',')).replace(/^new$/, NEW_PERSONA_KEYS.join(',')).replace(/^all$/, PERSONA_KEYS.concat(NEW_PERSONA_KEYS).join(',')).split(',');
 const GAMES = +opt('games', 2), SEED = +opt('seed', 100), CONC = +opt('conc', 5), MAXSTEPS = +opt('maxSteps', 60);
 const TESTER = opt('tester', 'qwen-plus'), AIMODEL = opt('aimodel', 'qwen-plus');
 const OUT = opt('out', name + '.json');
 // 第四轮：--hist all = 每局开局时把之前所有局的结果和自己的一句话都告诉试玩者（默认只给上一局的想法）。连玩 5~6 局时用来检验"会不会厌倦"
 const HIST = opt('hist', 'last');
+const EXTRA = opt('extra', '');
 
 export async function chat(messages, o = {}) {
   for (let k = 0; k < 4; k++) {
@@ -113,7 +116,14 @@ async function playOne({ P, cond, seed, carry, gameNo, prevNotes }) {
   let interview = null, ir = null;
   for (let k = 0; k < 3 && !interview; k++) { ir = await testerChat(iq, { model: TESTER, temperature: 0.7, max_tokens: 500 }); interview = parseJSON(ir.text); }
   interview = interview || { raw: cut(ir.text || ir.error, 300) };
-  return { gameNo, seed, steps, result, interview, invalidTotal, firstDecisionSec: firstDecisionChars == null ? null : Math.round(firstDecisionChars / 8 + 2 * trivialBefore + 3), carry: s.carry ? s.carry() : null };
+  // 第五轮：--extra conf = 主访谈之后另开一次补充提问（主访谈题目逐字不变，保证可比）。用于 07 的"线索只影响自信感"假设
+  let extra = null;
+  if (EXTRA === 'conf') {
+    const eq = [{ role: 'system', content: `${P.desc}\n你刚试玩完一个网页小游戏，正在接受试玩访谈的补充提问。按你的人设如实回答。只输出 JSON。` },
+      { role: 'user', content: `游戏：${A.meta.title}（第 ${gameNo} 局）\n结果：${result.text}\n你这局的内心独白（节选）：${inner}\n\n请输出 JSON：{"confidence":1-5的整数(这局你选办法的时候，平均有多大把握它会管用),"attrib":"这局的结果主要取决于什么：只能从 运气/我自己的判断/游戏给的提示/说不清 里选一个","readClue":"这局里有没有哪句描述让你一下子知道这层怕什么？有就原样写出那句话，没有就写空字符串","why":"为什么这样选(一句话)"}` }];
+    for (let k = 0; k < 3 && !extra; k++) { const er = await testerChat(eq, { model: TESTER, temperature: 0.7, max_tokens: 300 }); extra = parseJSON(er.text); }
+  }
+  return { gameNo, seed, steps, result, interview, extra, invalidTotal, firstDecisionSec: firstDecisionChars == null ? null : Math.round(firstDecisionChars / 8 + 2 * trivialBefore + 3), carry: s.carry ? s.carry() : null };
 }
 
 async function session(pk, cond, idx) {

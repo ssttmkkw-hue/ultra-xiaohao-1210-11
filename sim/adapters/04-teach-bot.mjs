@@ -22,7 +22,10 @@ export async function createSession({ seed, condition = 'model', carry, cloud })
   const batchMode = ver !== 'pool' && ver !== 'pool2';
   // 第四轮 C 第二版（@b2 / @pool2，两组同样处理）：第一版跑测里 LLM 试玩者在"用提示卡/收回提示卡"上来回切（233 次）、格子满了仍看到 [aN] 编号，
   // 这两点是文字接口的问题而不是玩法本身：v2 起提示卡每单选定后不再列出"收回"，格子满时推荐只作展示、不带编号。
-  const v2 = ver === 'b2' || ver === 'pool2';
+  const v2 = ver !== 'batch' && ver !== 'pool'; // 第五轮起所有新条件都沿用 v2 的文字接口修正
+  // 第五轮（评审待办 A，同种子配对的三组都基于 v2）：@b2 = 第四轮推荐视图（无"教完"信号）· @cue = @b2 + 第四轮看数据后加的提示（4 个推荐都教不了新东西时）
+  //   · @pv（= 默认，网页版）= @b2 + 实时预览「它现在会怎么分」6 件样例 + 6 件都有把握分对时「可以交了」
+  const showCue = ver === 'cue', showPreview = ver === 'pv' || !ver;
   const G = L.newGame(seed);
   const brain = ['rule', 'model', 'cloud', 'literal', 'fuzzy', 'fuzzy2'].includes(condition) ? condition : 'model';
   const tierName = (L.TIERS.find(t => t.brain === brain) || {}).name || L.BRAINS[brain].name;
@@ -38,6 +41,13 @@ export async function createSession({ seed, condition = 'model', carry, cloud })
   function batch() { if (!S.batch) { S.batch = L.suggestBatch(S.lv, lb, S.sel, S.hint, { exclude: S.shown }); S.batch.forEach(c => { if (!S.shown.includes(c.id)) S.shown.push(c.id); }); S.batchViews++; } return S.batch; }
   start();
   const name = id => L.objText(L.obj(id));
+  const pvLog = []; // 每次教学画面上预览的状态（第五轮分析用）
+  function previewText() {
+    const pv = L.previewSort(S.lv, lb === 'model' ? 'model' : lb, S.sel, S.hint);
+    pvLog.push({ level: G.cur + 1, sel: S.sel.length, sure: pv.sure, ready: pv.ready });
+    if (!S.sel.length) return '\n👀 它现在会怎么分（6 件样例货，不在考题里）：还没教，它只能瞎猜。';
+    return '\n👀 它现在会怎么分（6 件样例货，不在考题里；对错按订单）：\n' + pv.items.map(x => `  ${x.text} → 它会：${x.verdictText} ${x.ok ? '✔对' : x.verdict < 0 ? '？' : '✘错'}`).join('\n') + '\n  ' + L.previewSummary(pv);
+  }
   const hud = () => `第 ${G.cur + 1}/5 单 · 星 ${G.results.reduce((a, r) => a + (r ? r.stars : 0), 0)}/15 · 提示卡 ${G.hints}`;
   function robotLine(lv) { const r = lv.robot; return `机器人：${r.name}（${r.title}）—— ${r.kind === 'forgetful' ? '只记得最后选的 ' + r.memory + ' 个示例，顺序很重要' : r.desc} 天生偏爱看：${L.FEATURES[r.bias].name}`; }
   async function learn() {
@@ -68,7 +78,8 @@ export async function createSession({ seed, condition = 'model', carry, cloud })
           : G.cur === 1 && !S.retaught ? '\n🔓 新解锁：提示卡（整局 2 张），让它更「注意」某个特征。' : '';
         return { text: `${hud()}\n${lv.title}（${lv.tierName}）· 学生能力：${tierName}\n🔒 订单（只有你看得见）：${lv.orderText}\n${robotLine(lv)}\n已选 ${S.sel.length}/${lv.K}：${S.sel.length ? '\n' + chosen : '（无）'}\n推荐的 4 个候选（每个都标了它能教什么）：\n` +
           (v2 && full ? '（格子满了：交给它学习，或撤掉一个再换）\n' : '') + B.map((c, i) => `  ${v2 && full ? '·' : `[a${i}]`} ${c.text} ${c.yes ? '✔要' : '✘不要'} —— ${c.teach}${c.cmp ? '；' + c.cmp : ''}`).join('\n') +
-          (!ver && S.sel.length && B.every(c => !c.kills && c.gain <= 0.03) ? '\n✅ 这 4 个都教不了它新东西——它可能已经学会了，可以直接交给它学习。' : '') +
+          (showCue && S.sel.length && B.every(c => !c.kills && c.gain <= 0.03) ? '\n✅ 这 4 个都教不了它新东西——它可能已经学会了，可以直接交给它学习。' : '') +
+          (showPreview ? previewText() : '') +
           (S.hint >= 0 ? `\n提示卡：注意${L.FEATURES[S.hint].name}` : '') + (S.retaught ? '\n（补课中，本关 -15 分）' : '') + tip, actions: acts };
       }
       if (phase === 'teach') {
@@ -151,7 +162,8 @@ export async function createSession({ seed, condition = 'model', carry, cloud })
         const wrong = S.ev.res.filter(r => r.got !== r.truth);
         const why = L.explainText(lv, S.sel, R);
         const credit = brain === 'rule' ? '' : L.creditText(lv, S.sel, R);
-        log.push({ level: G.cur + 1, mode: S.mode, switchedAll: !!S.switchedAll, batchViews: S.batchViews, correct: S.ev.correct, errors: why.e.errors, attributable: why.e.attributable, kind: why.e.kind, used: S.sel.length, hint: S.hint, q: +L.teachQuality(lv, S.sel).toFixed(3) });
+        const pvNow = L.previewSort(lv, lb === 'model' ? 'model' : lb, S.sel, S.hint);
+        log.push({ pvReady: pvNow.ready, pvSure: pvNow.sure, level: G.cur + 1, mode: S.mode, switchedAll: !!S.switchedAll, batchViews: S.batchViews, correct: S.ev.correct, errors: why.e.errors, attributable: why.e.attributable, kind: why.e.kind, used: S.sel.length, hint: S.hint, q: +L.teachQuality(lv, S.sel).toFixed(3) });
         fb = `传送带结果：${S.ev.correct}/20 分对，${'★'.repeat(S.ev.stars)}${'☆'.repeat(3 - S.ev.stars)}，本关 ${S.ev.score} 分。\n${lv.robot.name}：${R.ruleText} ${S.ev.react}\n真正的订单：${lv.orderText}` +
           (credit && S.ev.correct >= 14 ? `\n✨ 为什么对？${credit}` : '') +
           (why.text ? `\n🔍 为什么错？${why.text}` : '') +
@@ -171,7 +183,7 @@ export async function createSession({ seed, condition = 'model', carry, cloud })
       const f = L.finalScore(G);
       const errs = log.reduce((s, x) => s + x.errors, 0), att = log.reduce((s, x) => s + x.attributable, 0);
       return { win: f.stars >= 10, score: f.stars, text: `${f.grade} ${f.stars}/15 星（≥10 星算赢）总分 ${f.total}，学生：${tierName}`,
-        metrics: { brain, sources, levels: log, attributableRate: errs ? +(att / errs).toFixed(2) : null, meanQuality: +(log.reduce((s, x) => s + x.q, 0) / Math.max(1, log.length)).toFixed(3) } };
+        metrics: { brain, sources, levels: log, preview: pvLog, attributableRate: errs ? +(att / errs).toFixed(2) : null, meanQuality: +(log.reduce((s, x) => s + x.q, 0) / Math.max(1, log.length)).toFixed(3) } };
     },
     carry() { return { prevStars: L.finalScore(G).stars }; },
   };
