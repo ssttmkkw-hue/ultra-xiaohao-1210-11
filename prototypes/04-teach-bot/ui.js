@@ -1,0 +1,230 @@
+/* 04-teach-bot UI：只调用 GameLogic 的 API */
+(function () {
+  'use strict';
+  var L = window.GameLogic, AI = window.AI;
+  var $ = function (s) { return document.querySelector(s); };
+  var stage = $('#stage'), hud = $('#hud');
+  var COLORS = ['#e5534b', '#4c8df0', '#45b866', '#f2c230'];
+  var DARK = ['#8f2a24', '#23508f', '#23703b', '#9a7710'];
+  var SRC = { local: '本地 AI', cloud: '云端 AI', fallback: '云端失败→本地回退' };
+
+  var G = null;      // 整局
+  var S = null;      // 当前关状态 {lv, sel:[], hint, retaught, learned, ev}
+  var busy = false;
+  var instant = false; // __smoke 用：跳过动画
+
+  // ---------- 绘制物件 ----------
+  function starPts(cx, cy, R, r) {
+    var p = [];
+    for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r : R; p.push((cx + rr * Math.cos(a)).toFixed(1) + ',' + (cy + rr * Math.sin(a)).toFixed(1)); }
+    return p.join(' ');
+  }
+  function shapeEl(shape, s, extra) {
+    if (shape === 0) return '<circle cx="50" cy="50" r="' + 40 * s + '" ' + extra + '/>';
+    if (shape === 1) { var w = 72 * s; return '<rect x="' + (50 - w / 2) + '" y="' + (50 - w / 2) + '" width="' + w + '" height="' + w + '" rx="' + 7 * s + '" ' + extra + '/>'; }
+    if (shape === 2) { var h = 82 * s, b = 88 * s, y0 = 50 - h * 0.55; return '<polygon points="50,' + y0 + ' ' + (50 + b / 2) + ',' + (y0 + h) + ' ' + (50 - b / 2) + ',' + (y0 + h) + '" stroke-linejoin="round" ' + extra + '/>'; }
+    return '<polygon points="' + starPts(50, 53, 46 * s, 20 * s) + '" stroke-linejoin="round" ' + extra + '/>';
+  }
+  function itemSVG(id) {
+    var o = L.obj(id), c = o.f[0], s = o.f[2] === 0 ? 1 : 0.6;
+    var out = '<svg viewBox="0 0 100 100" class="item" role="img" aria-label="' + L.objText(o) + '">' + shapeEl(o.f[1], s, 'fill="' + COLORS[c] + '" stroke="' + DARK[c] + '" stroke-width="4"');
+    if (o.f[3] === 1) out += shapeEl(o.f[1], s, 'fill="url(#pt-stripe)"');
+    if (o.f[3] === 2) out += shapeEl(o.f[1], s, 'fill="url(#pt-dot)"');
+    return out + '</svg>';
+  }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function starsStr(n) { return '★★★'.slice(0, n) + '<span class="dim">' + '☆☆☆'.slice(0, 3 - n) + '</span>'; }
+
+  // ---------- HUD ----------
+  function renderHud() {
+    if (!G) { hud.innerHTML = ''; return; }
+    var st = G.results.reduce(function (a, r) { return a + r.stars; }, 0), sc = G.results.reduce(function (a, r) { return a + r.score; }, 0);
+    var dots = G.levels.map(function (lv, i) {
+      var r = G.results[i]; var cls = i === G.cur && !r ? 'cur' : r ? 'done s' + r.stars : '';
+      return '<span class="lvdot ' + cls + '" title="' + esc(lv.title) + '">' + (r ? r.stars + '★' : i + 1) + '</span>';
+    }).join('');
+    hud.innerHTML = '<div class="row"><div class="lvdots">' + dots + '</div><div class="grow"></div>' +
+      '<span class="tag">⭐ ' + st + '/15</span><span class="tag">💯 ' + sc + '</span><span class="tag">🃏 提示卡 ' + G.hints + '</span></div>';
+  }
+
+  // ---------- 流程 ----------
+  function newGame(seed) {
+    G = L.newGame(seed);
+    startLevel();
+  }
+  function startLevel() {
+    var lv = G.levels[G.cur];
+    S = { lv: lv, sel: [], hint: -1, retaught: false, learned: null, ev: null, src: null };
+    renderHud(); renderTeach();
+  }
+
+  function robotCard(lv) {
+    var r = lv.robot;
+    return '<div class="robot panel2"><div class="avatar">' + r.emoji + '</div><div><b>' + esc(r.name) + '</b> <span class="tag">' + r.title + '</span>' +
+      '<div class="dim small">' + esc(r.kind === 'forgetful' ? '只记得最后选的 ' + r.memory + ' 个示例——顺序很重要！' : r.desc) + '</div>' +
+      '<div class="small">天生偏爱看：<b class="acc">' + L.FEATURES[r.bias].name + '</b></div></div></div>';
+  }
+
+  function renderTeach() {
+    var lv = S.lv, K = lv.K, mem = lv.robot.memory;
+    var html = '<section class="panel">' +
+      '<div class="row"><h2 class="grow">' + esc(lv.title) + ' <span class="tag">' + lv.tierName + '</span></h2></div>' +
+      '<div class="order"><span class="lock">🔒 只有你看得见</span><div class="otext">订单：' + esc(lv.orderText) + '</div></div>' +
+      robotCard(lv) + '</section>';
+    html += '<section class="panel"><div class="row"><h3 class="grow">① 挑示例 <span class="dim small">（点选，最多 ' + K + ' 个；数字 = 教的顺序）</span></h3>' +
+      '<span class="tag ' + (S.sel.length === K ? 'full' : '') + '">' + S.sel.length + ' / ' + K + '</span></div><div class="pool">';
+    lv.pool.forEach(function (id) {
+      var i = S.sel.indexOf(id), y = L.labelOf(lv, id);
+      var forgotten = i >= 0 && S.sel.length - i > mem;
+      html += '<button class="tile ' + (i >= 0 ? 'on' : '') + (forgotten ? ' forgot' : '') + '" data-id="' + id + '" title="' + L.objText(L.obj(id)) + '">' +
+        itemSVG(id) + '<span class="lab ' + (y ? 'yes' : 'no') + '">' + (y ? '✔' : '✘') + '</span>' + (i >= 0 ? '<span class="ord">' + (i + 1) + '</span>' : '') + '</button>';
+    });
+    html += '</div>';
+    if (lv.robot.kind === 'forgetful' && S.sel.length > mem) html += '<p class="small acc">⚠ ' + lv.robot.name + ' 已经忘了前 ' + (S.sel.length - mem) + ' 个（变灰的那些）。</p>';
+    html += '</section>';
+    html += '<section class="panel"><h3>② 提示卡 <span class="dim small">（可选，整局剩 ' + G.hints + ' 张；用了让它更「注意」该特征）</span></h3><div class="row hints">';
+    L.FEATURES.forEach(function (f, fi) {
+      var dis = S.hint !== fi && G.hints <= 0;
+      html += '<button class="hint ' + (S.hint === fi ? 'on' : '') + '" data-h="' + fi + '"' + (dis ? ' disabled' : '') + '>注意' + f.name + '</button>';
+    });
+    html += '</div></section>';
+    html += '<div class="actions"><button class="primary big" id="go"' + (S.sel.length ? '' : ' disabled') + '>交给 ' + esc(lv.robot.name) + ' 学习 →</button>' +
+      (S.retaught ? '<span class="small dim">补课中（本关 -15 分）</span>' : '') + '</div>';
+    stage.innerHTML = html;
+    stage.querySelectorAll('.tile').forEach(function (b) { b.onclick = function () { toggleSel(+b.dataset.id); }; });
+    stage.querySelectorAll('.hint').forEach(function (b) { b.onclick = function () { toggleHint(+b.dataset.h); }; });
+    $('#go').onclick = learn;
+  }
+  function toggleSel(id) {
+    var i = S.sel.indexOf(id);
+    if (i >= 0) S.sel.splice(i, 1); else if (S.sel.length < S.lv.K) S.sel.push(id); else return;
+    renderTeach();
+  }
+  function toggleHint(h) {
+    if (S.hint === h) { S.hint = -1; G.hints++; }
+    else { if (S.hint < 0) { if (G.hints <= 0) return; G.hints--; } S.hint = h; }
+    renderHud(); renderTeach();
+  }
+
+  function learn() {
+    if (busy || !S.sel.length) return;
+    busy = true;
+    var btn = $('#go'); if (btn) { btn.disabled = true; btn.textContent = '🤔 ' + S.lv.robot.name + ' 思考中…'; }
+    var lv = S.lv, ex = S.sel.slice(), hint = S.hint;
+    return AI.decide({
+      messages: AI.isCloud() ? L.buildCloudMessages(lv, ex, hint) : null,
+      parse: function (t) { return L.parseCloudReply(t, lv.test.length); },
+      local: function () { return L.robotLearn(lv, ex, hint, G.rng); },
+      temperature: 0.7, max_tokens: 400, timeoutMs: 20000
+    }).then(function (r) {
+      busy = false;
+      S.learned = r.value; S.src = r.source;
+      renderLearned();
+    }, function () { busy = false; renderTeach(); });
+  }
+
+  function renderLearned() {
+    var lv = S.lv, R = S.learned;
+    var html = '<section class="panel">' + robotCard(lv) +
+      '<div class="speech"><div class="who">' + lv.robot.emoji + ' ' + esc(lv.robot.name) + ' 说：<span class="src">' + SRC[S.src] + '</span></div><div class="say">' + esc(R.speech) + '</div>' +
+      (R.alts && R.alts.length ? '<div class="small dim">（也犹豫过：' + R.alts.map(function (a) { return esc(a.text) + ' ' + a.p + '%'; }).join('；') + '）</div>' : '') + '</div>' +
+      '<div class="order mini"><span class="lock">🔒 真正的订单</span><div class="otext">' + esc(lv.orderText) + '</div></div>' +
+      '<div class="small dim">它学了 ' + (lv.robot.kind === 'forgetful' ? Math.min(S.sel.length, lv.robot.memory) + '（共给了 ' + S.sel.length + '）' : S.sel.length) + ' 个示例' + (S.hint >= 0 ? '，提示卡：注意' + L.FEATURES[S.hint].name : '') + '。</div>' +
+      '</section><div class="actions"><button class="primary big" id="run">上岗分拣！🏭</button>' +
+      (S.retaught ? '' : '<button class="ghost" id="redo">补课：改示例（-15 分，仅一次）</button>') + '</div>';
+    stage.innerHTML = html;
+    $('#run').onclick = function () { runBelt(); };
+    var rd = $('#redo'); if (rd) rd.onclick = function () { S.retaught = true; S.learned = null; renderTeach(); };
+  }
+
+  function runBelt() {
+    var lv = S.lv, R = S.learned;
+    S.ev = L.evaluate(lv, R.labels, S.sel.length, S.retaught);
+    var html = '<section class="panel"><div class="row"><h3 class="grow">🏭 传送带 · ' + esc(lv.robot.name) + ' 独立上岗</h3><button class="ghost" id="skip">快进 ⏩</button></div>' +
+      '<div class="belt"><div class="beltline"></div><div class="beltcur" id="cur"></div></div>' +
+      '<div class="bins"><div class="bin yes"><div class="bh">✔ 要</div><div class="bi" id="bin1"></div></div><div class="bin no"><div class="bh">✘ 不要</div><div class="bi" id="bin0"></div></div></div>' +
+      '<div class="small dim" id="tally">0 / 20</div></section>';
+    stage.innerHTML = html;
+    var i = 0, ok = 0, timer = null, done = false;
+    function place(k) {
+      var r = S.ev.res[k]; if (r.got === r.truth) ok++;
+      var el = document.createElement('div');
+      el.className = 'mini-item ' + (r.got === r.truth ? 'right' : 'wrong');
+      el.innerHTML = itemSVG(r.id) + '<span class="mk">' + (r.got === r.truth ? '✓' : '✗') + '</span>';
+      $('#bin' + r.got).appendChild(el);
+      $('#tally').textContent = (k + 1) + ' / 20 · 分对 ' + ok;
+    }
+    function step() {
+      if (done) return;
+      if (i >= S.ev.res.length) { done = true; setTimeout(finishLevel, instant ? 0 : 500); return; }
+      var r = S.ev.res[i];
+      var cur = $('#cur'); cur.innerHTML = itemSVG(r.id); cur.className = 'beltcur in';
+      setTimeout(function () { if (done) return; cur.className = 'beltcur out ' + (r.got ? 'to-yes' : 'to-no'); place(i); i++; timer = setTimeout(step, 120); }, 220);
+    }
+    $('#skip').onclick = function () { if (done) return; done = true; clearTimeout(timer); while (i < S.ev.res.length) { place(i); i++; } finishLevel(); };
+    if (instant) { $('#skip').onclick(); return; }
+    step();
+  }
+
+  function finishLevel() {
+    var lv = S.lv, ev = S.ev, R = S.learned;
+    G.results[G.cur] = ev;
+    renderHud();
+    var wrong = ev.res.filter(function (r) { return r.got !== r.truth; });
+    var html = '<section class="panel result"><div class="bigstars">' + starsStr(ev.stars) + '</div>' +
+      '<div class="center"><b>' + ev.correct + ' / 20</b> 分对 · 本关 <b class="acc">' + ev.score + '</b> 分</div>' +
+      '<div class="center small dim">准确 ' + ev.correct + '×5' + (ev.spare ? ' + 省 ' + ev.spare + ' 格×4' : '') + (S.retaught ? ' − 补课 15' : '') + '</div>' +
+      '<div class="speech"><div class="who">' + lv.robot.emoji + ' ' + esc(lv.robot.name) + '<span class="src">' + SRC[S.src] + '</span></div><div class="say">' + esc(R.ruleText) + '<br>' + esc(ev.react) + '</div></div>' +
+      '<div class="small">真正的订单：<b>' + esc(lv.orderText) + '</b></div>';
+    if (wrong.length) {
+      html += '<h3>分错的 ' + wrong.length + ' 件</h3><div class="wrongs">' + wrong.map(function (r) {
+        return '<div class="mini-item wrong" title="' + L.objText(L.obj(r.id)) + '">' + itemSVG(r.id) + '<span class="mk">' + (r.truth ? '该要' : '不该要') + '</span></div>';
+      }).join('') + '</div>';
+    }
+    html += '</section><div class="actions"><button class="primary big" id="next">' + (G.cur < G.levels.length - 1 ? '下一单 →' : '看总成绩 🏁') + '</button></div>';
+    stage.innerHTML = html;
+    $('#next').onclick = function () { G.cur++; if (G.cur < G.levels.length) startLevel(); else renderEnd(); };
+  }
+
+  function renderEnd() {
+    var f = L.finalScore(G);
+    renderHud();
+    var rows = G.levels.map(function (lv, i) { var r = G.results[i]; return '<tr><td>' + esc(lv.title) + '</td><td>' + lv.robot.emoji + lv.robot.title + '</td><td>' + r.correct + '/20</td><td>' + starsStr(r.stars) + '</td><td>' + r.score + '</td></tr>'; }).join('');
+    stage.innerHTML = '<section class="panel result"><h2 class="center">🏁 ' + esc(f.grade) + '</h2><div class="bigstars center">⭐ ' + f.stars + ' / 15</div>' +
+      '<div class="center">总分 <b class="acc">' + f.total + '</b>' + (G.hints ? '（含剩余提示卡 ' + G.hints + '×5）' : '') + '</div>' +
+      '<table class="sum"><tr><th>订单</th><th>机器人</th><th>分对</th><th>星</th><th>分</th></tr>' + rows + '</table>' +
+      '<p class="small dim center">每局的规则、候选池、机器人偏好都会重新随机。局号 ' + G.seed + '</p></section>' +
+      '<div class="actions"><button class="primary big" id="again">再来一局 🔄</button></div>';
+    $('#again').onclick = function () { newGame(); window.scrollTo(0, 0); };
+  }
+
+  // ---------- 启动 ----------
+  AI.mountToggle('#ai-toggle');
+  try { if (localStorage.getItem('ux11.04.seen')) $('#help').open = false; localStorage.setItem('ux11.04.seen', '1'); } catch (e) {}
+  newGame();
+
+  // 冒烟：本地 AI 自动打完整局（对照式挑示例），返回摘要
+  window.__smoke = async function () {
+    var prevMode = AI.settings.mode; instant = true;
+    if (prevMode === 'cloud') AI.setMode('local');
+    newGame(20261211);
+    for (var k = 0; k < 5; k++) {
+      var lv = S.lv, pos = lv.pool.filter(function (id) { return L.labelOf(lv, id); }), neg = lv.pool.filter(function (id) { return !L.labelOf(lv, id); });
+      for (var j = 0; S.sel.length < lv.K && (j < pos.length || j < neg.length); j++) {
+        if (j < pos.length && S.sel.length < lv.K) toggleSel(pos[j]);
+        if (j < neg.length && S.sel.length < lv.K) toggleSel(neg[j]);
+      }
+      if (k === 2) toggleHint(lv.rule.feats[0]);
+      await learn();
+      $('#run').click();
+      $('#next').click();
+    }
+    var f = L.finalScore(G);
+    var out = { levels: G.results.length, stars: f.stars, total: f.total, grade: f.grade, endScreen: !!$('#again') };
+    instant = false;
+    if (prevMode === 'cloud') AI.setMode('cloud');
+    newGame(20261211); // 留一个新局的第一关画面供截图
+    toggleSel(S.lv.pool[0]); toggleSel(S.lv.pool[1]);
+    return out;
+  };
+})();

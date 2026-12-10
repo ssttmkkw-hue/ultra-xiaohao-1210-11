@@ -1,0 +1,97 @@
+/* 夜话吹牛骰：油灯 + 木桌 + 茶馆氛围 */
+:root{--wood:#2a1f17;--wood2:#3a2a1e;--lamp:#f0b44c;--ivory:#f3ead8;--red:#c8372d;--felt:#1d2a24}
+body{background:radial-gradient(ellipse at 50% -10%,rgba(240,180,76,.18),transparent 55%),var(--bg)}
+.brand h1{letter-spacing:2px;color:var(--lamp);text-shadow:0 0 14px rgba(240,180,76,.35)}
+.brand .sub{margin:0}
+.small{font-size:12px}
+.how ol{margin:6px 0 0;padding-left:20px;font-size:14px}
+.how li{margin:3px 0}
+.how summary{cursor:pointer;color:var(--lamp)}
+
+/* 对手 */
+.opp{background:linear-gradient(180deg,var(--wood2),var(--panel));border:1px solid #4a3828}
+.opp-head{display:flex;gap:10px;align-items:center}
+.avatar{width:52px;height:52px;flex:0 0 52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;background:radial-gradient(circle at 35% 30%,#5a4330,#22180f);color:var(--lamp);border:2px solid #6b4f34;box-shadow:0 0 18px rgba(240,180,76,.2)}
+.avatar.think{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 28px rgba(240,180,76,.6)}}
+.opp-name{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.cups{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.cup{width:30px;height:30px;border-radius:7px;background:linear-gradient(180deg,#5b3b25,#2d1d12);border:1px solid #7a5638;display:flex;align-items:center;justify-content:center;color:#a88;font-size:13px}
+.cup.lost{opacity:.15}
+.trust{margin-top:10px}
+.trust-top{display:flex;justify-content:space-between;font-size:13px}
+.trust-bar{height:8px;border-radius:99px;background:#11141a;overflow:hidden;margin-top:4px}
+.trust-bar i{display:block;height:100%;width:50%;background:linear-gradient(90deg,var(--bad),var(--lamp),var(--good));filter:blur(1.2px);transition:width .8s}
+.notes{font-size:12.5px;color:#d9c7a3;margin-top:6px}
+.notes p{margin:2px 0}
+.notes p:before{content:'✎ ';color:var(--lamp)}
+.say{margin-top:10px;background:#11141a;border-radius:12px;padding:10px 12px;min-height:48px;position:relative;font-size:15.5px}
+.say:before{content:'';position:absolute;left:22px;top:-8px;border:8px solid transparent;border-top:0;border-bottom-color:#11141a}
+.say .bidtxt{display:inline-block;margin-top:4px;font-weight:700;color:var(--lamp);font-size:17px}
+
+/* 桌面 */
+.board{background:radial-gradient(ellipse at center,#24352c,var(--felt));border:1px solid #2f4438}
+.board-top{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.cur-bid{text-align:center;font-size:30px;font-weight:800;margin:6px 0;color:var(--ivory);letter-spacing:1px}
+.cur-bid .who{font-size:13px;font-weight:400;color:var(--dim);display:block;letter-spacing:0}
+.cur-bid .die{vertical-align:middle;margin-left:4px}
+.log{max-height:170px;font-size:13.5px}
+.log .ln{display:flex;gap:6px;align-items:baseline;padding:3px 0;border-bottom:1px dashed rgba(255,255,255,.06)}
+.log .ln .w{flex:0 0 auto;color:var(--dim);font-size:12px}
+.log .ln .t{flex:1;min-width:0;overflow-wrap:anywhere}
+.log .ln b{color:var(--lamp)}
+.tone{font-size:11px;padding:0 6px;border-radius:99px;background:#333a48;color:#cfd3da;margin-left:4px;white-space:nowrap}
+.tone.t-自信{background:#3b4f2e}.tone.t-示弱{background:#4b3a52}.tone.t-挑衅{background:#5b2f2b}.tone.t-沉默{background:#3a3f4a}
+
+/* 骰子 */
+.die{width:40px;height:40px;border-radius:9px;background:linear-gradient(145deg,#fffaf0,#e6dcc6);display:inline-grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:5px;box-shadow:0 2px 0 #b9ab8f,0 4px 8px rgba(0,0,0,.4);flex:0 0 auto}
+.die i{width:7px;height:7px;border-radius:50%;background:#222;place-self:center;visibility:hidden}
+.die i.on{visibility:visible}
+.die.red i{background:var(--red)}
+.die.sm{width:28px;height:28px;padding:3px;border-radius:6px}
+.die.sm i{width:5px;height:5px}
+.die.hit{outline:3px solid var(--lamp);outline-offset:1px}
+.die.dim{opacity:.35}
+.my-dice{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 10px}
+.me-top{display:flex;justify-content:space-between}
+
+/* 操作 */
+.qrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+.step{width:44px;padding:0;font-size:20px}
+.qval{min-width:58px;text-align:center;font-size:15px}
+.qval b{font-size:24px;color:var(--lamp)}
+.faces{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+.faces button{padding:3px;min-height:44px;min-width:44px;background:transparent;border:2px solid transparent;border-radius:10px}
+.faces button.sel{border-color:var(--lamp);background:rgba(240,180,76,.12)}
+.faces button:disabled{opacity:.25}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}
+.card{text-align:left;font-size:13.5px;padding:8px 10px;background:#232833;border:1px solid #384050;min-height:48px;line-height:1.35}
+.card .tone{margin:0 0 2px;display:inline-block}
+.card.sel{border-color:var(--lamp);background:#2e2a20}
+.free{margin-top:8px}
+.free input{width:100%}
+.acts{display:flex;gap:8px;margin-top:10px}
+.acts .big{flex:1;font-size:18px;min-height:50px}
+.status{margin-top:6px;min-height:18px;text-align:center}
+
+/* 揭骰 / 结算 */
+.reveal h2{margin-top:0}
+.rv-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0 8px}
+.rv-lab{font-size:13px;color:var(--dim);width:100%}
+.verdict{font-size:18px;font-weight:700;margin:8px 0}
+.bidlist{font-size:13px;margin:6px 0}
+.bidlist p{margin:3px 0}
+.flag{font-size:11px;padding:0 6px;border-radius:99px;margin-left:4px}
+.flag.b{background:#5b2f2b;color:#ffd6d1}.flag.h{background:#2e4b2e;color:#d8f5d6}
+.stat-tbl{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}
+.stat-tbl td,.stat-tbl th{border-bottom:1px solid #333a48;padding:4px;text-align:center}
+.persona-card{background:linear-gradient(135deg,#3a2a1e,#1e222b);border:1px solid #6b4f34;border-radius:12px;padding:10px;margin:8px 0}
+.modal .acts button{flex:1}
+@media (max-width:520px){
+  .cur-bid{font-size:26px}
+  .die{width:36px;height:36px;padding:4px}
+  .die i{width:6px;height:6px}
+  .faces button{min-width:42px;padding:2px}
+  .faces .die{width:32px;height:32px;padding:4px}
+  .faces .die i{width:5px;height:5px}
+}

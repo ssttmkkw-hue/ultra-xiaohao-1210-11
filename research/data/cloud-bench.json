@@ -1,0 +1,125 @@
+{
+  "when": "2026-12-10T18:50:19.621Z",
+  "cors": {
+    "preflight null": {
+      "status": 204,
+      "allowOrigin": "null",
+      "allowMethods": "POST",
+      "allowHeaders": "content-type"
+    },
+    "post null": {
+      "status": 200,
+      "allowOrigin": "*"
+    },
+    "preflight http://localhost:8080": {
+      "status": 204,
+      "allowOrigin": "http://localhost:8080",
+      "allowMethods": "POST",
+      "allowHeaders": "content-type"
+    },
+    "post http://localhost:8080": {
+      "status": 200,
+      "allowOrigin": "*"
+    },
+    "preflight https://example.github.io": {
+      "status": 204,
+      "allowOrigin": "https://example.github.io",
+      "allowMethods": "POST",
+      "allowHeaders": "content-type"
+    },
+    "post https://example.github.io": {
+      "status": 200,
+      "allowOrigin": "*"
+    }
+  },
+  "runs": [
+    {
+      "model": "qwen-plus",
+      "ok": true,
+      "ms": 1196,
+      "jsonOk": true,
+      "text": "{\"line\":\"嘿嘿，信老金，准没错！\",\"mood\":\"cocky\"}"
+    },
+    {
+      "model": "qwen-plus",
+      "ok": true,
+      "ms": 1143,
+      "jsonOk": true,
+      "text": "{\"line\":\"四个六？我信你个鬼！\",\"mood\":\"cocky\"}"
+    },
+    {
+      "model": "qwen-plus",
+      "ok": true,
+      "ms": 1209,
+      "jsonOk": true,
+      "text": "{\"line\":\"四个六，你敢跟吗？\",\"mood\":\"cocky\"}"
+    },
+    {
+      "model": "qwen-plus",
+      "ok": true,
+      "ms": 1115,
+      "jsonOk": true,
+      "text": "{\"line\":\"嘿嘿，信老金，准没错！\",\"mood\":\"cocky\"}"
+    },
+    {
+      "model": "qwen-plus",
+      "ok": true,
+      "ms": 1088,
+      "jsonOk": true,
+      "text": "{\"line\":\"四个六？我信你个鬼！\",\"mood\":\"cocky\"}"
+    },
+    {
+      "model": "qwen4-max",
+      "ok": true,
+      "ms": 1853,
+      "jsonOk": true,
+      "text": "{\"line\":\"四个六，稳稳的。不信？你开啊。\",\"mood\":\"cocky\"}"
+    },
+    {
+      "model": "qwen4-max",
+      "ok": true,
+      "ms": 1725,
+      "jsonOk": true,
+      "text": "{\"line\":\"四个六，不多不少，你信不信？\",\"mood\":\"cocky\"}"
+    },
+    {
+      "model": "qwen4-max",
+      "ok": true,
+      "ms": 1546,
+      "jsonOk": true,
+      "text": "{\"line\":\"四个六，稳得很，你跟不跟？\",\"mood\":\"cocky\"}"
+    },
+    {
+      "model": "qwen4-max",
+      "ok": true,
+      "ms": 1688,
+      "jsonOk": true,
+      "text": "{\"line\":\"四个六，不多不少，你信不信？\",\"mood\":\"cocky\"}"
+    },
+    {
+      "model": "qwen4-max",
+      "ok": true,
+      "ms": 1592,
+      "jsonOk": true,
+      "text": "{\"line\":\"四个六，稳得很，你跟不跟？\",\"mood\":\"cocky\"}"
+    }
+  ],
+  "agg": {
+    "qwen-plus": {
+      "n": 5,
+      "ok": 5,
+      "jsonOk": 5,
+      "meanMs": 1150,
+      "maxMs": 1209,
+      "minMs": 1088
+    },
+    "qwen4-max": {
+      "n": 5,
+      "ok": 5,
+      "jsonOk": 5,
+      "meanMs": 1681,
+      "maxMs": 1853,
+      "minMs": 1546
+    }
+  }
+}

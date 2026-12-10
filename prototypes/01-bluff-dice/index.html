@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>夜话吹牛骰</title>
+<link rel="stylesheet" href="../_shared/base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>夜话吹牛骰</h1>
+    <p class="sub">一盏油灯，一壶茶，一个看不透的陌生人。它在读你，你也在读它。</p>
+  </div>
+  <div id="ai-toggle"></div>
+</header>
+
+<details id="howto" class="panel how">
+  <summary>怎么玩（点开/收起）</summary>
+  <ol>
+    <li>你和对手各 5 颗暗骰。轮流叫「场上<b>至少 N 个 X 点</b>」，每次要比上一口大（数量更多，或数量相同点数更大；点数大小 2&lt;3&lt;4&lt;5&lt;6&lt;1）。</li>
+    <li><b>1 点是万能的</b>，可以当任何点数（但叫「几个 1」时只算 1）。</li>
+    <li>不信对方就<b>开</b>：揭开所有骰子数一数，够数则开的人输，不够则叫的人输。输的一方掉 1 颗骰，掉光出局。</li>
+    <li>每次叫价配一句<b>台词</b>。对手说话的语气和它是否在吹牛<b>有关但不绝对</b>；它也在记你的台词和你吹牛的频率。</li>
+    <li>每局一次<b>盯眼</b>：偷看它的一颗骰。局末揭晓它的性格。</li>
+  </ol>
+</details>
+
+<section class="panel opp" id="opp">
+  <div class="opp-head">
+    <div class="avatar" id="opp-avatar">?</div>
+    <div class="grow">
+      <div class="opp-name"><b id="opp-name">对面的陌生人</b> <span class="tag" id="opp-persona">性格：？？？</span></div>
+      <div class="cups" id="opp-cups"></div>
+    </div>
+  </div>
+  <div class="trust">
+    <div class="trust-top"><span>它对你：<b id="trust-label">将信将疑</b></span><span class="dim small">模糊估计</span></div>
+    <div class="trust-bar"><i id="trust-fill"></i></div>
+    <div class="notes" id="opp-notes"></div>
+  </div>
+  <div class="say" id="opp-say"><span class="dim">（它端起茶，等你开口）</span></div>
+</section>
+
+<section class="panel board">
+  <div class="board-top">
+    <span class="tag" id="round-info">第 1 轮</span>
+    <span class="tag" id="dice-info"></span>
+  </div>
+  <div class="cur-bid" id="cur-bid">还没人叫</div>
+  <div class="log" id="log"></div>
+</section>
+
+<section class="panel me" id="me">
+  <div class="me-top"><span class="dim small">你的骰子</span><span class="dim small" id="me-hint"></span></div>
+  <div class="my-dice" id="my-dice"></div>
+
+  <div class="ctrl" id="ctrl">
+    <div class="qrow">
+      <button class="ghost step" id="q-minus" aria-label="减少数量">－</button>
+      <div class="qval"><b id="q-val">1</b> 个</div>
+      <button class="ghost step" id="q-plus" aria-label="增加数量">＋</button>
+      <div class="faces" id="faces"></div>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="free hidden" id="free-wrap">
+      <input type="text" id="free-text" maxlength="40" placeholder="（云端模式）自己说一句，AI 会判断语气">
+    </div>
+    <div class="acts">
+      <button class="primary big" id="btn-bid">叫！</button>
+      <button class="danger big" id="btn-ch">开！</button>
+      <button class="ghost" id="btn-peek" title="偷看对手一颗骰，每局一次">盯眼 ×1</button>
+    </div>
+    <div class="status dim small" id="status"></div>
+  </div>
+</section>
+
+<div class="modal hidden" id="modal"><div class="panel" id="modal-body"></div></div>
+
+<script src="../_shared/rng.js"></script>
+<script src="../_shared/ai-client.js"></script>
+<script src="logic.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

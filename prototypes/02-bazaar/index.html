@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>夜市砍价 · 读人、试探、在贪心和成交之间</title>
+<link rel="stylesheet" href="../_shared/base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>🏮 夜市砍价</h1>
+    <p class="sub">本金 100 文，一条街 6 个摊。读懂商贩的话，砍到底价，又别把人逼走。</p>
+  </div>
+  <div id="ai-toggle"></div>
+</header>
+
+<details id="rules" class="panel rules">
+  <summary>玩法说明（点开 / 收起）</summary>
+  <ol>
+    <li>每摊商贩有<b>隐藏底价</b>、性格和一个<b>软肋</b>。出价 + 选一种话术（或自己说一句），他会还价。</li>
+    <li>他的话会<b>漏底</b>："进货都不止"多半是你出价低于底价了——但<b>精明</b>的会装。外貌描述也只是七成准。</li>
+    <li>话术对路、戳中软肋会大幅让步；连用同一招会越来越不灵。脸色（灯笼）灭光他就<b>翻脸走人</b>，消息传开，后面的摊更难砍。</li>
+    <li>每轮交涉耗 1 刻更漏，整夜 24 刻。夜末收货客按行情收走你的货。总资产 ≥125 小赚，≥145 好手，≥165 大师。</li>
+  </ol>
+</details>
+
+<section class="hud panel" id="hud"></section>
+<nav class="street" id="street" aria-label="摊位"></nav>
+
+<main class="stage">
+  <section class="panel stall" id="stall"></section>
+  <section class="panel talk" id="talkPanel">
+    <div class="log" id="log" aria-live="polite"></div>
+    <div id="controls"></div>
+  </section>
+</main>
+
+<div class="modal hidden" id="endModal"><div class="panel" id="endBody"></div></div>
+
+<script src="../_shared/rng.js"></script>
+<script src="../_shared/ai-client.js"></script>
+<script src="logic.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

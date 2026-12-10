@@ -1,0 +1,87 @@
+/* 一盏灯下：暖黄灯光 + 地窖暗色 */
+:root{--bg:#100e0b;--panel:#1c1915;--panel2:#2a251e;--acc:#f2b450;--fg:#ece3d4;--dim:#a39886}
+body{background:radial-gradient(ellipse at 50% -10%,#3a2c17 0%,#16120d 45%,#0c0a08 100%) fixed;font-family:"Songti SC","Noto Serif CJK SC","STSong",-apple-system,"PingFang SC","Microsoft YaHei",serif}
+h1{letter-spacing:.2em;color:var(--acc);text-shadow:0 0 18px rgba(242,180,80,.35)}
+.panel{background:rgba(28,25,21,.92);border:1px solid #2f2920}
+.help summary{cursor:pointer;color:var(--acc)}
+.help ol{margin:8px 0 0;padding-left:20px;font-size:14px}.help li{margin:4px 0}
+.small{font-size:12px}
+
+/* 状态栏 */
+.status{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:center}
+.lamp-wrap{display:flex;align-items:center;gap:8px}
+.lamp{position:relative;width:44px;height:62px}
+.lamp-body{position:absolute;bottom:0;left:6px;width:32px;height:30px;border-radius:6px 6px 12px 12px;background:linear-gradient(#6b5330,#3a2c18);border:1px solid #87683a}
+.flame{position:absolute;left:50%;bottom:28px;width:18px;height:30px;margin-left:-9px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;
+  background:radial-gradient(ellipse at 50% 70%,#fff6d6 0%,#ffd36b 35%,#f08a24 70%,rgba(240,100,30,0) 100%);
+  box-shadow:0 0 22px 8px rgba(255,180,70,.35);transform-origin:50% 100%;animation:flick 1.6s infinite alternate ease-in-out;transition:transform .6s,opacity .6s}
+@keyframes flick{0%{transform:scale(var(--s,1)) rotate(-2deg)}50%{transform:scale(calc(var(--s,1)*1.06),calc(var(--s,1)*.94)) rotate(2deg)}100%{transform:scale(calc(var(--s,1)*.95),calc(var(--s,1)*1.05)) rotate(-1deg)}}
+.flame.out{opacity:0;animation:none}
+.oil-num{display:flex;flex-direction:column;line-height:1.1}.oil-num b{font-size:22px;color:var(--acc)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:14px}
+.stat{display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-width:0}
+.hp{color:#e5645b;letter-spacing:1px}.insight{color:#9fd3ff;letter-spacing:2px}
+.items{display:flex;gap:4px;flex-wrap:wrap}.items .tag{color:var(--fg)}
+.relic{background:var(--acc);color:#221a0c;border-radius:6px;padding:0 6px;font-size:12px;font-weight:700}
+.depth{grid-column:1/-1;display:flex;gap:4px;align-items:center}
+.depth span{flex:1;height:8px;border-radius:4px;background:#2c261e;position:relative}
+.depth span.done{background:#7a5c2c}.depth span.cur{background:var(--acc);box-shadow:0 0 8px var(--acc)}
+.depth span.relicf{outline:1px dashed var(--acc)}
+.depth em{font-style:normal;font-size:12px;color:var(--dim);white-space:nowrap}
+
+/* 房间 */
+.room-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.room-head h2{margin:0;font-size:19px}
+.floor{color:var(--acc);font-size:13px;border:1px solid #6b5330;border-radius:6px;padding:0 6px}
+.gm{margin-left:auto;font-size:12px;color:var(--dim)}
+.desc{font-size:16px;line-height:1.8;margin:8px 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.chip{font-size:12px;border-radius:999px;padding:1px 8px;background:#26301f;color:#b9e0a0}
+.chip.no{background:#3a2020;color:#f0a8a0}.chip.set{background:#1f2a38;color:#a8cdf0}
+.meta-row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--dim);margin:6px 0}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.card{text-align:left;background:linear-gradient(#2d271f,#231e18);border:1px solid #3d3428;min-height:64px;display:flex;flex-direction:column;gap:2px;justify-content:center}
+.card .t{font-size:15px}.card .k{font-size:12px;color:var(--dim)}
+.card:hover{border-color:var(--acc)}
+.free{display:flex;gap:8px;margin-top:8px}.free input{flex:1;min-width:0}
+.tools{margin-top:8px}.tools button{font-size:13px;min-height:38px;padding:6px 10px}
+.between{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+button.big{min-height:54px;font-size:16px}
+.thinking{margin-top:8px;color:var(--acc);font-size:14px;display:flex;gap:8px;align-items:center}
+.thinking .dot{width:10px;height:10px;border-radius:50%;background:var(--acc);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.25}}
+
+/* 结果 */
+.result{background:#14110d;border:1px solid #3d3428;border-radius:10px;padding:10px;margin:8px 0}
+.result .judge{font-size:14px;color:#d8c9a8}
+.result .clev{display:inline-block;font-weight:700;color:var(--acc);margin-right:6px}
+.dice{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}
+.die{width:46px;height:46px;border-radius:10px;background:#efe4cf;color:#2a1d0c;font-size:22px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 0 #9b8460}
+.die.roll{animation:spin .5s ease-out}
+@keyframes spin{from{transform:rotate(-200deg) scale(.6)}to{transform:none}}
+.tier{font-weight:700;padding:2px 8px;border-radius:6px}
+.tier.full{background:#284a22;color:#b8f0a0}.tier.partial{background:#4a3c18;color:#f0d890}.tier.fail{background:#4a1f1c;color:#f0a8a0}
+.narr{font-size:15px;line-height:1.75;margin:4px 0}
+.fx{font-size:13px;color:var(--dim)}
+
+.log{max-height:340px;font-size:14px}
+.log .entry{border-left:2px solid #3d3428;padding:2px 0 2px 8px;margin:6px 0}
+.log .entry.full{border-color:#5c9a4c}.log .entry.partial{border-color:#b8953c}.log .entry.fail{border-color:#b04a40}.log .entry.set{border-color:#4c7ab0}
+.set-cards{display:grid;gap:8px}
+.set-cards button{text-align:left}
+.end{text-align:center}.end .score{font-size:48px;color:var(--acc);font-weight:800;text-shadow:0 0 20px rgba(242,180,80,.4)}
+
+/* 黑暗模式 */
+.vignette{position:fixed;inset:0;pointer-events:none;z-index:40;transition:background .8s;background:radial-gradient(ellipse at 50% 30%,rgba(0,0,0,0) 55%,rgba(0,0,0,.35) 100%)}
+body.dark .vignette{background:radial-gradient(circle at 50% 35%,rgba(0,0,0,.05) 0,rgba(0,0,0,.6) 45%,rgba(0,0,0,.88) 100%)}
+body.low .vignette{background:radial-gradient(ellipse at 50% 30%,rgba(0,0,0,0) 35%,rgba(0,0,0,.55) 100%)}
+.modal{z-index:60}
+
+@media (max-width:520px){
+  .stats{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr 1fr;gap:6px}
+  .card{min-height:58px;padding:8px}
+  .card .t{font-size:14px}
+  .desc{font-size:15px}
+  .gm{margin-left:0;width:100%}
+}

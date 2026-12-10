@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>教它分拣 · 机器教学小游戏</title>
+<link rel="stylesheet" href="../_shared/base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="defs" aria-hidden="true" width="0" height="0">
+  <defs>
+    <pattern id="pt-stripe" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4.5" height="11" fill="rgba(255,255,255,.6)"/></pattern>
+    <pattern id="pt-dot" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="6.5" cy="6.5" r="2.8" fill="rgba(255,255,255,.75)"/></pattern>
+  </defs>
+</svg>
+
+<div class="topbar">
+  <div>
+    <h1>📦 教它分拣</h1>
+    <p class="sub">你知道规则，机器人不知道。只用几个示例，把它教会。</p>
+  </div>
+  <div id="ai-toggle"></div>
+</div>
+
+<details class="panel help" id="help" open>
+  <summary>怎么玩（点击折叠）</summary>
+  <ol>
+    <li>每一单有一条<b>订单规则</b>，只有你看得见。机器人只能看你挑的<b>示例</b>（✔ 要 / ✘ 不要，自动标好）。</li>
+    <li>从候选池里挑 ≤K 个示例，可以花一张<b>提示卡</b>（整局 2 张）让它「注意」某个特征。</li>
+    <li>机器人会说出它猜的规则，然后在 20 件新货的传送带上独立分拣。准确率决定星级。</li>
+    <li>三种机器人性格不同：死板（爱最简单的解释）、爱脑补（爱加条件）、健忘（只记最后几个）。预判它会怎么误解！</li>
+    <li>省下的示例格 +4 分/格，剩余提示卡 +5 分/张。</li>
+  </ol>
+</details>
+
+<div class="hud panel" id="hud"></div>
+<main id="stage"></main>
+
+<script src="../_shared/rng.js"></script>
+<script src="../_shared/ai-client.js"></script>
+<script src="logic.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
