@@ -96,7 +96,7 @@
   }
   function startGame(seed, tutorial) {
     gen++;
-    G = L.newGame({ seed: tutorial ? 808 : seed, mate: tutorial ? 'jing' : prefs.mate, eaves: tutorial ? 'feng' : prefs.eaves, carry: tutorial ? null : save[prefs.mate] || null, tutorial: !!tutorial });
+    G = L.newGame({ seed: tutorial ? 808 : seed, mate: tutorial ? 'wen' : prefs.mate, eaves: tutorial ? 'feng' : prefs.eaves, carry: tutorial ? null : save[prefs.mate] || null, tutorial: !!tutorial });
     beginRound();
   }
 
@@ -219,6 +219,7 @@
   }
 
   function renderEnd() {
+    if (window.Playtest) Playtest.gameEnd({ win: !!(G.result && G.result.win), score: G.scoreT, tutorial: !!G.tutorial });
     if (G.tutorial) {
       try { localStorage.setItem(NS + 'tutDone', '1'); } catch (e) {}
       $('#stage').innerHTML = '<section class="panel center"><h2>教程完成</h2><p>我方 ' + G.scoreT + ' : ' + G.scoreE + ' ' + esc(G.E.name) + '</p>' +

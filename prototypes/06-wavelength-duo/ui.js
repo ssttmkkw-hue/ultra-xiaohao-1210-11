@@ -219,6 +219,7 @@
   }
   function renderEnd() {
     var r = G.result; renderHud(); saveModel();
+    if (window.Playtest) Playtest.gameEnd({ win: r.win, score: r.score });
     var rows = G.history.map(function (h) {
       return '<tr><td>' + h.n + '</td><td>' + (h.type === 'ai' ? G.P.icon + '出' : '你出') + '</td><td>' + esc(h.l + '↔' + h.r) + '</td><td>' + h.clues.map(esc).join('+') + '</td><td>' + h.target + ' / ' + h.guess + '</td><td class="pts' + h.pts + '">+' + h.pts + (h.bonus ? '🔐+' + h.bonus : '') + '</td></tr>';
     }).join('');

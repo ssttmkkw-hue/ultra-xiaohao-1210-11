@@ -15,7 +15,9 @@ export async function createSession({ seed, condition = 'model', carry, cloud })
   // 条件可带版本后缀：model@v2 = 第二轮配置（对照用）；默认第三轮配置 v3
   const [cond0, ver] = String(condition).split('@'); condition = cond0;
   const persona = carry?.persona || PERS[seed % PERS.length];
-  const G = L.newGame({ seed, persona, modeling: condition !== 'rule', model: carry?.M || undefined, cfg: ver === 'v2' ? L.CFG_V2 : undefined });
+  // model@v3fixed：第三轮的一切改动保留，只关掉自适应目标/频段（固定标准频段、目标 22）——研究报告 02 的 H1 实验
+  const cfgX = ver === 'v2' ? L.CFG_V2 : ver === 'v3fixed' ? Object.assign({}, L.CFG_V3, { adaptive: false, goal: 22, bands: L.CFG_V2.bands, levelName: '标准频段' }) : undefined;
+  const G = L.newGame({ seed, persona, modeling: condition !== 'rule', model: carry?.M || undefined, cfg: cfgX });
   const sources = [];
   let phase = 'start'; // start → (ai: clue → guess) / (player: pick → [pick2] → guessed) → reveal
   let fb = '';

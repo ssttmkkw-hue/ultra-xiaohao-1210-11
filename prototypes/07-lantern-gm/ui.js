@@ -241,6 +241,7 @@
     $('endReview').innerHTML = '<summary>复盘：GM 为什么这样判</summary><ul>' + L.reviewLines(S).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
     logEntry(S.alive ? 'full' : 'fail', '<b>结局：' + t.textContent + '</b>　得分 ' + S.score);
     $('endModal').classList.remove('hidden');
+    if (window.Playtest) Playtest.gameEnd({ win: !!(S.alive && (S.relic || S.score >= 15)), score: S.score });
   }
 
   // ---------- 绑定 ----------

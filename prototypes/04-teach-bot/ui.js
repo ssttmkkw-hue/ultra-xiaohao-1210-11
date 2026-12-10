@@ -225,6 +225,7 @@
   function renderEnd() {
     var f = L.finalScore(G);
     renderHud();
+    if (window.Playtest && !instant) Playtest.gameEnd({ win: f.stars >= 10, score: f.stars });
     var rows = G.levels.map(function (lv, i) { var r = G.results[i]; return '<tr><td>' + esc(lv.title) + '</td><td>' + lv.robot.emoji + lv.robot.title + '</td><td>' + r.correct + '/20</td><td>' + starsStr(r.stars) + '</td><td>' + r.score + '</td></tr>'; }).join('');
     stage.innerHTML = '<section class="panel result"><h2 class="center">🏁 ' + esc(f.grade) + '</h2><div class="bigstars center">⭐ ' + f.stars + ' / 15</div>' +
       '<div class="center">总分 <b class="acc">' + f.total + '</b>' + (G.hints ? '（含剩余提示卡 ' + G.hints + '×5）' : '') + '</div>' +

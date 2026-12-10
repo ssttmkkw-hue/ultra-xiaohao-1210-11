@@ -1,18 +1,58 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI 共玩原型合集</title><link rel="stylesheet" href="_shared/base.css">
-<style>.card{display:block;text-decoration:none;color:var(--fg)}.card:hover{filter:brightness(1.12)}.card b{color:var(--acc)}</style></head>
+<style>.card{display:block;text-decoration:none;color:var(--fg)}.card:hover{filter:brightness(1.12)}.card b{color:var(--acc)}
+.rank{display:inline-block;min-width:22px;height:22px;border-radius:11px;background:var(--acc);color:#111;text-align:center;font-weight:700;font-size:13px;margin-right:6px}
+#ptBox textarea{width:100%;min-height:120px;font-size:12px}.done{color:var(--good)}.arch a{color:var(--dim)}</style></head>
 <body>
 <h1>AI × 玩家 共玩原型合集</h1>
-<p class="sub">每个原型默认用本地规则 AI（离线可玩）；页面顶部可切换"云端 AI"（qwen-plus / qwen4-max）。一局 3~8 分钟。</p>
+<p class="sub">按推荐顺序玩。每个原型一局 3~8 分钟，打开就能玩（离线，本地规则 AI）。右上角可切"云端 AI"。</p>
 <div id="ai-toggle"></div>
-<a class="panel card" href="01-bluff-dice/index.html"><b>01 夜话吹牛骰</b> · AI 对手 + 诈唬 <span class="dim">〔第二轮：降级为组件〕</span><br><span class="dim">它说的每句话都可能是破绽——它也在偷偷记录你的诈唬习惯。</span></a>
-<a class="panel card" href="02-bazaar/index.html"><b>02 夜市砍价</b> · 谈判 <span class="dim">〔第二轮：降级为组件〕</span><br><span class="dim">六个摊位、六个脾气。读出底价，别把人逼走。</span></a>
-<a class="panel card" href="03-interrogation/index.html"><b>03 审讯室：一夜</b> · AI 角色扮演 + 推理 <span class="dim">〔第二轮：按淘汰标准砍掉，仅存档〕</span><br><span class="dim">嫌疑人会疲惫、会为小秘密撒谎，证据可能是假的。十个问题，对照证词抓破绽。</span></a>
-<a class="panel card" href="04-teach-bot/index.html"><b>04 教它分拣</b> · 玩家教 AI<br><span class="dim">你知道规则，它不知道。只能用几个示例教会它。</span></a>
-<a class="panel card" href="05-undercover/index.html"><b>05 圆桌卧底</b> · 社交推理（你 + 4 个 AI）<br><span class="dim">一句话描述你的词，既要真，又不能露。</span></a>
-<a class="panel card" href="06-wavelength-duo/index.html"><b>06 默契频道</b> · AI 队友<br><span class="dim">和 AI 互相出题猜刻度，它会慢慢学会你的"尺子"。</span></a>
-<a class="panel card" href="07-lantern-gm/index.html"><b>07 一盏灯下</b> · AI 当 GM + 立设定<br><span class="dim">灯油有限。想个巧办法，GM 判你有多聪明，骰子决定命运。</span></a>
-<a class="panel card" href="08-eavesdrop-duo/index.html"><b>08 隔墙有耳</b> · AI 队友互相建模 + 窃听者对抗（混合，第二轮新增；建议先玩 06）<br><span class="dim">和 AI 队友用只有你们懂的暗号传刻度，墙那边的窃听者也在猜、也在学。</span></a>
-<script src="_shared/ai-client.js"></script><script>AI.mountToggle('#ai-toggle')</script>
+
+<section class="panel" id="ptBox">
+  <div class="row"><b class="grow">🧪 试玩模式（给朋友试玩用）</b><button id="ptToggle" class="ghost"></button></div>
+  <div id="ptBody" class="small"></div>
+</section>
+
+<h2>推荐（第三轮）</h2>
+<a class="panel card" href="06-wavelength-duo/index.html"><span class="rank">1</span><b>06 默契频道</b> · AI 队友 + 互相建模 <span class="pt-st" data-p="06"></span><br><span class="dim">和 AI 轮流出词、猜位置。它会学你的"尺子"，目标分会跟着你的水平调整。</span></a>
+<a class="panel card" href="04-teach-bot/index.html"><span class="rank">2</span><b>04 教它分拣</b> · 玩家教 AI <span class="pt-st" data-p="04"></span><br><span class="dim">你知道规则，它不知道。挑几个示例把它教会；学生能力有三档难度。</span></a>
+<a class="panel card" href="07-lantern-gm/index.html"><span class="rank">3</span><b>07 一盏灯下</b> · AI 当 GM + 立设定 <span class="pt-st" data-p="07"></span><br><span class="dim">下七层地窖取遗物。想个巧办法，GM 逐项说明它为什么这样判。</span></a>
+<a class="panel card" href="08-eavesdrop-duo/index.html"><span class="rank">+</span><b>08 隔墙有耳</b> · 06 的进阶模式（建议 06 玩满 3 局后再来；先过 3 轮教程关）<span class="pt-st" data-p="08"></span><br><span class="dim">和队友用只有你们懂的暗号传刻度，墙那边的窃听者也在猜。</span></a>
+
+<details class="panel arch"><summary>存档 / 低优先级（不在试玩范围内）</summary>
+<p><a href="05-undercover/index.html">05 圆桌卧底</a> · 社交推理 · 第三轮起不再投入，云端模式默认关闭</p>
+<p><a href="02-bazaar/index.html">02 夜市砍价</a> · <a href="01-bluff-dice/index.html">01 夜话吹牛骰</a> · 已降级为组件（见 research/components.md）</p>
+<p><a href="03-interrogation/index.html">03 审讯室</a> · 按淘汰标准砍掉，仅存档</p>
+</details>
+
+<script src="_shared/ai-client.js"></script><script src="_shared/playtest.js"></script>
+<script>
+AI.mountToggle('#ai-toggle');
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function render() {
+    var on = Playtest.active, d = Playtest.load();
+    $('#ptToggle').textContent = on ? '关闭试玩模式' : '开启试玩模式';
+    var by = {}; d.games.forEach(function (g) { (by[g.proto] = by[g.proto] || []).push(g); });
+    document.querySelectorAll('.pt-st').forEach(function (el) { var n = (by[el.dataset.p] || []).length; el.innerHTML = on && n ? ' <span class="done small">✓ 已记录 ' + n + ' 局</span>' : ''; });
+    if (!on) { $('#ptBody').innerHTML = '<p class="dim">开启后：每玩完一局会弹出 5 个小问题；自动记录时长和步数。数据只存在这台设备的浏览器里，不联网、不上传、不收集个人信息。</p>'; return; }
+    $('#ptBody').innerHTML = '<p>请按顺序玩 <b>06 → 04 → 07</b>，每个至少 2 局（08 可选）。每局结束回答 5 个小问题。全部玩完后点下面的按钮，把生成的文字整段复制发回给邀请你的人。</p>' +
+      '<p class="dim">已记录 ' + d.games.length + ' 局（' + Object.keys(by).sort().map(function (k) { return k + '×' + by[k].length; }).join('、') + (d.games.length ? '' : '无') + '）</p>' +
+      '<div class="row"><button class="primary" id="ptExport">生成要发回的文字</button><button class="ghost" id="ptReset">清空记录</button></div>' +
+      '<textarea id="ptOut" class="hidden" readonly></textarea><div class="row"><button class="hidden" id="ptCopy">复制</button><span id="ptMsg" class="small dim"></span></div>';
+    $('#ptExport').onclick = function () { var t = $('#ptOut'); t.value = Playtest.exportJSON(); t.classList.remove('hidden'); $('#ptCopy').classList.remove('hidden'); t.select(); };
+    $('#ptCopy').onclick = function () {
+      var t = $('#ptOut'); t.select();
+      var done = function () { $('#ptMsg').textContent = '已复制，粘贴到微信/邮件发回即可。'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t.value).then(done, function () { document.execCommand('copy'); done(); });
+      else { document.execCommand('copy'); done(); }
+    };
+    $('#ptReset').onclick = function () { if (confirm('清空本机的全部试玩记录？')) { Playtest.reset(); render(); } };
+  }
+  $('#ptToggle').onclick = function () { Playtest.setOn(!Playtest.active); render(); };
+  render();
+})();
+</script>
 </body></html>
