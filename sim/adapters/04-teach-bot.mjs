@@ -48,7 +48,7 @@ export async function createSession({ seed, condition = 'model', carry, cloud })
         }).join('\n');
         // 第二轮跑测修正：逐个点选会让 LLM 试玩者陷入"选上又取消"的循环（短记忆造成，不代表真人），
         // 因此提供一次性"按顺序选定一组"（相当于真人扫一眼候选池后连点几下），也保留逐个点选。
-        const acts = [{ id: 'set', label: `按顺序选定一组示例（在 free 里写编号，逗号分隔，最多 ${lv.K} 个，例如 0,4,7；会替换当前选择）` }];
+        const acts = [{ id: 'set', label: `按顺序选定一组示例并直接交给它学习（在 free 里写编号，逗号分隔，最多 ${lv.K} 个，例如 0,4,7）` }];
         // 逐个点选（p<i>）在 act() 里仍可用，但不再列出：LLM 试玩者会在逐个点选上无限循环（见 research/playtest-interviews.md 说明）
         L.FEATURES.forEach((f, fi) => { if (S.hint === fi) acts.push({ id: 'h' + fi, label: `收回提示卡「注意${f.name}」` }); else if (G.hints > 0 || S.hint >= 0) acts.push({ id: 'h' + fi, label: `用提示卡「注意${f.name}」` }); });
         if (S.sel.length) acts.push({ id: 'go', label: `交给 ${lv.robot.name} 学习（已选 ${S.sel.length}/${lv.K}）` });
@@ -73,7 +73,10 @@ export async function createSession({ seed, condition = 'model', carry, cloud })
           const idx = [...new Set(String(free || '').match(/\d+/g)?.map(Number) || [])].filter(i => lv.pool[i] != null).slice(0, lv.K);
           if (!idx.length) return { text: '没读到有效编号' };
           S.sel = idx.map(i => lv.pool[i]);
-          return { text: `选定了 ${S.sel.length}/${lv.K} 个：` + idx.map(i => `[${i}]${L.labelOf(lv, lv.pool[i]) ? '✔' : '✘'}`).join(' ') + '。可以交给它学习了。' };
+          // LLM 试玩者会反复"选定"而不提交（第二轮跑测观察），因此选定即提交
+          const picked = `选定了 ${S.sel.length}/${lv.K} 个：` + idx.map(i => `[${i}]${L.labelOf(lv, lv.pool[i]) ? '✔' : '✘'}`).join(' ');
+          await learn(); phase = 'learned';
+          return { text: `${picked}。${lv.robot.name} 学完了。` };
         }
         if (/^p\d+$/.test(id)) {
           const pid = lv.pool[+id.slice(1)]; if (pid == null) return { text: '没有这个示例' };
