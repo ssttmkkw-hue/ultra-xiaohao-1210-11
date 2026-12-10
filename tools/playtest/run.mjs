@@ -1,9 +1,9 @@
-// 拟真试玩者跑测：云端 LLM（默认 qwen4-max）扮演不同人设，在原型的"文字化 UI 状态接口"（sim/adapters/*.mjs）上真的玩，
+// 拟真试玩者跑测：云端 LLM（默认 qwen-plus；评审要求 qwen4-max，但 2026-12-11 跑测时 qwen4-max 持续返回 503，见 research/playtest-interviews.md）扮演不同人设，在原型的"文字化 UI 状态接口"（sim/adapters/*.mjs）上真的玩，
 // 每步输出内心独白/选择/情绪，每局后接受访谈。输出 research/data/playtest/<proto>.json。
 // ⚠ 这是 LLM 扮演的试玩者，不是真人数据。报告里一律标注证据等级「试玩者访谈(LLM)」。
 //
 // 用法：node tools/playtest/run.mjs <adapter名> [--conds model,rule,cloud] [--personas newbie,impatient,...] [--games 2]
-//        [--seed 100] [--conc 5] [--tester qwen4-max] [--aimodel qwen-plus] [--out 文件名] [--maxSteps 60]
+//        [--seed 100] [--conc 5] [--tester qwen-plus] [--aimodel qwen-plus] [--out 文件名] [--maxSteps 60]
 import fs from 'node:fs';
 import path from 'node:path';
 import { PERSONAS, PERSONA_KEYS } from './personas.mjs';
@@ -18,7 +18,7 @@ const A = await import(path.join(ROOT, 'sim/adapters', name + '.mjs'));
 const conds = opt('conds', A.meta.defaultCondition || 'default').split(',');
 const personas = opt('personas', PERSONA_KEYS.join(',')).split(',');
 const GAMES = +opt('games', 2), SEED = +opt('seed', 100), CONC = +opt('conc', 5), MAXSTEPS = +opt('maxSteps', 60);
-const TESTER = opt('tester', 'qwen4-max'), AIMODEL = opt('aimodel', 'qwen-plus');
+const TESTER = opt('tester', 'qwen-plus'), AIMODEL = opt('aimodel', 'qwen-plus');
 const OUT = opt('out', name + '.json');
 
 export async function chat(messages, o = {}) {
@@ -28,6 +28,16 @@ export async function chat(messages, o = {}) {
     await new Promise(res => setTimeout(res, 1500 * (k + 1)));
     if (k === 3) return r;
   }
+}
+// 试玩者调用：网络/配额失败时长时间退避重试，仍失败就让整个 session 失败（绝不用随机动作冒充试玩者）
+async function testerChat(messages, o) {
+  for (let k = 0; k < 6; k++) {
+    const r = await chat(messages, o);
+    if (r.ok) return r;
+    console.error(`[tester] ${o.model} 失败 ${r.error}，${20 * (k + 1)}s 后重试`);
+    await new Promise(res => setTimeout(res, 20000 * (k + 1)));
+  }
+  throw new Error('tester 云端持续失败');
 }
 function parseJSON(s) {
   if (typeof s !== 'string') return null;
@@ -73,7 +83,7 @@ async function playOne({ P, cond, seed, carry, gameNo, prevNotes }) {
     const messages = [{ role: 'system', content: sys }, { role: 'user', content: intro + (mem ? `\n\n【你最近的操作记录】\n${mem}` : '') + `\n\n${screen}\n\n请输出 JSON。` }];
     let j = null, raw = '', tries = 0, ms = 0;
     while (tries < 2) {
-      const r = await chat(messages, { model: TESTER, temperature: 0.8, max_tokens: 220 });
+      const r = await testerChat(messages, { model: TESTER, temperature: 0.8, max_tokens: 220 });
       ms += r.ms || 0; raw = r.text || r.error || '';
       j = parseJSON(r.text);
       const ok = j && acts.some(a => a.id === j.action);
@@ -98,8 +108,9 @@ async function playOne({ P, cond, seed, carry, gameNo, prevNotes }) {
   const inner = steps.map(x => x.inner).filter(Boolean).slice(-12).join(' / ');
   const iq = [{ role: 'system', content: `${P.desc}\n你刚试玩完一个网页小游戏，现在接受试玩访谈。请按你的人设如实回答，不要客套，觉得无聊就直说。只输出 JSON。` },
     { role: 'user', content: `游戏：${A.meta.title}（第 ${gameNo} 局）\n结果：${result.text}\n你这局的内心独白（节选）：${inner}\n最后几步：\n${log.slice(-4).join('\n')}\n\n请输出 JSON：{"fun":1-5的整数(好玩程度),"again":1-5的整数(还想再来一局的程度),"wantNext":true/false,"boring":"最无聊/拖沓的地方","confusing":"最困惑的地方","aha":"印象最深的瞬间(没有就空)","ai":"你觉得游戏里的AI怎么样(一句话)","strategyNext":"如果再玩一局，你打算怎么改玩法(不改就说不改)","changedStrategy":"${gameNo > 1 ? '和上一局比你改了玩法吗？改了什么' : ''}","oneLine":"一句话评价"}` }];
-  const ir = await chat(iq, { model: TESTER, temperature: 0.7, max_tokens: 400 });
-  const interview = parseJSON(ir.text) || { raw: cut(ir.text || ir.error, 300) };
+  let interview = null, ir = null;
+  for (let k = 0; k < 3 && !interview; k++) { ir = await testerChat(iq, { model: TESTER, temperature: 0.7, max_tokens: 500 }); interview = parseJSON(ir.text); }
+  interview = interview || { raw: cut(ir.text || ir.error, 300) };
   return { gameNo, seed, steps, result, interview, invalidTotal, firstDecisionSec: firstDecisionChars == null ? null : Math.round(firstDecisionChars / 8 + 2 * trivialBefore + 3), carry: s.carry ? s.carry() : null };
 }
 
@@ -120,10 +131,15 @@ async function session(pk, cond, idx) {
   return { persona: pk, personaName: P.name, cond, games };
 }
 
+// 断点续跑：每完成一个 session 追加写入 .partial 文件；重跑同样命令会跳过已完成的 (人设,条件)
+const PARTIAL = path.join(ROOT, 'research/data/playtest', '.partial-' + OUT + 'l');
+fs.mkdirSync(path.dirname(PARTIAL), { recursive: true });
+const done = fs.existsSync(PARTIAL) ? fs.readFileSync(PARTIAL, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(s => !s.error && s.tester === TESTER) : [];
 const jobs = [];
-conds.forEach((c, ci) => personas.forEach((p, pi) => jobs.push([p, c, ci * 10 + pi])));
-const out = []; let next = 0;
-async function worker() { while (next < jobs.length) { const j = jobs[next++]; try { out.push(await session(...j)); } catch (e) { console.error('session 失败', j, e); out.push({ persona: j[0], cond: j[1], error: String(e.stack || e) }); } } }
+conds.forEach((c, ci) => personas.forEach((p, pi) => { if (!done.some(s => s.persona === p && s.cond === c)) jobs.push([p, c, ci * 10 + pi]); }));
+const out = [...done]; let next = 0;
+if (done.length) console.log(`续跑：已完成 ${done.length} 个 session，剩 ${jobs.length}`);
+async function worker() { while (next < jobs.length) { const j = jobs[next++]; try { const r = await session(...j); r.tester = TESTER; out.push(r); fs.appendFileSync(PARTIAL, JSON.stringify(r) + '\n'); } catch (e) { console.error('session 失败', j, String(e.message || e)); } } }
 const t0 = Date.now();
 await Promise.all(Array.from({ length: Math.min(CONC, jobs.length) }, worker));
 

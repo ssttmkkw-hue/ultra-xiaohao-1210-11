@@ -1,5 +1,7 @@
 # 01 · 夜话吹牛骰（AI 对手 + 诈唬 + AI 建模玩家）
 
+> **第二轮状态：降级为组件，不再作为独立原型深挖。** 理由（评审意见 + 第一轮数据）：读 AI 台词只让胜率 +0.8pp `[模拟 n=1000]`，骰子概率淹没了语言信号，"AI 惊喜"只有 2~3 分。保留可玩页面；"规则定 tell、LLM 只写措辞"的诈唬台词作为组件复用，见 `research/components.md`。第二轮没有为 01 写 adapter，也没有做拟真试玩。
+
 > 文件：`prototypes/01-bluff-dice/` · 模拟：`sim/01-bluff-dice.mjs` → `research/data/01-bluff-dice.json` · 云端实测：`sim/01-bluff-dice-cloud.mjs` → `research/data/01-bluff-dice-cloud.json`（修复前 `-cloud-before.json`）
 
 **评分说明（适用于全部原型报告）**：本轮**没有真人试玩**。分数是设计者的估计，依据是 (1) 无头模拟数据，(2) 用 `__smoke` 自动打完整局并截图检查，(3) 云端实测原文。每个分数后面都写了依据；没有数据支撑的地方会直说。1 = 明显有问题，3 = 合格但不突出，5 = 这一项是该原型的核心卖点并有数据支撑。

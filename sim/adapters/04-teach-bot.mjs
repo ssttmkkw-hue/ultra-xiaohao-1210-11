@@ -46,7 +46,10 @@ export async function createSession({ seed, condition = 'model', carry, cloud })
           const k = S.sel.indexOf(id), forgot = k >= 0 && S.sel.length - k > mem;
           return `  [${i}] ${name(id)} ${L.labelOf(lv, id) ? '✔要' : '✘不要'}${k >= 0 ? ` ← 已选第${k + 1}个${forgot ? '（它已经忘了）' : ''}` : ''}`;
         }).join('\n');
-        const acts = lv.pool.map((id, i) => ({ id: 'p' + i, label: (S.sel.includes(id) ? '取消选择 ' : '选择示例 ') + `[${i}] ${name(id)}` }));
+        // 第二轮跑测修正：逐个点选会让 LLM 试玩者陷入"选上又取消"的循环（短记忆造成，不代表真人），
+        // 因此提供一次性"按顺序选定一组"（相当于真人扫一眼候选池后连点几下），也保留逐个点选。
+        const acts = [{ id: 'set', label: `按顺序选定一组示例（在 free 里写编号，逗号分隔，最多 ${lv.K} 个，例如 0,4,7；会替换当前选择）` }];
+        // 逐个点选（p<i>）在 act() 里仍可用，但不再列出：LLM 试玩者会在逐个点选上无限循环（见 research/playtest-interviews.md 说明）
         L.FEATURES.forEach((f, fi) => { if (S.hint === fi) acts.push({ id: 'h' + fi, label: `收回提示卡「注意${f.name}」` }); else if (G.hints > 0 || S.hint >= 0) acts.push({ id: 'h' + fi, label: `用提示卡「注意${f.name}」` }); });
         if (S.sel.length) acts.push({ id: 'go', label: `交给 ${lv.robot.name} 学习（已选 ${S.sel.length}/${lv.K}）` });
         return { text: `${hud()}\n${lv.title}（${lv.tierName}）\n🔒 订单（只有你看得见）：${lv.orderText}\n${robotLine(lv)}\n候选池（最多选 ${lv.K} 个）：\n${poolTxt}` +
@@ -63,9 +66,15 @@ export async function createSession({ seed, condition = 'model', carry, cloud })
       if (phase === 'result') return { text: fb, actions: [{ id: 'next', label: G.cur < 4 ? '下一单 →' : '看总成绩' }], trivial: true };
       return { text: fb || '游戏结束', actions: [{ id: 'next', label: '结束' }], trivial: true };
     },
-    async act({ id }) {
+    async act({ id, free }) {
       const lv = S.lv;
       if (phase === 'teach') {
+        if (id === 'set') {
+          const idx = [...new Set(String(free || '').match(/\d+/g)?.map(Number) || [])].filter(i => lv.pool[i] != null).slice(0, lv.K);
+          if (!idx.length) return { text: '没读到有效编号' };
+          S.sel = idx.map(i => lv.pool[i]);
+          return { text: `选定了 ${S.sel.length}/${lv.K} 个：` + idx.map(i => `[${i}]${L.labelOf(lv, lv.pool[i]) ? '✔' : '✘'}`).join(' ') + '。可以交给它学习了。' };
+        }
         if (/^p\d+$/.test(id)) {
           const pid = lv.pool[+id.slice(1)]; if (pid == null) return { text: '没有这个示例' };
           const k = S.sel.indexOf(pid);
