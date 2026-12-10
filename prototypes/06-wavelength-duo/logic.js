@@ -90,7 +90,14 @@
   // V2（第二轮）：人设学习方式 + 暗号（私有语言）+ 老刻度回访 + 墨墨教尺子
   var CFG_V2 = Object.assign({}, CFG_V1, { name: 'v2', styles: true, codes: true, codeBonus: 3, codeTol: 12, offStd: 18, codeSd: 4,
     betrayCost: 0.35, revisit: 4, memAlpha: 0.5, outlierW: 1, codeNeed: 2, codeLike: 0, forget: 1, teach: false });
-  var CFG = CFG_V2;
+  // V3（第三轮，评审 A1/A4）：自适应频段 + 自适应目标分、刻度参考词、首局渐进披露、按玩家读词误差让 AI 出更直白的词
+  //   频段（误差→得分）分三档；第 1 局从「入门频段 · 目标 16」开始，每局结束按本局得分调整下一局的目标/频段（规则见 adaptAfterGame）。
+  var LEVELS = [null,
+    { id: 1, name: '入门频段', bands: [[8, 4], [16, 3], [26, 2]], goal0: 16, gMin: 12, gMax: 22 },
+    { id: 2, name: '标准频段', bands: [[5, 4], [12, 3], [20, 2]], goal0: 17, gMin: 16, gMax: 26 },
+    { id: 3, name: '高手频段', bands: [[4, 4], [9, 3], [15, 2]], goal0: 17, gMin: 16, gMax: 26 }];
+  var CFG_V3 = Object.assign({}, CFG_V2, { name: 'v3', adaptive: true, anchors: true, clarity: true, staged: true });
+  var CFG = CFG_V3;
 
   function gauss(r) { var u = 1 - r(), v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
 
@@ -182,13 +189,71 @@
   }
   function describeModel(M, cfg, spec, who) {
     var p = post(M, cfg || CFG, 'r'); who = who || '你';
-    var R = spec ? spec.r : '右端', Lp = spec ? spec.l : '左端';
+    var R = spec ? '「' + spec.r + '」' : '刻度右边那头', Lp = spec ? '「' + spec.l + '」' : '刻度左边那头';
     var parts = [];
-    if (M.n < 2) return '还不太了解' + who + '的刻度感。';
-    if (Math.abs(p.B) >= 3) parts.push('整体比我偏' + (p.B > 0 ? R : Lp) + '约 ' + Math.round(Math.abs(p.B)) + ' 格');
-    if (p.A > 1.08) parts.push('同一个词你会拨得比我更靠两头');
-    else if (p.A < 0.92) parts.push('同一个词你会拨得比我更靠中间');
-    return parts.length ? who + '的刻度：' + parts.join('，') + '。' : who + '的刻度和我很接近。';
+    if (M.n < 2) return '我还在了解' + who + '的用词习惯。';
+    if ((cfg || CFG).name !== 'v3') { // 第二轮旧措辞（A/B 复现用）
+      if (Math.abs(p.B) >= 3) parts.push('整体比我偏' + (p.B > 0 ? (spec ? spec.r : '右端') : (spec ? spec.l : '左端')) + '约 ' + Math.round(Math.abs(p.B)) + ' 格');
+      if (p.A > 1.08) parts.push('同一个词你会拨得比我更靠两头'); else if (p.A < 0.92) parts.push('同一个词你会拨得比我更靠中间');
+      return parts.length ? who + '的刻度：' + parts.join('，') + '。' : who + '的刻度和我很接近。';
+    }
+    if (Math.abs(p.B) >= 3) parts.push('同一个词，' + who + '放的位置平均比我想的更靠' + (p.B > 0 ? R : Lp) + '约 ' + Math.round(Math.abs(p.B)) + ' 格');
+    if (p.A > 1.08) parts.push(who + '比我更爱往两头放（我觉得一般，' + who + '觉得很极端）');
+    else if (p.A < 0.92) parts.push(who + '比我更爱往中间放（我觉得很极端，' + who + '觉得一般）');
+    return parts.length ? '我对' + who + '的了解：' + parts.join('；') + '。' : '我对' + who + '的了解：咱俩的尺子差不多。';
+  }
+  /** v3：每轮揭晓后的具体对照（"你说的X，我以为在a，你其实指b"），替代抽象的"偏N格/更收敛" */
+  function roundNote(G, rec) {
+    var spec = SPEC_BY_ID[rec.spec], w = rec.clues[0], e = spec && spec.words.filter(function (x) { return x.w === w; })[0];
+    var mine = e ? aiVal(G.P, spec, e) : null;
+    if (rec.type === 'player') {
+      if (mine == null) return '你用了新词「' + w + '」指 ' + rec.target + '，我记下了。';
+      var dd = rec.target - mine;
+      return '你用「' + w + '」指 ' + rec.target + '；在我的尺子上「' + w + '」≈ ' + mine + '。' +
+        (Math.abs(dd) <= 6 ? '咱俩一样。' : '你的「' + w + '」比我的更靠「' + (dd > 0 ? spec.r : spec.l) + '」' + Math.abs(dd) + ' 格——我记下了，下次照你的来。');
+    }
+    if (mine == null) return '';
+    var gd = rec.guess - rec.target;
+    return '我说「' + w + '」，是想让你拨到 ' + rec.target + '（我的尺子上「' + w + '」≈ ' + mine + '）；你拨到 ' + rec.guess + '。' +
+      (Math.abs(gd) <= 6 ? '' : '下次我出题会把你的读法算进去。');
+  }
+  /** v3：本条刻度的 3 个参考词（AI 自己的尺子；排除本轮线索与用过的词） */
+  function anchorWords(G) {
+    var cur = G.cur; if (!cur || !G.cfg.anchors) return [];
+    var spec = cur.spec, avoid = (cur.clues || []).map(function (c) { return c.word; });
+    var pool = spec.words.filter(function (e) { return avoid.indexOf(e.w) < 0 && !G.used[wkey(spec, e.w)]; })
+      .map(function (e) { return { w: e.w, v: aiVal(G.P, spec, e) }; });
+    var out = [];
+    [8, 50, 92].forEach(function (c) {
+      var best = null; pool.forEach(function (x) { if (out.indexOf(x) < 0 && (!best || Math.abs(x.v - c) < Math.abs(best.v - c))) best = x; });
+      if (best) out.push(best);
+    });
+    return out.sort(function (a, b) { return a.v - b.v; });
+  }
+  function anchorText(G) {
+    var a = anchorWords(G); if (!a.length) return '';
+    return '参考（' + G.P.name + '的尺子）：' + a.map(function (x) { return x.w + '≈' + x.v; }).join(' · ');
+  }
+  function bandsText(cfg) { return cfg.bands.map(function (b) { return '误差≤' + b[0] + '得' + b[1]; }).join('，'); }
+  /** v3：一局结束后调整下一局的频段与目标分（写进 M，跨局保留）。规则公开写在结算页。 */
+  function adaptAfterGame(M, score, cfg) {
+    var lv = M.lvl || 1, L0 = LEVELS[lv], goal = M.goal || L0.goal0, why;
+    if (score >= goal + 4 && lv < 3) { lv++; goal = LEVELS[lv].goal0; why = '超出目标 4 分以上 → 升到「' + LEVELS[lv].name + '」（得分更难拿），目标 ' + goal; }
+    else if (score >= goal + 4) { goal = Math.min(L0.gMax, goal + 2); why = '超出目标 4 分以上 → 目标 +2'; }
+    else if (score >= goal) { goal = Math.min(L0.gMax, goal + 1); why = '达标 → 目标 +1'; }
+    else if (score < goal - 6 && goal <= L0.gMin && lv > 1) { lv--; goal = LEVELS[lv].goal0; why = '差得较多 → 回到「' + LEVELS[lv].name + '」，目标 ' + goal; }
+    else if (score < goal - 6) { goal = Math.max(L0.gMin, goal - 3); why = '差得较多 → 目标 -3'; }
+    else { goal = Math.max(L0.gMin, goal - 1); why = '差一点 → 目标 -1'; }
+    M.lvl = lv; M.goal = goal;
+    return { lvl: lv, levelName: LEVELS[lv].name, goal: goal, why: why };
+  }
+  /** v3：本局玩家读 AI 词的平均误差 → AI 出题时对"歧义大的词"加罚（越读不准，越挑直白的词） */
+  function clarityK(G) {
+    if (!G.cfg.clarity) return 0;
+    var e = G.history.filter(function (h) { return h.type === 'ai'; }).map(function (h) { return h.d; });
+    if (!e.length) return G.M.readErr != null ? Math.max(0, Math.min(1.5, (G.M.readErr - 10) / 10)) : 0.5; // 首轮默认偏直白
+    var m = e.reduce(function (s, x) { return s + x; }, 0) / e.length;
+    return Math.max(0, Math.min(1.5, (m - 10) / 10));
   }
 
   // ---------------- 对局 ----------------
@@ -214,6 +279,9 @@
     var M = fixModel(opt.model ? cloneModel(opt.model) : newModel());
     if (opt.model) { ['r', 'u'].forEach(function (t) { var S = M.S[t]; Object.keys(S).forEach(function (k) { S[k] *= cfg.decay; }); }); }
     M.games = (M.games || 0) + 1;
+    var stage = 3;
+    if (cfg.adaptive) { var LV = LEVELS[M.lvl || 1]; cfg.bands = LV.bands; cfg.goal = M.goal || LV.goal0; cfg.levelName = LV.name; }
+    if (cfg.staged) { stage = Math.min(3, M.games); if (stage < 3) cfg.codes = false; } // 渐进披露：第 1 局无技能卡无暗号；第 2 局解锁技能卡；第 3 局起解锁暗号
     var specs = r.shuffle(SPECTRA).slice(0, cfg.rounds);
     // 老刻度回访：从第 2 局起，最多 cfg.revisit 条刻度取自「你们有暗号/暗号候选」的刻度
     if (cfg.revisit && cfg.codes && cfg.modeling) {
@@ -227,7 +295,8 @@
       });
     }
     specs.forEach(function (s) { if (M.seen.indexOf(s.id) < 0) M.seen.push(s.id); });
-    var G = { seed: seed, r: r, cfg: cfg, P: P, M: M, specs: specs, round: 0, score: 0, cards: { ask: 1, band: 1 },
+    var nc = stage >= 2 ? 1 : 0;
+    var G = { seed: seed, r: r, cfg: cfg, P: P, M: M, specs: specs, round: 0, score: 0, cards: { ask: nc, band: nc }, stage: stage,
       used: {}, history: [], cur: null, over: false, syncStart: M.sync };
     startRound(G);
     return G;
@@ -334,12 +403,14 @@
   }
   function aiClueLocal(G) {
     var cur = G.cur, T = cur.target, tau = G.P.temp;
-    var cs = candidates(G);
+    var cs = candidates(G), ck = clarityK(G);
     var pick = G.r.weighted(cs, function (cd) {
-      var loss = (cd.mu - T) * (cd.mu - T) + 0.5 * cd.sd * cd.sd;
+      var loss = (cd.mu - T) * (cd.mu - T) + (0.5 + ck) * cd.sd * cd.sd;
       return Math.exp(-loss / (2 * tau * tau) + styleBonus(G, cd));
     });
-    var line = pick.code ? G.P.voice.useCode + '「' + pick.e.w + '」！' : pick.test ? '试试你上次教我的「' + pick.e.w + '」？' : pickLine(G, pick.sd > 13 ? 'risky' : 'sure');
+    var clearNote = G.cfg.clarity && ck >= 0.6 && !G.clarityNoted && G.history.some(function (h) { return h.type === 'ai'; });
+    if (clearNote) G.clarityNoted = true;
+    var line = clearNote ? '我的词你好像不太好读——接下来我挑更没有歧义的词。' : pick.code ? G.P.voice.useCode + '「' + pick.e.w + '」！' : pick.test ? '试试你上次教我的「' + pick.e.w + '」？' : pickLine(G, pick.sd > 13 ? 'risky' : 'sure');
     return { word: pick.e.w, v: pick.v, s: pick.e.s, c: pick.e.c, mu: Math.round(pick.mu), sd: pick.sd, key: pick.key, line: line, isCode: pick.code, codePos: pick.code || pick.test ? Math.round(pick.mu) : null, taught: pick.taught, test: !!pick.test };
   }
   function pickLine(G, kind) { var V = G.P.voice; return G.r.pick(V.pre) + V[kind]; }
@@ -559,7 +630,13 @@
   }
   function nextRound(G) {
     G.round++;
-    if (G.round >= G.cfg.rounds) { G.over = true; G.cur = null; G.result = Object.assign({ score: G.score, max: maxScore(G.cfg), goal: G.cfg.goal }, rating(G.score, G.cfg)); return null; }
+    if (G.round >= G.cfg.rounds) {
+      G.over = true; G.cur = null; G.result = Object.assign({ score: G.score, max: maxScore(G.cfg), goal: G.cfg.goal, levelName: G.cfg.levelName }, rating(G.score, G.cfg));
+      var re = G.history.filter(function (h) { return h.type === 'ai'; }).map(function (h) { return h.d; });
+      if (re.length) G.M.readErr = Math.round(re.reduce(function (s, x) { return s + x; }, 0) / re.length);
+      if (G.cfg.adaptive) G.result.next = adaptAfterGame(G.M, G.score, G.cfg);
+      return null;
+    }
     return startRound(G);
   }
 
@@ -680,7 +757,7 @@
       tot += G.score; M = G.M;
     }
     // 暗号：小镜（codeNeed=2）连续两次把自创词用在同一位置 → 确立暗号
-    var G3 = newGame({ seed: 11, persona: 'jing' }), sp = SPECTRA[0];
+    var G3 = newGame({ seed: 11, persona: 'jing', cfg: CFG_V2 }), sp = SPECTRA[0];
     G3.cur = { n: 2, type: 'player', spec: sp, target: 60, clues: [], cardsUsed: [], src: {}, codes: [] };
     playerGiveClue(G3, ['老地方']); setAIGuess(G3, 50, 'local'); var e1 = finishRound(G3).ev;
     G3.cur = { n: 4, type: 'player', spec: sp, target: 63, clues: [], cardsUsed: [], src: {}, codes: [] };
@@ -696,7 +773,8 @@
   }
 
   return {
-    SPECTRA: SPECTRA, PERSONAS: PERSONAS, PERSONA_ORDER_V1: PERSONA_ORDER_V1, CFG: CFG, CFG_V0: CFG_V0, CFG_V1: CFG_V1, CFG_V2: CFG_V2,
+    SPECTRA: SPECTRA, PERSONAS: PERSONAS, PERSONA_ORDER_V1: PERSONA_ORDER_V1, CFG: CFG, CFG_V0: CFG_V0, CFG_V1: CFG_V1, CFG_V2: CFG_V2, CFG_V3: CFG_V3, LEVELS: LEVELS,
+    roundNote: roundNote, anchorWords: anchorWords, anchorText: anchorText, bandsText: bandsText, adaptAfterGame: adaptAfterGame, clarityK: clarityK,
     codeOf: codeOf, codesFor: codesFor, codeBook: codeBook, fixModel: fixModel,
     newModel: newModel, newGame: newGame, startRound: startRound, nextRound: nextRound,
     aiClueLocal: aiClueLocal, setAIClue: setAIClue, askSecond: askSecond, useBand: useBand, bandText: bandText,

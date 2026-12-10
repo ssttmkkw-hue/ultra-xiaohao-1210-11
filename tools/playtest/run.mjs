@@ -132,7 +132,7 @@ async function session(pk, cond, idx) {
 }
 
 // 断点续跑：每完成一个 session 追加写入 .partial 文件；重跑同样命令会跳过已完成的 (人设,条件)
-const PARTIAL = path.join(ROOT, 'research/data/playtest', '.partial-' + OUT + 'l');
+const PARTIAL = path.join(ROOT, 'research/data/playtest', '.partial-' + OUT.replace(/\//g, '_') + 'l'); // OUT 可带子目录（第三轮写到 r3/）
 fs.mkdirSync(path.dirname(PARTIAL), { recursive: true });
 const done = fs.existsSync(PARTIAL) ? fs.readFileSync(PARTIAL, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(s => !s.error && s.tester === TESTER) : [];
 const jobs = [];

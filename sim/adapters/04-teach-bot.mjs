@@ -4,22 +4,22 @@ const L = require('../prototypes/04-teach-bot/logic.js');
 
 export const meta = {
   id: '04-teach-bot', title: '教它分拣',
-  rules: '每一单有一条订单规则，只有你看得见；机器人只能看你挑的示例（✔要/✘不要，自动标好）。\n' +
-    '从候选池里挑 ≤K 个示例（顺序有意义：健忘型只记最后 4 个），可花一张提示卡（整局 2 张）让它「注意」某个特征。\n' +
-    '机器人说出它猜的规则，然后在 20 件新货上独立分拣：20 对 3 星、≥17 2 星、≥14 1 星。5 单满分 15 星。\n' +
-    '三种性格：死板（爱最简单的解释）、爱脑补（爱加条件）、健忘（只记最后几个）。分错时会告诉你是哪个示例没教到。\n' +
-    '省下的示例格 +4 分/格；分错后可「补课」重挑一次（-15 分）。',
+  // 第三轮（A4）：一句话目标；示例/提示卡/补课/归因在第一次用到时出现在界面上。第二轮长说明见 git 历史。
+  rules: '每一单你知道订单规则、机器人不知道：挑几个示例（✔要/✘不要）教它，它会去分 20 件新货，分得越对星越多。',
   conditions: {
     rule: '最近邻学生（照猫画虎）：不总结规律，新货最像哪个示例就跟它分',
     model: '揣摩型学生（网页默认）：贝叶斯归纳 + 推断"老师为什么挑这个示例"（教学性推理）',
-    cloud: '受约束云端 LLM 学生：只看抽象代号、用规定语法给候选规则，代码校验与示例不矛盾并按性格挑选、执行分拣；不合法回退揣摩型',
+    cloud: '受约束云端 LLM 学生：只看抽象代号、用规定语法给候选规则，代码校验与示例不矛盾并按性格挑选、执行分拣；不合法回退揣摩型（第三轮已放弃，仅存档）',
+    fuzzy: '第三轮·学生能力「普通」：会举一反三但不太果断（后验 p^0.5）',
+    fuzzy2: '第三轮·学生能力「迷糊」：会举一反三但很拿不定主意（后验 p^0.25）',
   },
   defaultCondition: 'model',
 };
 
 export async function createSession({ seed, condition = 'model', carry, cloud }) {
   const G = L.newGame(seed);
-  const brain = ['rule', 'model', 'cloud'].includes(condition) ? condition : 'model';
+  const brain = ['rule', 'model', 'cloud', 'literal', 'fuzzy', 'fuzzy2'].includes(condition) ? condition : 'model';
+  const tierName = (L.TIERS.find(t => t.brain === brain) || {}).name || L.BRAINS[brain].name;
   let S = null, phase = 'teach', fb = '';
   const sources = [], log = [];
   function start() { S = { lv: G.levels[G.cur], sel: [], hint: -1, retaught: false, learned: null, ev: null, src: 'local' }; phase = 'teach'; }
@@ -50,10 +50,12 @@ export async function createSession({ seed, condition = 'model', carry, cloud })
         // 因此提供一次性"按顺序选定一组"（相当于真人扫一眼候选池后连点几下），也保留逐个点选。
         const acts = [{ id: 'set', label: `按顺序选定一组示例并直接交给它学习（在 free 里写编号，逗号分隔，最多 ${lv.K} 个，例如 0,4,7）` }];
         // 逐个点选（p<i>）在 act() 里仍可用，但不再列出：LLM 试玩者会在逐个点选上无限循环（见 research/playtest-interviews.md 说明）
-        L.FEATURES.forEach((f, fi) => { if (S.hint === fi) acts.push({ id: 'h' + fi, label: `收回提示卡「注意${f.name}」` }); else if (G.hints > 0 || S.hint >= 0) acts.push({ id: 'h' + fi, label: `用提示卡「注意${f.name}」` }); });
+        if (G.cur > 0) L.FEATURES.forEach((f, fi) => { if (S.hint === fi) acts.push({ id: 'h' + fi, label: `收回提示卡「注意${f.name}」` }); else if (G.hints > 0 || S.hint >= 0) acts.push({ id: 'h' + fi, label: `用提示卡「注意${f.name}」` }); });
         if (S.sel.length) acts.push({ id: 'go', label: `交给 ${lv.robot.name} 学习（已选 ${S.sel.length}/${lv.K}）` });
-        return { text: `${hud()}\n${lv.title}（${lv.tierName}）\n🔒 订单（只有你看得见）：${lv.orderText}\n${robotLine(lv)}\n候选池（最多选 ${lv.K} 个）：\n${poolTxt}` +
-          (S.hint >= 0 ? `\n提示卡：注意${L.FEATURES[S.hint].name}` : '') + (S.retaught ? '\n（补课中，本关 -15 分）' : ''), actions: acts };
+        const tip = G.cur === 0 && !S.retaught ? '\n💡 从候选池里挑几个示例交给它（✔ = 订单要的，✘ = 不要的）。它会自己总结规律，去分 20 件没见过的货。少用格子还能加分。'
+          : G.cur === 1 && !S.retaught ? '\n🔓 新解锁：提示卡（整局 2 张），让它更「注意」某个特征。' : '';
+        return { text: `${hud()}\n${lv.title}（${lv.tierName}）· 学生能力：${tierName}\n🔒 订单（只有你看得见）：${lv.orderText}\n${robotLine(lv)}\n候选池（最多选 ${lv.K} 个）：\n${poolTxt}` +
+          (S.hint >= 0 ? `\n提示卡：注意${L.FEATURES[S.hint].name}` : '') + (S.retaught ? '\n（补课中，本关 -15 分）' : '') + tip, actions: acts };
       }
       if (phase === 'learned') {
         const R = S.learned;
@@ -106,8 +108,10 @@ export async function createSession({ seed, condition = 'model', carry, cloud })
         G.results[G.cur] = S.ev;
         const wrong = S.ev.res.filter(r => r.got !== r.truth);
         const why = L.explainText(lv, S.sel, R);
+        const credit = brain === 'rule' ? '' : L.creditText(lv, S.sel, R);
         log.push({ level: G.cur + 1, correct: S.ev.correct, errors: why.e.errors, attributable: why.e.attributable, kind: why.e.kind, used: S.sel.length, hint: S.hint, q: +L.teachQuality(lv, S.sel).toFixed(3) });
         fb = `传送带结果：${S.ev.correct}/20 分对，${'★'.repeat(S.ev.stars)}${'☆'.repeat(3 - S.ev.stars)}，本关 ${S.ev.score} 分。\n${lv.robot.name}：${R.ruleText} ${S.ev.react}\n真正的订单：${lv.orderText}` +
+          (credit && S.ev.correct >= 14 ? `\n✨ 为什么对？${credit}` : '') +
           (why.text ? `\n🔍 为什么错？${why.text}` : '') +
           (wrong.length ? `\n分错的：${wrong.slice(0, 8).map(r => name(r.id) + (r.truth ? '（该要）' : '（不该要）')).join('、')}${wrong.length > 8 ? ' 等 ' + wrong.length + ' 件' : ''}` : '');
         phase = 'result';
@@ -124,7 +128,7 @@ export async function createSession({ seed, condition = 'model', carry, cloud })
     result() {
       const f = L.finalScore(G);
       const errs = log.reduce((s, x) => s + x.errors, 0), att = log.reduce((s, x) => s + x.attributable, 0);
-      return { win: f.stars >= 10, score: f.stars, text: `${f.grade} ${f.stars}/15 星（≥10 星算赢）总分 ${f.total}，学生大脑：${L.BRAINS[brain].name}`,
+      return { win: f.stars >= 10, score: f.stars, text: `${f.grade} ${f.stars}/15 星（≥10 星算赢）总分 ${f.total}，学生：${tierName}`,
         metrics: { brain, sources, levels: log, attributableRate: errs ? +(att / errs).toFixed(2) : null, meanQuality: +(log.reduce((s, x) => s + x.q, 0) / Math.max(1, log.length)).toFixed(3) } };
     },
     carry() { return { prevStars: L.finalScore(G).stars }; },

@@ -55,8 +55,24 @@
   }
 
   // ---------- 开始界面 ----------
-  function renderStart() {
+  // 第三轮：08 是 06 的进阶模式——06 玩满 3 局解锁（可跳过），第一次必须先过 3 轮教程关
+  function games06() {
+    var n = 0;
+    try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k.indexOf('ux11.06.model.') === 0) { var m = JSON.parse(localStorage.getItem(k)); n += (m && m.games) || 0; } } } catch (e) {}
+    return n;
+  }
+  function tutDone() { try { return !!localStorage.getItem(NS + 'tutDone'); } catch (e) { return false; } }
+  function renderStart(force) {
     G = null; renderHud(); renderBook();
+    if (!force && !tutDone()) {
+      var g6 = games06();
+      $('#stage').innerHTML = '<section class="panel center"><p class="goal1">06 默契频道的进阶版：墙那边多了一个也在猜的窃听者。</p>' +
+        (g6 < 3 ? '<p class="small dim">建议先在 06 和队友玩满 3 局（你已玩 ' + g6 + ' 局）。</p>' : '') +
+        '<button class="primary big" id="tut">先玩 3 轮教程关 →</button>' +
+        (g6 < 3 ? '<div style="margin-top:8px"><a href="../06-wavelength-duo/index.html">去玩 06</a></div>' : '') + '</section>';
+      $('#tut').onclick = function () { startGame(undefined, true); };
+      return;
+    }
     var h = '<section class="panel"><h2>你的 AI 队友</h2><div class="pick">';
     Object.keys(L.MATES).forEach(function (k) {
       var P = L.MATES[k], c = save[k];
@@ -78,9 +94,9 @@
     $('#go').onclick = function () { startGame(); };
     var f = $('#forget'); if (f) f.onclick = function () { delete save[prefs.mate]; persist(); renderStart(); };
   }
-  function startGame(seed) {
+  function startGame(seed, tutorial) {
     gen++;
-    G = L.newGame({ seed: seed, mate: prefs.mate, eaves: prefs.eaves, carry: save[prefs.mate] || null });
+    G = L.newGame({ seed: tutorial ? 808 : seed, mate: tutorial ? 'jing' : prefs.mate, eaves: tutorial ? 'feng' : prefs.eaves, carry: tutorial ? null : save[prefs.mate] || null, tutorial: !!tutorial });
     beginRound();
   }
 
@@ -116,7 +132,7 @@
   }
   function renderGuess() {
     var cur = G.cur, e = cur.eaves;
-    var h = '<section class="panel"><div class="small dim">第 ' + cur.n + ' 轮 · ' + esc(G.P.name) + ' 出题，你来猜</div>' +
+    var h = '<section class="panel">' + (G.tutorial ? '<div class="coach">💡 ' + esc(L.TUTORIAL[G.round] || '') + '</div>' : '') + '<div class="small dim">第 ' + cur.n + ' 轮 · ' + esc(G.P.name) + ' 出题，你来猜</div>' +
       '<div class="clue">「' + esc(cur.clue.word) + '」</div>' +
       '<div class="say"><span class="src">' + SRC[U.cSrc] + '</span>' + G.P.icon + ' ' + esc(cur.clue.line || '') + '</div>' +
       '<div class="say eav"><span class="src">' + SRC[U.eSrc] + '</span>' + G.E.icon + ' ' + esc(e.line) + '</div>' +
@@ -132,7 +148,7 @@
 
   function renderPick() {
     var cur = G.cur, spec = cur.spec;
-    var h = '<section class="panel"><div class="small dim">第 ' + cur.n + ' 轮 · 你出题，' + esc(G.P.name) + ' 来猜，' + esc(G.E.name) + ' 在偷听</div>' + dial(spec, { target: cur.target }) +
+    var h = '<section class="panel">' + (G.tutorial ? '<div class="coach">💡 ' + esc(L.TUTORIAL[G.round] || '') + '</div>' : '') + '<div class="small dim">第 ' + cur.n + ' 轮 · 你出题，' + esc(G.P.name) + ' 来猜，' + esc(G.E.name) + ' 在偷听</div>' + dial(spec, { target: cur.target }) +
       '<h3>给一个词，让队友拨到 🎯' + cur.target + '，又别让窃听者猜中</h3><div class="small dim">词卡（公认意思，窃听者也懂）</div><div class="hand">';
     cur.hand.forEach(function (w) {
       h += '<button data-w="' + esc(w) + '" class="' + (U.sel === w ? 'on' : '') + '"><span class="w">' + esc(w) + '</span></button>';
@@ -203,6 +219,14 @@
   }
 
   function renderEnd() {
+    if (G.tutorial) {
+      try { localStorage.setItem(NS + 'tutDone', '1'); } catch (e) {}
+      $('#stage').innerHTML = '<section class="panel center"><h2>教程完成</h2><p>我方 ' + G.scoreT + ' : ' + G.scoreE + ' ' + esc(G.E.name) + '</p>' +
+        '<p class="small">记住三件事：① 窃听者先猜，打平算它的；② 暗号本里的词它没听过；③ 同一招一局里用第二次，它已经听过了。</p></section>' +
+        '<div class="actions"><button class="primary big" id="real">开始正式局（8 轮）→</button></div>';
+      $('#real').onclick = function () { renderStart(true); window.scrollTo(0, 0); };
+      return;
+    }
     var r = G.result; save[prefs.mate] = L.carryOut(G); persist(); renderHud(); renderBook();
     var rows = G.history.map(function (h) {
       return '<tr><td>' + h.n + '</td><td>' + (h.type === 'mate' ? G.P.icon : '你') + '</td><td>' + esc(h.l + '↔' + h.r) + '</td><td>「' + esc(h.word) + '」' + (h.kind === 'book' ? '📒' : h.kind === 'coin' ? '✨' : '') + '</td><td>' + h.target + '/' + h.guess + '/' + h.eGuess + '</td><td>' + (h.stolen ? '<span class="bad">被抢' + h.pE + '</span>' : '+' + h.pT) + '</td></tr>';
@@ -220,7 +244,7 @@
 
   // ---------- 启动 ----------
   AI.mountToggle('#ai-toggle');
-  try { if (localStorage.getItem(NS + 'seen')) $('#help').open = false; localStorage.setItem(NS + 'seen', '1'); } catch (e) {}
+  $('#help').open = false; // 第三轮：规则默认折叠
   load(); renderStart();
 
   // 冒烟：本地 AI 连打 2 局（第 2 局带跨局记忆），不污染玩家存档

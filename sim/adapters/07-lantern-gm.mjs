@@ -5,10 +5,8 @@ const L = require('../prototypes/07-lantern-gm/logic.js');
 
 export const meta = {
   id: '07-lantern-gm', title: '一盏灯下',
-  rules: '提着一盏油灯往下走七层地窖，第 7 层有遗物（+30 分）。每层一个障碍：读描述找线索，选一张方案卡或自己写方案；GM 判方案巧妙度 0~3，换成 d20 加值（-2/+1/+4/+7）对比难度：全成功/有代价的成功/失败。\n' +
-    '每间都烧灯油，灯灭后难度 +5 且每间掉血。每过一层可以带着财宝撤退（回程也耗油），死在下面一无所有。\n' +
-    '花 1 点灵感可以「立设定」：随便写一句关于地窖的事实，GM 会把它收编成一条真实规则（改写弱点/用代价换掉掷骰/开捷径/留退路/护身/给遗物厅埋伏笔/补给），先给你看效果和转折，确认才扣灵感。走到第 4 层或巧妙度 3 的全成功各回 1 点灵感。\n' +
-    '"会记人的 GM"跨局记住你：连着两局用同一招会打折，没用过的新招免转折；你最爱的做法会被提防，你以前立过的设定可能在后面"成真"。',
+  // 第三轮（A4）：说明只剩一句目标；巧妙度公式、立设定、撤退等在第一次用到时出现在界面上。第二轮长说明见 git 历史。
+  rules: '提着一盏油灯下七层地窖，每层选一个办法过关，拿到最底层的遗物（+30 分）并活着回来。',
   conditions: { rule: '规则 GM：关键词收编设定、固定转折，不看玩家历史', model: '会记人的 GM（网页默认）：跨局记忆，重复设定贬值/新招免转折/呼应/反制/难度自适应', cloud: '云端 LLM GM：判方案巧妙度 + 把设定收编为受限效果（枚举校验，数值由代码定），叠加 model 的记忆规则' },
   defaultCondition: 'model',
 };
@@ -19,6 +17,9 @@ export async function createSession({ seed, condition = 'model', carry, cloud })
   const S = L.newGame(seed, { gm, memory: gm === 'rule' ? null : carry?.mem || null });
   const sources = [], effects = [];
   let pending = null, fb = '', memSaved = false, freePlans = 0;
+  const seen = new Set();
+  const coach = (k, t) => { if (seen.has(k)) return ''; seen.add(k); return '\n💡 ' + t; };
+  const tagsOf = c => c.tags && c.tags.length ? '做法：' + L.tagStatus(S, c.tags) : '';
   const intro = `今晚掌灯的是「${L.PERSONAS[S.persona].name}」。` + (S.dcAdj ? `GM 根据你前几局的表现，把这局难度调了 ${S.dcAdj > 0 ? '+' : ''}${S.dcAdj}。` : '');
 
   async function judge(plan) {
@@ -35,6 +36,7 @@ export async function createSession({ seed, condition = 'model', carry, cloud })
     sources.push(v ? 'cloud' : 'fallback');
     return v || L.localSetting(S, text);
   }
+  const review = () => { const r = L.reviewLines(S); return r.length ? '\n\n【复盘：GM 为什么这样判】\n' + r.join('\n') : ''; };
   function saveMem() { if (gm !== 'rule' && S.over && !memSaved) { memSaved = true; S._newMem = L.updateMemory(S.mem, S); } }
 
   function hud() {
@@ -72,20 +74,24 @@ export async function createSession({ seed, condition = 'model', carry, cloud })
       }
       if (S.phase === 'between') {
         const rc = L.returnCost(S);
-        return { text: `${hud()}\n\n第 ${S.depth} 层已过。现在回程要烧 ${rc} 油，你有 ${S.oil} 油。${S.oil < rc ? '油不够，回程会在黑暗里摸索受伤。' : ''}越往下回程越远；死在下面一无所有。`,
+        return { text: `${hud()}\n\n第 ${S.depth} 层已过。现在回程要烧 ${rc} 油，你有 ${S.oil} 油。${S.oil < rc ? '油不够，回程会在黑暗里摸索受伤。' : ''}越往下回程越远；死在下面一无所有。` + coach('between', '每过一层都可以带着财宝撤退；继续往下，财宝更多但回程更远。'),
           actions: [{ id: 'down', label: S.depth + 1 >= L.CFG.floors ? '下到最底层：遗物厅' : `继续下行（第 ${S.depth + 1} 层）` }, { id: 'up', label: `带着 ${S.treasure} 财宝回地面` }] };
       }
-      const acts = S.cards.map((c, i) => ({ id: 'c' + i, label: `方案卡「${c.text}」（${c.setting ? '设定卡·巧妙度固定 ' + c.fixedClev : c.item ? '用' + L.ITEMS[c.item].name + (L.ITEMS[c.item].consumable ? '，会用掉' : '') : '通用动作'}）` }));
+      const fh = L.firstHint(S);
+      const acts = S.cards.map((c, i) => ({ id: 'c' + i, label: `方案卡「${c.text}」（${c.setting ? '设定卡·巧妙度固定 ' + c.fixedClev : (c.item ? '用' + L.ITEMS[c.item].name + (L.ITEMS[c.item].consumable ? '，会用掉' : '') + '；' : '') + tagsOf(c)}）` }));
       acts.push({ id: 'free', label: '自己写方案（写在 free 里）' });
       if (!S.observedHere) acts.push({ id: 'observe', label: '举灯观察（-1 油，揭示一个弱点和忌讳，本层掷骰 +2）' });
-      if (L.canSet(S)) {
+      const setOk = L.canSet(S) && !(S.depth === 1 && S.turns === 0 && !(S.mem && S.mem.games)); // 第一局第 1 层不出现立设定（渐进披露）
+      if (setOk) {
         acts.push({ id: 'set', label: `立设定：自己写一句关于地窖的事实（写在 free 里；先看 GM 的收编结果再决定，灵感 ${S.insight}）` });
         L.settingCards(S).forEach((c, i) => acts.push({ id: 's' + i, label: `立设定（建议）：「${c.name}」` }));
       }
       if (S.items.includes('oil')) acts.push({ id: 'refill', label: '把油瓶倒进灯里（+3 油）' });
       if (S.room.relic && S.history.some(h => h.depth === S.depth)) acts.push({ id: 'leave', label: '放弃遗物，撤退' });
-      const head = S.turns === 0 && !S.settingLog.length ? intro + '\n\n' : '';
-      return { text: head + roomText(), actions: acts, free: 'free=自己写的方案；set=自己写的设定（如"这里有一条地下河""墙后有密道""传说遗物厅的守护者怕光"）' };
+      const head = (S.turns === 0 && !S.settingLog.length ? intro + '\n\n' : '') + (fh ? '💡 ' + fh + '\n' : '');
+      const tips = coach('room', '读描述猜这层怕什么，选一张方案卡（或自己写）。GM 按下面的公式判巧妙度，巧妙度越高掷骰加值越大。') +
+        (setOk ? coach('set', `新玩法：花 1 点灵感「立设定」——写一句关于地窖的事实，GM 会把它变成一条真规则（先给你看效果，确认才扣）。你有 ${S.insight} 点灵感。`) : '');
+      return { text: head + roomText() + `\n📏 ${L.RUBRIC}` + (seen.has('room') ? '' : `\n   ${L.RUBRIC_EX}`) + tips, actions: acts, free: 'free=自己写的方案；set=自己写的设定（如"这里有一条地下河""墙后有密道""传说遗物厅的守护者怕光"）' };
     },
     async act({ id, free }) {
       fb = '';
@@ -103,7 +109,7 @@ export async function createSession({ seed, condition = 'model', carry, cloud })
       }
       if (S.phase === 'between') {
         if (id === 'down') { L.descend(S); fb = ''; return { text: `你走下台阶，来到第 ${S.depth} 层。` }; }
-        if (id === 'up') { const trip = L.retreat(S); saveMem(); return { text: `回程烧掉 ${trip.need} 油${trip.short ? `，${trip.short} 段在黑暗里摸索` : ''}。结局：${S.outcome === 'dead' ? '死在回程路上' : '活着回到地面'}，得分 ${S.score}。` }; }
+        if (id === 'up') { const trip = L.retreat(S); saveMem(); return { text: `回程烧掉 ${trip.need} 油${trip.short ? `，${trip.short} 段在黑暗里摸索` : ''}。结局：${S.outcome === 'dead' ? '死在回程路上' : '活着回到地面'}，得分 ${S.score}。` + review() }; }
         return { text: '请选择 down 或 up' };
       }
       if (id === 'set' || /^s\d$/.test(id)) {
@@ -116,7 +122,7 @@ export async function createSession({ seed, condition = 'model', carry, cloud })
       }
       if (id === 'observe') { const o = L.observe(S); return { text: o ? o.text : '已经观察过了' }; }
       if (id === 'refill') { return { text: L.refill(S) ? '你把油瓶倒进了灯里（灯油 +3）。' : '没有油瓶' }; }
-      if (id === 'leave') { const trip = L.retreat(S); saveMem(); return { text: `你放弃遗物撤退。回程烧掉 ${trip.need} 油。得分 ${S.score}。` }; }
+      if (id === 'leave') { const trip = L.retreat(S); saveMem(); return { text: `你放弃遗物撤退。回程烧掉 ${trip.need} 油。得分 ${S.score}。` + review() }; }
       let plan = null;
       if (id === 'free') { const t = String(free || '').trim(); if (!t) return { text: '请在 free 里写下你的办法' }; plan = L.parseFreePlan(S, t); freePlans++; }
       else if (/^c\d+$/.test(id)) plan = S.cards[+id.slice(1)];
@@ -126,8 +132,8 @@ export async function createSession({ seed, condition = 'model', carry, cloud })
       const res = L.resolve(S, j, plan);
       saveMem();
       const TIER = { full: '全成功', partial: '有代价的成功', fail: '失败' };
-      fb = `第${d0}层·${name}　你：${plan.text}\nGM：${j.comment}（巧妙度 ${j.cleverness}/3）\n掷骰 d20=${res.roll} ${res.bonus >= 0 ? '+' : ''}${res.bonus} = ${res.total}，难度 ${res.dc} → ${TIER[res.tier]}\n${res.narration}\n${res.summary || ''}${res.dark ? '（黑暗中摸索 -1 生命）' : ''}` +
-        (S.over ? `\n结局：${S.outcome === 'dead' ? '你倒在了黑暗里' : S.relic ? '你捧着遗物回到地面' : '你回到地面'}，得分 ${S.score}。` : '');
+      fb = `第${d0}层·${name}　你：${plan.text}\nGM：${j.comment}\n📏 ${L.breakdownText(j)}\n掷骰 d20=${res.roll} ${res.bonus >= 0 ? '+' : ''}${res.bonus} = ${res.total}，难度 ${res.dc} → ${TIER[res.tier]}\n${res.narration}\n${res.summary || ''}${res.dark ? '（黑暗中摸索 -1 生命）' : ''}` +
+        (S.over ? `\n结局：${S.outcome === 'dead' ? '你倒在了黑暗里' : S.relic ? '你捧着遗物回到地面' : '你回到地面'}，得分 ${S.score}。` + review() : '');
       return { text: fb };
     },
     get over() { return S.over; },

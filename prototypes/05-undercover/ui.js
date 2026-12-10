@@ -222,6 +222,8 @@
   }
 
   // ---------- 启动 ----------
+  // 第三轮（评审 A5）：05 不再投入；云端模式在本页默认关闭（试玩者评分更低：fun 2.9 vs 3.6）。只改本页内存中的设置，不影响其他原型的开关。
+  AI.settings.mode = 'local';
   AI.mountToggle('#ai-toggle');
   try { if (localStorage.getItem('ux11.05.seen')) $('#help').open = false; localStorage.setItem('ux11.05.seen', '1'); } catch (e) {}
   bannerRound = 1;

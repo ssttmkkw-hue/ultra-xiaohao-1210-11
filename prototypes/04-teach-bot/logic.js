@@ -302,8 +302,19 @@
     rule: { key: 'rule', name: '照猫画虎', tag: '规则 AI', desc: '不总结规律：新货最像你给的哪个示例，就跟它分到一边（最近邻）。' },
     literal: { key: 'literal', name: '字面学生', tag: '第一轮', desc: '在规则空间里找最能解释示例的规律，但不揣摩你为什么挑这些示例。' },
     model: { key: 'model', name: '揣摩型', tag: '建模 AI', desc: '会揣摩"师傅为什么偏偏挑这个示例给我看"，把你的挑选本身当成线索（教学性推理）。' },
-    cloud: { key: 'cloud', name: '云端受限', tag: '云端 LLM', desc: 'LLM 只看到抽象代号（看不出颜色形状，用不上常识），只能用规定语法说规则；分拣由代码按它说的规则执行。' }
+    cloud: { key: 'cloud', name: '云端受限', tag: '云端 LLM', desc: 'LLM 只看到抽象代号（看不出颜色形状，用不上常识），只能用规定语法说规则；分拣由代码按它说的规则执行。' },
+    fuzzy: { key: 'fuzzy', name: '普通', tag: '第三轮', desc: '会举一反三，但不太果断：几种说得通的规律它都可能挑（后验被"压平"，p^0.5）。' },
+    fuzzy2: { key: 'fuzzy2', name: '迷糊', tag: '第三轮', desc: '也会举一反三，但很拿不定主意（后验 p^0.25）。' }
   };
+  // 第三轮（评审 A3）：放弃"LLM 当学生"（cloud 只留作第二轮存档，不再出现在界面/试玩里）。
+  // 学生能力 = 可调难度，三档都是会"举一反三"的本地学生：机灵（揣摩型 model）/ 普通（fuzzy）/ 迷糊（fuzzy2）。LLM 只负责台词。
+  // （原计划的"老实 = 字面归纳 literal"与机灵在模拟里只差 0.2 星，拉不开难度，见 research/04-teach-bot.md 第三轮）
+  var TIERS = [
+    { brain: 'model', name: '机灵', level: '简单', desc: '会举一反三，还会琢磨你为什么偏偏挑这几个示例。' },
+    { brain: 'fuzzy', name: '普通', level: '普通', desc: '会举一反三，但不太果断：几种说得通的规律它都可能挑。' },
+    { brain: 'fuzzy2', name: '迷糊', level: '困难', desc: '也会举一反三，但很拿不定主意——示例得把错误想法排除得很干净才行。' }
+  ];
+  var FUZZ = 0.5, FUZZ2 = 0.25; // 后验取 p^FUZZ 再归一化（越小越拿不定主意）
   var PED = { M: 24, alpha: 1.0 };
 
   function memOf(robot, exIds) { return exIds.slice(-robot.memory); }
@@ -411,6 +422,7 @@
     if (brain === 'rule') return nnLearn(level, exIds, hint);
     var d = brain === 'model' ? learnDistPed(level, exIds, hint)
       : learnDist(level.robot, memOf(level.robot, exIds), memOf(level.robot, exIds).map(function (id) { return labelOf(level, id); }), hint);
+    if (brain === 'fuzzy' || brain === 'fuzzy2') d = flatten(d, brain === 'fuzzy2' ? FUZZ2 : FUZZ);
     var pick = rng.weighted(d, function (x) { return x.p; }), h = pick.h;
     var speech = rng.pick(SPEECH[level.robot.kind]).replace('{r}', h.text);
     var note = brain === 'model' ? pedNote(level, exIds) : '';
@@ -421,6 +433,24 @@
       mem: Math.min(exIds.length, level.robot.memory)
     };
   }
+  function flatten(d, z) {
+    var t = 0, o = d.map(function (x) { var p = Math.pow(x.p, z == null ? FUZZ : z); t += p; return { h: x.h, p: p }; });
+    o.forEach(function (x) { x.p /= t; }); return o.sort(function (a, b) { return b.p - a.p; });
+  }
+  /** 第三轮：成功也归因——"是你的第 k 个示例让它排除了「某错误想法」"（回应"成功常被归给运气"） */
+  function creditText(level, exIds, learned) {
+    var mem = memOf(level.robot, exIds); if (!learned.hyp || mem.length < 2) return '';
+    var truth = level.rule.ext, best = null;
+    var wrong = [];
+    for (var k = 0; k < HYPS.length && wrong.length < 80; k++) if (accOn(HYPS[k], level) < 0.85) wrong.push(HYPS[k]);
+    mem.forEach(function (id) {
+      var others = mem.filter(function (x) { return x !== id; });
+      var killed = wrong.filter(function (h) { return h.ext[id] !== truth[id] && others.every(function (x) { return h.ext[x] === truth[x]; }); });
+      if (killed.length && (!best || killed.length > best.n)) best = { id: id, h: killed[0], n: killed.length };
+    });
+    if (!best) return '';
+    return '是你的第 ' + (exIds.indexOf(best.id) + 1) + ' 个示例「' + objText(OBJS[best.id]) + '」' + (truth[best.id] ? '✔' : '✘') + '让它排除了「' + best.h.text + '」' + (best.n > 1 ? '等 ' + best.n + ' 种错误想法' : '这种错误想法') + '——少了它，它很可能那样想。';
+  }
   /** 各大脑的期望准确率（rule 是确定性的） */
   function expectedAccFor(brain, level, exIds, hint) {
     if (brain === 'rule') {
@@ -429,6 +459,11 @@
       return c / level.test.length;
     }
     if (brain === 'literal') return expectedAcc(level, memOf(level.robot, exIds), hint);
+    if (brain === 'fuzzy' || brain === 'fuzzy2') {
+      var m = memOf(level.robot, exIds), dd = flatten(learnDist(level.robot, m, m.map(function (id) { return labelOf(level, id); }), hint), brain === 'fuzzy2' ? FUZZ2 : FUZZ), ss = 0;
+      for (var q = 0; q < dd.length; q++) ss += dd[q].p * accOn(dd[q].h, level);
+      return ss;
+    }
     var d = learnDistPed(level, exIds, hint), s = 0;
     for (var i = 0; i < d.length; i++) s += d[i].p * accOn(d[i].h, level);
     return s;
@@ -659,7 +694,7 @@
     var f = finalScore(g);
     // 第二轮：三种大脑 + 归因 + 云端学生/嘴的校验
     var lv = g.levels[1], ex = lv.pool.slice(0, lv.K), brainsOk = true;
-    ['rule', 'literal', 'model'].forEach(function (b) {
+    ['rule', 'literal', 'model', 'fuzzy'].forEach(function (b) {
       var r = studentLearn(b, lv, ex, -1, g.rng), e = explainErrors(lv, ex, r);
       if (r.labels.length !== 20 || e.errors !== e.attributable + e.defied + e.unfixable) brainsOk = false;
     });
@@ -675,7 +710,7 @@
     learnDist: learnDist, expectedAcc: expectedAcc, accOn: accOn, robotLearn: robotLearn,
     evaluate: evaluate, stars: stars, buildCloudMessages: buildCloudMessages, parseCloudReply: parseCloudReply,
     newGame: newGame, finalScore: finalScore, selfTest: selfTest,
-    BRAINS: BRAINS, PED: PED, studentLearn: studentLearn, expectedAccFor: expectedAccFor, learnDistPed: learnDistPed, nnLearn: nnLearn,
+    BRAINS: BRAINS, PED: PED, TIERS: TIERS, creditText: creditText, flatten: flatten, studentLearn: studentLearn, expectedAccFor: expectedAccFor, learnDistPed: learnDistPed, nnLearn: nnLearn,
     teachQuality: teachQuality, explainErrors: explainErrors, explainText: explainText, codebook: codebook, codeItem: codeItem,
     buildCloudStudentMessages: buildCloudStudentMessages, parseCloudStudent: parseCloudStudent, parseRuleDSL: parseRuleDSL, decodeText: decodeText,
     personalityPick: personalityPick, buildMouthMessages: buildMouthMessages, parseMouth: parseMouth, memOf: memOf

@@ -10,8 +10,11 @@
   var G = null;      // 整局
   var S = null;      // 当前关状态 {lv, sel:[], hint, retaught, learned, ev}
   var busy = false;
-  var BRAIN = 'model'; // 学生大脑：rule 照猫画虎 / model 揣摩型（默认）/ cloud 云端受限
-  try { var sb = localStorage.getItem('ux11.04.brain'); if (L.BRAINS[sb] && sb !== 'literal') BRAIN = sb; } catch (e) {}
+  // 第三轮（A3）：学生能力三档 = 可调难度（全部本地，会举一反三）；云端只当"嘴"。"LLM 当学生"已从界面移除。
+  var BRAIN = 'model';
+  var TIER_KEYS = L.TIERS.map(function (t) { return t.brain; });
+  try { var sb = localStorage.getItem('ux11.04.tier'); if (TIER_KEYS.indexOf(sb) >= 0) BRAIN = sb; } catch (e) {}
+  function tierOf(k) { return L.TIERS.filter(function (t) { return t.brain === k; })[0] || L.TIERS[0]; }
   var instant = false; // __smoke 用：跳过动画
 
   // ---------- 绘制物件 ----------
@@ -46,16 +49,15 @@
     }).join('');
     hud.innerHTML = '<div class="row"><div class="lvdots">' + dots + '</div><div class="grow"></div>' +
       '<span class="tag">⭐ ' + st + '/15</span><span class="tag">💯 ' + sc + '</span><span class="tag">🃏 提示卡 ' + G.hints + '</span></div>' +
-      '<div class="row brains"><span class="small dim">学生大脑：</span>' + ['rule', 'model', 'cloud'].map(function (k) {
-        return '<button class="brain ' + (BRAIN === k ? 'on' : '') + '" data-b="' + k + '" title="' + esc(L.BRAINS[k].desc) + '">' + L.BRAINS[k].name + '</button>';
-      }).join('') + '</div><div class="small dim brain-desc">' + esc(L.BRAINS[BRAIN].desc) +
-      (BRAIN === 'cloud' && !AI.isCloud() ? ' <b class="acc">（需打开右上角「云端 AI」，否则由揣摩型代打）</b>' : '') + '</div>';
+      (G.cur === 0 && !G.results.length ? '' : '<div class="row brains"><span class="small dim">学生能力：</span>' + L.TIERS.map(function (t) {
+        return '<button class="brain ' + (BRAIN === t.brain ? 'on' : '') + '" data-b="' + t.brain + '" title="' + esc(t.desc) + '">' + t.name + '（' + t.level + '）</button>';
+      }).join('') + '</div><div class="small dim brain-desc">' + esc(tierOf(BRAIN).desc) + (AI.isCloud() ? ' · 云端 AI 只负责它说话的台词' : '') + '</div>');
     hud.querySelectorAll('.brain').forEach(function (b) { b.onclick = function () { setBrain(b.dataset.b); }; });
   }
 
   function setBrain(k) {
     if (busy || !L.BRAINS[k]) return;
-    BRAIN = k; try { localStorage.setItem('ux11.04.brain', k); } catch (e) {}
+    BRAIN = k; try { if (TIER_KEYS.indexOf(k) >= 0) localStorage.setItem('ux11.04.tier', k); } catch (e) {}
     renderHud();
   }
   AI.onChange(function () { if (G) renderHud(); });
@@ -95,12 +97,13 @@
     html += '</div>';
     if (lv.robot.kind === 'forgetful' && S.sel.length > mem) html += '<p class="small acc">⚠ ' + lv.robot.name + ' 已经忘了前 ' + (S.sel.length - mem) + ' 个（变灰的那些）。</p>';
     html += '</section>';
-    html += '<section class="panel"><h3>② 提示卡 <span class="dim small">（可选，整局剩 ' + G.hints + ' 张；用了让它更「注意」该特征）</span></h3><div class="row hints">';
+    if (G.cur === 0) html += '<div class="coach">💡 点几个示例（✔ = 订单要的，✘ = 不要的），再点「交给它学习」。它会自己总结规律，去分 20 件没见过的货。</div>';
+    if (G.cur > 0) html += '<section class="panel"><h3>② 提示卡 <span class="dim small">（可选，整局剩 ' + G.hints + ' 张；用了让它更「注意」该特征）</span></h3><div class="row hints">';
     L.FEATURES.forEach(function (f, fi) {
       var dis = S.hint !== fi && G.hints <= 0;
-      html += '<button class="hint ' + (S.hint === fi ? 'on' : '') + '" data-h="' + fi + '"' + (dis ? ' disabled' : '') + '>注意' + f.name + '</button>';
+      if (G.cur > 0) html += '<button class="hint ' + (S.hint === fi ? 'on' : '') + '" data-h="' + fi + '"' + (dis ? ' disabled' : '') + '>注意' + f.name + '</button>';
     });
-    html += '</div></section>';
+    if (G.cur > 0) html += '</div></section>';
     html += '<div class="actions"><button class="primary big" id="go"' + (S.sel.length ? '' : ' disabled') + '>交给 ' + esc(lv.robot.name) + ' 学习 →</button>' +
       (S.retaught ? '<span class="small dim">补课中（本关 -15 分）</span>' : '') + '</div>';
     stage.innerHTML = html;
@@ -126,15 +129,7 @@
     var lv = S.lv, ex = S.sel.slice(), hint = S.hint, brain = BRAIN;
     S.brain = brain; S.mouthSrc = null;
     var p;
-    if (brain === 'cloud') {
-      // 受约束云端学生：只给抽象代号 + 记得住的示例；规则必须可解析且与示例不矛盾，否则回退揣摩型
-      p = AI.decide({
-        messages: AI.isCloud() ? L.buildCloudStudentMessages(lv, ex, hint) : null,
-        parse: function (t) { return L.parseCloudStudent(lv, ex, t); },
-        local: function () { return L.studentLearn('model', lv, ex, hint, G.rng); },
-        temperature: 0.7, max_tokens: 320, timeoutMs: 20000
-      });
-    } else {
+    {
       // 本地大脑；开了云端时 LLM 只当"嘴"：给本地结论配台词，代码校验它没改规则
       var learned = L.studentLearn(brain, lv, ex, hint, G.rng);
       p = !(AI.isCloud() && learned.hyp) ? Promise.resolve({ value: learned, source: 'local' }) : AI.decide({
@@ -152,8 +147,7 @@
   }
 
   function brainSrc() {
-    var b = L.BRAINS[S.brain] || L.BRAINS.model;
-    var t = '大脑：' + b.name + ' · ' + (S.brain === 'cloud' ? (S.src === 'cloud' ? '云端' : S.src === 'fallback' ? '云端不合法→揣摩型回退' : '未开云端→揣摩型代打') : '本地');
+    var t = '学生：' + tierOf(S.brain).name + ' · 本地';
     if (S.mouthSrc) t += ' · 台词：' + (S.mouthSrc === 'cloud' ? '云端 LLM' : '云端失败→模板');
     return t;
   }
@@ -211,7 +205,9 @@
       '<div class="center small dim">准确 ' + ev.correct + '×5' + (ev.spare ? ' + 省 ' + ev.spare + ' 格×4' : '') + (S.retaught ? ' − 补课 15' : '') + '</div>' +
       '<div class="speech"><div class="who">' + lv.robot.emoji + ' ' + esc(lv.robot.name) + '<span class="src">' + brainSrc() + '</span></div><div class="say">' + esc(R.ruleText) + '<br>' + esc(ev.react) + '</div></div>' +
       '<div class="small">真正的订单：<b>' + esc(lv.orderText) + '</b></div>';
-    var why = L.explainText(lv, S.sel, R);
+    var why = L.explainText(lv, S.sel, R), credit = L.creditText(lv, S.sel, R);
+    if (credit && ev.correct >= 14) html += '<div class="why"><b>✨ 为什么对？</b> ' + esc(credit) + '</div>';
+    if (G.cur === 0) html += '<div class="coach">💡 下一单起可以用「提示卡」，也能在上方切换学生能力（机灵＝简单，迷糊＝困难）。</div>';
     if (why.text) {
       html += '<div class="why"><b>🔍 为什么错？</b> ' + esc(why.text) +
         (why.e.fix != null && why.e.kind !== 'defied' ? '<div class="fix">' + itemSVG(why.e.fix) + '<span class="small">' + (L.labelOf(lv, why.e.fix) ? '✔ 要' : '✘ 不要') + '</span></div>' : '') + '</div>';
@@ -240,8 +236,9 @@
 
   // ---------- 启动 ----------
   AI.mountToggle('#ai-toggle');
-  try { if (localStorage.getItem('ux11.04.seen')) $('#help').open = false; localStorage.setItem('ux11.04.seen', '1'); } catch (e) {}
+  $('#help').open = false; // 第三轮：规则默认折叠，界面里渐进披露
   newGame();
+  if (window.Onboard) Onboard.start({ goal: '你知道订单规则，机器人不知道。挑几个示例，把它教会。', button: '开始第一单 →' });
 
   // 冒烟：本地 AI 自动打完整局（对照式挑示例），返回摘要
   window.__smoke = async function () {
@@ -250,7 +247,7 @@
     var prevBrain = BRAIN, brainsSeen = [];
     newGame(20261211);
     for (var k = 0; k < 5; k++) {
-      setBrain(k === 1 ? 'rule' : k === 3 ? 'cloud' : 'model'); // 云端关闭时 cloud 由揣摩型代打
+      setBrain(TIER_KEYS[k % 3]);
       brainsSeen.push(BRAIN);
       var lv = S.lv, pos = lv.pool.filter(function (id) { return L.labelOf(lv, id); }), neg = lv.pool.filter(function (id) { return !L.labelOf(lv, id); });
       for (var j = 0; S.sel.length < lv.K && (j < pos.length || j < neg.length); j++) {
@@ -258,6 +255,7 @@
         if (j < neg.length && S.sel.length < lv.K) toggleSel(neg[j]);
       }
       if (k === 2) toggleHint(lv.rule.feats[0]);
+      await new Promise(function (r) { setTimeout(r, 0); });
       await learn();
       $('#run').click();
       $('#next').click();

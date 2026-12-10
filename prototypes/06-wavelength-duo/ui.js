@@ -19,8 +19,9 @@
     var P = G.P, sync = G.M.sync;
     $('#hud').innerHTML = '<div class="row"><span style="font-size:22px;color:var(--acc2)">' + P.icon + '</span><b>' + esc(P.name) + '</b><span class="tag">第 ' + G.M.games + ' 局搭档</span><div class="grow"></div>' +
       '<span class="tag">第 ' + Math.min(G.round + 1, G.cfg.rounds) + '/' + G.cfg.rounds + ' 轮</span><span class="tag">得分 <b class="acc">' + G.score + '</b> / 目标 ' + G.cfg.goal + '</span></div>' +
-      '<div class="row small" style="margin-top:4px"><span class="card-chip' + (G.cards.ask ? '' : ' used') + '">🃏 追问</span><span class="card-chip' + (G.cards.band ? '' : ' used') + '">🎚️ 对表</span><div class="grow"></div>' +
-      '<span class="card-chip" title="已确立的暗号">🔐 暗号 ' + L.codeBook(G.M).filter(function (c) { return c.ok; }).length + '</span>' +
+      '<div class="small dim" style="margin-top:2px">' + esc((G.cfg.levelName || '') + '：' + L.bandsText(G.cfg)) + '</div>' +
+      '<div class="row small" style="margin-top:4px">' + (G.stage >= 2 ? '<span class="card-chip' + (G.cards.ask ? '' : ' used') + '">🃏 追问</span><span class="card-chip' + (G.cards.band ? '' : ' used') + '">🎚️ 对表</span>' : '<span class="dim">第 2 局解锁技能卡</span>') + '<div class="grow"></div>' +
+      (G.stage >= 3 ? '<span class="card-chip" title="已确立的暗号">🔐 暗号 ' + L.codeBook(G.M).filter(function (c) { return c.ok; }).length + '</span>' : '') +
       (G.M.trust < 1 ? '<span class="card-chip bad" title="你出尔反尔会降低它对暗号的信任">信任 ' + Math.round(G.M.trust * 100) + '%</span>' : '') +
       '<span class="dim">默契度 ' + sync + '</span></div><div class="sync"><i style="width:' + sync + '%"></i></div>';
   }
@@ -42,25 +43,31 @@
       });
       h += '<div class="mk t" style="left:' + opt.target + '%"><b>🎯' + opt.target + '</b></div>';
     }
+    (opt.anchors || []).forEach(function (a) { h += '<div class="mk a" style="left:' + a.v + '%" title="' + esc(G.P.name) + '心里的位置"><b>' + esc(a.w) + ' ' + a.v + '</b></div>'; });
     if (opt.guess != null) h += '<div class="mk g" style="left:' + opt.guess + '%"><b>' + (opt.gLabel || '') + opt.guess + '</b></div>';
     return h + '</div><div class="ticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>';
   }
 
   // ---------- 开始界面 ----------
-  function renderStart() {
+  function renderStart(showAll) {
     G = null; renderHud();
-    var h = '<section class="panel"><h2>选一个 AI 队友</h2><div class="personas">';
+    // 第三轮（A4）：首屏只有一个按钮。没选过队友就默认「小镜」（均衡型），换队友收在下面。
+    if (!persona) persona = 'jing';
+    var P0 = L.PERSONAS[persona], M0 = loadModel(persona);
+    var h = '<section class="panel center"><p class="goal1">和 AI 队友轮流出词、猜位置，8 轮凑够目标分。</p>' +
+      '<button class="primary big" id="go">开始（队友：' + P0.icon + ' ' + esc(P0.name) + '）→</button>' +
+      '<div class="small dim" style="margin-top:6px">' + (M0 ? '已搭档 ' + M0.games + ' 局 · 下一局目标 ' + (M0.goal || 16) : '第一局：入门频段，目标 16 分') + '</div>' +
+      '<details id="swapbox"' + (showAll ? ' open' : '') + '><summary class="small">换队友 / 让它忘掉我</summary><div class="personas">';
     Object.keys(L.PERSONAS).forEach(function (k) {
       var P = L.PERSONAS[k], M = loadModel(k);
       h += '<button class="pers' + (persona === k ? ' on' : '') + '" data-p="' + k + '"><div class="ic">' + P.icon + '</div><div class="nm">' + esc(P.name) + '</div><div class="tg">' + esc(P.tag) + '</div><div class="lt">' + esc(P.learnTag) + '</div>' +
-        '<div class="small dim">' + (M ? '已搭档 ' + M.games + ' 局 · 默契度 ' + M.sync + ' · 暗号 ' + L.codeBook(M).filter(function (c) { return c.ok; }).length : '新搭档') + '</div></button>';
+        '<div class="small dim">' + (M ? '已搭档 ' + M.games + ' 局 · 默契度 ' + M.sync : '新搭档') + '</div></button>';
     });
-    h += '</div><div class="actions"><button class="primary big" id="go"' + (persona ? '' : ' disabled') + '>开始 8 轮 →</button>' +
-      (persona && loadModel(persona) ? '<button class="ghost" id="forget">让 ' + esc(L.PERSONAS[persona].name) + ' 忘掉我</button>' : '') + '</div></section>';
+    h += '</div>' + (loadModel(persona) ? '<button class="ghost" id="forget">让 ' + esc(P0.name) + ' 忘掉我</button>' : '') + '</details></section>';
     $('#stage').innerHTML = h;
-    document.querySelectorAll('.pers').forEach(function (b) { b.onclick = function () { persona = b.dataset.p; try { localStorage.setItem('ux11.06.persona', persona); } catch (e) {} renderStart(); }; });
+    document.querySelectorAll('.pers').forEach(function (b) { b.onclick = function () { persona = b.dataset.p; try { localStorage.setItem('ux11.06.persona', persona); } catch (e) {} renderStart(true); }; });
     $('#go').onclick = function () { startGame(); };
-    var f = $('#forget'); if (f) f.onclick = function () { try { localStorage.removeItem(LS + persona); } catch (e) {} renderStart(); };
+    var f = $('#forget'); if (f) f.onclick = function () { try { localStorage.removeItem(LS + persona); } catch (e) {} renderStart(true); };
   }
   function startGame(seed) {
     gen++;
@@ -98,16 +105,18 @@
       cur.clues.filter(function (c) { return c.isCode || c.test; }).map(function (c) { return '<div class="small center acc">' + (c.isCode ? '🔐 这是你们的暗号：「' + esc(c.word) + '」= ' + c.codePos : '🔐 它在试用你教的暗号候选「' + esc(c.word) + '」（你教的是 ' + c.codePos + '）') + '</div>'; }).join('') +
       '<div class="say"><span class="src">' + SRC[U.clueSrc] + '</span>' + G.P.icon + ' ' + esc(U.line || '') + '</div>' + codeBanner() +
       (cur.band ? '<div class="say">🎚️ ' + esc(L.bandText(G)) + '</div>' : '') +
-      dial(spec, { guess: U.val, gLabel: '你 ' }) +
+      (G.stage === 1 && cur.n === 1 ? '<div class="coach">💡 把指针拨到你觉得「' + esc(cur.clues[0].word) + '」在这条刻度上的位置。刻度上的小字是 ' + esc(G.P.name) + ' 心里的参考词，可以对照着拨。</div>' : '') +
+      (G.stage === 2 && cur.n === 1 ? '<div class="coach">🔓 新解锁：技能卡「追问」（多要一个词）和「对表」（看它的把握），每局各 1 张。</div>' : '') +
+      dial(spec, { guess: U.val, gLabel: '你 ', anchors: L.anchorWords(G) }) +
       '<input type="range" min="0" max="100" value="' + U.val + '" id="rg"></section>' +
-      '<div class="actions"><button class="ghost" id="ask"' + (G.cards.ask && cur.clues.length === 1 ? '' : ' disabled') + '>🃏 追问：再给一个词</button>' +
-      '<button class="ghost" id="band"' + (G.cards.band && !cur.band ? '' : ' disabled') + '>🎚️ 对表：问它的把握</button></div>' +
+      (G.stage >= 2 ? '<div class="actions"><button class="ghost" id="ask"' + (G.cards.ask && cur.clues.length === 1 ? '' : ' disabled') + '>🃏 追问：再给一个词</button>' +
+      '<button class="ghost" id="band"' + (G.cards.band && !cur.band ? '' : ' disabled') + '>🎚️ 对表：问它的把握</button></div>' : '') +
       '<div class="actions"><button class="primary big" id="lock">锁定 ' + U.val + ' ✔</button></div>';
     $('#stage').innerHTML = h;
     var rg = $('#rg');
     rg.oninput = function () { U.val = +rg.value; var m = document.querySelector('.mk.g'); if (m) { m.style.left = U.val + '%'; m.querySelector('b').textContent = '你 ' + U.val; } $('#lock').textContent = '锁定 ' + U.val + ' ✔'; };
-    $('#ask').onclick = function () { L.askSecond(G); renderHud(); renderAIGuess(); };
-    $('#band').onclick = function () { L.useBand(G); renderHud(); renderAIGuess(); };
+    if ($('#ask')) $('#ask').onclick = function () { L.askSecond(G); renderHud(); renderAIGuess(); };
+    if ($('#band')) $('#band').onclick = function () { L.useBand(G); renderHud(); renderAIGuess(); };
     $('#lock').onclick = function () { finish(U.val); };
   }
 
@@ -124,10 +133,11 @@
     if (okCodes.length) h += '<div class="hand codes">' + okCodes.map(function (c) {
       return '<button data-code="' + esc(c.w) + '" class="' + (U.sel.indexOf(c.w) >= 0 ? 'on' : '') + '"><span class="w">' + esc(c.w) + '</span><span class="f">' + (c.ok ? '🔐 暗号=' + c.pos : '候选=' + c.pos) + '</span></button>';
     }).join('') + '</div>';
-    h += '<div class="small dim">💡 教暗号：自己写一个新词。用「追问」时可以「认识的词 + 新词」一起给——它按认识的词猜，同时把新词记下（释义）。</div><div class="freew"><input type="text" id="fw" maxlength="10" placeholder="或自己写一个词（AI 可能没学过）" value="' + esc(U.free) + '"><button id="fwb">用这个</button></div>' +
+    if (G.stage === 1 && cur.n === 2) h += '<div class="coach">💡 反过来：目标只有你看得到。挑一个词让它猜；「它心里≈」是这个词在它尺子上的位置，★ 越多它越有把握。</div>';
+    h += (G.stage >= 3 ? '<div class="small dim">💡 教暗号：自己写一个新词。用「追问」时可以「认识的词 + 新词」一起给——它按认识的词猜，同时把新词记下（释义）。</div>' : '') + '<div class="freew"><input type="text" id="fw" maxlength="10" placeholder="或自己写一个词（AI 可能没学过）" value="' + esc(U.free) + '"><button id="fwb">用这个</button></div>' +
       (U.err ? '<div class="small bad">' + esc(U.err) + '</div>' : '') +
       '<div class="small dim">已选：' + (U.sel.length ? U.sel.map(esc).join(' + ') : '（无）') + '</div></section>' +
-      '<div class="actions"><button class="ghost" id="ask"' + (G.cards.ask && max === 1 ? '' : ' disabled') + '>🃏 追问：我要给两个词</button>' +
+      '<div class="actions">' + (G.stage >= 2 ? '<button class="ghost" id="ask"' + (G.cards.ask && max === 1 ? '' : ' disabled') + '>🃏 追问：我要给两个词</button>' : '') +
       '<button class="primary big" id="send"' + (U.sel.length ? '' : ' disabled') + '>发给 ' + esc(G.P.name) + ' →</button></div>';
     $('#stage').innerHTML = h;
     function toggle(w) {
@@ -143,7 +153,7 @@
       if (/\d/.test(w)) { U.err = '不能用数字。'; return renderPlayerPick(); }
       toggle(w);
     };
-    $('#ask').onclick = function () { L.askSecond(G); renderHud(); renderPlayerPick(); };
+    if ($('#ask')) $('#ask').onclick = function () { L.askSecond(G); renderHud(); renderPlayerPick(); };
     $('#send').onclick = sendClue;
   }
   function sendClue() {
@@ -178,7 +188,7 @@
         '<button class="primary big" id="rv">揭晓</button></div>';
     } else {
       h += '<div class="center dim">它已经拨好了指针（未揭晓）。</div></section><div class="actions">' +
-        '<button class="ghost" id="bd"' + (G.cards.band ? '' : ' disabled') + '>🎚️ 对表：先看它的猜测，帮它挪一次</button><button class="primary big" id="rv">揭晓</button></div>';
+        (G.stage >= 2 ? '<button class="ghost" id="bd"' + (G.cards.band ? '' : ' disabled') + '>🎚️ 对表：先看它的猜测，帮它挪一次</button>' : '') + '<button class="primary big" id="rv">揭晓</button></div>';
     }
     $('#stage').innerHTML = h;
     var nl = $('#nl'), nr = $('#nr'), bd = $('#bd');
@@ -196,7 +206,7 @@
       '<div class="res ' + cls + '">' + (rec.pts === 4 ? '🎯 正中！' : rec.pts === 3 ? '很接近！' : rec.pts === 2 ? '沾边' : '没对上') + ' +' + rec.pts + (rec.bonus ? ' <span class="acc">🔐+' + rec.bonus + '</span>' : '') + '</div>' +
       '<div class="center small dim">目标 ' + rec.target + ' · ' + (rec.type === 'ai' ? '你猜' : G.P.name + '猜') + ' ' + rec.guess + ' · 误差 ' + rec.d + '</div>' +
       '<div class="say">' + G.P.icon + ' ' + esc(rec.refl) + '</div>' +
-      '<div class="small dim">' + esc(L.describeModel(G.M, G.cfg, cur.spec, '你')) + '</div></section>' +
+      '<div class="small">' + esc(L.roundNote(G, rec)) + '</div></section>' +
       '<div class="actions"><button class="primary big" id="nx">' + (G.round + 1 < G.cfg.rounds ? '下一轮 →' : '看结果 🏁') + '</button></div>';
     $('#nx').onclick = function () { L.nextRound(G); if (G.over) renderEnd(); else beginRound(); };
   }
@@ -215,15 +225,17 @@
     $('#stage').innerHTML = '<section class="panel"><div class="grade">' + r.grade + '</div><div class="center"><b>' + esc(r.title) + '</b> · ' + r.score + ' / ' + r.max + ' 分（目标 ' + r.goal + '）' + (r.win ? ' ✅' : ' ❌') + '</div>' +
       '<div class="center small dim">默契度 ' + G.syncStart + ' → <b class="acc">' + G.M.sync + '</b></div>' +
       '<div class="say">' + G.P.icon + ' ' + esc(L.describeModel(G.M, G.cfg, null, '你')) + '（它会记住这些，下局继续用）</div>' +
+      (r.next ? '<div class="center small">下一局：<b>' + esc(r.next.levelName) + '，目标 ' + r.next.goal + '</b>（' + esc(r.next.why) + '）</div>' : '') +
       '<table class="hist"><tr><th>#</th><th>谁出</th><th>刻度</th><th>线索</th><th>目标/猜</th><th>分</th></tr>' + rows + '</table>' + codeBookHtml() + '</section>' +
       '<div class="actions"><button class="primary big" id="again">和 ' + esc(G.P.name) + ' 再来一局 🔄</button><button class="ghost" id="swap">换队友</button></div>';
     $('#again').onclick = function () { startGame(); window.scrollTo(0, 0); };
-    $('#swap').onclick = function () { renderStart(); window.scrollTo(0, 0); };
+    $('#swap').onclick = function () { renderStart(true); window.scrollTo(0, 0); };
   }
 
   // ---------- 启动 ----------
   AI.mountToggle('#ai-toggle');
-  try { if (localStorage.getItem('ux11.06.seen')) $('#help').open = false; localStorage.setItem('ux11.06.seen', '1'); persona = localStorage.getItem('ux11.06.persona'); } catch (e) {}
+  $('#help').open = false; // 第三轮：规则默认折叠，界面里渐进披露
+  try { persona = localStorage.getItem('ux11.06.persona'); } catch (e) {}
   if (!L.PERSONAS[persona]) persona = null;
   renderStart();
 
@@ -239,8 +251,8 @@
       if (busy) continue;
       var cur = G.cur;
       if (cur.type === 'ai' && $('#lock')) {
-        if (cur.n === 3) $('#ask').click();
-        if (cur.n === 5) $('#band').click();
+        if (cur.n === 3 && $('#ask')) $('#ask').click();
+        if (cur.n === 5 && $('#band')) $('#band').click();
         var g = cur.clues.reduce(function (s, c) { return s + c.c; }, 0) / cur.clues.length;
         U.val = Math.round(g + (cur.band ? cur.band.hint : 0)); $('#lock').click(); $('#nx').click();
       } else if (cur.type === 'player' && $('#send')) {

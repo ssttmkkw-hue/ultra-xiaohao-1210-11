@@ -69,18 +69,26 @@
     $('chips').innerHTML = chips.join('');
 
     var inRoom = S.phase === 'room' && !S.over, between = S.phase === 'between' && !S.over;
+    var fh = inRoom ? L.firstHint(S) : null;
+    if (fh) { logEntry('', '💡 ' + esc(fh)); render(); return; }
     $('actRoom').classList.toggle('hidden', !inRoom);
     $('actBetween').classList.toggle('hidden', !between);
     if (inRoom) {
       $('dc').textContent = L.dcOf(S) + (S.observedHere ? '（观察 +2）' : '');
       $('darkWarn').classList.toggle('hidden', !L.isDark(S));
       $('cards').innerHTML = S.cards.map(function (c, i) {
-        var k = c.setting ? '设定卡 · 巧妙度固定 ' + c.fixedClev : c.item ? '用' + L.ITEMS[c.item].name + (L.ITEMS[c.item].consumable ? '（会用掉）' : '') : '通用动作';
+        var k = c.setting ? '设定卡 · 巧妙度固定 ' + c.fixedClev : (c.item ? '用' + L.ITEMS[c.item].name + (L.ITEMS[c.item].consumable ? '（会用掉）' : '') + ' · ' : '') + '做法：' + L.tagStatus(S, c.tags || []);
         return '<button class="card' + (c.setting ? ' setcard' : '') + '" data-i="' + i + '"><span class="t">' + esc(c.text) + '</span><span class="k">' + k + '</span></button>';
       }).join('');
       $('btnObserve').disabled = S.observedHere;
       $('btnSet').disabled = !L.canSet(S);
       $('btnSet').textContent = '立设定（灵感 ' + S.insight + '）';
+      // 第三轮（A4）：第一局第 1 层只看卡和自己写；立设定从第 2 层出现，并配一句话引导
+      var firstFloor = S.depth === 1 && S.turns === 0 && !(S.mem && S.mem.games);
+      $('btnSet').classList.toggle('hidden', firstFloor);
+      $('rubric').innerHTML = '📏 ' + esc(L.RUBRIC) + (S.turns === 0 && !(S.mem && S.mem.games) ? '<br><span class="dim">' + esc(L.RUBRIC_EX) + '</span>' : '');
+      $('coach').classList.toggle('hidden', !(S.turns === 0 && !(S.mem && S.mem.games)) && !(S.depth === 2 && L.canSet(S) && !S.settingLog.length && !(S.mem && S.mem.games)));
+      $('coach').textContent = S.depth === 1 ? '💡 读描述猜这层怕什么，点一张方案卡（或自己写）。下面的公式就是 GM 的判分标准。' : '💡 新玩法：「立设定」——花 1 点灵感写一句关于地窖的事实，GM 会把它变成一条真规则（先给你看效果）。';
       $('btnRefill').classList.toggle('hidden', S.items.indexOf('oil') < 0);
       $('btnRelicLeave').classList.toggle('hidden', !(r.relic && S.history.some(function (h) { return h.depth === S.depth; })));
     }
@@ -139,7 +147,8 @@
     var res = L.resolve(S, j, plan);
     var box = $('result');
     box.classList.remove('hidden');
-    box.innerHTML = '<div class="judge"><span class="clev">巧妙度 ' + j.cleverness + '/3</span>' + esc(j.comment) + src(r.source) + '</div>' +
+    box.innerHTML = '<div class="judge"><span class="clev">巧妙度 ' + j.cleverness + '/3 → ' + L.bonusText(j.cleverness) + '</span>' + esc(j.comment) + src(r.source) + '</div>' +
+      '<ul class="bd">' + (j.breakdown || []).map(function (b) { return '<li class="' + (b.d > 0 ? 'p' : b.d < 0 ? 'm' : 'z') + '">' + (b.d == null ? '' : b.d > 0 ? '+' + b.d : b.d < 0 ? '−' + (-b.d) : '±0') + ' ' + esc(b.t) + '</li>'; }).join('') + '</ul>' +
       '<div class="dice"><div class="die roll" id="die">?</div><span>d20 ' + (res.bonus >= 0 ? '+' : '') + res.bonus + ' 对比难度 ' + res.dc + '</span></div>';
     await wait(450);
     $('die').textContent = res.roll;
@@ -229,6 +238,7 @@
     var avg = hs.length ? (hs.reduce(function (a, h) { return a + h.cleverness; }, 0) / hs.length).toFixed(1) : '-';
     var sets = S.settingLog.map(function (x) { return L.keyName(x.key); }).join('、');
     $('endStats').textContent = '深度 ' + S.depth + ' 层 · 平均巧妙度 ' + avg + ' · 设定 ' + (sets || '无') + ' · ' + gmLabel() + (S.gm !== 'rule' ? '（已记进笔记本）' : '');
+    $('endReview').innerHTML = '<summary>复盘：GM 为什么这样判</summary><ul>' + L.reviewLines(S).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
     logEntry(S.alive ? 'full' : 'fail', '<b>结局：' + t.textContent + '</b>　得分 ' + S.score);
     $('endModal').classList.remove('hidden');
   }
@@ -255,8 +265,9 @@
   $('gmMode').onchange = function () { try { localStorage.setItem(MODE_KEY, gmMode()); } catch (e) {} newGame(); };
 
   AI.mountToggle('#ai-toggle');
-  try { if (!localStorage.getItem('ux11.lantern.seen')) { $('help').open = true; localStorage.setItem('ux11.lantern.seen', '1'); } } catch (e) { $('help').open = true; }
+  $('help').open = false; // 第三轮：规则默认折叠，界面里渐进披露
   newGame();
+  if (window.Onboard) Onboard.start({ goal: '提着油灯下七层地窖，拿到最底层的遗物，并活着回来。', button: '提灯下第 1 层 →' });
 
   // ---------- 冒烟 ----------
   window.__smoke = async function () {

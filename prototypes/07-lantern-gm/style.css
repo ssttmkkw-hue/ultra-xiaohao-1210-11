@@ -95,3 +95,8 @@ body.low .vignette{background:radial-gradient(ellipse at 50% 30%,rgba(0,0,0,0) 3
 .preview-lines{margin:6px 0 0;padding-left:18px;font-size:13px}.preview-lines li{margin:2px 0}
 .kind{display:inline-block;font-weight:700;color:#a8cdf0;margin-right:6px}
 @media (max-width:520px){.hdr-r{align-items:stretch}}
+.rubric{margin:6px 0}
+.bd{margin:4px 0 6px;padding-left:18px;font-size:13px}
+.bd li.p{color:#8fd88f}.bd li.m{color:#f08a7a}.bd li.z{color:#aaa}
+.review{text-align:left;max-height:40vh;overflow:auto;margin-top:8px}
+.review li{margin:4px 0}

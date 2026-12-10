@@ -482,35 +482,79 @@
   }
 
   // ---------------- 本地 GM 判定 ----------------
+  // 第三轮（评审 A2）：巧妙度判定透明化。localJudge 同时返回逐项明细 breakdown（[{d:分值变化, t:说明}]），
+  // 界面在判定后逐项展示，并在局末回顾"为什么这样判"。判分规则本身不变（第二轮数值与 A/B 结论不受影响）。
+  // v3b（第三轮第二版）：第一版复测里抱怨从"打分黑箱"转到"弱点要靠猜"，因此规则行直接说明弱点在哪看、加值意味着什么；
+  // 方案卡上标出每种做法的已知状态（✔已知弱点 / ✘已知忌讳 / ？未知）；第一局第 1 层免费揭示一个弱点（firstHint）。
+  var RUBRIC = '巧妙度 0~3 = 你的做法里正中这层弱点的 +1/个 · 用的物品正对弱点 +1 · 碰到忌讳 −1/个 · 和上一层同一招 −1。弱点藏在描述里，「举灯观察」能直接看到一个。巧妙度越高，d20 掷骰加得越多（0→−2，1→+1，2→+4，3→+7），越容易过关。';
+  var RUBRIC_EX = '例：这层怕「光」，你用镜子反射灯光 → 正中「光」+1、镜子对路 +1 = 巧妙度 2 → 掷骰 +4';
+  /** v3b：方案卡上每种做法的已知状态 */
+  function tagStatus(s, tags) {
+    var r = s.room; return (tags || []).map(function (t) {
+      return TAGS[t] + (r.revealed.indexOf(t) >= 0 ? '✔已知弱点' : (r.observedResist || []).indexOf(t) >= 0 ? '✘已知忌讳' : '？');
+    }).join('/');
+  }
+  /** v3b：第一局第 1 层免费揭示一个弱点（新手引导；不给掷骰加值、不耗油） */
+  function firstHint(s) {
+    if (s.depth !== 1 || s.turns || (s.mem && s.mem.games) || s.room.revealed.length || s._firstHint) return null;
+    var t = s.room.weak[0]; if (!t) return null;
+    s._firstHint = true; s.room.revealed.push(t);
+    return '第一层，GM 提示你：这里怕「' + TAGS[t] + '」。挑一张带「' + TAGS[t] + '」的方案卡试试。';
+  }
+  function bonusText(c) { return (CFG.bonus[c] >= 0 ? '+' : '') + CFG.bonus[c]; }
   function localJudge(s, plan, opt) {
     opt = opt || {};
     var room = s.room, P = PERSONAS[s.persona], rng = opt.rng || s.rng;
-    var tags = plan.tags.slice();
+    var tags = plan.tags.slice(), bd = [];
     if (plan.fixedClev != null) {
       var tplF = tplOf(room);
       return { cleverness: plan.fixedClev, tags: tags, resisted: [], notes: ['setting'], comment: '设定生效：' + rng.pick(P.judge[plan.fixedClev]),
+        breakdown: [{ d: plan.fixedClev, t: '设定卡：巧妙度固定为 ' + plan.fixedClev }],
         outcomes: { full: rng.pick(tplF.full), partial: rng.pick(tplF.partial), fail: rng.pick(tplF.fail) } };
     }
-    if (plan.free && tags.length > 2) tags = tags.slice(0, 2);
+    if (plan.free && tags.length > 2) { bd.push({ d: 0, t: '你写了 ' + tags.length + ' 种做法，只算最先提到的 2 种（' + tagNames(tags.slice(0, 2)).join('、') + '）' }); tags = tags.slice(0, 2); }
     var matched = inter(tags, room.weak), resisted = inter(tags, room.resist);
-    var c = matched.length + (plan.item && inter(ITEMS[plan.item].tags, room.weak).length ? 1 : 0) - resisted.length;
+    var itemHit = plan.item && inter(ITEMS[plan.item].tags, room.weak).length ? 1 : 0;
+    var c = matched.length + itemHit - resisted.length;
+    if (!tags.length) bd.push({ d: 0, t: '没看出你的方案用了哪种做法（光/声/火/攀爬…）' });
+    matched.forEach(function (t) { bd.push({ d: 1, t: '「' + TAGS[t] + '」正是这层的弱点' + (room.revealed.indexOf(t) < 0 ? '（之前没揭示，现在你知道了）' : '') }); });
+    tags.filter(function (t) { return matched.indexOf(t) < 0 && resisted.indexOf(t) < 0; }).forEach(function (t) { bd.push({ d: 0, t: '「' + TAGS[t] + '」不是这层的弱点（不加分也不扣分）' }); });
+    if (itemHit) bd.push({ d: 1, t: '用上了背包里的' + ITEMS[plan.item].name + '，正对弱点' });
+    else if (plan.item) bd.push({ d: 0, t: '用了' + ITEMS[plan.item].name + '，但它的用途（' + tagNames(ITEMS[plan.item].tags).join('/') + '）不对这层的弱点' });
+    resisted.forEach(function (t) { bd.push({ d: -1, t: '「' + TAGS[t] + '」是这层的忌讳' }); });
     var notes = [];
-    if (plan.absurd) { c = 0; notes.push('absurd'); }
-    if (plan.free && plan.tagCount > 3) { c -= 1; notes.push('messy'); }
-    if (plan.free && P.freeBonus && plan.text.length >= 12 && matched.length) { c += P.freeBonus; notes.push('vivid'); }
+    if (plan.absurd) { c = 0; notes.push('absurd'); bd.push({ d: null, t: '「' + plan.absurd + '」不在你背包里/不属于这个世界 → 直接判 0' }); }
+    if (plan.free && plan.tagCount > 3) { c -= 1; notes.push('messy'); bd.push({ d: -1, t: '一次说了太多种做法，GM 看不出你主要靠哪个' }); }
+    if (plan.free && P.freeBonus && plan.text.length >= 12 && matched.length) { c += P.freeBonus; notes.push('vivid'); bd.push({ d: P.freeBonus, t: P.name + '偏爱有画面感的长描述' }); }
     var repeated = false;
-    if (s.lastTag && matched.indexOf(s.lastTag) >= 0 && tags[0] === s.lastTag) { c -= 1; repeated = true; notes.push('repeat'); }
-    if (P.whim && rng.chance(P.whim)) { var d = rng.chance(0.5) ? 1 : -1; c += d; notes.push(d > 0 ? 'whim+' : 'whim-'); }
+    if (s.lastTag && matched.indexOf(s.lastTag) >= 0 && tags[0] === s.lastTag) { c -= 1; repeated = true; notes.push('repeat'); bd.push({ d: -1, t: '和上一层用的是同一招（「' + TAGS[s.lastTag] + '」）' }); }
+    if (P.whim && rng.chance(P.whim)) { var d = rng.chance(0.5) ? 1 : -1; c += d; notes.push(d > 0 ? 'whim+' : 'whim-'); bd.push({ d: d, t: P.name + '喜怒无常（随机 ' + (d > 0 ? '+1' : '−1') + '）' }); }
+    var raw = c;
     c = clamp(c, 0, 3);
+    if (raw !== c && !plan.absurd) bd.push({ d: null, t: '合计 ' + raw + '，限定在 0~3 → ' + c });
+    if (plan.missing && plan.missing.length && !plan.item) bd.push({ d: 0, t: '你没有' + ITEMS[plan.missing[0]].name + '，这部分不算' });
     var tpl = tplOf(room);
     var comment = rng.pick(P.judge[c]);
     if (repeated) comment = rng.pick(P.repeat) + ' ' + comment;
     if (plan.absurd) comment = '你在背包里翻了半天，并没有什么"' + plan.absurd + '"。' + comment;
     else if (plan.missing && plan.missing.length && !plan.item) comment = '你摸了摸背包——没有' + ITEMS[plan.missing[0]].name + '。' + comment;
     return {
-      cleverness: c, tags: matched, resisted: resisted, notes: notes, comment: comment,
+      cleverness: c, tags: matched, resisted: resisted, notes: notes, comment: comment, breakdown: bd,
       outcomes: { full: rng.pick(tpl.full), partial: rng.pick(tpl.partial), fail: rng.pick(tpl.fail) }
     };
+  }
+  /** 判定明细的一行文字版：「巧妙度 2/3 = 命中「光」+1 · 镜子对路 +1 → 掷骰 +4」 */
+  function breakdownText(j) {
+    var items = (j.breakdown || []).map(function (b) { return (b.d == null ? '' : b.d > 0 ? '+' + b.d + ' ' : b.d < 0 ? '−' + (-b.d) + ' ' : '±0 ') + b.t; });
+    return '巧妙度 ' + j.cleverness + '/3 → 掷骰 ' + bonusText(j.cleverness) + (items.length ? '\n  · ' + items.join('\n  · ') : '');
+  }
+  /** 局末回顾：每次判定的明细 + 该层真正的弱点/忌讳 */
+  function reviewLines(s) {
+    return s.history.filter(function (h) { return h.cleverness != null; }).map(function (h) {
+      var why = (h.breakdown || []).filter(function (b) { return b.d; }).map(function (b) { return (b.d > 0 ? '+' : '−') + Math.abs(b.d) + ' ' + b.t; }).join('；');
+      return '第' + h.depth + '层·' + h.roomName + '：「' + cut(h.plan, 24) + '」巧妙度 ' + h.cleverness + '（' + (why || '没碰到这层的弱点') + '）' +
+        ' ｜ 这层怕：' + (tagNames(h.weak || []).join('、') || '—') + (h.resist && h.resist.length ? '；忌：' + tagNames(h.resist).join('、') : '');
+    });
   }
 
   // ---------------- 云端 GM：prompt 构造 / 解析 / 校验 ----------------
@@ -556,8 +600,11 @@
       t = String(t); if (TAGS[t]) return t;
       for (var k in TAGS) if (TAGS[k] === t) return k; return null;
     }).filter(Boolean) : [];
+    var bd = (local.breakdown || []).filter(function (b) { return !/喜怒无常/.test(b.t); });
+    if (c !== local.cleverness) bd.push({ d: c - local.cleverness, t: '云端 GM 的主观判断（按规则算是 ' + local.cleverness + '）：' + cut(j.comment, 40) });
+    guard.forEach(function (g) { bd.push({ d: null, t: g === 'absurd-cap' ? '出戏/不存在的东西 → 封顶 0' : '背包里没有你说的东西 → 封顶 1' }); });
     return {
-      cleverness: c, tags: uniq(tags), resisted: inter(plan.tags || [], s.room.resist), notes: guard, comment: cut(j.comment, 60),
+      cleverness: c, tags: uniq(tags), resisted: inter(plan.tags || [], s.room.resist), notes: guard, comment: cut(j.comment, 60), breakdown: bd,
       outcomes: {
         full: cut(j.full, 90) || local.outcomes.full,
         partial: cut(j.partial, 90) || local.outcomes.partial,
@@ -606,7 +653,7 @@
     if (fx.relic) s.relic = true;
     s.lastTag = (plan.tags && plan.tags[0]) || null;
     s.turns++;
-    var rec = { setting: !!plan.setting, depth: s.depth, room: room.id, plan: plan.text, planTags: plan.tags, item: plan.item, cleverness: judge.cleverness, roll: roll, bonus: bonus, dc: dc, total: total, tier: tier, fx: fx, dark: wasDark, hp: s.hp, oil: s.oil };
+    var rec = { roomName: room.name, weak: room.weak.slice(), resist: room.resist.slice(), breakdown: judge.breakdown || null, setting: !!plan.setting, depth: s.depth, room: room.id, plan: plan.text, planTags: plan.tags, item: plan.item, cleverness: judge.cleverness, roll: roll, bonus: bonus, dc: dc, total: total, tier: tier, fx: fx, dark: wasDark, hp: s.hp, oil: s.oil };
     s.history.push(rec);
     var result = { roll: roll, bonus: bonus, dc: dc, total: total, tier: tier, fx: fx, narration: judge.outcomes[tier], comment: judge.comment, cleverness: judge.cleverness, dark: wasDark, summary: fxSummary(fx, s) };
     if (s.hp <= 0) { finish(s, 'dead'); result.ended = true; return result; }
@@ -973,7 +1020,7 @@
 
   return {
     CFG: CFG, TAGS: TAGS, ITEMS: ITEMS, ROOMS: ROOMS, RELIC_ROOMS: RELIC_ROOMS, KINDS: KINDS, SUGGEST: SUGGEST, TWISTS: TWISTS, PERSONAS: PERSONAS,
-    newGame: newGame, makeCards: makeCards, parseFreePlan: parseFreePlan, localJudge: localJudge,
+    newGame: newGame, makeCards: makeCards, parseFreePlan: parseFreePlan, localJudge: localJudge, RUBRIC: RUBRIC, tagStatus: tagStatus, firstHint: firstHint, RUBRIC_EX: RUBRIC_EX, breakdownText: breakdownText, reviewLines: reviewLines, bonusText: bonusText,
     buildJudgePrompt: buildJudgePrompt, parseJudge: parseJudge, resolve: resolve, descend: descend, retreat: retreat,
     observe: observe, refill: refill, settingCards: settingCards, canSet: canSet, localSetting: localSetting,
     buildSettingPrompt: buildSettingPrompt, parseSetting: parseSetting, applySetting: applySetting,

@@ -205,7 +205,7 @@ function runSession({ cfg, profile, modeling, sessions, games, seed0, persona })
       knownPick: r2(mean(x.knownPick)), teachRounds: r2(mean(x.teach)), betray: r2(mean(x.betray)), trust: r2(mean(x.trust)), aiErrNonCode: r1(mean(x.aiErrPl)),
       ...(x.changed.length ? { changedRate: r2(mean(x.changed)) } : {}) })),
     aiWordEntropyByGame: aiWordsByGame.map(a => entropy(a)),
-    raw: { scoreByGame: per.map(x => x.score) },
+    raw: { scoreByGame: per.map(x => x.score), winByGame: per.map(x => x.win) },
   };
 }
 const slope = ys => { const n = ys.length, xs = ys.map((_, i) => i), mx = mean(xs), my = mean(ys); return xs.reduce((s, x, i) => s + (x - mx) * (ys[i] - my), 0) / xs.reduce((s, x) => s + (x - mx) ** 2, 0); };

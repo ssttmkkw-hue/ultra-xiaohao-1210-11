@@ -1,0 +1,95 @@
+{
+  "note": "[模拟] 每格 400 会话 × 4 局，人设轮换；v3 的胜负按各局自适应目标判定，另报\"按第二轮频段重算的分数\"以便同尺比较",
+  "rows": [
+    {
+      "profile": "human",
+      "cfg": "v2",
+      "g1win": 0.65,
+      "g2win": 0.71,
+      "g3win": 0.74,
+      "g4win": 0.73,
+      "g1score": 22.4
+    },
+    {
+      "profile": "human",
+      "cfg": "v3",
+      "g1win": 0.98,
+      "g2win": 0.87,
+      "g3win": 0.74,
+      "g4win": 0.66,
+      "g1score": 24.7
+    },
+    {
+      "profile": "biased",
+      "cfg": "v2",
+      "g1win": 0.54,
+      "g2win": 0.7,
+      "g3win": 0.74,
+      "g4win": 0.78,
+      "g1score": 21.3
+    },
+    {
+      "profile": "biased",
+      "cfg": "v3",
+      "g1win": 0.99,
+      "g2win": 0.9,
+      "g3win": 0.8,
+      "g4win": 0.74,
+      "g1score": 24.5
+    },
+    {
+      "profile": "random",
+      "cfg": "v2",
+      "g1win": 0.01,
+      "g2win": 0.01,
+      "g3win": 0.01,
+      "g4win": 0,
+      "g1score": 9.2
+    },
+    {
+      "profile": "random",
+      "cfg": "v3",
+      "g1win": 0.17,
+      "g2win": 0.36,
+      "g3win": 0.36,
+      "g4win": 0.31,
+      "g1score": 11.4
+    },
+    {
+      "profile": "precise",
+      "cfg": "v2",
+      "g1win": 0.89,
+      "g2win": 0.91,
+      "g3win": 0.88,
+      "g4win": 0.91,
+      "g1score": 25
+    },
+    {
+      "profile": "precise",
+      "cfg": "v3",
+      "g1win": 1,
+      "g2win": 0.94,
+      "g3win": 0.84,
+      "g4win": 0.77,
+      "g1score": 26.9
+    },
+    {
+      "profile": "lazy",
+      "cfg": "v2",
+      "g1win": 0,
+      "g2win": 0.01,
+      "g3win": 0.01,
+      "g4win": 0.01,
+      "g1score": 9.4
+    },
+    {
+      "profile": "lazy",
+      "cfg": "v3",
+      "g1win": 0.22,
+      "g2win": 0.34,
+      "g3win": 0.38,
+      "g4win": 0.33,
+      "g1score": 12.3
+    }
+  ]
+}

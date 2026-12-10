@@ -35,3 +35,9 @@ textarea{width:100%;resize:vertical}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 a{color:var(--acc2)}
 @media (max-width:520px){body{padding:8px 8px 70px}button{padding:9px 11px}}
+/* 第三轮：60 秒上手（一句话目标 + 首次出现时的引导条） */
+.goal1{font-size:17px;margin:6px 0 12px}
+.coach{background:rgba(255,200,80,.12);border-left:3px solid #f5c04a;padding:6px 10px;margin:8px 0;border-radius:6px;font-size:14px}
+.center{text-align:center}
+.onboard .panel{padding:22px 16px}
+button.big{font-size:17px;padding:12px 20px}

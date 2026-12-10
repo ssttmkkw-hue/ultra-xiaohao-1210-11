@@ -12,7 +12,7 @@
 <header class="topbar">
   <div>
     <h1>一盏灯下</h1>
-    <p class="sub">往下走七层地窖取回遗物。你出主意，GM 判它巧不巧。</p>
+    <p class="sub">提着油灯下七层地窖，拿到遗物并活着回来。</p>
   </div>
   <div class="hdr-r"><div id="ai-toggle"></div><label class="gmsel">GM：<select id="gmMode"><option value="model">会记人的 GM</option><option value="rule">规则 GM（不记人）</option></select></label></div>
 </header>
@@ -62,7 +62,9 @@
 
   <div id="actRoom">
     <div class="meta-row"><span>难度 <b id="dc">-</b></span><span id="darkWarn" class="bad hidden">灯已熄灭：难度 +5，每间额外 -1 生命</span></div>
+    <div id="coach" class="coach hidden"></div>
     <div class="cards" id="cards"></div>
+    <div class="small dim rubric" id="rubric"></div>
     <div class="free">
       <input type="text" id="freeText" maxlength="80" placeholder="或者写下你自己的办法，如：把铜铃丢到远处引开它">
       <button class="primary" id="freeGo">就这么干</button>
@@ -110,6 +112,7 @@
     <p id="endText"></p>
     <div class="score" id="endScore">0</div>
     <div class="dim small" id="endStats"></div>
+    <details class="review small" id="endReview" open></details>
     <div class="row" style="justify-content:center;margin-top:12px">
       <button class="primary big" id="btnAgain">再来一局</button>
       <button class="ghost" id="btnClose">看看手记</button>
@@ -119,6 +122,7 @@
 
 <script src="../_shared/rng.js"></script>
 <script src="../_shared/ai-client.js"></script>
+<script src="../_shared/onboard.js"></script>
 <script src="logic.js"></script>
 <script src="ui.js"></script>
 </body>

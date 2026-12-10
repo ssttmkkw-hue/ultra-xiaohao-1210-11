@@ -1,51 +1,9 @@
 {
-  "when": "2026-12-10T21:22:42.197Z",
+  "when": "2026-12-10T21:37:38.549Z",
   "fails": 0,
   "results": [
     {
-      "proto": "01-bluff-dice",
-      "static": true,
-      "logic": true,
-      "browser": true
-    },
-    {
-      "proto": "02-bazaar",
-      "static": true,
-      "logic": true,
-      "browser": true
-    },
-    {
-      "proto": "03-interrogation",
-      "static": true,
-      "logic": true,
-      "browser": true
-    },
-    {
-      "proto": "04-teach-bot",
-      "static": true,
-      "logic": true,
-      "browser": true
-    },
-    {
       "proto": "05-undercover",
-      "static": true,
-      "logic": true,
-      "browser": true
-    },
-    {
-      "proto": "06-wavelength-duo",
-      "static": true,
-      "logic": true,
-      "browser": true
-    },
-    {
-      "proto": "07-lantern-gm",
-      "static": true,
-      "logic": true,
-      "browser": true
-    },
-    {
-      "proto": "08-eavesdrop-duo",
       "static": true,
       "logic": true,
       "browser": true

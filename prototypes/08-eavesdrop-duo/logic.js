@@ -98,7 +98,9 @@
     var a = r.shuffle(four), b = r.shuffle(four);
     if (b[0] === a[a.length - 1]) b.push(b.shift());
     var specs = a.concat(b).slice(0, cfg.rounds).map(function (id) { return SPEC_BY_ID[id]; });
-    var G = { seed: seed, r: r, cfg: cfg, P: P, E: E, carry: carry, gameNo: carry.games, specs: specs, round: 0, scoreT: 0, scoreE: 0,
+    // 第三轮（评审：08 只做 06 的进阶模式，必须有教程关；不加机制）：教程关 = 3 轮、目标 6 分、第 2 轮（你出题）预置一个"上次留下的暗号"
+    if (opt.tutorial) { cfg.rounds = 3; cfg.goal = 6; }
+    var G = { tutorial: !!opt.tutorial, seed: seed, r: r, cfg: cfg, P: P, E: E, carry: carry, gameNo: carry.games, specs: specs, round: 0, scoreT: 0, scoreE: 0,
       eMem: { seen: {}, S: { you: zs(), mate: zs() } }, history: [], cur: null, over: false, coins: 0, coinUsed: {} };
     startRound(G);
     return G;
@@ -113,6 +115,10 @@
       var hand = [], k = sorted.length / 6;
       for (var i = 0; i < 6; i++) hand.push(r.pick(sorted.slice(Math.floor(i * k), Math.floor((i + 1) * k))));
       cur.hand = r.shuffle(hand).map(function (e) { return e.w; });
+      if (G.tutorial && G.round === 1) { // 教程：暗号本里预置一条（窃听者没听过、只有你和队友知道）
+        var tk = key(spec.id, '老地方');
+        if (!G.carry.book[tk]) G.carry.book[tk] = { w: '老地方', spec: spec.id, pos: cur.target, n: 2, by: 'you', c: null, g: 0, lastG: 0, tut: true };
+      }
     }
     G.cur = cur;
     return cur;
@@ -364,7 +370,18 @@
     if (G.E.keep > 0) G.history.forEach(function (h) { G.carry.dossier[key(h.spec, h.word)] = { pos: h.target, g: G.gameNo }; });
     G.carry.stats.played++; if (win) G.carry.stats.won++;
   }
-  function carryOut(G) { return cloneCarry(G.carry); }
+  function carryOut(G) {
+    var c = cloneCarry(G.carry);
+    Object.keys(c.book).forEach(function (k) { if (c.book[k].tut) delete c.book[k]; }); // 教程预置的暗号不带进正式局
+    if (G.tutorial) c.games = Math.max(0, c.games - 1);
+    return c;
+  }
+  /** 教程关每轮的一句话引导 */
+  var TUTORIAL = [
+    '第 1 轮：队友出了一个词。注意——窃听者也听到了，而且先公开猜。你拨的位置必须比它更接近目标，这分才归你们；打平或更远，分被它抢走。',
+    '第 2 轮：轮到你出题。词卡上的"公认词"窃听者也懂。你们的暗号本里有一个它没听过的词「老地方」（上次留下的）——用它试试。',
+    '第 3 轮：注意窃听者的公开笔记——本局揭晓过的词它都记下了，同一招第二次就不灵了。'
+  ];
   function describeMate(G) {
     var p = matePost(G), parts = [], n = Object.keys(G.carry.book).length;
     if (Math.abs(p.B) >= 3) parts.push('你整体比我偏' + (p.B > 0 ? '右' : '左') + ' ' + Math.round(Math.abs(p.B)));
@@ -511,6 +528,7 @@
   }
 
   return {
+    TUTORIAL: TUTORIAL,
     SPECTRA: SPECTRA, MATES: MATES, EAVES: EAVES, CFG: CFG, CFG_V0: CFG_V0, CFG_V1: CFG_V1, COIN_POOL: COIN_POOL,
     newCarry: newCarry, newGame: newGame, startRound: startRound, nextRound: nextRound, carryOut: carryOut,
     resolveClue: resolveClue, lexOf: lexOf, bookOf: bookOf, bookOptions: bookOptions, eStatus: eStatus,

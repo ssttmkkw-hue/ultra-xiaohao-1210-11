@@ -50,3 +50,5 @@ table.hist td,table.hist th{padding:5px 3px;border-bottom:1px solid #2c3240;text
 .grade{font-size:46px;font-weight:800;color:var(--acc);text-align:center}
 .thinking{color:var(--acc);text-align:center;padding:10px}
 @media (max-width:520px){.personas{grid-template-columns:1fr}.clue{font-size:26px}}
+.dial .mk.a{background:rgba(255,255,255,.35);width:2px}
+.dial .mk.a b{top:auto;bottom:-16px;left:-10px;font-size:10px;color:#aab}
