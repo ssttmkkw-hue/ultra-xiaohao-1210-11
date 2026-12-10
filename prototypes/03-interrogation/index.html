@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>审讯室：十二问</title>
+<link rel="stylesheet" href="../_shared/base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="row">
+  <div class="grow">
+    <h1>🕯️ 审讯室：十二问</h1>
+    <p class="sub">三名嫌疑人，一个凶手。十二个问题，抓住证词里的矛盾。</p>
+  </div>
+  <div id="ai-toggle"></div>
+</header>
+
+<details class="panel help" id="help" open>
+  <summary>怎么玩（点击折叠）</summary>
+  <ol>
+    <li>命案发生在 <b>20:00 或 21:00</b>。凶手在作案时段一定撒谎；<b>无辜者也可能为小秘密撒谎</b>（红鲱鱼）。证据永远为真。</li>
+    <li>选一个嫌疑人提问：问某时段行踪、问与死者的关系、问对别人的印象、或出示证据。<b>每次提问消耗 1 问，共 12 问</b>。</li>
+    <li>证词会自动记进<b>证词簿</b>。点两条互相矛盾的记录 →「标记矛盾」：标对了说谎者压力暴涨，压力满会<b>崩溃招供</b>；标错扣分。</li>
+    <li>注意嫌疑人的<b>小动作</b>（括号里的神态）——有关，但不绝对。</li>
+    <li>随时可以结案：指认凶手 + 时段 + 现场。剩余问题越多分越高。</li>
+  </ol>
+</details>
+
+<section class="panel" id="case"></section>
+<section id="suspects" class="suspects"></section>
+<section class="panel" id="askp"></section>
+<section class="panel"><h3>审讯记录</h3><div class="log" id="log"></div></section>
+<section class="panel" id="book"></section>
+<section class="panel" id="accuse"></section>
+
+<script src="../_shared/rng.js"></script>
+<script src="../_shared/ai-client.js"></script>
+<script src="logic.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

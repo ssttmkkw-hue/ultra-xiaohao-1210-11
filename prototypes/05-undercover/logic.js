@@ -84,12 +84,13 @@
 
   // ───────────────────────── 平衡参数（sim 可改写做前后对比）─────────────────────────
   var BAL = {
-    evK: 0.32, guessBase: 0.2, guessSlope: 0.6, // 卧底从"听到的平民独有特征"推断平民词的速度 / 猜中概率
-    r1Spec: 0.15,            // 第 1 轮 AI 平民的保守程度
-    trustK: 0.6, sharedD: 0.35, noiseK: 0.4, // AI 平民：独有特征带来的信任 / 共享特征的微嫌疑 / 判断噪声
-    boldCard: false,         // 玩家当卧底时是否提供"大胆推测卡"
-    warmup: false,           // 第 1 轮只亮票不淘汰
-    specShift: 0             // AI 平民整体具体程度偏移
+    // v1（经 sim/05 前后对比后采用；v0 见 research/data/05-undercover.json 的 before.bal）
+    evK: 0.18, guessBase: 0.12, guessSlope: 0.4, // 卧底从"听到的平民独有特征"推断平民词的速度 / 猜中概率
+    r1Spec: 0.3,             // 第 1 轮 AI 平民的保守程度
+    trustK: 0.35, sharedD: -0.2, noiseK: 1.8, // AI 平民：独有特征带来的信任 / 共享特征的嫌疑（负=略信任）/ 判断噪声
+    boldCard: true,          // 玩家当卧底时是否提供"大胆推测卡"
+    warmup: true,            // 第 1 轮只亮票不淘汰
+    specShift: -0.1          // AI 平民整体具体程度偏移
   };
 
   // ───────────────────────── 工具 ─────────────────────────

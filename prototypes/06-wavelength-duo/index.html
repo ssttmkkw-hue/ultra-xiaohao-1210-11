@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>默契频道</title>
+<link rel="stylesheet" href="../_shared/base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="row">
+  <div class="grow">
+    <h1>📻 默契频道</h1>
+    <p class="sub">和 AI 队友互相出题猜刻度。它会慢慢学会你的"尺子"，你也在摸它的脑回路。</p>
+  </div>
+  <div id="ai-toggle"></div>
+</header>
+
+<details class="panel help" id="help" open>
+  <summary>怎么玩（点击折叠）</summary>
+  <ol>
+    <li>每轮有一条刻度（如 冷 ↔ 热，0~100）和一个<b>秘密目标</b>。共 8 轮，你和 AI 轮流出题。</li>
+    <li><b>AI 出题</b>：它给一个线索词（如「温吞」），你把指针拨到你认为的位置。</li>
+    <li><b>你出题</b>：你看得到目标，从 6 张词卡里挑一个（或自己写），让 AI 猜。卡上的 ★ 是 AI 对这个词在你嘴里的把握。</li>
+    <li>误差 ≤5 得 4 分，≤12 得 3 分，≤20 得 2 分。达到目标分即合格。每局各有一张<b>追问卡</b>（多给一个词）和<b>对表卡</b>（交换把握度/帮它挪一次）。</li>
+    <li>AI 会把你的用词习惯记下来，<b>跨局保留</b>（存在本机浏览器里）——下一局它更懂你。</li>
+  </ol>
+</details>
+
+<section class="panel" id="hud"></section>
+<main id="stage"></main>
+
+<script src="../_shared/rng.js"></script>
+<script src="../_shared/ai-client.js"></script>
+<script src="logic.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

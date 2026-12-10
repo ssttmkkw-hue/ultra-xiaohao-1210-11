@@ -449,7 +449,7 @@
     breakInnocent: ['好吧好吧！{t}我其实在{L}，{S}。我撒谎是怕丢人……但我跟命案没关系！', '……{t}我在{L}。{S}。就这些，我没杀人！'],
     breakClean: ['你到底想让我说什么？！我说的全是实话！', '我已经把知道的都说了！你逼死我也没用！']
   };
-  function fill(s, o) { return s.replace(/\{(\w)\}/g, function (_, k) { return o[k] != null ? o[k] : ''; }); }
+  function fill(s, o) { return s.replace(/\{(\w+)\}/g, function (_, k) { return o[k] != null ? o[k] : ''; }); }
 
   function sawText(G, saw) {
     var others = saw.filter(function (x) { return x !== 'V'; }).map(function (x) { return sName(G, x); });

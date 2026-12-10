@@ -204,9 +204,9 @@ out.tables = { rows, natRows };
 return out;
 }
 
-const V0 = { ...L.BAL };
-const V1 = { evK: 0.2, guessBase: 0.12, guessSlope: 0.5, r1Spec: 0.3, trustK: 0.45, sharedD: 0.25, noiseK: 0.7, boldCard: true, ...(process.env.BAL ? JSON.parse(process.env.BAL) : {}) };
+const V1 = { ...L.BAL, ...(process.env.BAL ? JSON.parse(process.env.BAL) : {}) }; // 当前默认 = logic.js 中的 BAL
+const V0 = { evK: 0.32, guessBase: 0.2, guessSlope: 0.6, r1Spec: 0.15, trustK: 0.6, sharedD: 0.35, noiseK: 0.4, boldCard: false, warmup: false, specShift: 0 };
 Object.assign(L.BAL, V0); const before = runAll('调整前 v0');
 Object.assign(L.BAL, V1); const after = runAll('调整后 v1（当前默认）');
-Object.assign(L.BAL, V0);
+Object.assign(L.BAL, V1);
 saveData('05-undercover.json', { N, generated: new Date().toISOString(), minutesPerRound: MIN_PER_ROUND, profileDesc: Object.fromEntries(Object.entries(PROFILES).map(([k, v]) => [k, v.desc])), before, after });

@@ -1,0 +1,35 @@
+/* 05-undercover 特有样式 */
+.help summary{cursor:pointer;color:var(--acc);font-weight:600}
+.help ol{margin:6px 0 0;padding-left:20px;font-size:14px}
+.small{font-size:13px}
+.myword{white-space:nowrap;font-size:26px;font-weight:800;color:var(--acc);letter-spacing:2px}
+.role{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:13px}
+.role.civ{background:#24452a;color:#9fe0a5}.role.spy{background:#4a2222;color:#ffaaa0}
+.seats{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}
+.seat{background:var(--panel);border-radius:12px;padding:8px 4px;text-align:center;border:2px solid transparent;position:relative;min-width:0}
+.seat .av{width:38px;height:38px;border-radius:50%;margin:0 auto 4px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#1b1b1b}
+.seat .nm{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seat .tg{font-size:11px;color:var(--dim)}
+.seat.turn{border-color:var(--acc)}
+.seat.dead{opacity:.35}
+.seat.dead .av::after{content:'✕';color:var(--bad);font-size:26px;position:absolute}
+.seat .votes{position:absolute;top:-6px;right:-4px;background:var(--bad);color:#fff;font-size:11px;font-weight:800;border-radius:999px;min-width:20px;height:20px;line-height:20px}
+.seat .said{font-size:11px;color:var(--fg);margin-top:4px;line-height:1.3;word-break:break-all}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:6px 0}
+.cards button{text-align:left;font-size:15px;padding:10px;min-width:0}
+.cards button .b{font-size:11px;color:var(--acc2);display:block}
+.freed{display:flex;gap:6px;margin-top:8px}.freed input{flex:1;min-width:0}
+.pick{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.pick button{flex:1 1 30%;min-width:0}
+.err{color:var(--bad);font-size:13px;min-height:18px}
+.ev{margin:5px 0;padding:6px 9px;border-radius:10px;background:var(--panel2);font-size:14px}
+.ev .n{font-weight:700;margin-right:4px}
+.ev.rd{background:transparent;color:var(--acc);font-weight:700;padding:4px 0;border-bottom:1px solid #2c3240;border-radius:0}
+.ev.sys{background:#1f2a22}
+.ev.out{background:#3a1f1f}
+.log{max-height:380px}
+.thinking{color:var(--acc)}
+.reveal .who{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:8px 0;padding:8px;background:var(--panel2);border-radius:10px;font-size:13px}
+.big-res{font-size:26px;font-weight:800;text-align:center;margin:6px 0}
+@media (max-width:520px){.seats{gap:4px}.seat .av{width:32px;height:32px}.cards{grid-template-columns:1fr}}
+#me .row>div:last-child{flex:1 1 220px}

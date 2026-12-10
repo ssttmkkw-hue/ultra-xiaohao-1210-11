@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>圆桌卧底</title>
+<link rel="stylesheet" href="../_shared/base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="row">
+  <div class="grow">
+    <h1>🎭 圆桌卧底</h1>
+    <p class="sub">你 + 4 个 AI 玩家。一句话描述你的词：既要真，又不能露。</p>
+  </div>
+  <div id="ai-toggle"></div>
+</header>
+
+<details class="panel help" id="help" open>
+  <summary>怎么玩（点击折叠）</summary>
+  <ol>
+    <li>5 人里 4 个<b>平民</b>拿同一个词，1 个<b>卧底</b>拿相近但不同的词（如 饺子/包子）。开局你会看到自己的词和身份。</li>
+    <li>每轮：每人用一句话描述 → 讨论（各自说怀疑谁）→ 投票淘汰一人。<b>第 1 轮是试探票</b>，只亮票不淘汰。</li>
+    <li>描述可以从卡片里挑，也可以自己写（≤15 字，不能说出词）。说得太具体会让卧底猜到词，太含糊会被怀疑。</li>
+    <li>卧底被投出后还能<b>猜平民词翻盘</b>；卧底撑到只剩 3 人（或 5 轮结束）也算卧底赢。</li>
+    <li>4 个 AI 性格各异：有人谨慎、有人话痨、有人跟风、有人记仇。局末可以看到它们的心里话。</li>
+  </ol>
+</details>
+
+<section class="panel" id="me"></section>
+<section class="seats" id="seats"></section>
+<section class="panel" id="act"></section>
+<section class="panel"><h3>牌桌记录</h3><div class="log" id="log"></div></section>
+
+<script src="../_shared/rng.js"></script>
+<script src="../_shared/ai-client.js"></script>
+<script src="logic.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
