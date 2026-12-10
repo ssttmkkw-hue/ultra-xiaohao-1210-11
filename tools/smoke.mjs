@@ -19,7 +19,8 @@ const ok = (m) => console.log('  ✓ ' + m);
 
 function walk(d, out = []) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) { if (f !== 'node_modules') walk(p, out); } else out.push(p); } return out; }
 
-const dirs = fs.readdirSync(P).filter(d => /^\d\d-/.test(d)).sort();
+const ONLY = process.env.SMOKE_ONLY ? process.env.SMOKE_ONLY.split(",") : null; // 例：SMOKE_ONLY=06,08 只测这几个
+const dirs = fs.readdirSync(P).filter(d => /^\d\d-/.test(d) && (!ONLY || ONLY.some(o => d.startsWith(o)))).sort();
 // 全局：语法 + key 扫描
 console.log('== 语法检查 & 密钥扫描 ==');
 const files = [...walk(P), ...walk(path.join(ROOT, 'sim')), ...walk(path.join(ROOT, 'tools'))];
