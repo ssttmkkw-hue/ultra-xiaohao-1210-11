@@ -15,6 +15,7 @@
 
   // ---------- HUD ----------
   function renderHud() {
+    $('#hud').classList.toggle('hidden', !G);
     if (!G) { $('#hud').innerHTML = ''; return; }
     var P = G.P, sync = G.M.sync;
     $('#hud').innerHTML = '<div class="row"><span style="font-size:22px;color:var(--acc2)">' + P.icon + '</span><b>' + esc(P.name) + '</b><span class="tag">第 ' + G.M.games + ' 局搭档</span><div class="grow"></div>' +
@@ -43,9 +44,11 @@
       });
       h += '<div class="mk t" style="left:' + opt.target + '%"><b>🎯' + opt.target + '</b></div>';
     }
-    (opt.anchors || []).forEach(function (a) { h += '<div class="mk a" style="left:' + a.v + '%" title="' + esc(G.P.name) + '心里的位置"><b>' + esc(a.w) + ' ' + a.v + '</b></div>'; });
+    (opt.anchors || []).forEach(function (a) { h += '<div class="mk a" style="left:' + a.v + '%" title="' + esc(G.P.name) + '心里的「' + esc(a.w) + '」"></div>'; });
     if (opt.guess != null) h += '<div class="mk g" style="left:' + opt.guess + '%"><b>' + (opt.gLabel || '') + opt.guess + '</b></div>';
-    return h + '</div><div class="ticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>';
+    h += '</div><div class="ticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>';
+    if (opt.anchors && opt.anchors.length) h += '<div class="anchors small">📍 ' + esc(G.P.name) + '心里的参考：' + opt.anchors.map(function (a) { return '<b>' + esc(a.w) + '</b>≈' + a.v; }).join(' · ') + '</div>';
+    return h;
   }
 
   // ---------- 开始界面 ----------
@@ -105,7 +108,7 @@
       cur.clues.filter(function (c) { return c.isCode || c.test; }).map(function (c) { return '<div class="small center acc">' + (c.isCode ? '🔐 这是你们的暗号：「' + esc(c.word) + '」= ' + c.codePos : '🔐 它在试用你教的暗号候选「' + esc(c.word) + '」（你教的是 ' + c.codePos + '）') + '</div>'; }).join('') +
       '<div class="say"><span class="src">' + SRC[U.clueSrc] + '</span>' + G.P.icon + ' ' + esc(U.line || '') + '</div>' + codeBanner() +
       (cur.band ? '<div class="say">🎚️ ' + esc(L.bandText(G)) + '</div>' : '') +
-      (G.stage === 1 && cur.n === 1 ? '<div class="coach">💡 把指针拨到你觉得「' + esc(cur.clues[0].word) + '」在这条刻度上的位置。刻度上的小字是 ' + esc(G.P.name) + ' 心里的参考词，可以对照着拨。</div>' : '') +
+      (G.stage === 1 && cur.n === 1 ? '<div class="coach">💡 把指针拨到你觉得「' + esc(cur.clues[0].word) + '」在这条刻度上的位置。刻度下面是 ' + esc(G.P.name) + ' 心里的参考词，可以对照着拨。</div>' : '') +
       (G.stage === 2 && cur.n === 1 ? '<div class="coach">🔓 新解锁：技能卡「追问」（多要一个词）和「对表」（看它的把握），每局各 1 张。</div>' : '') +
       dial(spec, { guess: U.val, gLabel: '你 ', anchors: L.anchorWords(G) }) +
       '<input type="range" min="0" max="100" value="' + U.val + '" id="rg"></section>' +
