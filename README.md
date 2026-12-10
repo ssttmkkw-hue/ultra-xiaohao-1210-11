@@ -1,61 +1,67 @@
-# AI × 玩家 共玩玩法研究（第三轮）
+# AI × 玩家 共玩玩法研究（第四轮）
 
 研究问题：**在"AI 和玩家共同参与"的游戏里，什么样的玩法才真正好玩、有可玩度？**
 第一轮：梳理形式 → 7 个可玩网页原型 → 模拟 + 浏览器冒烟 + 云端实测 → 横向对比。
-第二轮：修设计缺陷、砍/降级弱原型、新增混合原型 08；LLM 拟真试玩者访谈（140 局）、A/B、评分锚点。
-第三轮（本轮，按 `reviews/round-2.md`）：**不加新原型**，只改进 06/07/04/08 与总入口：06 自适应难度、07 巧妙度透明化、04 本地学生分档、全部"60 秒上手"改造、08 教程关；分析"为什么 aha 变多但不想再来"并做配对实验；做了**真人试玩包**。
+第二轮：修设计缺陷、砍/降级弱原型、新增混合原型 08；LLM 拟真试玩者访谈、A/B、评分锚点。
+第三轮：不加新原型，改进 06/07/04/08 与"60 秒上手"；分析"aha 变多但不想再来"；做真人试玩包。
+第四轮（本轮，按 `reviews/round-3.md`）：**不加新原型**。06 做成 6 局一季的"搭档季"并测连玩曲线；07 只改信息结构（每层必有一条弱点线索）；04 把"14 个候选"改成每次推荐 4 个并标出能教什么；08 保持现状放进进阶模式；真人试玩包按真人点法完整走查；写出研究结论草稿 `research/CONCLUSIONS.md`。
 
-> ⚠ **仍然没有真人数据。** 试玩者和评审者都是 LLM（qwen-plus；评审要求的 qwen4-max 在 2026-12-11 复查仍 503）。所有结论都标了证据等级：`[模拟]` `[云端]` `[试玩者访谈(LLM)]` `[评审者(LLM)]` `[未验证]`。真人数据要等试玩包回收（`research/human-playtest-kit.md`）。
+> ⚠ **仍然没有真人数据。** 试玩者是 LLM（qwen-plus 扮演 5 个人设）。所有结论都标了证据等级：`[模拟]` `[云端]` `[试玩者访谈(LLM)]` `[评审者(LLM)]` `[静态审计]` `[未验证]`。真人数据要等试玩包回收（`research/human-playtest-kit.md` §0 是 kk 的操作清单）。
+
+## 最终结论（目前）
+详见 **`research/CONCLUSIONS.md`**（①什么形式好玩、为什么 ②负结论清单 ③设计原则 ④下一步）。一句话版本：
+
+1. **最好玩的形式是"AI 当队友 + 互相建模"（06）**：语言是信号（一个词就是一步棋）、AI 对你的建模以具体对照呈现（"你说的 X 我以为在 a，你其实指 b"）、回合短、马上揭晓。`[试玩者访谈(LLM)]` 中
+2. **AI 的乐趣来自能力，不来自出场次数**：会归纳的学生、会读懂你的队友让人想玩；AI 制造的 aha 时刻变多并不让人更想再来（同一人设内 r=0.06）。`[试玩者访谈(LLM) n=140]` 中
+3. **脑用本地、嘴用 LLM**：LLM 当学生（04）、当同桌讨论者（05）、当判分 GM（07 云端）都更差或更不稳定；LLM 只负责说话和听懂自由文本，输出一律经代码校验。`[云端]` `[试玩者访谈(LLM)]` 强
+4. **先改信息结构，再考虑解释文案**：07 第三轮加透明化解释，困惑减半但想再来不变；第四轮只加"每层一条线索"，想再来 2.95 → 4.05（两批一致），但困惑没降——机制未明。`[试玩者访谈(LLM) n=20/组]` 中
+5. **缩小选择空间提升结果、不等于不卡（负结论）**：04 每次推荐 4 个并标出能教什么后，新手星数 5.4 → 8.3，但教学时的困惑反而更多——新手不知道"什么时候算教完"。`[试玩者访谈(LLM) n=8/组]` 中
+6. **跨局结构不防厌倦（负结论）**：06 搭档季（了解卡、复赛挑战、成就、结局）连玩 6 局，想再来和单局版一样从约 4.1 降到约 3.4；连玩时"想再来"跟着输赢走（r≈0.4~0.6），而自适应难度让胜负呈锯齿。`[试玩者访谈(LLM) n=10 会话×6 局/组]` 中
+7. **LLM 试玩者只能排除坏设计，不能选最好的设计**：同内容的第 1 局，两组想再来可差 0.8；人设效应大于原型效应。`[试玩者访谈(LLM)]` 强（方法论）
 
 ## 怎么打开原型
 - **双击 `prototypes/index.html`**（合集页，按推荐顺序列出），或直接双击任一 `prototypes/NN-名字/index.html`。纯 HTML/JS/CSS，无构建、无 CDN、离线可玩，手机和电脑都能玩。
 - 每个原型打开后首屏只有一句目标和一个按钮；规则默认折叠，第一次用到时界面会提示。
 - 默认**本地规则 AI**。顶部开关可切到**云端 AI**（免 key 的阿里云函数，超时/不合法自动回退本地并标注来源；05 页面默认关闭云端）。网络受限时 `node tools/proxy.mjs`。仓库里没有任何 API key。
-- **给朋友试玩**：合集页点「开启试玩模式」，按 06 → 04 → 07 玩，每局结束答 5 个小问题，最后在合集页「生成要发回的文字」并复制。不联网、不上传、不收集个人信息。说明与统计见 `research/human-playtest-kit.md`。
+- **给朋友试玩**：合集页点「开启试玩模式」，按 06 → 04 → 07 玩（06 想玩几局玩几局，最多 6 局），每局结束答 5 个小问题，最后在合集页「生成要发回的文字」并复制。不联网、不上传、不收集个人信息。kk 的操作清单（打包、找几个人、怎么回收、怎么统计）：`research/human-playtest-kit.md` §0。
 - 手机上打开本地文件不方便时：`cd prototypes && python3 -m http.server 8000`，同一 Wi-Fi 下用手机访问 `http://<电脑IP>:8000/`（不要发布 Pages/Render）。
 
-## 推荐排序（第三轮，详见 `research/01-comparison.md`）
-| 排序 | 原型 | 形式 | 第三轮 | 试玩者 好玩/想再来 r2→r3 | 怀疑者评审 r2→r3 |
-|---|---|---|---|---|---|
-| 1 | **06 默契频道** | AI 队友 + 互相建模 | 自适应频段/目标、刻度参考词、"你说的X我以为在a"具体对照、渐进披露 | 3.57/3.70 → **3.83/4.27** | 2.86 → **3.18** |
-| 2 | **04 教它分拣** | 玩家教 AI | 去掉 LLM 学生；学生能力三档（机灵/普通/迷糊）；"为什么对"归因 | 3.30/2.90 → 3.53/3.13 | 3.00 → 2.79 |
-| 3 | **07 一盏灯下** | AI 当 GM + 立设定 | 巧妙度逐项明细、常驻公式、卡片标已知弱点、局末复盘 | 3.67/3.53 → 3.57/3.37 | 2.89 → 2.86 |
-| + | **08 隔墙有耳** | 06 的进阶模式（06 玩满 3 局解锁，可跳过） | 3 轮教程关，不加机制 | 第一个正式局 3.2/2.2 → 3.8/3.4 | 2.71 → 3.14 |
-| — | 05 圆桌卧底 | 社交推理 | 不再投入，云端默认关闭 | — | — |
-| — | 01 / 02 / 03 | 吹牛骰 / 砍价 / 审讯 | 只保留 `research/components.md` | — | — |
+## 推荐排序（第四轮，详见 `research/01-comparison.md`）
+| 排序 | 原型 | 形式 | 第四轮改了什么 | 第四轮结果（LLM 试玩者） |
+|---|---|---|---|---|
+| 1 | **06 默契频道** | AI 队友 + 互相建模 | 搭档季：6 局一季、每局"我对你的了解"卡、复赛挑战、9 个成就、季终结局 | 连玩 6 局平均想再来 3.70（单局版 3.82）；两组都随局数下降 → 季结构没测到增益 |
+| 2~3 | **07 一盏灯下** | AI 当 GM + 立设定 | 每层描述必有一条指向隐藏弱点的线索（63 句，审计通过），不加解释 | 想再来 2.95 → **4.05**（两批一致），困惑与命中率不变 |
+| 2~3 | **04 教它分拣** | 玩家教 AI | 每次推荐 4 个候选 + 标出"能排除它的哪个错误想法/和已选的差在哪"；可切回全部候选 | 新手教得更好（5.4 → 8.3 星，好玩 2.6 → 3.3），但**卡顿没降**（教学步困惑 0.23 → 0.46）；第一版跑测被文字接口污染，已作废重跑 |
+| 进阶 | **08 隔墙有耳** | 06 的进阶模式 | 不改，放在合集页「进阶模式」下 | — |
+| — | 05 圆桌卧底 | 社交推理 | 不再投入，云端默认关闭 | — |
+| — | 01 / 02 / 03 | 吹牛骰 / 砍价 / 审讯 | 只保留 `research/components.md` | — |
 
-04 与 07 在 LLM 试玩和评审里都在噪声内持平，第 2/3 位待真人试玩决定。评审分是"怀疑者"框架、累积报告输入、每格 4 次（§4 说明了换输入口径会移动 0.2~0.45 分）。
-
-## 第三轮主要发现
-1. **06 变好了，而且是唯一明显变好的**：LLM 试玩者胜率 10% → 57%，想再来 3.70 → 4.27，新手第 1 局后想继续 0/3 → 2/3，估算首个决策 83 → 48 秒。`[试玩者访谈(LLM) n=30]`
-2. **但"想再来"的提升不来自自适应目标**：同版本只把目标改回固定 22 的配对实验，胜率 70% → 20%，想再来 4.2 vs 4.3。`[试玩者访谈(LLM) n=10+10 配对]`
-3. **07 透明化只部分达成**：巧妙度困惑 53% → 27%（不显著，p≈0.06~0.11），困惑转向"弱点藏起来要猜"，好玩不变。
-4. **aha 与"想再来"在同一人设内不相关（r=0.06）**；相关的是胜负（0.42）和"有下局计划"（0.30）。06 的 aha 96% 发生在不需要决策的揭晓步；完美主义者的 aha 常是"看穿了"。`research/02-why-no-replay.md`
-5. **"60 秒上手"只在 06、08 达到（估算）**；07、04 的新手仍给 2.5~2.7 分。
-6. 批次噪声：同版本同种子重测，单格好玩/想再来差约 0.2。
+04 与 07 的第 2/3 位**等真人数据决定**。
 
 ## 目录
 ```
-prototypes/   index.html 合集页（推荐顺序 + 试玩模式） · NN-名字/{index.html, logic.js, ui.js, style.css}
+prototypes/   index.html 合集页（推荐顺序 + 进阶模式 + 试玩模式） · NN-名字/{index.html, logic.js, ui.js, style.css}
               _shared/（rng、ai-client、onboard.js 首屏引导、playtest.js 真人试玩模式、样式、CONVENTIONS.md）
-sim/          NN-名字.mjs 模拟 · *-ab.mjs A/B · *-r3.mjs 第三轮对照（06 自适应、04 三档） · *-cloud.mjs · adapters/ 文字化 UI 接口
-tools/        smoke.mjs · playtest/run.mjs 拟真试玩者 · playtest/report.mjs · judge.mjs（--round 3 --frames skeptic）
-              compare-r2r3.mjs r2→r3 对比 · analyze-replay.mjs aha/想再来分析 · aggregate-human.mjs 真人回收统计 · playtest-kit-test.mjs 试玩包自检 · proxy.mjs
-research/     01-comparison.md 第三版横向对比（含 r2→r3 表） · 02-why-no-replay.md · human-playtest-kit.md
-              playtest-interviews.md（第二轮）/ playtest-interviews-r3.md（第三轮） · rubric.md · components.md
-              NN-名字.md 各原型报告（顶部"第三轮"一节） · archive/（第一、二版对比） · data/（原始数据；playtest/r3、r3b 为第三轮转录）
+sim/          NN-名字.mjs 模拟 · *-ab.mjs A/B · *-r3.mjs 第三轮对照 · 第四轮：06-wavelength-duo-season.mjs、07-lantern-gm-clues.mjs、04-teach-bot-batch.mjs
+              *-cloud.mjs · adapters/ 文字化 UI 接口（06 默认 v4 搭档季，@v3 单局版；07 @noclue；04 @pool/@b2/@pool2）
+tools/        smoke.mjs · playtest/run.mjs 拟真试玩者（第四轮加 --hist all）· analyze-r4.mjs 第四轮分析 · playtest-kit-e2e.mjs 试玩包真人点法走查
+              aggregate-human.mjs 真人回收统计（第四轮加 06 连玩曲线）· playtest-kit-test.mjs · judge.mjs · compare-r2r3.mjs · analyze-replay.mjs · proxy.mjs
+research/     CONCLUSIONS.md 研究结论草稿 · 01-comparison.md 第四版横向对比 · 02-why-no-replay.md · human-playtest-kit.md
+              NN-名字.md 各原型报告（顶部"第四轮"一节）· archive/（第一~三版对比）· data/（原始数据；playtest/r4 为第四轮转录，r4-analysis.json 为汇总）
 reviews/      监督者评审
 ```
 
 ## 复现
 ```bash
 node tools/smoke.mjs                                    # 8 个原型 × 手机/电脑 + 语法 + key 扫描
-node tools/playtest-kit-test.mjs                        # 试玩模式端到端（问卷 → 导出 JSON，无网络请求）
-node sim/06-wavelength-duo-r3.mjs                       # 06 v2 vs v3 自适应目标 [模拟]
-node sim/04-teach-bot-r3.mjs                            # 04 学生能力三档 [模拟]
-node tools/playtest/run.mjs 06-wavelength-duo --conds rule,model,cloud --out r3/06-wavelength-duo.json   # 会真实调用云端
-node tools/playtest/run.mjs 06-wavelength-duo --conds model@v3fixed --seed 1110 --out r3/06-wavelength-duo-h1.json  # H1 实验
-node tools/compare-r2r3.mjs && node tools/analyze-replay.mjs
-node tools/judge.mjs 06-wavelength-duo,07-lantern-gm,04-teach-bot,08-eavesdrop-duo --round 3 --frames skeptic --reps 4 --cum --tag r3cum-skeptic --ptmap 07-lantern-gm=r3b/07-lantern-gm.json
+node tools/playtest-kit-e2e.mjs                         # 试玩包按真人点法完整走查（两位"朋友"→问卷→导出→复制→aggregate）
+node sim/06-wavelength-duo-season.mjs                   # 06 搭档季结构 [模拟]
+node sim/07-lantern-gm-clues.mjs                        # 07 线索审计 + 线索可见度×读懂率 [模拟]
+node sim/04-teach-bot-batch.mjs                         # 04 全池 vs 推荐 4 个（随手挑的新手）[模拟]
+# 第四轮 LLM 试玩（会真实调用云端；同种子配对）
+node tools/playtest/run.mjs 06-wavelength-duo --conds model --games 6 --hist all --seed 1400 --out r4/06-season-v4.json    # 对照 --conds model@v3；第二批 --seed 1450
+node tools/playtest/run.mjs 07-lantern-gm --conds model --seed 1700 --out r4/07-clue.json                                   # 对照 --conds model@noclue；第二批 --seed 1750
+node tools/playtest/run.mjs 04-teach-bot --conds model@b2 --seed 1800 --maxSteps 100 --out r4/04-b2.json                    # 对照 model@pool2；新手批 --personas newbie,impatient --seed 1900
+node tools/analyze-r4.mjs
 node tools/aggregate-human.mjs research/data/human --out research/human-playtest-results.md   # 回收真人数据后
 ```

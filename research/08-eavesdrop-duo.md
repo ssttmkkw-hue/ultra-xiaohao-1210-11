@@ -3,6 +3,11 @@
 > 第二轮新增的混合原型（评审 C 项）。文件：`prototypes/08-eavesdrop-duo/`（`require` 06 的词库、队友人设与读词函数）· 模拟：`sim/08-eavesdrop-duo.mjs` → `research/data/08-eavesdrop-duo.json`（平衡前 `-v0.json`）· 云端实测：`sim/08-eavesdrop-duo-cloud.mjs` → `research/data/08-eavesdrop-duo-cloud.json`（修复前 `-cloud-v0.json`）· 适配器：`sim/adapters/08-eavesdrop-duo.mjs`（条件 `model` 默认 / `cloud`）
 > 证据等级：`[模拟 n=…]` 无头模拟局数；`[云端 n=…]` 真实 LLM 调用次数；`[试玩者访谈(LLM) n=…]` LLM 扮演的试玩者（**不是真人**）；`[未验证]`。没有任何真人数据。
 
+
+## 第四轮（评审 D）
+- **保持现状，不再投入**：没有改任何规则或界面。合集页把它放在单独的「进阶模式」标题下（"建议 06 玩满 3 局后再来；先过 3 轮教程关"）。
+- 第四轮唯一涉及 08 的工作是真人试玩包走查：教程关 + 正式局都能正常弹问卷、导出；统计脚本只计正式局（`tools/playtest-kit-e2e.mjs`）。
+
 ## 第三轮（评审：只作 06 解锁后的进阶模式，必须有教程关，不加机制）
 > 证据等级同 06 第三轮一节。**仍然没有真人数据。**
 

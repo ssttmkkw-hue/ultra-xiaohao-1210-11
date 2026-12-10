@@ -100,7 +100,7 @@
       html += '<div class="batch">' + S.batch.map(function (c) {
         return '<button class="cand" data-add="' + c.id + '"' + (S.sel.length >= K ? ' disabled' : '') + '><span class="tile">' + itemSVG(c.id) + '<span class="lab ' + (c.yes ? 'yes' : 'no') + '">' + (c.yes ? '✔' : '✘') + '</span></span>' +
           '<span class="ct"><b>' + esc(c.text) + '</b> ' + (c.yes ? '<span class="good">要</span>' : '<span class="bad">不要</span>') + '<br><span class="small">' + esc(c.teach) + '</span>' + (c.cmp ? '<br><span class="small acc">' + esc(c.cmp) + '</span>' : '') + '</span></button>';
-      }).join('') + '</div><div class="row"><button class="ghost" id="more">换一批 🔄</button><button class="ghost" id="all">看全部 ' + lv.pool.length + ' 个候选</button></div>';
+      }).join('') + '</div>' + (S.sel.length && S.batch.every(function (c) { return !c.kills && c.gain <= 0.03; }) ? '<div class="coach">✅ 这 4 个都教不了它新东西——它可能已经学会了，可以直接「交给它学习」。</div>' : '') + '<div class="row"><button class="ghost" id="more">换一批 🔄</button><button class="ghost" id="all">看全部 ' + lv.pool.length + ' 个候选</button></div>';
     } else {
       html += '<section class="panel"><div class="row"><h3 class="grow">① 挑示例 <span class="dim small">（点选，最多 ' + K + ' 个；数字 = 教的顺序）</span></h3>' +
         '<span class="tag ' + (S.sel.length === K ? 'full' : '') + '">' + S.sel.length + ' / ' + K + '</span></div><div class="pool">';
