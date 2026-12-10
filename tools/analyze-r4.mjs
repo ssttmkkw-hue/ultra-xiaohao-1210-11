@@ -92,7 +92,8 @@ if (B.test) console.log('Fisher p：', B.test);
 // ---------- C. 04 ----------
 const PICK = /挑|选哪|哪几个|哪个|候选|示例|不知道.*选|该选/;
 const C = {};
-for (const [k, files] of Object.entries({ batch: ['04-batch', '04-batch-nov'], pool: ['04-pool', '04-pool-nov'] })) {
+// v1（batch/pool）：步数上限 60，推荐组大量局被截断（见「未打完」列）且提示卡来回切；v2（b2/pool2）：上限 100、提示卡每单选定不可收回、格子满时推荐不带编号——以 v2 为准
+for (const [k, files] of Object.entries({ 'v1·batch': ['04-batch', '04-batch-nov'], 'v1·pool': ['04-pool', '04-pool-nov'], 'v2·batch': ['04-b2', '04-b2-nov'], 'v2·pool': ['04-pool2', '04-pool2-nov'] })) {
   const ssAll = sessionsOf(...files); if (!ssAll.length) continue;
   const part = (ss, label) => {
     const gs = ss.flatMap(s => s.games), st = gs.flatMap(g => g.steps);
@@ -102,6 +103,7 @@ for (const [k, files] of Object.entries({ batch: ['04-batch', '04-batch-nov'], p
     return { 组: label, 局数: gs.length, 好玩: avg(gs.map(g => +g.interview.fun).filter(x => x)), 想再来: avg(gs.map(g => +g.interview.again).filter(x => x)), 第1局后想继续: pct(g1.filter(g => g.interview.wantNext === true).length, g1.length),
       平均星: avg(gs.map(g => g.result.score)), '教学步困惑率': avg([teach.filter(x => x.confused).length / Math.max(1, teach.length)]), '教学步·挑示例类困惑': avg([teach.filter(x => x.confused && PICK.test(x.confused)).length / Math.max(1, teach.length)]),
       '每单教学步数': avg([teach.length / Math.max(1, gs.length * 5)]), 无效输出率: avg([st.filter(x => x.invalid).length / Math.max(1, st.length)]), '首个决策(估算秒)': avg(g1.map(g => g.firstDecisionSec).filter(x => x != null)),
+      未打完的局: pct(gs.filter(g => (g.result.metrics.levels || []).length < 5).length, gs.length), '提示卡操作/局': avg(gs.map(g => g.steps.filter(x => /^h\d$/.test(x.action)).length)),
       '访谈最困惑=挑示例': pct(conf.filter(x => PICK.test(x)).length, gs.length), 切到全部候选的单数: gs.reduce((s, g) => s + (g.result.metrics.levels || []).filter(l => l.switchedAll).length, 0) };
   };
   const nov = ssAll.filter(s => s.persona === 'newbie' || s.persona === 'impatient');
