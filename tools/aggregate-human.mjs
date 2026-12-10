@@ -57,6 +57,18 @@ let md = `# 真人试玩汇总\n\n> 生成：\`node tools/aggregate-human.mjs ${
 md += `设备：${['mobile', 'desktop'].map(d => `${d} ${testers.filter(t => t.device === d).length}`).join(' · ')}\n\n`;
 const cols = rows.length ? Object.keys(rows[0]) : [];
 md += `| ${cols.join(' | ')} |\n|${cols.map(() => '---').join('|')}|\n` + rows.map(r => `| ${cols.map(c => r[c] ?? '–').join(' | ')} |`).join('\n') + '\n\n';
+// 第四轮：06 搭档季的"连玩"指标——每人自发玩了几局（试玩说明是"想玩几局就玩几局，最多 6 局"），以及按第几局的好玩/想再来曲线
+if (protos.includes('06')) {
+  const per = testers.map(t => t.games.filter(g => g.proto === '06' && !g.tutorial));
+  const dist = {}; per.forEach(gs => { dist[gs.length] = (dist[gs.length] || 0) + 1; });
+  md += `## 06 连玩\n- 每人自发玩的局数：${Object.keys(dist).sort((a, b) => a - b).map(k => `${k} 局 × ${dist[k]} 人`).join('，')}（中位 ${median(per.map(g => g.length))}）\n`;
+  const G = Math.max(0, ...per.map(g => g.length));
+  if (G) {
+    md += `\n| 第几局 | 人数 | 好玩 | 想再来 | 赢的比例 |\n|---|---|---|---|---|\n`;
+    for (let k = 1; k <= G; k++) { const gs = per.map(g => g[k - 1]).filter(Boolean), a = gs.filter(g => g.q && g.q.fun); md += `| ${k} | ${gs.length} | ${mean(a.map(g => g.q.fun)) ?? '–'} | ${mean(a.map(g => g.q.again)) ?? '–'} | ${gs.some(g => g.win != null) ? Math.round(100 * gs.filter(g => g.win).length / gs.length) + '%' : '–'} |\n`; }
+  }
+  md += '\n';
+}
 for (const p of protos) {
   md += `## ${NAMES[p] || p} 原话\n`;
   for (const [k, list] of Object.entries(quotes[p])) md += `- **${k}**（${list.length}）：${list.map(x => '「' + x.replace(/\|/g, '/') + '」').join(' ') || '–'}\n`;

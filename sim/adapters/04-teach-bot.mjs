@@ -19,7 +19,10 @@ export const meta = {
 export async function createSession({ seed, condition = 'model', carry, cloud }) {
   // 第四轮（评审 C）：默认「推荐 4 个 + 标出能教什么」；条件带 @pool = 第三轮的全部候选池（对照）
   const [cond0, ver] = String(condition).split('@'); condition = cond0;
-  const batchMode = ver !== 'pool';
+  const batchMode = ver !== 'pool' && ver !== 'pool2';
+  // 第四轮 C 第二版（@b2 / @pool2，两组同样处理）：第一版跑测里 LLM 试玩者在"用提示卡/收回提示卡"上来回切（233 次）、格子满了仍看到 [aN] 编号，
+  // 这两点是文字接口的问题而不是玩法本身：v2 起提示卡每单选定后不再列出"收回"，格子满时推荐只作展示、不带编号。
+  const v2 = ver === 'b2' || ver === 'pool2';
   const G = L.newGame(seed);
   const brain = ['rule', 'model', 'cloud', 'literal', 'fuzzy', 'fuzzy2'].includes(condition) ? condition : 'model';
   const tierName = (L.TIERS.find(t => t.brain === brain) || {}).name || L.BRAINS[brain].name;
@@ -27,6 +30,11 @@ export async function createSession({ seed, condition = 'model', carry, cloud })
   const sources = [], log = [];
   function start() { S = { lv: G.levels[G.cur], sel: [], hint: -1, retaught: false, learned: null, ev: null, src: 'local', mode: batchMode ? 'batch' : 'all', shown: [], batch: null, batchViews: 0, adds: 0 }; phase = 'teach'; }
   const lb = brain === 'cloud' ? 'model' : brain;
+  function hintActs(acts) {
+    if (G.cur === 0) return;
+    if (v2 && S.hint >= 0) return; // v2：这一单的提示卡已选定
+    L.FEATURES.forEach((f, fi) => { if (S.hint === fi) acts.push({ id: 'h' + fi, label: `收回提示卡「注意${f.name}」` }); else if (G.hints > 0 || S.hint >= 0) acts.push({ id: 'h' + fi, label: `用提示卡「注意${f.name}」` }); });
+  }
   function batch() { if (!S.batch) { S.batch = L.suggestBatch(S.lv, lb, S.sel, S.hint, { exclude: S.shown }); S.batch.forEach(c => { if (!S.shown.includes(c.id)) S.shown.push(c.id); }); S.batchViews++; } return S.batch; }
   start();
   const name = id => L.objText(L.obj(id));
@@ -53,12 +61,13 @@ export async function createSession({ seed, condition = 'model', carry, cloud })
         acts.push({ id: 'more', label: '换一批推荐' });
         if (S.sel.length) acts.push({ id: 'undo', label: '撤掉最后加的一个示例' });
         acts.push({ id: 'all', label: `看全部 ${lv.pool.length} 个候选（一次选定一组）` });
-        if (G.cur > 0) L.FEATURES.forEach((f, fi) => { if (S.hint === fi) acts.push({ id: 'h' + fi, label: `收回提示卡「注意${f.name}」` }); else if (G.hints > 0 || S.hint >= 0) acts.push({ id: 'h' + fi, label: `用提示卡「注意${f.name}」` }); });
+        hintActs(acts);
         if (S.sel.length) acts.push({ id: 'go', label: `交给 ${lv.robot.name} 学习（已选 ${S.sel.length}/${lv.K}）` });
+        const full = S.sel.length >= lv.K;
         const tip = G.cur === 0 && !S.retaught ? '\n💡 从推荐里挑一个加进去（✔ = 订单要的，✘ = 不要的），每个后面写着它能教什么。挑够了就交给它学习，它会去分 20 件没见过的货。少用格子还能加分。'
           : G.cur === 1 && !S.retaught ? '\n🔓 新解锁：提示卡（整局 2 张），让它更「注意」某个特征。' : '';
         return { text: `${hud()}\n${lv.title}（${lv.tierName}）· 学生能力：${tierName}\n🔒 订单（只有你看得见）：${lv.orderText}\n${robotLine(lv)}\n已选 ${S.sel.length}/${lv.K}：${S.sel.length ? '\n' + chosen : '（无）'}\n推荐的 4 个候选（每个都标了它能教什么）：\n` +
-          B.map((c, i) => `  [a${i}] ${c.text} ${c.yes ? '✔要' : '✘不要'} —— ${c.teach}${c.cmp ? '；' + c.cmp : ''}`).join('\n') +
+          (v2 && full ? '（格子满了：交给它学习，或撤掉一个再换）\n' : '') + B.map((c, i) => `  ${v2 && full ? '·' : `[a${i}]`} ${c.text} ${c.yes ? '✔要' : '✘不要'} —— ${c.teach}${c.cmp ? '；' + c.cmp : ''}`).join('\n') +
           (S.hint >= 0 ? `\n提示卡：注意${L.FEATURES[S.hint].name}` : '') + (S.retaught ? '\n（补课中，本关 -15 分）' : '') + tip, actions: acts };
       }
       if (phase === 'teach') {
@@ -71,7 +80,7 @@ export async function createSession({ seed, condition = 'model', carry, cloud })
         // 因此提供一次性"按顺序选定一组"（相当于真人扫一眼候选池后连点几下），也保留逐个点选。
         const acts = [{ id: 'set', label: `按顺序选定一组示例并直接交给它学习（在 free 里写编号，逗号分隔，最多 ${lv.K} 个，例如 0,4,7）` }];
         // 逐个点选（p<i>）在 act() 里仍可用，但不再列出：LLM 试玩者会在逐个点选上无限循环（见 research/playtest-interviews.md 说明）
-        if (G.cur > 0) L.FEATURES.forEach((f, fi) => { if (S.hint === fi) acts.push({ id: 'h' + fi, label: `收回提示卡「注意${f.name}」` }); else if (G.hints > 0 || S.hint >= 0) acts.push({ id: 'h' + fi, label: `用提示卡「注意${f.name}」` }); });
+        hintActs(acts);
         if (S.sel.length) acts.push({ id: 'go', label: `交给 ${lv.robot.name} 学习（已选 ${S.sel.length}/${lv.K}）` });
         const tip = G.cur === 0 && !S.retaught ? '\n💡 从候选池里挑几个示例交给它（✔ = 订单要的，✘ = 不要的）。它会自己总结规律，去分 20 件没见过的货。少用格子还能加分。'
           : G.cur === 1 && !S.retaught ? '\n🔓 新解锁：提示卡（整局 2 张），让它更「注意」某个特征。' : '';
