@@ -8,20 +8,27 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i >= 0 ? args[i + 1] : d; };
 const protos = args[0].split(',');
-const REPS = +opt('reps', 2), MODEL = opt('model', 'qwen-plus'); // 评审要求 qwen4-max，但跑测当天它持续 503
+const REPS = +opt('reps', 2), MODEL = opt('model', 'qwen-plus'); // 评审要求 qwen4-max，但跑测当天它持续 503（第三轮 2026-12-11 复查仍 503）
+// 第三轮：--round 3 读报告的「## 第三轮」一节 + research/data/playtest/<--pt 目录>/NN.json；--frames skeptic 只跑怀疑者框架（评审指定的基线）。
+// 三个框架的提示词与第二轮逐字相同；结果写入 judge.json 的 "<id>@<tag>"（--tag，默认 r<round>-<frames>），不覆盖第二轮的记录。
+const ROUND = +opt('round', 2), FRAMES_SEL = opt('frames', 'designer,skeptic,player').split(','), PT = opt('pt', ROUND === 2 ? '' : 'r3');
+const TAG = opt('tag', ROUND === 2 && FRAMES_SEL.length === 3 ? '' : `r${ROUND}-${FRAMES_SEL.join('+')}`);
 const DIMS = ['上手时间', '决策深度', '重玩欲望', 'AI惊喜感', '玩家能动性', '共同参与感', '节奏'];
 const rubric = fs.readFileSync(path.join(ROOT, 'research/rubric.md'), 'utf8').split('## 新增')[0];
 
 function v2Section(id) {
   const s = fs.readFileSync(path.join(ROOT, 'research', id + '.md'), 'utf8');
-  const a = s.indexOf('## 第二轮'), b = s.indexOf('## 第一轮');
+  // --cum：第三轮输入 = 第三轮一节 + 第二轮一节（累积报告；只给第三轮一节时，核心玩法的描述不在输入里，怀疑者会按"无证据"压低）
+  const head = ROUND === 3 ? '## 第三轮' : '## 第二轮', next = ROUND === 3 && !args.includes('--cum') ? '## 第二轮' : '## 第一轮';
+  const a = s.indexOf(head), b = s.indexOf(next, a + 1);
   let t = a >= 0 ? s.slice(a, b > a ? b : undefined) : s;
   // 去掉自评分数表，避免评审者锚定在设计者分数上
   t = t.replace(/###[^\n]*评分[\s\S]*?(?=\n###|\n## |$)/g, '');
   return t.slice(0, 9000);
 }
 function playtest(id) {
-  const f = path.join(ROOT, 'research/data/playtest', id + '.json');
+  const ptf = typeof PT_OVERRIDE === 'object' && PT_OVERRIDE[id] ? PT_OVERRIDE[id] : path.join(PT, id + '.json');
+  const f = path.join(ROOT, 'research/data/playtest', ptf);
   if (!fs.existsSync(f)) return '（无试玩者数据）';
   const d = JSON.parse(fs.readFileSync(f, 'utf8'));
   const pick = ['fun', 'again', 'wantNextAfterG1', 'wantNextAfterG2', 'ahaPerGame', 'surprisedPerGame', 'boredRate', 'confusedRate', 'firstDecisionSec', 'winRate', 'stepsPerGame', 'freeUse'];
@@ -39,6 +46,7 @@ const FRAMES = {
     { role: 'user', content: `试玩数据：\n${d.play}\n\n（参考）设计报告节选：\n${d.report.slice(0, 4000)}\n\n评分锚点：\n${rubric}\n\n输出 {"scores":{${DIMS.map(x => `"${x}":整数1-5`).join(',')}},"why":"≤80字"}` }],
 };
 function parse(t) { try { t = t.replace(/```(?:json)?/g, ''); return JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); } catch { return null; } }
+const PT_OVERRIDE = Object.fromEntries((opt('ptmap', '') || '').split(',').filter(Boolean).map(x => x.split('=')));
 const outF = path.join(ROOT, 'research/data/judge.json');
 const all = fs.existsSync(outF) ? JSON.parse(fs.readFileSync(outF, 'utf8')) : {};
 const mean = a => a.reduce((s, x) => s + x, 0) / a.length;
@@ -46,7 +54,7 @@ const sd = a => { const m = mean(a); return Math.sqrt(mean(a.map(x => (x - m) **
 await Promise.all(protos.map(async id => {
   const d = { report: v2Section(id), play: playtest(id) };
   const runs = [];
-  for (const [fname, f] of Object.entries(FRAMES)) for (let r = 0; r < REPS; r++) {
+  for (const [fname, f] of Object.entries(FRAMES).filter(([k]) => FRAMES_SEL.includes(k))) for (let r = 0; r < REPS; r++) {
     let j = null;
     for (let k = 0; k < 3 && !j?.scores; k++) { const res = await cloudChat(f(d), { model: MODEL, temperature: 0.7, max_tokens: 400, timeoutMs: 60000 }); j = parse(res.text); }
     if (j?.scores) runs.push({ frame: fname, rep: r, scores: Object.fromEntries(DIMS.map(x => [x, +j.scores[x]])), why: j.why });
@@ -54,9 +62,9 @@ await Promise.all(protos.map(async id => {
   const stats = {};
   for (const x of DIMS) { const v = runs.map(r => r.scores[x]).filter(n => n >= 1 && n <= 5); stats[x] = { mean: +mean(v).toFixed(2), sd: +sd(v).toFixed(2), min: Math.min(...v), max: Math.max(...v) }; }
   const avgs = runs.map(r => mean(DIMS.map(x => r.scores[x])));
-  const byFrame = Object.fromEntries(Object.keys(FRAMES).map(f => [f, +mean(runs.filter(r => r.frame === f).map(r => mean(DIMS.map(x => r.scores[x])))).toFixed(2)]));
-  all[id] = { when: new Date().toISOString(), model: MODEL, n: runs.length, overall: { mean: +mean(avgs).toFixed(2), sd: +sd(avgs).toFixed(2) }, byFrame, stats, runs };
-  console.log(id, all[id].overall, byFrame, Object.entries(stats).map(([k, v]) => `${k}${v.mean}±${v.sd}`).join(' '));
+  const byFrame = Object.fromEntries(FRAMES_SEL.map(f => [f, +mean(runs.filter(r => r.frame === f).map(r => mean(DIMS.map(x => r.scores[x])))).toFixed(2)]));
+  all[TAG ? id + '@' + TAG : id] = { round: ROUND, frames: FRAMES_SEL, playtestFile: PT_OVERRIDE[id] || path.join(PT, id + '.json'), when: new Date().toISOString(), model: MODEL, n: runs.length, overall: { mean: +mean(avgs).toFixed(2), sd: +sd(avgs).toFixed(2) }, byFrame, stats, runs };
+  console.log(id, TAG, all[TAG ? id + '@' + TAG : id].overall, byFrame, Object.entries(stats).map(([k, v]) => `${k}${v.mean}±${v.sd}`).join(' '));
 }));
 fs.writeFileSync(outF, JSON.stringify(all, null, 1));
 console.log('saved research/data/judge.json');

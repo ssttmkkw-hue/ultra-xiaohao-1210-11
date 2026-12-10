@@ -1,0 +1,95 @@
+{
+ "note": "[试玩者访谈(LLM)] 同人设×原型内去均值后的 Pearson r",
+ "r2": {
+  "全部": {
+   "n": 140,
+   "aha": 0.06,
+   "ahaDec": 0.06,
+   "win": 0.42,
+   "moodLast": 0.27,
+   "plan": 0.3
+  },
+  "06-wavelength-duo": {
+   "n": 30,
+   "aha": -0.13,
+   "ahaDec": -0.37,
+   "win": 0.51,
+   "moodLast": 0.48,
+   "plan": 0.28
+  },
+  "07-lantern-gm": {
+   "n": 30,
+   "aha": -0.1,
+   "ahaDec": -0.06,
+   "win": 0.4,
+   "moodLast": -0.04,
+   "plan": 0.49
+  },
+  "04-teach-bot": {
+   "n": 30,
+   "aha": -0.09,
+   "ahaDec": -0.11,
+   "win": 0.14,
+   "moodLast": 0.39,
+   "plan": 0.39
+  }
+ },
+ "ahaWhere": {
+  "06-wavelength-duo.json": {
+   "games": 30,
+   "aha": 72,
+   "onDecision": 3,
+   "planRate": "17/30",
+   "againPlan": 4.59,
+   "againNoPlan": 2.54
+  },
+  "r3/06-wavelength-duo.json": {
+   "games": 30,
+   "aha": 127,
+   "onDecision": 13,
+   "planRate": "17/30",
+   "againPlan": 4.82,
+   "againNoPlan": 3.54
+  },
+  "07-lantern-gm.json": {
+   "games": 30,
+   "aha": 60,
+   "onDecision": 44,
+   "planRate": "21/30",
+   "againPlan": 4.19,
+   "againNoPlan": 2
+  },
+  "r3/07-lantern-gm.json": {
+   "games": 30,
+   "aha": 78,
+   "onDecision": 55,
+   "planRate": "22/30",
+   "againPlan": 3.95,
+   "againNoPlan": 1.75
+  },
+  "04-teach-bot.json": {
+   "games": 30,
+   "aha": 190,
+   "onDecision": 56,
+   "planRate": "18/30",
+   "againPlan": 3.56,
+   "againNoPlan": 1.92
+  },
+  "r3/04-teach-bot.json": {
+   "games": 30,
+   "aha": 236,
+   "onDecision": 50,
+   "planRate": "16/30",
+   "againPlan": 3.5,
+   "againNoPlan": 2.71
+  },
+  "r3/06-wavelength-duo-h1.json": {
+   "games": 10,
+   "aha": 47,
+   "onDecision": 4,
+   "planRate": "7/10",
+   "againPlan": 4.86,
+   "againNoPlan": 3
+  }
+ }
+}

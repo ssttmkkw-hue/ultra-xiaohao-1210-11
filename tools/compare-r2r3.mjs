@@ -24,18 +24,19 @@ function metrics(gs) {
   };
 }
 const out = {};
-for (const f of fs.readdirSync(path.join(D, 'r3')).filter(f => f.endsWith('.json'))) {
-  const r3 = JSON.parse(fs.readFileSync(path.join(D, 'r3', f), 'utf8'));
-  const r2p = path.join(D, f), r2 = fs.existsSync(r2p) ? JSON.parse(fs.readFileSync(r2p, 'utf8')) : null;
+for (const [dir, f] of ['r3', 'r3b'].filter(d => fs.existsSync(path.join(D, d))).flatMap(d => fs.readdirSync(path.join(D, d)).filter(f => f.endsWith('.json')).map(f => [d, f]))) {
+  const r3 = JSON.parse(fs.readFileSync(path.join(D, dir, f), 'utf8'));
+  const r2p = path.join(D, r3.proto + '.json'), r2 = f === r3.proto + '.json' && fs.existsSync(r2p) ? JSON.parse(fs.readFileSync(r2p, 'utf8')) : null;
   const rows = [];
   const add = (label, d, flt) => { if (d) rows.push({ row: label, ...metrics(games(d, flt)) }); };
   for (const c of new Set([...(r2?.conds || []), ...r3.conds])) {
     if (r2?.conds.includes(c)) add(`r2 ${c}`, r2, s => s.cond === c);
-    if (r3.conds.includes(c)) add(`r3 ${c}`, r3, s => s.cond === c);
+    if (r3.conds.includes(c)) add(`${dir} ${c}`, r3, s => s.cond === c);
   }
-  add('r2 全部', r2); add('r3 全部', r3);
-  add('r2 新手', r2, s => s.persona === 'newbie'); add('r3 新手', r3, s => s.persona === 'newbie');
-  out[r3.proto] = rows;
-  console.log('\n## ' + r3.proto); console.table(rows);
+  add('r2 全部', r2); add(dir + ' 全部', r3);
+  add('r2 新手', r2, s => s.persona === 'newbie'); add(dir + ' 新手', r3, s => s.persona === 'newbie');
+  const k = dir + '/' + f.replace('.json', '');
+  out[k] = rows;
+  console.log('\n## ' + k); console.table(rows);
 }
 fs.writeFileSync(path.join(ROOT, 'research/data/compare-r2r3.json'), JSON.stringify(out, null, 1));
