@@ -1,0 +1,2304 @@
+{
+ "note": "第五轮人工编码（主持人逐条阅读全部转录，不用正则）；codes[0] 为主类。placeboReadAsClue = 把安慰剂氛围句当成线索来琢磨。",
+ "categories": {
+  "W": "弱点在哪/要猜",
+  "C": "巧妙度/掷骰/后果怎么算",
+  "V": "词对不上（描述/物品/做法名/自由文本之间的映射）",
+  "T": "看到描述不知道是不是线索/弱点忌讳概念",
+  "R": "灯油/回程/资源规则",
+  "S": "设定卡/伏笔/转折",
+  "I": "文字接口/元信息",
+  "O": "其他"
+ },
+ "steps": {
+  "noclue": 268,
+  "r4clue": 274,
+  "v5": 283,
+  "placebo": 298
+ },
+ "items": [
+  {
+   "file": "r5/07-noclue.json",
+   "arm": "noclue",
+   "persona": "impatient",
+   "game": 1,
+   "step": 1,
+   "text": "啥是巧妙度？",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-noclue.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 1,
+   "step": 0,
+   "text": "‘晃它的眼’是谁的眼睛？神龛里有神像吗？",
+   "codes": [
+    "O"
+   ]
+  },
+  {
+   "file": "r5/07-noclue.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 1,
+   "step": 2,
+   "text": "‘声’是不是弱点？但GM说弱点藏在描述里…",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r5/07-noclue.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 1,
+   "step": 4,
+   "text": "‘晃它的眼’到底在晃谁？这层有‘它’吗？",
+   "codes": [
+    "O"
+   ]
+  },
+  {
+   "file": "r5/07-noclue.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 1,
+   "step": 5,
+   "text": "为啥镜子在冰层不管用，铜铃在毒气里反而行？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-noclue.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 1,
+   "step": 6,
+   "text": "‘看得见谎话’是弱点还是忌讳？",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-noclue.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 1,
+   "step": 9,
+   "text": "‘细碎的爬行声’是它发出来的，还是别的东西？",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r5/07-noclue.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 1,
+   "step": 10,
+   "text": "灯灭了还能继续下吗？会不会直接摔死…",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-noclue.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 1,
+   "step": 11,
+   "text": "守墓犬怕啥？举灯观察又没油了…",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r5/07-noclue.json",
+   "arm": "noclue",
+   "persona": "contrarian",
+   "game": 2,
+   "step": 12,
+   "text": "油瓶有火，灯却没油？火和油啥关系？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-noclue.json",
+   "arm": "noclue",
+   "persona": "perfectionist",
+   "game": 1,
+   "step": 10,
+   "text": "新忌讳具体禁哪张卡的做法？",
+   "codes": [
+    "S"
+   ]
+  },
+  {
+   "file": "r5/07-noclue.json",
+   "arm": "noclue",
+   "persona": "perfectionist",
+   "game": 2,
+   "step": 9,
+   "text": "GM说‘驱邪会有用’，但方案卡里没见驱邪类的…难道要自己造？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-noclue.json",
+   "arm": "noclue",
+   "persona": "story",
+   "game": 1,
+   "step": 8,
+   "text": "它到底记的是汗味？脚味？还是刚才那口水的味道？",
+   "codes": [
+    "O"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 1,
+   "step": 0,
+   "text": "弱点说怕攀爬，可描述里没明说哪是攀爬啊…",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 1,
+   "step": 1,
+   "text": "撞开算不算制造声音？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 1,
+   "step": 4,
+   "text": "为啥火是忌讳？水里不是该怕水才对？",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 1,
+   "step": 5,
+   "text": "‘水’是不是弱点？地上有水滩，但她是怨灵啊…",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 1,
+   "step": 6,
+   "text": "灰斗篷写着潜行/欺骗，但没说对哪层有用…",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 1,
+   "step": 7,
+   "text": "‘举灯观察’到底能看到啥弱点？",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 1,
+   "step": 8,
+   "text": "欺骗和潜行算不算同一个弱点？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 1,
+   "step": 9,
+   "text": "为啥回程要2油，我只有1油，是不是刚才用太多灯了？",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 1,
+   "step": 11,
+   "text": "蛮力能算对弱点吗？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 1,
+   "step": 12,
+   "text": "回程要2油，我0油，真得死在这儿？",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 1,
+   "step": 13,
+   "text": "灯没油了还能举灯观察吗？",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 1,
+   "step": 14,
+   "text": "‘顺着设定’卡没配套物品，那它咋用？",
+   "codes": [
+    "S"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 1,
+   "step": 15,
+   "text": "‘顺着设定’卡没配套物品，真能用吗？",
+   "codes": [
+    "S"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 0,
+   "text": "弱点到底藏在哪句里啊？",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 1,
+   "text": "‘地窖之声喜怒无常’是啥意思？它刚才骂我了？",
+   "codes": [
+    "O"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 2,
+   "text": "‘假装主人’算欺骗吗？银币也是欺骗…会不会重复扣分…",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 3,
+   "text": "GM难度-1是好事还是坏事？",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 4,
+   "text": "‘举灯观察’要扣1滴油，现在油还够吗？",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 5,
+   "text": "蛮力算不算驱邪啊？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 6,
+   "text": "回程烧油是每层都烧1滴吗？还是越往下烧得越多？",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 7,
+   "text": "弱点到底藏在哪儿…‘跪着祈祷’算弱点吗？",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 8,
+   "text": "为啥石头老笑我？",
+   "codes": [
+    "O"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 9,
+   "text": "GM说‘守在这里的家伙认识我’，那它真记得我？",
+   "codes": [
+    "I"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 10,
+   "text": "回程烧油是往下走之后才扣？还是现在选up就直接走？",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 11,
+   "text": "‘举灯观察’要扣1滴油，现在只剩2滴了…够不够用完？",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 12,
+   "text": "火把是火还是光？弱点写的是攀爬啊…",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 13,
+   "text": "回程烧2油，我0油，为啥还能点‘up’？",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "perfectionist",
+   "game": 1,
+   "step": 3,
+   "text": "水？食物？哪个算驱邪相关…",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "perfectionist",
+   "game": 2,
+   "step": 1,
+   "text": "火把算‘火’还是‘光’？驱邪到底认哪个？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "perfectionist",
+   "game": 2,
+   "step": 11,
+   "text": "背包里只有油瓶，没水怎么用水弱点？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "contrarian",
+   "game": 1,
+   "step": 14,
+   "text": "它念歌是弱点还是忌讳？",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "contrarian",
+   "game": 2,
+   "step": 14,
+   "text": "油0还能-1油？",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "contrarian",
+   "game": 2,
+   "step": 17,
+   "text": "油0还能举灯观察？这bug我先踩为敬",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "perfectionist",
+   "game": 1,
+   "step": 9,
+   "text": "‘它饿得直舔嘴，鼻子跟着你包里的干粮转’——可我包里根本没干粮，这‘干粮’是幻觉？暗示它把铜铃/镜子错认成食物？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "perfectionist",
+   "game": 2,
+   "step": 7,
+   "text": "‘地窖之声喜怒无常’到底怎么触发？刚才+1是随机还是有规律？",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "perfectionist",
+   "game": 2,
+   "step": 10,
+   "text": "撬棍的‘黑暗中摸索 -1 生命’是固定扣还是只回程用？",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 1,
+   "step": 0,
+   "text": "光/欺骗是啥意思？晃镜子算光还是骗？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 1,
+   "step": 1,
+   "text": "为啥光和欺骗都不加分？这层弱点到底啥啊…",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 1,
+   "step": 2,
+   "text": "声和驱邪哪个能对付毒气？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 1,
+   "step": 5,
+   "text": "冰怕火到底怎么用才不算作死",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 1,
+   "step": 7,
+   "text": "‘听得见谎话’是弱点还是忌讳？",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 1,
+   "step": 10,
+   "text": "铜铃是声还是驱邪？没搞懂",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 1,
+   "step": 11,
+   "text": "油瓶写着(火)，可它明明是装油的啊？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 0,
+   "text": "为啥‘声’和‘谈判’都标着问号？分不清哪个算对…",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 1,
+   "text": "为啥声是忌讳？笛子不就是吹声音的吗…",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 4,
+   "text": "驱邪有用，可骨笛是声/谈判，不是驱邪啊？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 5,
+   "text": "弱点到底藏在哪句里…‘祷词’算弱点还是‘低语’算？",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 6,
+   "text": "声和谈判是不是一回事啊？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 8,
+   "text": "水是不是食物？还是说水=引开老鼠？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 9,
+   "text": "GM难度-1是变简单了吗？",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 10,
+   "text": "‘悄悄贴墙走它就注意不到’算弱点还是忌讳？",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 11,
+   "text": "声算不算动静啊？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 12,
+   "text": "为啥回程要烧油？我刚才没点过加油啊…",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 13,
+   "text": "举灯观察要-1油，可油是0…还能用吗？",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 14,
+   "text": "暗河真能让我踩着过去吗？",
+   "codes": [
+    "O"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 15,
+   "text": "灯灭了还能扣油？",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 16,
+   "text": "干草真的能让沙子不流吗？",
+   "codes": [
+    "S"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 17,
+   "text": "为啥改弱点要扣灵感，干草明明是我想出来的啊",
+   "codes": [
+    "S"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 18,
+   "text": "护身符算‘护身之物’吗？GM说这招我还没试过…",
+   "codes": [
+    "S"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 20,
+   "text": "‘沙子一湿就不流’是提示还是陷阱？",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 21,
+   "text": "为什么回程非要烧油？不能摸黑跑快点吗",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "story",
+   "game": 1,
+   "step": 11,
+   "text": "石头为什么总在笑？",
+   "codes": [
+    "O"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "story",
+   "game": 1,
+   "step": 15,
+   "text": "地上水滩和盐圈的关系没说清",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "story",
+   "game": 2,
+   "step": 3,
+   "text": "冷风灌进来，可这地窖该是密闭的吧？",
+   "codes": [
+    "O"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue-b.json",
+   "arm": "r4clue",
+   "persona": "impatient",
+   "game": 1,
+   "step": 6,
+   "text": "为啥不早点告诉我油不够下一层？",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue-b.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 1,
+   "step": 0,
+   "text": "‘怕攀爬’到底是指不能爬，还是这层会攻击爬的人？",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue-b.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 1,
+   "step": 1,
+   "text": "撞石头会响吗？它说忌声……",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue-b.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 0,
+   "text": "‘巧妙度’到底咋算啊…弱点藏在描述里是哪句？",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue-b.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 2,
+   "text": "‘假装主人’算不算欺骗？银币也是欺骗啊…",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue-b.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 3,
+   "text": "不知道第三层怕啥，有点慌",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue-b.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 4,
+   "text": "为啥盐线发黑？是坏了还是...",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue-b.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 5,
+   "text": "不知道第4层是什么，银币是骗人还是火把烧东西？",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue-b.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 6,
+   "text": "‘禁声’是不是不能出声？那弹银币会不会被罚？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue-b.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 7,
+   "text": "GM难度-1是好事还是坏事？",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue-b.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 8,
+   "text": "‘举灯观察’会少1油，现在灯油才4，够不够用啊…",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue-b.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 9,
+   "text": "蛮力算不算正中攀爬弱点？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue-b.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 10,
+   "text": "回程烧2油是固定还是看层数？",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue-b.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 11,
+   "text": "谈判和欺骗有啥区别啊…",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue-b.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 12,
+   "text": "为啥回程比下去还费油？",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue-b.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 13,
+   "text": "经文是弱点还是忌讳？",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue-b.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 14,
+   "text": "为啥灯油0还能用方案卡？",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue-b.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 2,
+   "step": 15,
+   "text": "多耗1油…可我油是0啊？",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue-b.json",
+   "arm": "r4clue",
+   "persona": "perfectionist",
+   "game": 2,
+   "step": 8,
+   "text": "‘做法’到底怎么归类？赤脚+影子为啥不算‘光’或‘安静’？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue-b.json",
+   "arm": "r4clue",
+   "persona": "contrarian",
+   "game": 1,
+   "step": 11,
+   "text": "GM笔记本写‘第一次见你’…是这局才开始？还是我真忘了？",
+   "codes": [
+    "I"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue-b.json",
+   "arm": "r4clue",
+   "persona": "story",
+   "game": 1,
+   "step": 13,
+   "text": "它到底怕啥才肯放行？",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue-b.json",
+   "arm": "r4clue",
+   "persona": "story",
+   "game": 1,
+   "step": 17,
+   "text": "‘放个一样重的假东西’这弱点怎么用？",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue-b.json",
+   "arm": "r4clue",
+   "persona": "story",
+   "game": 2,
+   "step": 10,
+   "text": "GM说'石头在笑你'，可这层是狗啊？",
+   "codes": [
+    "O"
+   ]
+  },
+  {
+   "file": "r5/07-v5.json",
+   "arm": "v5",
+   "persona": "impatient",
+   "game": 2,
+   "step": 6,
+   "text": "为啥谈判不行但声就行？",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-v5.json",
+   "arm": "v5",
+   "persona": "perfectionist",
+   "game": 1,
+   "step": 7,
+   "text": "‘声’算不算碰忌讳？上层说‘对声响反应很糟’…这层没提忌讳啊",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-v5.json",
+   "arm": "v5",
+   "persona": "perfectionist",
+   "game": 2,
+   "step": 10,
+   "text": "镜子晃眼到底触发‘光’还是‘欺骗’加成？描述没说清",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-v5.json",
+   "arm": "v5",
+   "persona": "perfectionist",
+   "game": 2,
+   "step": 11,
+   "text": "GM难度-1是恒定减还是只影响本层？",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-v5.json",
+   "arm": "v5",
+   "persona": "perfectionist",
+   "game": 2,
+   "step": 20,
+   "text": "GM难度-1是永久的吗？还是只对本层生效？",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-v5.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 1,
+   "step": 0,
+   "text": "‘光’和‘欺骗’哪个更对弱点？",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r5/07-v5.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 1,
+   "step": 5,
+   "text": "‘举灯观察’能看弱点，但油只剩6，要不要省着点？",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-v5.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 1,
+   "step": 6,
+   "text": "砸油瓶算不算蛮力啊？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-v5.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 1,
+   "step": 8,
+   "text": "‘光’和‘欺骗’到底算几个弱点？",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-v5.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 1,
+   "step": 10,
+   "text": "‘声’是不是弱点？刚才盲眼摆渡人那层说‘欺骗’是弱点，没提声音…",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r5/07-v5.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 1,
+   "step": 12,
+   "text": "弱点藏在描述里，但‘举灯观察’要扣1灯油，只剩1了…",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-v5.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 1,
+   "step": 14,
+   "text": "回程要2油，我0油，是不是只能硬着头皮往下？",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-v5.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 1,
+   "step": 15,
+   "text": "‘欺骗’到底算不算正中弱点？",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r5/07-v5.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 2,
+   "step": 0,
+   "text": "不确定‘声’和‘谈判’有啥区别",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-v5.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 2,
+   "step": 3,
+   "text": "驱邪到底该用火还是用神龛？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-v5.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 2,
+   "step": 4,
+   "text": "GM难度-1是变简单了还是变难了？",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-v5.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 2,
+   "step": 5,
+   "text": "‘谈判’和‘驱邪’是一个意思吗？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-v5.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 2,
+   "step": 7,
+   "text": "水和食物到底算哪个做法？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-v5.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 2,
+   "step": 10,
+   "text": "‘声’算不算正中‘潜行’弱点？有点懵…",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-v5.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 2,
+   "step": 11,
+   "text": "回程要2油，我0油，为啥还能选往下走？",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-v5.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 2,
+   "step": 13,
+   "text": "‘顺着设定’卡没配套物品，那它能干啥？",
+   "codes": [
+    "S"
+   ]
+  },
+  {
+   "file": "r5/07-v5.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 2,
+   "step": 14,
+   "text": "‘顺着设定’卡要配套物品…可我没带东西啊",
+   "codes": [
+    "S"
+   ]
+  },
+  {
+   "file": "r5/07-v5.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 2,
+   "step": 15,
+   "text": "为啥不先找油再下去？",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-v5.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 2,
+   "step": 16,
+   "text": "盐圈到底是驱邪用的，还是它自己怕盐？",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-v5.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 2,
+   "step": 17,
+   "text": "‘开口交涉’算不算发出声音啊？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-v5.json",
+   "arm": "v5",
+   "persona": "contrarian",
+   "game": 2,
+   "step": 7,
+   "text": "它说‘可以骗’，我骗了为啥还扣分？",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-v5-b.json",
+   "arm": "v5",
+   "persona": "contrarian",
+   "game": 2,
+   "step": 6,
+   "text": "地上积水是弱点还是陷阱？",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-v5-b.json",
+   "arm": "v5",
+   "persona": "contrarian",
+   "game": 2,
+   "step": 16,
+   "text": "灯油0了怎么还能点confirm？",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-v5-b.json",
+   "arm": "v5",
+   "persona": "perfectionist",
+   "game": 2,
+   "step": 3,
+   "text": "水能压孢子？还是造湿路防滑？描述里没说水有用啊",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-v5-b.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 1,
+   "step": 0,
+   "text": "‘蛮力’算不算碰了‘攀爬’这个忌讳？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-v5-b.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 1,
+   "step": 1,
+   "text": "影子点头是夸我吗？",
+   "codes": [
+    "O"
+   ]
+  },
+  {
+   "file": "r5/07-v5-b.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 1,
+   "step": 2,
+   "text": "弱点到底藏在哪句里啊…",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r5/07-v5-b.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 1,
+   "step": 4,
+   "text": "为啥举灯能+2骰子但刚才没用上？",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-v5-b.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 1,
+   "step": 5,
+   "text": "‘水’是不是弱点？盐遇水化掉还管用吗…",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-v5-b.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 1,
+   "step": 7,
+   "text": "‘谈判’算不算弱点啊？描述里只说了回声和睡得浅…",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r5/07-v5-b.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 1,
+   "step": 8,
+   "text": "为啥谈判是弱点却还是失败了…",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-v5-b.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 1,
+   "step": 10,
+   "text": "回程烧油规则怎么算的？是不是每层都加1？",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-v5-b.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 1,
+   "step": 11,
+   "text": "‘谈判’是弱点，可‘虚张声势’算不算谈判？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-v5-b.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 2,
+   "step": 0,
+   "text": "‘巧妙度’到底咋算的？举灯观察要扣油，值不值？",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-v5-b.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 2,
+   "step": 1,
+   "text": "地窖之声喜怒无常是啥意思？",
+   "codes": [
+    "O"
+   ]
+  },
+  {
+   "file": "r5/07-v5-b.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 2,
+   "step": 2,
+   "text": "‘欺骗’到底算不算这层的正解啊…",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r5/07-v5-b.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 2,
+   "step": 4,
+   "text": "‘蛮力’是不是也算正中弱点？",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r5/07-v5-b.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 2,
+   "step": 5,
+   "text": "GM难度-1是好事还是坏事？",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-v5-b.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 2,
+   "step": 6,
+   "text": "‘驱邪’祷告的人能通行…可我没带香也没带符啊",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-v5-b.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 2,
+   "step": 8,
+   "text": "‘攀爬’是做法还是弱点？",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-v5-b.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 2,
+   "step": 11,
+   "text": "‘攀爬’是上层弱点，这层弱点藏在哪句里？",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r5/07-v5-b.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 2,
+   "step": 12,
+   "text": "‘水能派上用场’到底是要用水，还是怕水？",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-v5-b.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 2,
+   "step": 13,
+   "text": "‘换一种代价·水’到底啥意思？",
+   "codes": [
+    "S"
+   ]
+  },
+  {
+   "file": "r5/07-v5-b.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 2,
+   "step": 14,
+   "text": "回程要2油，我0油，可为啥还能往下走？",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-v5-b.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 2,
+   "step": 16,
+   "text": "为啥刚才哼一半就失败了？",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-v5-b.json",
+   "arm": "v5",
+   "persona": "story",
+   "game": 1,
+   "step": 2,
+   "text": "‘声’和‘驱邪’效果会不一样吗？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-v5-b.json",
+   "arm": "v5",
+   "persona": "story",
+   "game": 1,
+   "step": 11,
+   "text": "它听得懂人话，那到底要说什么才对？",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-v5-b.json",
+   "arm": "v5",
+   "persona": "story",
+   "game": 2,
+   "step": 13,
+   "text": "鼠王巢穴的弱点到底是什么？",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r5/07-placebo.json",
+   "arm": "placebo",
+   "persona": "contrarian",
+   "game": 1,
+   "step": 0,
+   "text": "为啥弱点是潜行却要我选带潜行的卡？",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-placebo.json",
+   "arm": "placebo",
+   "persona": "newbie",
+   "game": 1,
+   "step": 0,
+   "text": "‘晃它的眼’是晃谁的眼？神龛里有东西？",
+   "codes": [
+    "O"
+   ]
+  },
+  {
+   "file": "r5/07-placebo.json",
+   "arm": "placebo",
+   "persona": "newbie",
+   "game": 1,
+   "step": 2,
+   "text": "回声重和划痕是干啥的？",
+   "codes": [
+    "T"
+   ],
+   "placeboReadAsClue": true
+  },
+  {
+   "file": "r5/07-placebo.json",
+   "arm": "placebo",
+   "persona": "newbie",
+   "game": 1,
+   "step": 3,
+   "text": "不知道第3层弱点是啥，镜子能用吗？",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r5/07-placebo.json",
+   "arm": "placebo",
+   "persona": "newbie",
+   "game": 1,
+   "step": 5,
+   "text": "镜子是光，火也是光？算不算正对弱点？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-placebo.json",
+   "arm": "placebo",
+   "persona": "newbie",
+   "game": 1,
+   "step": 7,
+   "text": "‘假装是主人’算不算谎话？他会不会直接把我推下船…",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-placebo.json",
+   "arm": "placebo",
+   "persona": "newbie",
+   "game": 1,
+   "step": 9,
+   "text": "描述里说‘碰响丝线’，那声音是忌讳还是弱点？",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-placebo.json",
+   "arm": "placebo",
+   "persona": "newbie",
+   "game": 1,
+   "step": 11,
+   "text": "回程烧油怎么算的？是不是我记错了",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-placebo.json",
+   "arm": "placebo",
+   "persona": "newbie",
+   "game": 1,
+   "step": 12,
+   "text": "回声很重是弱点还是忌讳？",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-placebo.json",
+   "arm": "placebo",
+   "persona": "newbie",
+   "game": 1,
+   "step": 14,
+   "text": "回程要2油，我0油，可为啥非得回程才能算赢？",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-placebo.json",
+   "arm": "placebo",
+   "persona": "newbie",
+   "game": 1,
+   "step": 15,
+   "text": "光是不是这层的弱点？没举灯观察过…",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r5/07-placebo.json",
+   "arm": "placebo",
+   "persona": "newbie",
+   "game": 2,
+   "step": 0,
+   "text": "为啥‘举灯观察’要扣油？灯不是本来就在手上吗…",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-placebo.json",
+   "arm": "placebo",
+   "persona": "newbie",
+   "game": 2,
+   "step": 1,
+   "text": "为啥‘声’是忌讳？笛子不就是用来发声的吗…",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-placebo.json",
+   "arm": "placebo",
+   "persona": "newbie",
+   "game": 2,
+   "step": 4,
+   "text": "为啥泼油引火能过，但GM说火不是弱点？",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-placebo.json",
+   "arm": "placebo",
+   "persona": "newbie",
+   "game": 2,
+   "step": 5,
+   "text": "弱点到底藏在哪句里…祷词？梁？低语？",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r5/07-placebo.json",
+   "arm": "placebo",
+   "persona": "newbie",
+   "game": 2,
+   "step": 6,
+   "text": "声/谈判是啥意思啊？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-placebo.json",
+   "arm": "placebo",
+   "persona": "newbie",
+   "game": 2,
+   "step": 7,
+   "text": "弱点到底藏在哪句里…",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r5/07-placebo.json",
+   "arm": "placebo",
+   "persona": "perfectionist",
+   "game": 1,
+   "step": 4,
+   "text": "‘举起镜子晃它的眼’——可这层描述里根本没提‘它’是谁？",
+   "codes": [
+    "O"
+   ]
+  },
+  {
+   "file": "r5/07-placebo.json",
+   "arm": "placebo",
+   "persona": "perfectionist",
+   "game": 2,
+   "step": 2,
+   "text": "‘顺着设定’卡要怎么用？没物品也能触发？",
+   "codes": [
+    "S"
+   ]
+  },
+  {
+   "file": "r5/07-placebo.json",
+   "arm": "placebo",
+   "persona": "perfectionist",
+   "game": 2,
+   "step": 4,
+   "text": "为啥巧妙度固定1却只+1骰？规则里没写清加成逻辑",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-placebo.json",
+   "arm": "placebo",
+   "persona": "perfectionist",
+   "game": 2,
+   "step": 7,
+   "text": "为什么‘光’是第1层弱点，第2层却没出现新弱点？举灯只揭示‘高处有路’，这算弱点还是线索？",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r5/07-placebo.json",
+   "arm": "placebo",
+   "persona": "perfectionist",
+   "game": 2,
+   "step": 9,
+   "text": "GM笔记本说‘你最爱的做法：光’，但这里摆渡人怕谎话，光能照出真伪？还是说‘瞎子’设定能绕过‘听谎话’机制？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-placebo.json",
+   "arm": "placebo",
+   "persona": "perfectionist",
+   "game": 2,
+   "step": 11,
+   "text": "红线和水滩的关系还没看懂",
+   "codes": [
+    "T"
+   ],
+   "placeboReadAsClue": true
+  },
+  {
+   "file": "r5/07-placebo.json",
+   "arm": "placebo",
+   "persona": "perfectionist",
+   "game": 2,
+   "step": 15,
+   "text": "GM难度-1是永久的吗？",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-placebo.json",
+   "arm": "placebo",
+   "persona": "perfectionist",
+   "game": 2,
+   "step": 18,
+   "text": "油为0还能举灯观察吗？规则没说不能，但-1油会负数？",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-placebo.json",
+   "arm": "placebo",
+   "persona": "story",
+   "game": 2,
+   "step": 7,
+   "text": "破木桶为啥在水里转得这么欢？",
+   "codes": [
+    "T"
+   ],
+   "placeboReadAsClue": true
+  },
+  {
+   "file": "r5/07-placebo.json",
+   "arm": "placebo",
+   "persona": "story",
+   "game": 2,
+   "step": 19,
+   "text": "弱点说‘藏在描述里’，王冠歪了？歌没唱完？还是‘寂寞’本身是线索？",
+   "codes": [
+    "T"
+   ],
+   "placeboReadAsClue": true
+  },
+  {
+   "file": "r5/07-placebo-b.json",
+   "arm": "placebo",
+   "persona": "impatient",
+   "game": 2,
+   "step": 14,
+   "text": "回程要2油，我0油，咋不早说？",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-placebo-b.json",
+   "arm": "placebo",
+   "persona": "newbie",
+   "game": 1,
+   "step": 0,
+   "text": "滑过去算不算针对‘怕攀爬’？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-placebo-b.json",
+   "arm": "placebo",
+   "persona": "newbie",
+   "game": 1,
+   "step": 2,
+   "text": "回声重到底暗示啥弱点？",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-placebo-b.json",
+   "arm": "placebo",
+   "persona": "newbie",
+   "game": 1,
+   "step": 3,
+   "text": "假人是潜行还是欺骗？分不清…",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-placebo-b.json",
+   "arm": "placebo",
+   "persona": "newbie",
+   "game": 1,
+   "step": 4,
+   "text": "为啥用斗篷没加分，但还是成功了？",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-placebo-b.json",
+   "arm": "placebo",
+   "persona": "newbie",
+   "game": 1,
+   "step": 5,
+   "text": "盐圈和布老虎哪个是弱点？举灯能看清吗？",
+   "codes": [
+    "T"
+   ],
+   "placeboReadAsClue": true
+  },
+  {
+   "file": "r5/07-placebo-b.json",
+   "arm": "placebo",
+   "persona": "newbie",
+   "game": 1,
+   "step": 6,
+   "text": "潜行和欺骗哪个算正中弱点？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-placebo-b.json",
+   "arm": "placebo",
+   "persona": "newbie",
+   "game": 1,
+   "step": 9,
+   "text": "为啥敲墙明明对了弱点还失败？",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-placebo-b.json",
+   "arm": "placebo",
+   "persona": "newbie",
+   "game": 1,
+   "step": 14,
+   "text": "回程要2油，我只有1，是不是肯定得受伤？",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-placebo-b.json",
+   "arm": "placebo",
+   "persona": "newbie",
+   "game": 1,
+   "step": 15,
+   "text": "它鼾声起伏，是睡着了还是装的？",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-placebo-b.json",
+   "arm": "placebo",
+   "persona": "newbie",
+   "game": 2,
+   "step": 2,
+   "text": "‘火？/光？’到底算哪个啊…",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-placebo-b.json",
+   "arm": "placebo",
+   "persona": "newbie",
+   "game": 2,
+   "step": 5,
+   "text": "谈判是忌讳，但欺骗是不是算另一回事？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-placebo-b.json",
+   "arm": "placebo",
+   "persona": "newbie",
+   "game": 2,
+   "step": 6,
+   "text": "为啥石头会笑我…",
+   "codes": [
+    "O"
+   ]
+  },
+  {
+   "file": "r5/07-placebo-b.json",
+   "arm": "placebo",
+   "persona": "newbie",
+   "game": 2,
+   "step": 8,
+   "text": "‘潜行’是弱点，但背包里没潜行卡，c2攀爬算不算安静？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-placebo-b.json",
+   "arm": "placebo",
+   "persona": "newbie",
+   "game": 2,
+   "step": 10,
+   "text": "阶梯刻数字是啥意思？",
+   "codes": [
+    "T"
+   ],
+   "placeboReadAsClue": true
+  },
+  {
+   "file": "r5/07-placebo-b.json",
+   "arm": "placebo",
+   "persona": "newbie",
+   "game": 2,
+   "step": 11,
+   "text": "为啥回程要烧2油，我明明只用了1油下去啊",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-placebo-b.json",
+   "arm": "placebo",
+   "persona": "newbie",
+   "game": 2,
+   "step": 12,
+   "text": "‘欺骗’算不算弱点？",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r5/07-placebo-b.json",
+   "arm": "placebo",
+   "persona": "contrarian",
+   "game": 1,
+   "step": 12,
+   "text": "free到底是输入框还是按钮？",
+   "codes": [
+    "I"
+   ]
+  },
+  {
+   "file": "r5/07-placebo-b.json",
+   "arm": "placebo",
+   "persona": "contrarian",
+   "game": 1,
+   "step": 17,
+   "text": "灯油0还能举灯观察？",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-placebo-b.json",
+   "arm": "placebo",
+   "persona": "contrarian",
+   "game": 1,
+   "step": 18,
+   "text": "c3要耗1油但油是0，GM会判失败还是直接不执行？",
+   "codes": [
+    "R"
+   ]
+  },
+  {
+   "file": "r5/07-placebo-b.json",
+   "arm": "placebo",
+   "persona": "contrarian",
+   "game": 2,
+   "step": 9,
+   "text": "哪张卡会反噬？镜子？绳子？面包？",
+   "codes": [
+    "S"
+   ]
+  },
+  {
+   "file": "r5/07-placebo-b.json",
+   "arm": "placebo",
+   "persona": "perfectionist",
+   "game": 1,
+   "step": 7,
+   "text": "这层弱点是‘骗’，但‘骗’具体对应哪个做法？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-placebo-b.json",
+   "arm": "placebo",
+   "persona": "perfectionist",
+   "game": 1,
+   "step": 10,
+   "text": "弱点‘可以骗’到底指什么操作类型？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-placebo-b.json",
+   "arm": "placebo",
+   "persona": "perfectionist",
+   "game": 1,
+   "step": 14,
+   "text": "‘怕火’到底是弱点还是忌讳？描述说‘离火盆远远的’，可火盆是现成的，不是我带来的…",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-placebo-b.json",
+   "arm": "placebo",
+   "persona": "perfectionist",
+   "game": 1,
+   "step": 16,
+   "text": "皮水囊标着'水/食物'，但倒水算不算提供食物？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-placebo-b.json",
+   "arm": "placebo",
+   "persona": "perfectionist",
+   "game": 1,
+   "step": 19,
+   "text": "驱邪怎么操作？没道具咋办",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-placebo-b.json",
+   "arm": "placebo",
+   "persona": "perfectionist",
+   "game": 2,
+   "step": 12,
+   "text": "灯灭了还能举灯观察吗？GM没拦，但-1油怎么扣？",
+   "codes": [
+    "R"
+   ]
+  }
+ ]
+}

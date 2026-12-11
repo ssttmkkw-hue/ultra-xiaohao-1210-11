@@ -149,6 +149,7 @@ export async function createSession({ seed, condition = 'model', carry, cloud })
           clueRooms: plays.filter(h => h.clue).length, clueHit: plays.filter(h => h.clue && (h.planTags || []).includes(h.clue)).length,
           weakHit: plays.filter(h => (h.planTags || []).some(t => h.weak.includes(t))).length, plays: plays.length, clev0: plays.filter(h => h.cleverness === 0).length,
           avgClev: plays.length ? +(plays.reduce((a, h) => a + h.cleverness, 0) / plays.length).toFixed(2) : null, freePlans,
+          playTags: plays.map(h => (h.planTags || [])[0] || null), playClev: plays.map(h => h.cleverness), // 第五轮：出招多样性（H2）
           gmEvents: S.gmEvents.slice(), sources } };
     },
     carry() { return { mem: gm === 'rule' ? null : (S._newMem || L.updateMemory(S.mem, S)) }; },

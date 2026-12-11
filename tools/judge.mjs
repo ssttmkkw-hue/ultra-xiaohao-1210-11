@@ -12,14 +12,16 @@ const REPS = +opt('reps', 2), MODEL = opt('model', 'qwen-plus'); // 评审要求
 // 第三轮：--round 3 读报告的「## 第三轮」一节 + research/data/playtest/<--pt 目录>/NN.json；--frames skeptic 只跑怀疑者框架（评审指定的基线）。
 // 三个框架的提示词与第二轮逐字相同；结果写入 judge.json 的 "<id>@<tag>"（--tag，默认 r<round>-<frames>），不覆盖第二轮的记录。
 const ROUND = +opt('round', 2), FRAMES_SEL = opt('frames', 'designer,skeptic,player').split(','), PT = opt('pt', ROUND === 2 ? '' : 'r3');
-const TAG = opt('tag', ROUND === 2 && FRAMES_SEL.length === 3 ? '' : `r${ROUND}-${FRAMES_SEL.join('+')}`);
+const TAG = opt('tag', ROUND === 2 && FRAMES_SEL.length === 3 ? '' : `r${ROUND}${args.includes('--cum') ? 'cum' : ''}-${FRAMES_SEL.join('+')}`);
 const DIMS = ['上手时间', '决策深度', '重玩欲望', 'AI惊喜感', '玩家能动性', '共同参与感', '节奏'];
 const rubric = fs.readFileSync(path.join(ROOT, 'research/rubric.md'), 'utf8').split('## 新增')[0];
 
 function v2Section(id) {
   const s = fs.readFileSync(path.join(ROOT, 'research', id + '.md'), 'utf8');
   // --cum：第三轮输入 = 第三轮一节 + 第二轮一节（累积报告；只给第三轮一节时，核心玩法的描述不在输入里，怀疑者会按"无证据"压低）
-  const head = ROUND === 3 ? '## 第三轮' : '## 第二轮', next = ROUND === 3 && !args.includes('--cum') ? '## 第二轮' : '## 第一轮';
+  // 第五轮：推广到任意轮次。固定口径（r3 定的主数）= --cum：第 N 轮一节 + 第 N-1 轮一节（到第 N-2 轮标题为止）
+  const CN = ['', '一', '二', '三', '四', '五', '六'];
+  const head = '## 第' + CN[ROUND] + '轮', next = args.includes('--cum') ? '## 第' + CN[Math.max(1, ROUND - 2)] + '轮' : '## 第' + CN[ROUND - 1] + '轮';
   const a = s.indexOf(head), b = s.indexOf(next, a + 1);
   let t = a >= 0 ? s.slice(a, b > a ? b : undefined) : s;
   // 去掉自评分数表，避免评审者锚定在设计者分数上
@@ -63,8 +65,13 @@ await Promise.all(protos.map(async id => {
   for (const x of DIMS) { const v = runs.map(r => r.scores[x]).filter(n => n >= 1 && n <= 5); stats[x] = { mean: +mean(v).toFixed(2), sd: +sd(v).toFixed(2), min: Math.min(...v), max: Math.max(...v) }; }
   const avgs = runs.map(r => mean(DIMS.map(x => r.scores[x])));
   const byFrame = Object.fromEntries(FRAMES_SEL.map(f => [f, +mean(runs.filter(r => r.frame === f).map(r => mean(DIMS.map(x => r.scores[x])))).toFixed(2)]));
-  all[TAG ? id + '@' + TAG : id] = { round: ROUND, frames: FRAMES_SEL, playtestFile: PT_OVERRIDE[id] || path.join(PT, id + '.json'), when: new Date().toISOString(), model: MODEL, n: runs.length, overall: { mean: +mean(avgs).toFixed(2), sd: +sd(avgs).toFixed(2) }, byFrame, stats, runs };
-  console.log(id, TAG, all[TAG ? id + '@' + TAG : id].overall, byFrame, Object.entries(stats).map(([k, v]) => `${k}${v.mean}±${v.sd}`).join(' '));
+  // 第五轮（评审 E）：报区间——重复之间的最小~最大，以及对重复的 bootstrap 95% 区间（2000 次重抽）
+  const bs = []; let seed = 12345; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  for (let b = 0; b < 2000; b++) { const smp = avgs.map(() => avgs[Math.floor(rnd() * avgs.length)]); bs.push(mean(smp)); }
+  bs.sort((a, b) => a - b);
+  const interval = { min: +Math.min(...avgs).toFixed(2), max: +Math.max(...avgs).toFixed(2), ci95: [+bs[50].toFixed(2), +bs[1949].toFixed(2)] };
+  all[TAG ? id + '@' + TAG : id] = { interval, round: ROUND, frames: FRAMES_SEL, playtestFile: PT_OVERRIDE[id] || path.join(PT, id + '.json'), when: new Date().toISOString(), model: MODEL, n: runs.length, overall: { mean: +mean(avgs).toFixed(2), sd: +sd(avgs).toFixed(2) }, byFrame, stats, runs };
+  console.log(id, TAG, all[TAG ? id + '@' + TAG : id].overall, interval, byFrame, Object.entries(stats).map(([k, v]) => `${k}${v.mean}±${v.sd}`).join(' '));
 }));
 fs.writeFileSync(outF, JSON.stringify(all, null, 1));
 console.log('saved research/data/judge.json');

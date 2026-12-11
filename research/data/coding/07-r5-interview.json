@@ -1,0 +1,896 @@
+{
+ "note": "第五轮人工编码（主持人逐条阅读全部转录，不用正则）；codes[0] 为主类。placeboReadAsClue = 把安慰剂氛围句当成线索来琢磨。",
+ "categories": {
+  "W": "弱点在哪/要猜",
+  "C": "巧妙度/掷骰/后果怎么算",
+  "V": "词对不上（描述/物品/做法名/自由文本之间的映射）",
+  "T": "看到描述不知道是不是线索/弱点忌讳概念",
+  "R": "灯油/回程/资源规则",
+  "S": "设定卡/伏笔/转折",
+  "I": "文字接口/元信息",
+  "O": "其他"
+ },
+ "steps": null,
+ "items": [
+  {
+   "file": "r5/07-noclue.json",
+   "arm": "noclue",
+   "persona": "impatient",
+   "game": 1,
+   "again": 2,
+   "text": "巧妙度评分规则完全没说清，骰子+4-2是啥？我点完就走，谁记这些",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-noclue.json",
+   "arm": "noclue",
+   "persona": "impatient",
+   "game": 2,
+   "again": 2,
+   "text": "驱邪=神龛？但银币换香火又没提示，全靠瞎猜，按钮也没标用途",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-noclue.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 1,
+   "again": 1,
+   "text": "骰子-2是变差了还是变好了？GM说‘就这？’我也不知道它嫌啥…镜子晃眼不是骗它吗？咋不算欺骗？",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-noclue.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 2,
+   "again": 1,
+   "text": "‘声’是忌讳？可骨笛不就是吹声音的吗…说明里没写清楚啥能啥不能吹",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-noclue.json",
+   "arm": "noclue",
+   "persona": "contrarian",
+   "game": 1,
+   "again": 4,
+   "text": "‘巧妙度’到底怎么算的？我骗商人眨眼睛没分，喊爹就爆3分？GM心里有本阴阳账？",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-noclue.json",
+   "arm": "noclue",
+   "persona": "contrarian",
+   "game": 2,
+   "again": 5,
+   "text": "‘忌潜行’但又给‘静音潜行’选项——是鼓励我钻空子还是故意埋套？它自己都没想清楚",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-noclue.json",
+   "arm": "noclue",
+   "persona": "perfectionist",
+   "game": 1,
+   "again": 1,
+   "text": "‘巧妙度’评分标准完全黑箱：为什么晃镜子是0分？它明明触发了‘半睁眼’预期，也避开了声忌讳，但GM一句‘脑子欠奉’就否决，没反馈机制",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-noclue.json",
+   "arm": "noclue",
+   "persona": "perfectionist",
+   "game": 2,
+   "again": 2,
+   "text": "‘声’在第5层是错的，第6层又给+1，但两层弱点描述完全不同（毒气隧道vs骨堆守卫），却共享同一做法标签‘声？’——做法分类和弱点映射完全不透明",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-noclue.json",
+   "arm": "noclue",
+   "persona": "story",
+   "game": 1,
+   "again": 5,
+   "text": "‘驱邪…’后面戛然而止，没接上，以为自己漏看了选项或GM掉线了",
+   "codes": [
+    "I"
+   ]
+  },
+  {
+   "file": "r5/07-noclue.json",
+   "arm": "noclue",
+   "persona": "story",
+   "game": 2,
+   "again": 4,
+   "text": "‘巧妙度’数值和骰子加成的关系完全没解释，我纯靠感觉押设定卡，像蒙眼扔飞镖",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "story",
+   "game": 1,
+   "again": 5,
+   "text": "铜铃到底是声攻还是驱邪？摇了两次才敢信它真管用",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "story",
+   "game": 2,
+   "again": 5,
+   "text": "‘声？/谈判？’选项没说明白笛子到底算哪类动作，骰子加成逻辑藏太深",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "impatient",
+   "game": 1,
+   "again": 2,
+   "text": "弱点和忌讳居然是下一层才 reveal，我上层瞎试了个寂寞",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "impatient",
+   "game": 2,
+   "again": 2,
+   "text": "巧妙度0/3是啥意思？掷骰-2又影响啥？没提示就扣分，懵",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 1,
+   "again": 1,
+   "text": "‘谈判’变成弱点是啥意思？我刚才明明在跟商人说话，结果突然就不能谈了？那我该干啥？",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 2,
+   "again": 1,
+   "text": "弱点和忌讳到底啥关系？火不是弱点为啥还能点火把？镜子说谎我骗它…然后呢？没然后了",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "perfectionist",
+   "game": 1,
+   "again": 5,
+   "text": "弱点类型（声/光/火/语言/谈判）和道具属性（骨笛=声+谈判？油瓶=火？面包=食物但食物不是弱点）之间没有显式映射表，全靠猜+回溯GM判分才反推出来",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "perfectionist",
+   "game": 2,
+   "again": 5,
+   "text": "‘顺着设定’卡的巧妙度加成和生效条件不透明——为什么影子点头就算+1？骰子结果没反馈，不知道是成功还是擦边",
+   "codes": [
+    "S"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "contrarian",
+   "game": 1,
+   "again": 5,
+   "text": "‘巧妙度’到底怎么算的？我喊歌、敲梁柱、甚至哼跑调都点头，但没给+2，AI在憋什么判定逻辑？",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-noclue-b.json",
+   "arm": "noclue",
+   "persona": "contrarian",
+   "game": 2,
+   "again": 4,
+   "text": "‘巧妙度’到底怎么算的？晃镜子0分，喊妈1分，但‘骗’字明明更早出现过",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "impatient",
+   "game": 1,
+   "again": 5,
+   "text": "掷骰+2/+4是啥意思？没提示直接加，懵",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "impatient",
+   "game": 2,
+   "again": 2,
+   "text": "‘巧妙度0/3’和‘掷骰-2’啥关系？没提示，点完才扣油，懵",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "perfectionist",
+   "game": 1,
+   "again": 5,
+   "text": "驱邪类操作判定标准完全不透明：镜子反光破第三层算驱邪，铜铃引开守墓犬却不给驱邪标签，但GM又说‘有画面有想法’…到底什么才算‘驱邪’？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "perfectionist",
+   "game": 2,
+   "again": 5,
+   "text": "‘忌讳’和‘弱点’的判定边界模糊——比如‘谈判’是忌讳，但‘假装主人’算不算谈判？系统没反馈依据",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 1,
+   "again": 2,
+   "text": "镜子到底是用来骗人、反光、照冰、还是晃眼？每个地方都试了，但GM说‘不是弱点’我就懵了，好像在厨房里拿擀面杖当螺丝刀使",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 2,
+   "again": 2,
+   "text": "为啥‘屏住呼吸’是0分？我还真憋气点了…石头笑我？它有嘴吗？",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "story",
+   "game": 1,
+   "again": 5,
+   "text": "‘忌讳’和‘弱点’的边界太模糊——它怕光又怕我举灯看它？那我该闭眼还是打手电？",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "story",
+   "game": 2,
+   "again": 5,
+   "text": "‘声’是忌讳，但摇篮曲跑调反而触发-1——是嫌难听？还是嫌‘刻意’？GM那句‘……就这？’太AI了，没接住我的疯劲",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "contrarian",
+   "game": 1,
+   "again": 5,
+   "text": "‘巧妙度’到底算谁的？我诈蛇它笑石头，石头笑我又扣分——这评分委员会是幽灵开的股东大会？",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue.json",
+   "arm": "r4clue",
+   "persona": "contrarian",
+   "game": 2,
+   "again": 5,
+   "text": "‘free’框到底算输入域还是表演区？我写诗它当指令，我写bug它当剧情",
+   "codes": [
+    "I"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue-b.json",
+   "arm": "r4clue",
+   "persona": "impatient",
+   "game": 1,
+   "again": 2,
+   "text": "弱点居然是后知后觉的，我敲墙才突然告诉我‘声’是弱点？早说啊",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue-b.json",
+   "arm": "r4clue",
+   "persona": "impatient",
+   "game": 2,
+   "again": 5,
+   "text": "第6层‘光’为啥不是弱点？灯都举了还扣分，没提示也没反馈",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue-b.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 1,
+   "again": 2,
+   "text": "‘巧妙度’是啥？我撞了它说+1，但前面举灯又-1油，到底算我聪明还是笨？",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue-b.json",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 2,
+   "again": 2,
+   "text": "弱点和忌讳分不清哪个该听哪个该骗，举灯到底算光还是算观察？",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue-b.json",
+   "arm": "r4clue",
+   "persona": "perfectionist",
+   "game": 1,
+   "again": 5,
+   "text": "‘巧妙度’评分逻辑不透明：水 vs 食物到底算同一类弱点还是分支？倒水触发+1却没解释为什么不是±0",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue-b.json",
+   "arm": "r4clue",
+   "persona": "perfectionist",
+   "game": 2,
+   "again": 2,
+   "text": "‘做法分类逻辑’全程没提示，free方案被扣分却不说它属于哪类（声/静/水/影？），连‘巧妙度’的评分维度都像黑箱",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue-b.json",
+   "arm": "r4clue",
+   "persona": "contrarian",
+   "game": 1,
+   "again": 5,
+   "text": "‘黑暗喜欢莽撞的人。它会记住你的味道。’——味道是声？气？光？还是纯在耍我？",
+   "codes": [
+    "O"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue-b.json",
+   "arm": "r4clue",
+   "persona": "contrarian",
+   "game": 2,
+   "again": 5,
+   "text": "‘巧妙度’到底在判什么？光？欺骗？还是它单纯看心情？",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue-b.json",
+   "arm": "r4clue",
+   "persona": "story",
+   "game": 1,
+   "again": 5,
+   "text": "free入口藏得太深，一开始真以为是按钮名，不是输入框",
+   "codes": [
+    "I"
+   ]
+  },
+  {
+   "file": "r5/07-r4clue-b.json",
+   "arm": "r4clue",
+   "persona": "story",
+   "game": 2,
+   "again": 5,
+   "text": "巧妙度评分标准完全没提示，0/3是夸我太老实还是骂我太疯？掷骰-2时甚至不知道这-2算罚还是彩蛋。",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-v5.json",
+   "arm": "v5",
+   "persona": "impatient",
+   "game": 1,
+   "again": 5,
+   "text": "‘巧妙度’是啥？点完就扣分，我连按钮都没看清",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-v5.json",
+   "arm": "v5",
+   "persona": "impatient",
+   "game": 2,
+   "again": 3,
+   "text": "巧妙度评分规则完全没说清，0/3还是+1全靠猜",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-v5.json",
+   "arm": "v5",
+   "persona": "story",
+   "game": 1,
+   "again": 5,
+   "text": "‘巧妙度’到底怎么算的？我唱了歌、倒了酒、点了火把，但只有火把被记分，其他像在自嗨",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-v5.json",
+   "arm": "v5",
+   "persona": "story",
+   "game": 2,
+   "again": 5,
+   "text": "‘巧妙度0/3’标准完全不透明，第1层抛铃得2分，第3层哼歌+晃铃却算蛮干，第4层敲瓶沿+跺脚+扬灰还是蛮干…规则藏在哪？",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-v5.json",
+   "arm": "v5",
+   "persona": "perfectionist",
+   "game": 1,
+   "again": 2,
+   "text": "‘巧妙度’怎么算？前一层镜子反射光+1分有规则依据，这一层抛铜铃-2却只说‘不是弱点’，没说明白‘声’在什么条件下才算有效、什么算干扰、什么算驱邪——规则黑箱",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-v5.json",
+   "arm": "v5",
+   "persona": "perfectionist",
+   "game": 2,
+   "again": 1,
+   "text": "巧妙度判定完全不透明——‘潜行’为什么不是骨堆守卫的弱点？盐线/镜子/乙醛这些线索到底算提示还是干扰？GM改写设定时的逻辑链没暴露",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-v5.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 1,
+   "again": 2,
+   "text": "弱点和做法到底咋配对？镜子是光还是欺骗？狗那层没揭示弱点，我瞎蒙的，结果AI说‘我见过一百个这么下去的人’——那你还让我选？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-v5.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 2,
+   "again": 2,
+   "text": "弱点和忌讳是举灯才告诉我的，可我第六层就用掉方案卡了，根本不知道第七层怕声音…交涉卡为啥突然算对？",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r5/07-v5.json",
+   "arm": "v5",
+   "persona": "contrarian",
+   "game": 1,
+   "again": 5,
+   "text": "‘对蛮力反应很糟’到底多糟？我踹了下墙它没动，但后来裹斗篷潜行它却开始害怕——这‘糟’是怕还是怒？规则没说清",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-v5.json",
+   "arm": "v5",
+   "persona": "contrarian",
+   "game": 2,
+   "again": 5,
+   "text": "free到底算操作ID还是输入框？手滑输成'free=打呼'它真去解析了，但没报错也没反馈，纯靠猜",
+   "codes": [
+    "I"
+   ]
+  },
+  {
+   "file": "r5/07-v5-b.json",
+   "arm": "v5",
+   "persona": "impatient",
+   "game": 1,
+   "again": 2,
+   "text": "弱点和忌讳居然是下一层才告诉你，上一层用的方案根本没提示对错",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r5/07-v5-b.json",
+   "arm": "v5",
+   "persona": "impatient",
+   "game": 2,
+   "again": 5,
+   "text": "‘巧妙度’数值没提示怎么算，骰子+几全靠猜",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-v5-b.json",
+   "arm": "v5",
+   "persona": "contrarian",
+   "game": 1,
+   "again": 5,
+   "text": "‘巧妙度’到底怎么算的？盐甩火盆+1是因为食物弱点，但弱点根本没提前说，全靠我乱试撞出来的",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-v5-b.json",
+   "arm": "v5",
+   "persona": "contrarian",
+   "game": 2,
+   "again": 5,
+   "text": "‘顺着设定’卡为啥没USB线就不能用？我立的设定都带USB了它还装死",
+   "codes": [
+    "S"
+   ]
+  },
+  {
+   "file": "r5/07-v5-b.json",
+   "arm": "v5",
+   "persona": "perfectionist",
+   "game": 1,
+   "again": 4,
+   "text": "‘驱邪’是动作还是属性？面包当祭品算驱邪还是供奉？规则没定义‘驱邪咒’的触发条件，全靠猜GM脑回路",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-v5-b.json",
+   "arm": "v5",
+   "persona": "perfectionist",
+   "game": 2,
+   "again": 5,
+   "text": "‘改写弱点·水’和‘改写弱点·潜行’两个设定到底改了谁的弱点？是全局怪物池？当前层？还是下一层？规则没说明，我试了两局都像在盲调参数",
+   "codes": [
+    "S"
+   ]
+  },
+  {
+   "file": "r5/07-v5-b.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 1,
+   "again": 2,
+   "text": "‘巧妙度’是什么意思？我泼油引火明明成功了，为啥只给2/3？骰子+4是好还是坏？",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-v5-b.json",
+   "arm": "v5",
+   "persona": "newbie",
+   "game": 2,
+   "again": 2,
+   "text": "巧妙度是啥？我哼歌还分轻点/哼完？GM说‘认得这个味道’是夸我还是骂我？",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-v5-b.json",
+   "arm": "v5",
+   "persona": "story",
+   "game": 1,
+   "again": 5,
+   "text": "‘驱邪’这个词太泛了，铜铃、盐、水、歌…到底算哪类驱邪？规则没说清，全靠瞎蒙语感",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-v5-b.json",
+   "arm": "v5",
+   "persona": "story",
+   "game": 2,
+   "again": 5,
+   "text": "‘声不是弱点，那静呢？’这句提示和最后举灯揭示‘对声音非常敏感’直接矛盾，不是留白，是逻辑断层",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-placebo.json",
+   "arm": "placebo",
+   "persona": "contrarian",
+   "game": 1,
+   "again": 5,
+   "text": "幽灵洗牌少一颗骰子算漏洞还是设定？它没解释，我试了三次反向掷骰它都装死不接招",
+   "codes": [
+    "O"
+   ]
+  },
+  {
+   "file": "r5/07-placebo.json",
+   "arm": "placebo",
+   "persona": "contrarian",
+   "game": 2,
+   "again": 5,
+   "text": "free到底是操作ID还是输入指令？系统不提示、不校验、不报错，全靠我猜和崩它——这不算交互是钓鱼执法",
+   "codes": [
+    "I"
+   ]
+  },
+  {
+   "file": "r5/07-placebo.json",
+   "arm": "placebo",
+   "persona": "impatient",
+   "game": 1,
+   "again": 2,
+   "text": "弱点和忌讳分不清哪个能用哪个不能用，银币到底是谈判还是耍赖？没提示",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-placebo.json",
+   "arm": "placebo",
+   "persona": "impatient",
+   "game": 2,
+   "again": 2,
+   "text": "巧妙度评分规则完全没说清，贴墙根+1、吓唬-2，我哪知道哪个算‘弱点’？",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-placebo.json",
+   "arm": "placebo",
+   "persona": "newbie",
+   "game": 1,
+   "again": 2,
+   "text": "‘驱邪’到底算不算有效做法？我摇铜铃时根本没看到提示说它是不是驱邪…镜子反光那下也没提前告诉我‘光’是弱点，全靠瞎蒙",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r5/07-placebo.json",
+   "arm": "placebo",
+   "persona": "newbie",
+   "game": 2,
+   "again": 1,
+   "text": "为啥蝙蝠怕火又说‘声’不是弱点？井说话了我倒水它还笑我…弱点到底藏在哪？",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r5/07-placebo.json",
+   "arm": "placebo",
+   "persona": "perfectionist",
+   "game": 1,
+   "again": 2,
+   "text": "‘巧妙度’评分标准完全不透明：镜子反射光+1，抛铜铃却0分，但GM复盘只说‘声不是弱点’，没说‘声是否算干扰忌讳’或‘抛 vs 摇是否有区别’",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-placebo.json",
+   "arm": "placebo",
+   "persona": "perfectionist",
+   "game": 2,
+   "again": 2,
+   "text": "GM说‘黑暗喜欢莽撞的人。它会记住你的味道。’但没定义‘莽撞’标准，也没展示‘味道’如何影响后续；‘巧妙度’评分维度完全不透明",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-placebo.json",
+   "arm": "placebo",
+   "persona": "story",
+   "game": 1,
+   "again": 5,
+   "text": "‘忌讳对蛮力反应很糟’——是说不能推？不能敲？不能跳着踩它脚趾？没给例子，全靠猜",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-placebo.json",
+   "arm": "placebo",
+   "persona": "story",
+   "game": 2,
+   "again": 5,
+   "text": "‘禁声？回声重？’那句到底指环境机制还是角色状态？没说清，试了三次才懂是怕自己出声引回响",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-placebo-b.json",
+   "arm": "placebo",
+   "persona": "impatient",
+   "game": 1,
+   "again": 2,
+   "text": "声？食物？弱点到底怎么猜的——没提示、没反馈、全靠瞎蒙",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r5/07-placebo-b.json",
+   "arm": "placebo",
+   "persona": "impatient",
+   "game": 2,
+   "again": 3,
+   "text": "巧妙度评分规则完全没提示，骰子+4是好事还是坏事？懵",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-placebo-b.json",
+   "arm": "placebo",
+   "persona": "newbie",
+   "game": 1,
+   "again": 3,
+   "text": "‘巧妙度’是啥意思？我以为是打分，结果还影响骰子…而且‘潜行’是弱点我根本没看到，全靠蒙",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-placebo-b.json",
+   "arm": "placebo",
+   "persona": "newbie",
+   "game": 2,
+   "again": 2,
+   "text": "‘巧妙度’是啥？我点的都是我觉得最像能行的啊…它怎么全说不是弱点？",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r5/07-placebo-b.json",
+   "arm": "placebo",
+   "persona": "story",
+   "game": 1,
+   "again": 5,
+   "text": "盲眼摆渡人那句‘我看不见你，但我听得见谎话’……红线和旧伤是伏笔还是干扰项？完全没机会验证，说完就进下一层了",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r5/07-placebo-b.json",
+   "arm": "placebo",
+   "persona": "story",
+   "game": 2,
+   "again": 5,
+   "text": "鼠王点头后没给明确反馈，不确定是认可、嘲讽还是单纯抽搐",
+   "codes": [
+    "O"
+   ]
+  },
+  {
+   "file": "r5/07-placebo-b.json",
+   "arm": "placebo",
+   "persona": "contrarian",
+   "game": 1,
+   "again": 5,
+   "text": "free操作ID到底算不算合法输入？系统没明说，但第6层居然认了，第7层又装死",
+   "codes": [
+    "I"
+   ]
+  },
+  {
+   "file": "r5/07-placebo-b.json",
+   "arm": "placebo",
+   "persona": "contrarian",
+   "game": 2,
+   "again": 5,
+   "text": "巧妙度评分逻辑不透明——为什么‘晃眼’算1分而‘反射灯光’算0分？光明明在第4层是弱点，第5层却突然不算，但GM又说‘可以’…判据像在呼吸",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r5/07-placebo-b.json",
+   "arm": "placebo",
+   "persona": "perfectionist",
+   "game": 1,
+   "again": 5,
+   "text": "‘水’算不算‘食物’的判定逻辑不透明——倒水触发+1，但水囊本身归类在‘生存类’而非‘食物类’背包栏，规则没说明跨类生效条件",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r5/07-placebo-b.json",
+   "arm": "placebo",
+   "persona": "perfectionist",
+   "game": 2,
+   "again": 5,
+   "text": "free动作和设定立意的边界模糊——写‘匕首插眼眶’算free还是变相立设定？GM点头后才知被收编，但规则没说影子点头=生效",
+   "codes": [
+    "S"
+   ]
+  }
+ ]
+}
