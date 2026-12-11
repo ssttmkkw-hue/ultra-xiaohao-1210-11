@@ -1,0 +1,23 @@
+# 第五轮云端中断记录（探测：tools/cloud.mjs → 免 key 云函数；每 5 分钟一次）
+# 跑测日志里的首批失败（04 组，约 00:10 UTC 起）：
+      3 [tester] qwen-plus 失败 HTTP 503 指定模型调用失败，100s 后重试
+      4 [tester] qwen-plus 失败 HTTP 503 指定模型调用失败，120s 后重试
+      3 [tester] qwen-plus 失败 HTTP 503 指定模型调用失败，20s 后重试
+      4 [tester] qwen-plus 失败 HTTP 503 指定模型调用失败，40s 后重试
+      3 [tester] qwen-plus 失败 HTTP 503 指定模型调用失败，60s 后重试
+      4 [tester] qwen-plus 失败 HTTP 503 指定模型调用失败，80s 后重试
+      1 [tester] qwen-plus 失败 fetch failed，100s 后重试
+      1 [tester] qwen-plus 失败 fetch failed，20s 后重试
+      1 [tester] qwen-plus 失败 fetch failed，60s 后重试
+# 中断后其他模型探测：qwen4-max 503、qwen-flash 503；qwen-max/qwen-turbo/qwen3-max/qwen-plus-latest/qwen3-235b-a22b/deepseek-v3 400（不在白名单）
+2026-12-11T00:23:36.783Z probe false HTTP 503 指定模型调用失败
+2026-12-11T00:28:38.505Z probe false HTTP 503 指定模型调用失败
+2026-12-11T00:33:46.611Z probe false fetch failed
+2026-12-11T00:38:49.066Z probe false HTTP 503 指定模型调用失败
+2026-12-11T00:43:50.745Z probe false HTTP 503 指定模型调用失败
+2026-12-11T00:48:52.614Z probe false HTTP 503 指定模型调用失败
+2026-12-11T00:53:54.645Z probe false HTTP 503 指定模型调用失败
+2026-12-11T00:58:56.338Z probe false HTTP 503 指定模型调用失败
+2026-12-11T01:03:58.064Z probe false HTTP 503 指定模型调用失败
+2026-12-11T01:08:59.688Z probe false HTTP 403 
+2026-12-11T01:14:01.331Z probe false HTTP 403 
