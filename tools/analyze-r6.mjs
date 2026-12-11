@@ -135,7 +135,8 @@ Dn.paired = { '04 pv − b2·教学步困惑率': fmtP(paired(pairBy(S_('04-new-
   '07 v5 − 无线索·想再来': fmtP(paired(pairBy(S_('07-new-noclue'), S_('07-new'), g => num(g.interview.again)))) };
 const rank = files => { const per = {}; for (const [proto, fl] of files) for (const s of S_(...fl)) { const gs = s.games.slice(0, 2); (per[s.persona] = per[s.persona] || {})[proto] = (per[s.persona][proto] || []).concat(gs.map(g => num(g.interview.again)).filter(x => x)); }
   const by = Object.fromEntries(Object.entries(per).map(([p, v]) => [p, Object.entries(v).map(([k, a]) => [k, avg(a)]).sort((a, b) => b[1] - a[1]).map(([k, x]) => `${k}:${x}`).join(' > ')]));
-  const firsts = {}; Object.values(by).forEach(s => { const top = s.split(' > ')[0].split(':')[0]; firsts[top] = (firsts[top] || 0) + 1; });
+  // 严格第一（并列第一记为"并列"，不算任何一方）
+  const firsts = {}; Object.values(by).forEach(s => { const it = s.split(' > ').map(x => x.split(':')); const tops = it.filter(x => +x[1] === +it[0][1]); const k = tops.length > 1 ? '并列(' + tops.map(x => x[0]).join('=') + ')' : tops[0][0]; firsts[k] = (firsts[k] || 0) + 1; });
   const means = {}; for (const [proto, fl] of files) means[proto] = avg(S_(...fl).flatMap(s => s.games.slice(0, 2).map(g => num(g.interview.again))).filter(x => x));
   return { byPersona: by, 第一名次数: firsts, 均值: means }; };
 Dn.rank = rank([['06', ['06-new']], ['07', ['07-new']], ['04', ['04-new']]]);
