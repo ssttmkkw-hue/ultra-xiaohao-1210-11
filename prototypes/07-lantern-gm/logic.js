@@ -76,6 +76,10 @@
     stealth: ['偷偷', '潜', '躲', '绕', '悄悄', '轻手轻脚', '溜'],
     force: ['撞', '砸', '打', '冲', '砍', '踹', '硬闯', '推开', '杀']
   };
+  // v5（第五轮）：自由文本也"所见即所用"——线索句和方案卡里出现的做法词，写进自己的方案时也要能被认出来（第四轮人工编码发现：
+  // 线索"井口刻着祷词，念出来…"，玩家照写"念祷词"却被判 0，因为解析器不认"祷"；方案卡叫「蛮力」，自己写"用蛮力"也不认）。只在 clueSet='v5' 时生效，其他组与第四轮完全一致。
+  var KEYWORDS5_EXTRA = { force: ['蛮力', '用力'], holy: ['祷', '经文'], talk: ['说话', '开口', '讨价', '还价'], sound: ['节拍'], trick: ['上当', '障眼'], water: ['湿'], climb: ['借力', '铁环', '石钉'] };
+  var KEYWORDS5 = {}; Object.keys(KEYWORDS).forEach(function (t) { KEYWORDS5[t] = KEYWORDS[t].concat(KEYWORDS5_EXTRA[t] || []); });
   // 明显出戏/不存在的东西
   var ABSURD = ['加特林', '机枪', '手枪', '步枪', '枪', '炸弹', '手雷', '导弹', '坦克', '激光', '核', '手机', '无人机', '魔法杖', '外挂', '作弊'];
 
@@ -573,17 +577,17 @@
       else missing.push(i);
     });
     // 按出现位置排序的标签
-    var pos = [];
+    var pos = [], KW = s.clueSet === 'v5' ? KEYWORDS5 : KEYWORDS;
     TAG_IDS.forEach(function (t) {
       var best = -1;
-      KEYWORDS[t].forEach(function (w) { var p = text.indexOf(w); if (p >= 0 && (best < 0 || p < best)) best = p; });
+      KW[t].forEach(function (w) { var p = text.indexOf(w); if (p >= 0 && (best < 0 || p < best)) best = p; });
       if (best >= 0) pos.push([best, t]);
     });
     pos.sort(function (a, b) { return a[0] - b[0]; });
     found = pos.map(function (x) { return x[1]; });
     // 未持有物品的关键词不算数
     missing.forEach(function (i) { ITEMS[i].tags.forEach(function (t) {
-      var still = KEYWORDS[t].some(function (w) { return text.indexOf(w) >= 0 && ITEMS[i].words.every(function (iw) { return iw.indexOf(w) < 0 && w.indexOf(iw) < 0; }); });
+      var still = KW[t].some(function (w) { return text.indexOf(w) >= 0 && ITEMS[i].words.every(function (iw) { return iw.indexOf(w) < 0 && w.indexOf(iw) < 0; }); });
       if (!still) found = found.filter(function (x) { return x !== t; });
     }); });
     var tags = usedItem ? uniq(ITEMS[usedItem].tags.concat(found)) : found;

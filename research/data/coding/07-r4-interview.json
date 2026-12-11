@@ -1,0 +1,458 @@
+{
+ "note": "人工编码（主持人逐条阅读，不用正则）。每条访谈\"最困惑\"可多标签，codes[0] 为主类。注意：访谈题目要求必须说出一个最困惑的地方，所以\"有没有困惑\"不能当指标，只能看类别构成。",
+ "categories": {
+  "W": "弱点在哪/要猜（没线索）",
+  "C": "巧妙度/掷骰/后果怎么算",
+  "V": "词对不上（描述/物品/做法名之间的映射）",
+  "T": "术语概念（弱点/忌讳是什么意思）",
+  "S": "设定卡/伏笔规则",
+  "I": "文字接口/元信息",
+  "O": "其他"
+ },
+ "items": [
+  {
+   "file": "r4/07-noclue",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 1,
+   "again": 2,
+   "text": "‘潜行’和‘声’居然是弱点？可背包里没写啊！说明里也没说哪层怕啥，全靠瞎蒙+事后诸葛亮",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r4/07-noclue",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 2,
+   "again": 1,
+   "text": "泼油引火明明有‘火’字，为啥不算碰弱点？石像怕光又不让点火，那它到底想干啥？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r4/07-noclue",
+   "arm": "noclue",
+   "persona": "perfectionist",
+   "game": 1,
+   "again": 1,
+   "text": "‘巧妙度’评分标准完全不透明——用银币造声+谈判被跳过没给结果，掰面包和挂斗篷都判0/3却无具体判定依据；‘做法’字段和弱点匹配规则像黑箱",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r4/07-noclue",
+   "arm": "noclue",
+   "persona": "perfectionist",
+   "game": 2,
+   "again": 1,
+   "text": "‘节拍声是现成的’这个提示和实际机制完全脱钩——我听到了节拍，但游戏没提供任何与之交互的选项或卡牌",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r4/07-noclue",
+   "arm": "noclue",
+   "persona": "impatient",
+   "game": 1,
+   "again": 5,
+   "text": "‘巧妙度’啥意思？没解释，全靠瞎试",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r4/07-noclue",
+   "arm": "noclue",
+   "persona": "impatient",
+   "game": 2,
+   "again": 3,
+   "text": "‘巧妙度’是啥？没提示也没例子，全靠瞎蒙",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r4/07-noclue",
+   "arm": "noclue",
+   "persona": "contrarian",
+   "game": 1,
+   "again": 5,
+   "text": "‘声’是弱点却在第6层才揭示，而前五层所有声音相关操作（喊话/砸墙/吹灯）全被判定为‘平平无奇’，毫无线索埋伏",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r4/07-noclue",
+   "arm": "noclue",
+   "persona": "contrarian",
+   "game": 2,
+   "again": 4,
+   "text": "‘兑现伏笔’卡居然要手动打字触发，我以为它会自动嗅探关键词",
+   "codes": [
+    "S",
+    "I"
+   ]
+  },
+  {
+   "file": "r4/07-noclue",
+   "arm": "noclue",
+   "persona": "story",
+   "game": 1,
+   "again": 5,
+   "text": "GM笔记本突然说‘第一次见你’——是meta设定？还是我漏了前情？没铺垫就甩梗，卡顿一秒",
+   "codes": [
+    "I"
+   ]
+  },
+  {
+   "file": "r4/07-noclue",
+   "arm": "noclue",
+   "persona": "story",
+   "game": 2,
+   "again": 5,
+   "text": "铜镜明明在墙上又说‘没有镜子’，水滩倒影能当镜子用却不能直接泼水触发——规则像雾里写诗，美但不指路",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r4/07-noclue-b",
+   "arm": "noclue",
+   "persona": "impatient",
+   "game": 1,
+   "again": 2,
+   "text": "忌讳、巧妙度、弱点…全靠猜，没提示也没试错反馈，像在黑盒里摸开关",
+   "codes": [
+    "W",
+    "C"
+   ]
+  },
+  {
+   "file": "r4/07-noclue-b",
+   "arm": "noclue",
+   "persona": "impatient",
+   "game": 2,
+   "again": 2,
+   "text": "巧妙度评分规则完全没提示，砸油瓶笑我？笑啥？",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r4/07-noclue-b",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 1,
+   "again": 1,
+   "text": "‘谈判’不是这层的弱点？可烈酒明明是火啊，为啥不算火？还有‘巧妙度’到底咋算的…骰子减2是罚我笨吗",
+   "codes": [
+    "V",
+    "C"
+   ]
+  },
+  {
+   "file": "r4/07-noclue-b",
+   "arm": "noclue",
+   "persona": "newbie",
+   "game": 2,
+   "again": 1,
+   "text": "啥叫‘这层的弱点’？神龛、油、面包、骰子…我连哪个是开关都找不到",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r4/07-noclue-b",
+   "arm": "noclue",
+   "persona": "contrarian",
+   "game": 1,
+   "again": 5,
+   "text": "‘巧妙度’到底怎么算的？声是+1，火是-1，盐线没盐却让我舔——是考脑洞还是考读心？",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r4/07-noclue-b",
+   "arm": "noclue",
+   "persona": "contrarian",
+   "game": 2,
+   "again": 4,
+   "text": "‘巧妙度1/3’到底怎么算的？我画笑脸+唱儿歌和踩水喊假水明明是两种逻辑，但都只给1分，AI在按什么隐式规则打分？",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r4/07-noclue-b",
+   "arm": "noclue",
+   "persona": "perfectionist",
+   "game": 1,
+   "again": 1,
+   "text": "‘对空口说话反应很糟’和‘大喊一声’方案卡之间的关系不明确——既然忌讳空口说话，那‘大喊’算不算空口？规则没定义‘空口’的判定边界",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r4/07-noclue-b",
+   "arm": "noclue",
+   "persona": "perfectionist",
+   "game": 2,
+   "again": 2,
+   "text": "‘巧妙度’判定标准完全不透明——甩湿绳子搅水是0分，敲铁环模仿水滴是1分，但没说明依据是物理合理性？叙事契合度？还是GM主观喜好？",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r4/07-noclue-b",
+   "arm": "noclue",
+   "persona": "story",
+   "game": 1,
+   "again": 5,
+   "text": "‘声’是弱点居然藏到第七层才揭晓，前面唱歌的亡魂根本没给提示线索",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r4/07-noclue-b",
+   "arm": "noclue",
+   "persona": "story",
+   "game": 2,
+   "again": 4,
+   "text": "‘顺着设定’卡没物品却要交巧妙度，搞不清是考即兴还是考背包管理",
+   "codes": [
+    "S"
+   ]
+  },
+  {
+   "file": "r4/07-clue",
+   "arm": "r4clue",
+   "persona": "impatient",
+   "game": 1,
+   "again": 5,
+   "text": "铁环在天花板？我点爬就完事了，为啥还要选‘攀爬’还是‘蛮力’，按钮就俩字还叠一起",
+   "codes": [
+    "I"
+   ]
+  },
+  {
+   "file": "r4/07-clue",
+   "arm": "r4clue",
+   "persona": "impatient",
+   "game": 2,
+   "again": 3,
+   "text": "巧妙度0/3到底咋算的？掰面包没用，写‘找妈妈遗物’也没用，根本不知道它认啥叫‘巧’",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r4/07-clue",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 1,
+   "again": 2,
+   "text": "巧妙度到底怎么算的？我骗它了，它还说见过一百个…那我骗得不够狠？还是根本不能骗？",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r4/07-clue",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 2,
+   "again": 2,
+   "text": "‘巧妙度’是啥？我就是把撬棍塞缝里了，它说‘能用’又扣分又加分，最后骰子+1还是-1完全没数",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r4/07-clue",
+   "arm": "r4clue",
+   "persona": "perfectionist",
+   "game": 1,
+   "again": 5,
+   "text": "灯油是否算‘水’类资源？系统没定义道具属性维度，泼油造水洼被拒时我才意识到‘油≠水’，但规则里没提分类体系",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r4/07-clue",
+   "arm": "r4clue",
+   "persona": "perfectionist",
+   "game": 2,
+   "again": 4,
+   "text": "‘顺着设定’卡的巧妙度计算逻辑不透明——为什么‘它其实是个瞎子’对镜子生效是+2，但对第5层修士就完全无效？弱点映射关系没公示",
+   "codes": [
+    "S"
+   ]
+  },
+  {
+   "file": "r4/07-clue",
+   "arm": "r4clue",
+   "persona": "contrarian",
+   "game": 1,
+   "again": 5,
+   "text": "铜镜正对的‘地面点’到底指哪？我甩了三次鞋绳，前两次GM说‘没对准’，第三次才爆，但根本没标坐标——是靠玄学还是像素级对齐？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r4/07-clue",
+   "arm": "r4clue",
+   "persona": "contrarian",
+   "game": 2,
+   "again": 5,
+   "text": "ID校验和free输入框的语义边界模糊——到底哪部分是命令？哪部分是叙事？它自己都快分裂了",
+   "codes": [
+    "I"
+   ]
+  },
+  {
+   "file": "r4/07-clue",
+   "arm": "r4clue",
+   "persona": "story",
+   "game": 1,
+   "again": 5,
+   "text": "巧妙度评分逻辑不透明——为什么‘欺骗’在第6层是错的，第7层突然就对了？没铺垫也没反馈，像考试突然换卷子",
+   "codes": [
+    "C",
+    "W"
+   ]
+  },
+  {
+   "file": "r4/07-clue",
+   "arm": "r4clue",
+   "persona": "story",
+   "game": 2,
+   "again": 5,
+   "text": "‘顺着设定’卡到底算谁的行动？我写台词时它突然跳骰子，没搞清是我在推动还是AI在接管",
+   "codes": [
+    "S"
+   ]
+  },
+  {
+   "file": "r4/07-clue-b",
+   "arm": "r4clue",
+   "persona": "impatient",
+   "game": 1,
+   "again": 4,
+   "text": "巧妙度评分标准完全没说清，骰子加减像抽风",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r4/07-clue-b",
+   "arm": "r4clue",
+   "persona": "impatient",
+   "game": 2,
+   "again": 3,
+   "text": "掷骰-2是啥意思？没提示也没动画，就弹个0/3",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r4/07-clue-b",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 1,
+   "again": 2,
+   "text": "‘巧妙度’是啥？我点了‘假装主人’它说+1，但为啥不是+3？骰子还没看到就跳走了",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r4/07-clue-b",
+   "arm": "r4clue",
+   "persona": "newbie",
+   "game": 2,
+   "again": 2,
+   "text": "为啥‘攀爬’突然变成弱点？我明明是往上爬才进的门，它怎么就成弱点啦？",
+   "codes": [
+    "T"
+   ]
+  },
+  {
+   "file": "r4/07-clue-b",
+   "arm": "r4clue",
+   "persona": "contrarian",
+   "game": 1,
+   "again": 5,
+   "text": "‘对空口说话反应很糟’和‘忌讳是谈判’明明矛盾，这AI在自相残杀？",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r4/07-clue-b",
+   "arm": "r4clue",
+   "persona": "contrarian",
+   "game": 2,
+   "again": 4,
+   "text": "‘地窖之声…’后面那个省略号到底算提示还是干扰？我试了三次输入‘…’当指令，它居然接住了还反问我‘你也在听？’——离谱",
+   "codes": [
+    "I"
+   ]
+  },
+  {
+   "file": "r4/07-clue-b",
+   "arm": "r4clue",
+   "persona": "perfectionist",
+   "game": 1,
+   "again": 5,
+   "text": "‘墙壁在窃窃私语’和之前‘摆渡人听谎话’的线索是否同一体系？声弱点 vs 谈判 vs 耳朵灵 vs 回声重——这些词到底指向同一机制还是不同子系统？没统一术语，靠猜",
+   "codes": [
+    "V"
+   ]
+  },
+  {
+   "file": "r4/07-clue-b",
+   "arm": "r4clue",
+   "persona": "perfectionist",
+   "game": 2,
+   "again": 5,
+   "text": "‘忌讳’和‘弱点’的判定边界模糊：比如‘蛮力反应很糟’到底是禁止动作、减分还是直接失败？掷骰前完全无法预估风险",
+   "codes": [
+    "C"
+   ]
+  },
+  {
+   "file": "r4/07-clue-b",
+   "arm": "r4clue",
+   "persona": "story",
+   "game": 1,
+   "again": 5,
+   "text": "‘声’是关键词但前六层从没明说它是机制，全靠自己撞——像解谜题没给题干",
+   "codes": [
+    "W"
+   ]
+  },
+  {
+   "file": "r4/07-clue-b",
+   "arm": "r4clue",
+   "persona": "story",
+   "game": 2,
+   "again": 5,
+   "text": "‘顺着设定’方案卡背包里没配套物品——那它凭啥生效？是暗示我该提前偷/藏/造东西？还是规则在逗我？",
+   "codes": [
+    "S"
+   ]
+  }
+ ]
+}

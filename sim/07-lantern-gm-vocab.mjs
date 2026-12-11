@@ -35,3 +35,9 @@ const out = { sentences: a.sentences, hasName: a.hasName, hasClueWord: a.hasClue
   meanLen: { clue5: +mean(a.lenClue5).toFixed(1), clue4: +mean(a.lenClue4).toFixed(1), placebo: +mean(a.lenPlacebo).toFixed(1) }, pairing: pair };
 console.log(out);
 saveData('07-lantern-gm-vocab.json', { note: '[静态审计] 第五轮线索词与方案卡同词 + 安慰剂句', ...out });
+// (4) 自由文本覆盖：线索词/做法名写进自己的方案时，解析器能否认出对应做法（不持有物品时；只统计"动作词"缺口）
+const parseMiss = {};
+for (const cs of ['v4', 'v5']) { const s = L.newGame(1, { gm: 'model', clueSet: cs }); s.items = []; parseMiss[cs] = [];
+  for (const t of Object.keys(L.TAGS)) for (const w of L.CLUE_WORDS[t].concat([L.TAGS[t]])) { const p = L.parseFreePlan(s, '我用' + w + '的办法过去'); if (!p.tags.includes(t)) parseMiss[cs].push(t + ':' + w); } }
+console.log('自由文本认不出的线索词', Object.fromEntries(Object.entries(parseMiss).map(([k, v]) => [k, v.length])), parseMiss.v5.join(' '));
+saveData('07-lantern-gm-vocab.json', { note: '[静态审计] 第五轮线索词与方案卡同词 + 安慰剂句 + 自由文本覆盖', ...out, parseMiss, parseMissNote: 'v5 余下的都是状态词（脆/朽/睡/干燥…）或需要持有物品的词（铃/绳/盐/干粮），不是动作词' });

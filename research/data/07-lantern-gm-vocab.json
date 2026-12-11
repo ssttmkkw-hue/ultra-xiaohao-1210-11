@@ -1,5 +1,5 @@
 {
-  "note": "[静态审计] 第五轮线索词与方案卡同词 + 安慰剂句",
+  "note": "[静态审计] 第五轮线索词与方案卡同词 + 安慰剂句 + 自由文本覆盖",
   "sentences": 63,
   "hasName": 63,
   "hasClueWord": 61,
@@ -18,5 +18,59 @@
     "sameRooms": 200,
     "sameCards": 200,
     "onlyLastSentence": 200
-  }
+  },
+  "parseMiss": {
+    "v4": [
+      "light:刺眼",
+      "sound:铃",
+      "sound:节拍",
+      "food:饥",
+      "food:干粮",
+      "climb:铁环",
+      "climb:绳",
+      "climb:高处",
+      "climb:石钉",
+      "climb:借力",
+      "talk:说话",
+      "talk:讨价",
+      "talk:开口",
+      "talk:答案",
+      "trick:假",
+      "trick:上当",
+      "trick:障眼",
+      "fire:干燥",
+      "water:湿",
+      "holy:盐",
+      "holy:祷",
+      "holy:经文",
+      "stealth:睡",
+      "stealth:注意不到",
+      "stealth:看不见",
+      "force:脆",
+      "force:朽",
+      "force:松动",
+      "force:锈",
+      "force:蛮力"
+    ],
+    "v5": [
+      "light:刺眼",
+      "sound:铃",
+      "food:饥",
+      "food:干粮",
+      "climb:绳",
+      "climb:高处",
+      "talk:答案",
+      "trick:假",
+      "fire:干燥",
+      "holy:盐",
+      "stealth:睡",
+      "stealth:注意不到",
+      "stealth:看不见",
+      "force:脆",
+      "force:朽",
+      "force:松动",
+      "force:锈"
+    ]
+  },
+  "parseMissNote": "v5 余下的都是状态词（脆/朽/睡/干燥…）或需要持有物品的词（铃/绳/盐/干粮），不是动作词"
 }
