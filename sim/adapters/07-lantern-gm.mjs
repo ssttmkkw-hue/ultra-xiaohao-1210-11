@@ -17,7 +17,8 @@ export async function createSession({ seed, condition = 'model', carry, cloud })
   const [cond0, ver] = String(condition).split('@'); condition = cond0;
   const gm = condition === 'rule' ? 'rule' : condition;
   // 第五轮（评审待办 C）：默认 = v5（线索句与方案卡做法名同词「攀爬」）；@r4clue = 第四轮线索句；@placebo = 同位置换成不含线索的氛围句（对照）
-  const clueSet = ver === 'r4clue' || ver === 'noclue' ? 'v4' : ver === 'placebo' ? 'placebo' : 'v5'; // noclue 的方案卡也保持第四轮写法
+  // 第六轮：@ambient = 同位置换成"明显不是线索"的氛围句（只写玩家自己的感受，不提任何物件）
+  const clueSet = ver === 'r4clue' || ver === 'noclue' ? 'v4' : ver === 'placebo' ? 'placebo' : ver === 'ambient' ? 'ambient' : 'v5'; // noclue 的方案卡也保持第四轮写法
   const S = L.newGame(seed, { gm, memory: gm === 'rule' ? null : carry?.mem || null, clueRate: ver === 'noclue' ? 0 : undefined, clueSet });
   const sources = [], effects = [];
   let pending = null, fb = '', memSaved = false, freePlans = 0;

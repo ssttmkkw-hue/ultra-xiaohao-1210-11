@@ -328,6 +328,21 @@
     serpent: '两个蛇头的颜色一深一浅。', trapped: '他的背包里露出半截卷起来的地图。', statues: '每座石像的手里都捧着一样东西。',
     golem: '它的指缝里卡着几枚古老的钱币。', altar: '祭坛上的花纹是一圈首尾相接的蛇。', lord: '王座扶手上放着一顶歪掉的王冠。'
   };
+  // AMBIENT（第六轮，评审要求 3）："明显不是线索"的氛围句——只写玩家自己的感受/时间感，不提房间里的任何物件，不含任何线索词。
+  // 第五轮的 PLACEBO 句里有"箭头、地图、刻度上的数字"这类可以被当成线索的物件（人工编码里被当成线索琢磨 6 次）；这一组检验"只要多一句可读的描写，想再来就升"是否在句子明显无信息时仍成立。
+  // 只用于实验对照（clueSet='ambient'），网页默认不变。
+  var AMBIENT = {
+    collapse: '你停下来喘了口气，又继续往前走。', dog: '你忽然想起出门前好像没关窗。', mirror: '这里和上一层一样冷。',
+    flood: '你把衣领往上拉了拉。', merchant: '你已经不太记得自己下了多少级台阶。', web: '你的手指有点发僵。',
+    monks: '你突然有点想家。', skeleton: '你在心里默默记下了来时的路。', fog: '时间好像过得特别慢。',
+    bridge: '你深吸了一口气。', rats: '你想起小时候听过的一个故事，却想不起结局。', ferry: '你揉了揉发酸的肩膀。',
+    gears: '你已经记不清现在是白天还是夜里。', cradle: '你的心跳比刚才快了一点。', gas: '你在心里给自己打了打气。',
+    gambler: '你想，等出去以后要好好歇一歇。', ice: '你把背包的带子又系紧了一点。', armor: '你数着自己的步子往前走。',
+    bats: '你想起了地面上的风。', quicksand: '你不知道上面的人会不会等你。', ghoul: '你咬了咬牙。',
+    well: '你觉得自己已经走得够深了。', library: '你忽然想不起自己为什么要来这里。', mushroom: '你眨了眨发干的眼睛。',
+    serpent: '你告诉自己：再坚持一下。', trapped: '你想起了一个很久没联系的朋友。', statues: '有一瞬间，你觉得自己来过这里。',
+    golem: '你的脚步比刚才慢了一些。', altar: '你觉得快要到底了。', lord: '这一路比你想象的要长。'
+  };
   /** v5：做法名加「」（线索句与方案卡用同一个写法） */
   function tagName(s, t) { return s && s.clueSet === 'v5' ? '「' + TAGS[t] + '」' : TAGS[t]; }
 
@@ -505,7 +520,7 @@
       if (cand.length) {
         var ct = cand[Math.floor(s.clueRng() * cand.length)];
         // placebo：同样消耗随机数（房间/线索选择与 v4/v5 完全配对），但换成不含线索的氛围句
-        if (s.clueSet === 'placebo') { room.desc += ' ' + (PLACEBO[tpl.id] || ''); room.clue = null; room.placebo = true; }
+        if (s.clueSet === 'placebo' || s.clueSet === 'ambient') { room.desc += ' ' + ((s.clueSet === 'ambient' ? AMBIENT : PLACEBO)[tpl.id] || ''); room.clue = null; room.placebo = true; }
         else { room.desc += ' ' + CT[ct]; room.clue = ct; }
       }
     }
@@ -1132,7 +1147,7 @@
   }
 
   return {
-    CFG: CFG, CLUES: CLUES, CLUES5: CLUES5, PLACEBO: PLACEBO, tagName: tagName, CLUE_WORDS: CLUE_WORDS, clueTagsIn: clueTagsIn, TAGS: TAGS, ITEMS: ITEMS, ROOMS: ROOMS, RELIC_ROOMS: RELIC_ROOMS, KINDS: KINDS, SUGGEST: SUGGEST, TWISTS: TWISTS, PERSONAS: PERSONAS,
+    CFG: CFG, CLUES: CLUES, CLUES5: CLUES5, PLACEBO: PLACEBO, AMBIENT: AMBIENT, tagName: tagName, CLUE_WORDS: CLUE_WORDS, clueTagsIn: clueTagsIn, TAGS: TAGS, ITEMS: ITEMS, ROOMS: ROOMS, RELIC_ROOMS: RELIC_ROOMS, KINDS: KINDS, SUGGEST: SUGGEST, TWISTS: TWISTS, PERSONAS: PERSONAS,
     newGame: newGame, makeCards: makeCards, parseFreePlan: parseFreePlan, localJudge: localJudge, RUBRIC: RUBRIC, tagStatus: tagStatus, firstHint: firstHint, RUBRIC_EX: RUBRIC_EX, breakdownText: breakdownText, reviewLines: reviewLines, bonusText: bonusText,
     buildJudgePrompt: buildJudgePrompt, parseJudge: parseJudge, resolve: resolve, descend: descend, retreat: retreat,
     observe: observe, refill: refill, settingCards: settingCards, canSet: canSet, localSetting: localSetting,

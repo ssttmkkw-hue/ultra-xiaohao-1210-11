@@ -14,6 +14,17 @@
     catch (e) { return { mode: 'local', model: 'qwen-plus', route: 'direct', timeoutMs: 15000 }; }
   }
   var settings = loadSettings();
+  // 第六轮：真人试玩模式下固定本地 AI（每位朋友条件一致；云端函数自 2026-12-11 起因阿里云账号欠费返回 403，朋友不会因此卡住）。
+  // 判断方式与 playtest.js 相同（URL ?playtest=1 或 localStorage 'ux11.playtest'），这里只读不写，也不改用户保存的设置。
+  function playtestOn() {
+    try {
+      if (/[?&]playtest=1/.test(root.location.search)) return true;
+      if (/[?&]playtest=0/.test(root.location.search)) return false;
+      return root.localStorage.getItem('ux11.playtest') === '1';
+    } catch (e) { return false; }
+  }
+  var locked = playtestOn();
+  if (locked) settings.mode = 'local';
   var stats = { calls: 0, ok: 0, fail: 0, fallbacks: 0, lastMs: null, totalMs: 0, lastError: '' };
   var listeners = [];
 
@@ -66,7 +77,7 @@
     function runLocal(source) {
       return Promise.resolve(opts.local()).then(function (v) { return { value: v, source: source, ms: Date.now() - t0, raw: null }; });
     }
-    if (settings.mode !== 'cloud' || !opts.messages) return runLocal('local');
+    if (locked || settings.mode !== 'cloud' || !opts.messages) return runLocal('local');
     return cloudChat(opts.messages, opts).then(function (text) {
       var v = opts.parse ? opts.parse(text) : text;
       if (v == null) throw new Error('解析失败: ' + String(text).slice(0, 80));
@@ -102,14 +113,17 @@
       cb.checked = settings.mode === 'cloud';
       md.value = settings.model; rt.value = settings.route;
       md.disabled = rt.disabled = settings.mode !== 'cloud';
+      cb.disabled = locked;
+      if (locked) { st.textContent = '试玩模式：固定本地 AI · 离线可玩'; st.className = 'ai-stat'; el.title = '试玩模式下不使用云端 AI'; return; }
       if (settings.mode !== 'cloud') { st.textContent = '本地规则 AI · 离线可玩'; st.className = 'ai-stat'; return; }
       var t = '云端 ' + settings.model;
       if (stats.lastMs != null) t += ' · 上次 ' + (stats.lastMs / 1000).toFixed(1) + 's';
-      if (stats.fallbacks) t += ' · 回退 ' + stats.fallbacks + ' 次';
+      // 第六轮：云端失败时明确告诉玩家"已自动改用本地 AI，可以继续玩"（403 欠费单独说明）
+      if (stats.fallbacks) t = '⚠ 云端不可用' + (/403|debt|欠费/i.test(stats.lastError) ? '（服务账号欠费）' : '') + '，已自动改用本地 AI，可继续玩 · 回退 ' + stats.fallbacks + ' 次';
       st.textContent = t; st.className = 'ai-stat' + (stats.fallbacks ? ' warn' : ' ok');
       st.title = stats.lastError || '';
     }
-    cb.onchange = function () { settings.mode = cb.checked ? 'cloud' : 'local'; save(); };
+    cb.onchange = function () { if (locked) { cb.checked = false; return; } settings.mode = cb.checked ? 'cloud' : 'local'; save(); };
     md.onchange = function () { settings.model = md.value; save(); };
     rt.onchange = function () { settings.route = rt.value; save(); };
     listeners.push(render); render();
@@ -119,7 +133,8 @@
     get settings() { return settings; },
     stats: stats,
     isCloud: function () { return settings.mode === 'cloud'; },
-    setMode: function (m) { settings.mode = m; save(); },
+    setMode: function (m) { if (locked && m === 'cloud') return; settings.mode = m; save(); },
+    get locked() { return locked; },
     chat: cloudChat,
     decide: decide,
     parseJSON: parseJSON,

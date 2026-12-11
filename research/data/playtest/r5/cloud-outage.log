@@ -24,3 +24,4 @@
 # 2026-12-11T01:27:46Z 最终探测：qwen-plus / qwen4-max / qwen-max 全部 HTTP 403（整个函数被拒，不再是单个模型）；停止自动重试
 2026-12-11T01:19:03.162Z probe false HTTP 403 
 2026-12-11T01:24:04.954Z probe false HTTP 403 
+2026-12-11T01:32:20Z 第六轮开头探测 qwen-plus: HTTP 403 {"Code":"AccessDenied","Message":"Current user is in debt."}
