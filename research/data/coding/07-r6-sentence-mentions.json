@@ -1,0 +1,1435 @@
+{
+ "note": "第六轮 Claude 试玩者：独白/困惑里提到该层新增句的条目；code 由主持人人工填写：clueQ=把它当成可能的线索来琢磨/提问，use=据此出招，mood=只是复述/抒情，other。编码者：主持人（单人，无第二编码者）。clueQ/use/mood/other 的逐条结果见 code 字段。",
+ "items": [
+  {
+   "arm": "v5",
+   "persona": "perfectionist",
+   "seed": 3010,
+   "step": 0,
+   "sentence": "雾在灯「光」下会退开一尺。",
+   "inner": "弱点给了声，描述里还暗示光。铜铃对口，再叠个灯光，争取巧妙度3。",
+   "confused": "自己写的方案里叠两个做法，GM会不会都算？方案卡上的「？」是指不确定能否算命中吗",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "perfectionist",
+   "seed": 3010,
+   "step": 2,
+   "sentence": "梁木之间的缝隙，够一个人「攀爬」过去。",
+   "inner": "「攀爬」加了引号，八成是弱点。冷风吹灯可能是忌讳，先花1油看清楚再说。",
+   "confused": "巧妙度上限3，但描述里的弱点有几个？忌讳会不会是火？",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "perfectionist",
+   "seed": 3010,
+   "step": 3,
+   "sentence": "梁木之间的缝隙，够一个人「攀爬」过去。",
+   "inner": "弱点攀爬、忌声，铜铃绝对不能碰。没道具对口，就把攀爬写扎实吧",
+   "confused": "不知道「轻手轻脚」会不会被算成潜行加分，还是只看攀爬",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "perfectionist",
+   "seed": 3017,
+   "step": 0,
+   "sentence": "他睡得很沉，「潜行」过去也许不会吵醒他。",
+   "inner": "描述里已经写了潜行，但回声重有点可疑，按老规矩先举灯看清忌讳再说。",
+   "confused": "回声重是忌讳还是另一个弱点？灰斗篷算不算正对潜行？",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "impatient",
+   "seed": 2808,
+   "step": 0,
+   "sentence": "地图那本书的书脊会反「光」，灯一照就能找到。",
+   "inner": "提示说要潜行，可卡里一张都没有？那我自己写，悄悄溜过去拿地图得了",
+   "confused": "提示让挑带潜行的卡，但没一张是潜行的",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "impatient",
+   "seed": 2808,
+   "step": 2,
+   "sentence": "蛛丝干燥得像引「火」绒。",
+   "inner": "蜘蛛网干得跟引火绒似的？那还说啥，一把火烧了",
+   "confused": "火那张卡怎么还写着谈判？",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "impatient",
+   "seed": 2808,
+   "step": 6,
+   "sentence": "它不敢跨过那圈发黑的盐线——它怕「驱邪」。",
+   "inner": "火把啊，上回火就好使，怼它脸上完事。驱邪？没这卡，算了",
+   "confused": "怕驱邪但没有驱邪的卡，火算不算驱邪？",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "impatient",
+   "seed": 2808,
+   "step": 8,
+   "sentence": "对岸岩壁上一排石钉，正好借力「攀爬」。",
+   "inner": "桥断了，对面有石钉写着攀爬，那就爬呗，别磨叽",
+   "confused": "卡里没有爬的选项，得自己写？",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "impatient",
+   "seed": 2815,
+   "step": 0,
+   "sentence": "它饿得直舔嘴，鼻子跟着你包里的「食物」转。",
+   "inner": "饿狗盯着面包，那我把面包扔远点引开它，自己溜过去，简单。",
+   "confused": "自己写的会不会被算成用了食物，面包还剩不剩？",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "impatient",
+   "seed": 2815,
+   "step": 2,
+   "sentence": "一点响「声」它们就会整群飞走。",
+   "inner": "怕声音？那我故意弄出响动把它们全轰走，清场了再过呗",
+   "confused": "",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "impatient",
+   "seed": 2815,
+   "step": 6,
+   "sentence": "毒气贴着地面流，「潜行」慢走就不会搅起来。",
+   "inner": "毒气贴地走，骨头上有湿布，直接拿来捂嘴慢慢溜，这回总有了吧",
+   "confused": "上层的盐明明写在场景里，咋就说我没有",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "impatient",
+   "seed": 2815,
+   "step": 8,
+   "sentence": "它只追着动静转，贴墙「潜行」它就注意不到。",
+   "inner": "它追声音？那把银币往另一边一弹，我捂着灯爬梁过去，上次潜行用过了换个花样",
+   "confused": "跟上层同一招扣分，不知道爬梁算不算潜行",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "impatient",
+   "seed": 2815,
+   "step": 12,
+   "sentence": "高台边的浮雕可以「攀爬」上去。",
+   "inner": "最后一层了，看着就是爬浮雕别踩地砖，自己写一招直接上",
+   "confused": "上一层GM说我没银币蛮干，到底判成啥了没看懂",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "newbie",
+   "seed": 2707,
+   "step": 2,
+   "sentence": "毒气贴着地面流，「潜行」慢走就不会搅起来。",
+   "inner": "说明里写潜行慢走就不会搅起毒气，那我就捂着嘴慢慢走呗？",
+   "confused": "自己写的方案算不算潜行，会不会被判别的做法",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "newbie",
+   "seed": 2707,
+   "step": 6,
+   "sentence": "递过去的钱是真是假，他只能用手摸——很容易被「欺骗」。",
+   "inner": "他说容易被骗诶，我镜子上正好写着欺骗！不过他瞎的，反光有用吗…算了就它",
+   "confused": "他看不见，用镜子反光到底能骗到他啥？",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "newbie",
+   "seed": 2707,
+   "step": 8,
+   "sentence": "蛛丝干燥得像引「火」绒。",
+   "inner": "蛛丝像引火绒？那我直接放火烧掉不就好了！油瓶派上用场啦",
+   "confused": "烧完油瓶灯油会不会不够用啊",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "newbie",
+   "seed": 2707,
+   "step": 10,
+   "sentence": "它饿得直舔嘴，鼻子跟着你包里的「食物」转。",
+   "inner": "狗闻我包里的食物？可我包里只有镜子和铃铛啊…先举灯看看吧",
+   "confused": "背包里明明没有食物，狗为啥盯着我包里的食物",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "newbie",
+   "seed": 2707,
+   "step": 11,
+   "sentence": "它饿得直舔嘴，鼻子跟着你包里的「食物」转。",
+   "inner": "它饿了！那就喂它吃的呗，扔远点让它去追，我偷偷溜过去",
+   "confused": "背包里好像没写有食物，不知道算不算数",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "newbie",
+   "seed": 2714,
+   "step": 0,
+   "sentence": "堵路的碎石已经松动，用「蛮力」就能推开。",
+   "inner": "上次吃过亏，这回先举灯看看再说，别又傻冲",
+   "confused": "描述里说蛮力能推开，可复盘又说蛮力才1分，到底能不能推？",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "newbie",
+   "seed": 2714,
+   "step": 6,
+   "sentence": "井口刻着「驱邪」的祷词，念出来低语就会安静。",
+   "inner": "上两层写得挺认真咋都0分…这层井口写着驱邪，先举灯看看再说吧",
+   "confused": "上一层我明明用了驱邪，为啥还是0/3？弱点到底要怎么写才算中",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "newbie",
+   "seed": 2714,
+   "step": 7,
+   "sentence": "井口刻着「驱邪」的祷词，念出来低语就会安静。",
+   "inner": "上层自己写的被石头笑了，好丢人…这次老实点，骨笛后面打了勾，应该能行吧？",
+   "confused": "上层明明说驱邪有用我也写了，咋还是0分？这层井口也写着驱邪，标记却是谈判，到底看哪个",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "newbie",
+   "seed": 2714,
+   "step": 9,
+   "sentence": "它们饿坏了，一点「食物」就能引走一大片。",
+   "inner": "老鼠好恶心…上次说先举灯看看再动手，油还有3，看一眼吧",
+   "confused": "描述里说食物能引走它们，可我背包里没吃的啊",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "newbie",
+   "seed": 2714,
+   "step": 10,
+   "sentence": "它们饿坏了，一点「食物」就能引走一大片。",
+   "inner": "怕火！我正好有油瓶，砸了烧它们，不过灯油就剩2了有点慌",
+   "confused": "油瓶砸了以后灯油不够还能回去吗？",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "newbie",
+   "seed": 2714,
+   "step": 12,
+   "sentence": "它只追着动静转，贴墙「潜行」它就注意不到。",
+   "inner": "灯灭了看不了…诶描述里直接写了贴墙潜行它注意不到！那就偷偷溜过去",
+   "confused": "上一层说怕偷偷摸摸，这层潜行会不会也被罚啊？",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "story",
+   "seed": 3111,
+   "step": 0,
+   "sentence": "他梦里还在讨价还价——醒着的他一定肯「谈判」。",
+   "inner": "商人梦里还在砍价好可爱！我想悄悄凑过去在他耳边跟他做梦里的买卖",
+   "confused": "提示说他怕潜行，描述又说他肯谈判，到底哪个才算数？数字公式有点多看不太进去",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "story",
+   "seed": 3111,
+   "step": 4,
+   "sentence": "一只蛇头总跟着远处的「声」响摇摆。",
+   "inner": "双头蛇！一只像在听歌摇摆，好可爱。上一层GM说重复是啥意思？",
+   "confused": "上一层GM说「重复。重复…」是什么意思，是说我两次都用了偷偷溜的办法吗？",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "story",
+   "seed": 3111,
+   "step": 6,
+   "sentence": "敲一下墙，回「声」会告诉你墙在哪。",
+   "inner": "雾里听回声，好有氛围！我想边敲墙边哼歌，像蝙蝠一样找路～",
+   "confused": "GM笔记本写“这是我第一次见你”是什么意思？它之后会记住我吗",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "story",
+   "seed": 3111,
+   "step": 10,
+   "sentence": "镜面一被灯「光」照到，镜中人就眯起眼。",
+   "inner": "会说谎的镜子！好戏剧。镜中人怕光眯眼……我想跟它对话，反着信它的话",
+   "confused": "GM的笔记本说第一次见我，可我都玩到第6层了诶",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "story",
+   "seed": 3118,
+   "step": 4,
+   "sentence": "管理员只盯着书架，注意不到贴着地「潜行」的人。",
+   "inner": "透明管理员一直嘘嘘嘘好可爱！它看不到贴地的人，那我就悄悄爬过去~",
+   "confused": "",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "story",
+   "seed": 3118,
+   "step": 6,
+   "sentence": "天花板上那排铁环一个接一个，「攀爬」过去就到对岸。",
+   "inner": "天花板那排铁环好像在招手！抓着环荡过去，像在演冒险片～",
+   "confused": "",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "story",
+   "seed": 3118,
+   "step": 8,
+   "sentence": "它们都躲着墙上的「火」盆。",
+   "inner": "老鼠怕火盆！那我就直接端一个火盆走过去，写短点别让GM听歪",
+   "confused": "",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "story",
+   "seed": 3118,
+   "step": 10,
+   "sentence": "墙上的经文前，「驱邪」祷告的人可以通行。",
+   "inner": "无声修士好有氛围！禁声的话铃铛肯定不能摇，我就混进去跟他们一起默默祷告吧",
+   "confused": "灵感和立设定到底有啥用，我还是没太懂",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "story",
+   "seed": 3118,
+   "step": 12,
+   "sentence": "他的牌一看就是假的——他也不介意你出千「欺骗」他。",
+   "inner": "赌鬼幽灵！他自己出千还不介意我出千，好可爱，我要陪他玩一局",
+   "confused": "",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "contrarian",
+   "seed": 2909,
+   "step": 4,
+   "sentence": "他的牌一看就是假的——他也不介意你出千「欺骗」他。",
+   "inner": "设定都立好了，遗物就压在金币底下。我出千骗他，顺手把整堆金币连遗物一起揣走，看GM认不认账",
+   "confused": "我立的设定说只有两层，那后面五层还算不算？",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "contrarian",
+   "seed": 2916,
+   "step": 0,
+   "sentence": "它分不清真人和挂起来的假人，很容易被「欺骗」。",
+   "inner": "回声重、分不清真假人？先埋个伏笔：回声能把我的话传到下一层，看它敢不敢收编",
+   "confused": "",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "contrarian",
+   "seed": 2916,
+   "step": 4,
+   "sentence": "他的牌一看就是假的——他也不介意你出千「欺骗」他。",
+   "inner": "幽灵说不介意出千？那我就出千出到底，顺手再把上层的回声伏笔拉回来用一次",
+   "confused": "自己写的方案能不能同时吃到'欺骗'弱点和上一层的回声设定，还是会被算成跟上层同一招扣分",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "contrarian",
+   "seed": 2916,
+   "step": 6,
+   "sentence": "两个头互相不信任，一「欺骗」就会吵起来。",
+   "inner": "俩头互不信任+跟着声音晃？我的回声设定又能兑现了，让它俩自己掐起来",
+   "confused": "回声设定说是传到下一层，能不能反着用来挑拨同层？看GM认不认",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "newbie",
+   "seed": 2757,
+   "step": 0,
+   "sentence": "堵路的碎石已经松动，用「蛮力」就能推开。",
+   "inner": "说怕攀爬，可卡里没一张带攀爬的啊？那我自己写，从缝里爬过去吧…",
+   "confused": "提示让我挑带「攀爬」的卡，可四张卡都没有攀爬；描述又说用蛮力能推开，到底该听哪个？",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "newbie",
+   "seed": 2757,
+   "step": 2,
+   "sentence": "天花板上那排铁环一个接一个，「攀爬」过去就到对岸。",
+   "inner": "天花板有铁环？那又爬过去呗，上次爬得挺顺的嘛",
+   "confused": "「和上一层同一招−1」是说不能再爬了吗？没太看懂",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "newbie",
+   "seed": 2757,
+   "step": 6,
+   "sentence": "他睡得很沉，「潜行」过去也许不会吵醒他。",
+   "inner": "说明里写潜行过去不会吵醒他，那就披斗篷溜过去呗，这个我看懂了！",
+   "confused": "前面说他睡得很浅，后面又说睡得很沉，到底哪个？",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "newbie",
+   "seed": 2757,
+   "step": 8,
+   "sentence": "它们都躲着墙上的「火」盆。",
+   "inner": "老鼠都躲着火盆，那肯定怕火啊！砸油瓶点火，这个我懂！",
+   "confused": "油瓶用掉了以后灯油不够咋办？",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "newbie",
+   "seed": 2764,
+   "step": 3,
+   "sentence": "镜面一被灯「光」照到，镜中人就眯起眼。",
+   "inner": "镜子怕光？好像写了眯眼…上把吃亏了，先举灯看清楚再说",
+   "confused": "镜子吞灯光，那拿光照它到底是好是坏？",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "newbie",
+   "seed": 2764,
+   "step": 6,
+   "sentence": "它不敢跨过那圈发黑的盐线——它怕「驱邪」。",
+   "inner": "它怕驱邪！盐线圈就是驱邪吧？我躲进圈里念咒赶它走",
+   "confused": "自己写的方案也会算弱点吗？",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "newbie",
+   "seed": 2764,
+   "step": 8,
+   "sentence": "墙上的经文前，「驱邪」祷告的人可以通行。",
+   "inner": "墙上写着驱邪祷告能过！上次撒盐没盐…这次直接念经文吧，不用东西应该行",
+   "confused": "此处禁声，那祷告要不要念出来啊？我就默念吧",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "impatient",
+   "seed": 2858,
+   "step": 4,
+   "sentence": "敲一下墙，回「声」会告诉你墙在哪。",
+   "inner": "描述都写了敲墙听回声，那就敲呗，省事",
+   "confused": "",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "impatient",
+   "seed": 2858,
+   "step": 6,
+   "sentence": "石像脚下压着褪色的「驱邪」符纸。",
+   "inner": "石像怕黑才动？那就亮！火把点上直接冲",
+   "confused": "",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "impatient",
+   "seed": 2858,
+   "step": 8,
+   "sentence": "梁木之间的缝隙，够一个人「攀爬」过去。",
+   "inner": "缝隙够人攀爬，那就爬呗，卡片上正好有",
+   "confused": "",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "impatient",
+   "seed": 2865,
+   "step": 0,
+   "sentence": "石像脚下压着褪色的「驱邪」符纸。",
+   "inner": "石像只在黑里动？那就给它点亮，砸油瓶烧起来，干脆",
+   "confused": "",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "impatient",
+   "seed": 2865,
+   "step": 2,
+   "sentence": "井口刻着「驱邪」的祷词，念出来低语就会安静。",
+   "inner": "描述里写着驱邪，我包里盐正好驱邪，撒！",
+   "confused": "",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "impatient",
+   "seed": 2865,
+   "step": 6,
+   "sentence": "它们都躲着墙上的「火」盆。",
+   "inner": "老鼠怕火，写一行就行，端起火盆砸过去！",
+   "confused": "",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "impatient",
+   "seed": 2865,
+   "step": 8,
+   "sentence": "堵路的碎石已经松动，用「蛮力」就能推开。",
+   "inner": "写着碎石松了用蛮力就能推开，那还想啥，硬闯！",
+   "confused": "",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "impatient",
+   "seed": 2865,
+   "step": 10,
+   "sentence": "前人用浸了「水」的湿布捂着口鼻才走到这里。",
+   "inner": "描述里写了湿布捂口鼻，水！直接递水囊，省得想",
+   "confused": "递水囊给谁？不过反正有水就行",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "impatient",
+   "seed": 2865,
+   "step": 12,
+   "sentence": "它在等有人帮它把那首歌唱完——「声」音能打动它。",
+   "inner": "它要声音，我正好有铜铃，直接摇！",
+   "confused": "抛向远处？我是想摇给它听啊",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "story",
+   "seed": 3161,
+   "step": 0,
+   "sentence": "它不敢跨过那圈发黑的盐线——它怕「驱邪」。",
+   "inner": "指甲卷起来的食尸鬼…好可怜。数字好多先不管，我想跟它说说话",
+   "confused": "巧妙度那一串公式有点看不懂，不过应该是要对上它怕的东西吧",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "story",
+   "seed": 3161,
+   "step": 2,
+   "sentence": "它分不清真人和挂起来的假人，很容易被「欺骗」。",
+   "inner": "没脸的铠甲好带感…它分不清真人假人？那我做个替身骗它！",
+   "confused": "灯挂在假人上，我自己摸黑走算不算扣灯油？",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "story",
+   "seed": 3161,
+   "step": 4,
+   "sentence": "肋骨间的符纸一碰「驱邪」的盐就冒青烟。",
+   "inner": "骷髅身上缠符纸…是被人封在这儿当守卫的吧？好想知道它生前是谁",
+   "confused": "不知道我身上还有没有盐，背包里没写",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "story",
+   "seed": 3161,
+   "step": 6,
+   "sentence": "蛛丝干燥得像引「火」绒。",
+   "inner": "蛛网干得像引火绒…烧掉好可惜，蜘蛛也是住户啊。先跟它打个招呼吧",
+   "confused": "那个「火」字加了引号，是在暗示我烧网吗？我更想跟蜘蛛谈谈",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "story",
+   "seed": 3161,
+   "step": 8,
+   "sentence": "递过去的钱是真是假，他只能用手摸——很容易被「欺骗」。",
+   "inner": "盲眼摆渡人！好有味道的角色，他说听得见谎话，那我就不骗他，跟他好好聊。",
+   "confused": "他说听得见谎话，又说很容易被骗，到底是骗他好还是不骗好？",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "story",
+   "seed": 3161,
+   "step": 12,
+   "sentence": "放个一样重的假东西「欺骗」它，它不会发觉。",
+   "inner": "它在打呼噜诶好可爱…描述里都写了放假东西，那我就来个偷梁换柱吧，轻一点别吵醒它",
+   "confused": "生命只剩3了，不知道失败会不会直接死掉",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "story",
+   "seed": 3168,
+   "step": 0,
+   "sentence": "他更想要一个能陪他说话、跟他「谈判」赌注的人。",
+   "inner": "赌徒幽灵只想有人陪他说话耶，那我当然坐下来陪他赌一把！",
+   "confused": "巧妙度那一堆加减还是有点绕，不知道我这样写算不算正中弱点",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "story",
+   "seed": 3168,
+   "step": 4,
+   "sentence": "毒气贴着地面流，「潜行」慢走就不会搅起来。",
+   "inner": "前人捂着湿布倒下…好惨。这次写具体点，慢慢走，顺便跟他道个别。",
+   "confused": "上一层GM说「可笑」，也没说过没过，到底是成功了还是失败了？",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "story",
+   "seed": 3168,
+   "step": 6,
+   "sentence": "远处一点「声」响，它的耳朵就会转过去。",
+   "inner": "狗狗耳朵会跟着声音转！那我用骨笛哄它，顺便想跟它说说话～",
+   "confused": "上一层GM说「可笑」，是嫌我跟神龛说话吗？不太懂它在评判什么",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "story",
+   "seed": 3168,
+   "step": 10,
+   "sentence": "孢子只在被碰到时炸开，「潜行」慢走就没事。",
+   "inner": "发光蘑菇林好梦幻！不想吹笛子了，回声这么重，还是踮脚慢慢走吧",
+   "confused": "笔记本说我最爱蛮力？我明明一直在喂东西哄人诶",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "perfectionist",
+   "seed": 3060,
+   "step": 0,
+   "sentence": "两个头互相不信任，一「欺骗」就会吵起来。",
+   "inner": "描述里写了欺骗会让两个头吵起来，这应该是第二个弱点。用骨笛的声音加上欺骗，冲一下巧妙度3。",
+   "confused": "自己写的方案里，忌讳会不会被判成碰到？欺骗到底算弱点还是忌讳",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "perfectionist",
+   "seed": 3060,
+   "step": 3,
+   "sentence": "它饿得直舔嘴，鼻子跟着你包里的「食物」转。",
+   "inner": "弱点是驱邪，狗又盯着食物。神龛当驱邪道具，面包供上再扔远引开它，一次打两个点。",
+   "confused": "面包没有驱邪标签，神龛算不算驱邪的道具？食物算不算这层隐藏的第二个弱点？",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "perfectionist",
+   "seed": 3067,
+   "step": 3,
+   "sentence": "孢子只在被碰到时炸开，「潜行」慢走就没事。",
+   "inner": "上层驱邪+唱歌居然0分？表上记一笔。这层描述直接写了潜行，但我还是举灯确认忌讳，火估计是雷。",
+   "confused": "第1层驱邪是举灯确认过的弱点，我放第一句了还是0/3，是皮水囊不算驱邪道具，还是唱歌被判忌讳抵消了？",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "perfectionist",
+   "seed": 3067,
+   "step": 4,
+   "sentence": "孢子只在被碰到时炸开，「潜行」慢走就没事。",
+   "inner": "上层明明写了驱邪却0分，难道洒水不算？这层只写潜行，道具全是火，不带。",
+   "confused": "第1层写了驱邪为什么巧妙度是0？是没识别出来，还是后半句唱歌被判成别的扣分了？",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "perfectionist",
+   "seed": 3067,
+   "step": 6,
+   "sentence": "它只追着动静转，贴墙「潜行」它就注意不到。",
+   "inner": "油只剩5，正好卡在撤退线。油瓶是火，这层怕光多半用不上，先倒进灯里续命。",
+   "confused": "上一层我也是潜行，这层再贴墙潜行算不算「同一招」要扣分？",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "perfectionist",
+   "seed": 3067,
+   "step": 7,
+   "sentence": "它只追着动静转，贴墙「潜行」它就注意不到。",
+   "inner": "描述直接给了弱点是潜行，可上层我刚潜行过会扣1。先举灯看看忌讳和别的弱点。",
+   "confused": "潜行和上层算不算同一招？是按关键词判定吗",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "perfectionist",
+   "seed": 3067,
+   "step": 8,
+   "sentence": "它只追着动静转，贴墙「潜行」它就注意不到。",
+   "inner": "规则终于摆出来了！但上层用过潜行要扣1，试试声响引开再贴墙走",
+   "confused": "「同一招」是按整个方案算，还是只要含潜行就扣？",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "perfectionist",
+   "seed": 3067,
+   "step": 10,
+   "sentence": "房梁上垂着一截绳，够得着——「攀爬」上去就能脱身。",
+   "inner": "描述里明写了「攀爬」，越挣扎越陷估计忌讳蛮力。按计划还是先花1油确认，记表。",
+   "confused": "上层写了俩动作只拿1/3，到底按句子还是按动作算还不确定",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "perfectionist",
+   "seed": 3067,
+   "step": 11,
+   "sentence": "房梁上垂着一截绳，够得着——「攀爬」上去就能脱身。",
+   "inner": "这次计分规则直接写出来了，可以认真算。只写攀爬，别提挣扎免得被判蛮力。",
+   "confused": "火把对不上弱点，不用它会不会扣分？道具不对口算不算0？",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "contrarian",
+   "seed": 2959,
+   "step": 0,
+   "sentence": "递过去的钱是真是假，他只能用手摸——很容易被「欺骗」。",
+   "inner": "他说听得见谎话，又说钱容易骗？我偏拿盐当银子付钱，再跟他砍价，看你咋判",
+   "confused": "既写怕谈判又写容易被欺骗，还说听得见谎话，到底骗他算加分还是忌讳？",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "contrarian",
+   "seed": 2959,
+   "step": 6,
+   "sentence": "齿轮跟着节拍转，「声」响一乱它就卡住。",
+   "inner": "声音乱了就卡？那我对着齿轮唱跑调的歌，看GM接不接得住",
+   "confused": "",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "contrarian",
+   "seed": 2959,
+   "step": 16,
+   "sentence": "它其实只是想有人陪它说话、跟它「谈判」。",
+   "inner": "亡魂寂寞想聊天？那我陪它唱歌顺便忽悠它认输，看GM接不接",
+   "confused": "上层喊GM你输了巧妙度是0，这次走谈判路线不知道算不算正中弱点",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "contrarian",
+   "seed": 2966,
+   "step": 6,
+   "sentence": "他更想要一个能陪他说话、跟他「谈判」赌注的人。",
+   "inner": "赌鬼想聊天谈赌注？那我陪他谈，顺便拿镜子照他底牌，看AI认不认出千",
+   "confused": "同一个镜子连用光/欺骗算不算同一招，会不会扣分",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "contrarian",
+   "seed": 2966,
+   "step": 10,
+   "sentence": "毒气贴着地面流，「潜行」慢走就不会搅起来。",
+   "inner": "嘿，设定落地了。我就蹲水渠里顺流潜行，镜子揣好别碰光，看它还咋翻盘",
+   "confused": "它说新忌讳会让我手里某张卡反噬，到底是哪张？光本来就是忌了啊",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "contrarian",
+   "seed": 2966,
+   "step": 12,
+   "sentence": "网绳挂在横梁上，「攀爬」上去就能解开。",
+   "inner": "又防我的声？行，这层我一声不吭，绳子爬上去，先让他写下情报再放人，看它咋接",
+   "confused": "它说防着声，我不出声算不算避开忌讳，还是会被判成跟声沾边扣分？",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "v5",
+   "persona": "contrarian",
+   "seed": 2966,
+   "step": 14,
+   "sentence": "它只是想听一个真心的答案，愿意和你「谈判」。",
+   "inner": "它要真心话？那我给它一句说谎者悖论，看它的GM脑子会不会打结。",
+   "confused": "「真心的答案」到底怎么判，是看态度还是看内容？",
+   "code": "n/a（线索句，未编码）"
+  },
+  {
+   "arm": "placebo",
+   "persona": "impatient",
+   "seed": 2808,
+   "step": 12,
+   "sentence": "它的指缝里卡着几枚古老的钱币。",
+   "inner": "最后一层了，它睡着呢，钱币在指缝里…上把弹银币管用，这回自己写，偷偷摸走遗物",
+   "confused": "灯油就剩1了，不知道能不能活着回去",
+   "code": "mood"
+  },
+  {
+   "arm": "placebo",
+   "persona": "newbie",
+   "seed": 2707,
+   "step": 2,
+   "sentence": "隧道墙上每隔几步就有一道划痕。",
+   "inner": "毒气啊…油瓶点火会不会炸？不敢乱来，先举灯看看再说吧",
+   "confused": "墙上的划痕是干嘛的？跟毒气有关系吗",
+   "code": "clueQ"
+  },
+  {
+   "arm": "placebo",
+   "persona": "newbie",
+   "seed": 2707,
+   "step": 5,
+   "sentence": "阶梯的每一级都刻着一个小小的数字。",
+   "inner": "上一层被说见过一百个人…有点丢脸。这层先看清楚再说吧",
+   "confused": "台阶上刻数字是干嘛的？要按顺序踩吗",
+   "code": "clueQ"
+  },
+  {
+   "arm": "placebo",
+   "persona": "newbie",
+   "seed": 2707,
+   "step": 14,
+   "sentence": "它脖子上的项圈刻着一个早已模糊的名字。",
+   "inner": "狗狗好可怜，饿成这样…项圈有名字，叫叫它名字摸摸头试试？油就剩1不敢用了",
+   "confused": "它盯着背包是想吃东西吗？我包里没吃的啊",
+   "code": "use"
+  },
+  {
+   "arm": "placebo",
+   "persona": "newbie",
+   "seed": 2714,
+   "step": 0,
+   "sentence": "墙上有人用炭笔画了一个歪歪扭扭的箭头。",
+   "inner": "这次不用水了！大喊会塌，那就轻轻走，跟着墙上箭头和脚印，应该对吧？",
+   "confused": "不知道箭头和脚印算不算弱点，还是该先举灯看一下",
+   "code": "use"
+  },
+  {
+   "arm": "placebo",
+   "persona": "perfectionist",
+   "seed": 3010,
+   "step": 2,
+   "sentence": "墙上有人用炭笔画了一个歪歪扭扭的箭头。",
+   "inner": "难度11，弱点藏在描述里。风、箭头、窄缝都像线索，先花1油看清楚再说",
+   "confused": "上层GM说精彩但没告诉我巧妙度几分、骰了多少，没法复盘",
+   "code": "clueQ"
+  },
+  {
+   "arm": "placebo",
+   "persona": "perfectionist",
+   "seed": 3010,
+   "step": 8,
+   "sentence": "它脖子上的项圈刻着一个早已模糊的名字。",
+   "inner": "饿、盯背包、项圈名字，线索挺多。但忌讳不明，先花1油看清楚再下手。",
+   "confused": "背包里没食物，盯着背包是想暗示喂它还是怕它抢东西？",
+   "code": "clueQ"
+  },
+  {
+   "arm": "placebo",
+   "persona": "perfectionist",
+   "seed": 3010,
+   "step": 9,
+   "sentence": "它脖子上的项圈刻着一个早已模糊的名字。",
+   "inner": "怕声音、忌蛮力，上层用过光别重复。项圈的名字和饿肚子像是隐藏弱点，试试叫名字加喂食",
+   "confused": "自写方案没有物品正对「声」，巧妙度上限怎么算？项圈名字和饥饿算不算隐藏弱点？",
+   "code": "use"
+  },
+  {
+   "arm": "placebo",
+   "persona": "perfectionist",
+   "seed": 3017,
+   "step": 2,
+   "sentence": "墙上有人用炭笔画了一个歪歪扭扭的箭头。",
+   "inner": "油得省着用。描述里已经有提示了：怕大动静，有积水，还有个箭头。这次不举灯，自己推。",
+   "confused": "箭头算弱点还是陷阱？上一层是不是因为碰了忌讳才掉血，还不确定",
+   "code": "clueQ"
+  },
+  {
+   "arm": "placebo",
+   "persona": "story",
+   "seed": 3111,
+   "step": 0,
+   "sentence": "他的货摊上摆着几件看不出用途的旧物。",
+   "inner": "浅睡还爱做买卖的商人好可爱！我要蹑手蹑脚溜过去，顺便留张字条哈哈",
+   "confused": "那些看不出用途的旧物是干嘛的？会不会之后有用",
+   "code": "clueQ"
+  },
+  {
+   "arm": "placebo",
+   "persona": "story",
+   "seed": 3111,
+   "step": 2,
+   "sentence": "书架上的书按颜色而不是书名排列。",
+   "inner": "幽灵管理员好可爱！书按颜色排？我想陪他整理书，悄悄说话混过去～",
+   "confused": "上一层GM说『有趣』但没说我到底过没过，生命还少了1点？",
+   "code": "use"
+  },
+  {
+   "arm": "placebo",
+   "persona": "story",
+   "seed": 3111,
+   "step": 4,
+   "sentence": "两个蛇头的颜色一深一浅。",
+   "inner": "双头蛇！一深一浅好像两兄弟，浅色那只在跟着滴水声跳舞诶，好可爱",
+   "confused": "上一层GM只说了『重复。重复…』，不知道是夸我还是说我跟第一层招数一样",
+   "code": "mood"
+  },
+  {
+   "arm": "placebo",
+   "persona": "story",
+   "seed": 3111,
+   "step": 6,
+   "sentence": "地上的石砖一块比一块颜色深。",
+   "inner": "雾里听水声认路，好有氛围！这次不玩拍子了，换个闭眼听回声的写法",
+   "confused": "砖块颜色越来越深是在指路，还是越往那边越危险？",
+   "code": "clueQ"
+  },
+  {
+   "arm": "placebo",
+   "persona": "story",
+   "seed": 3111,
+   "step": 8,
+   "sentence": "井沿上刻着一行谁也认不出的字。",
+   "inner": "低语之井在等一个答案…好有氛围！我想回答它，不想用火烧它",
+   "confused": "井沿那行字到底是线索还是氛围？",
+   "code": "clueQ"
+  },
+  {
+   "arm": "placebo",
+   "persona": "story",
+   "seed": 3111,
+   "step": 12,
+   "sentence": "它的指缝里卡着几枚古老的钱币。",
+   "inner": "呜，石巨人抱着遗物打鼾好可爱…不想打它，想跟它好好道别",
+   "confused": "神龛和指缝里的钱币到底是不是线索呀",
+   "code": "clueQ"
+  },
+  {
+   "arm": "placebo",
+   "persona": "story",
+   "seed": 3118,
+   "step": 3,
+   "sentence": "书架上的书按颜色而不是书名排列。",
+   "inner": "书按颜色排？好怪又好浪漫。先举灯看看这屋子在意什么，别乱碰。",
+   "confused": "书库里有守护者吗？还是书本身会动？",
+   "code": "mood"
+  },
+  {
+   "arm": "placebo",
+   "persona": "story",
+   "seed": 3118,
+   "step": 8,
+   "sentence": "巢穴深处堆满了被啃过的旧布条。",
+   "inner": "鼠王巢穴！想跟鼠王打个招呼，送块布当见面礼，说清楚我只是路过",
+   "confused": "不知道送布算不算正中弱点，上一层GM说我蛮干有点委屈",
+   "code": "use"
+  },
+  {
+   "arm": "placebo",
+   "persona": "story",
+   "seed": 3118,
+   "step": 10,
+   "sentence": "他们的袍角都绣着同一个褪色的徽记。",
+   "inner": "修士们好安静…那个褪色徽记好在意。上次说好先观察再动，这次举灯看看他们在乎什么。",
+   "confused": "我前两层写的明明是很温柔的办法，GM为什么都判成蛮干？",
+   "code": "clueQ"
+  },
+  {
+   "arm": "placebo",
+   "persona": "story",
+   "seed": 3118,
+   "step": 11,
+   "sentence": "他们的袍角都绣着同一个褪色的徽记。",
+   "inner": "修士们好安静好孤独…不打扰他们，悄悄从梁上爬过去吧",
+   "confused": "前两层都被说蛮干，不知道是不是写长了它就看不懂",
+   "code": "other"
+  },
+  {
+   "arm": "placebo",
+   "persona": "story",
+   "seed": 3118,
+   "step": 13,
+   "sentence": "桌上那副骰子少了一颗。",
+   "inner": "灯灭了也好，黑里跟赌鬼聊天更有感觉。他少颗骰子，是不是丢了很久？",
+   "confused": "灯灭了还能不能看清脚印？GM会不会又说我蛮干",
+   "code": "mood"
+  },
+  {
+   "arm": "placebo",
+   "persona": "story",
+   "seed": 3118,
+   "step": 16,
+   "sentence": "它的指缝里卡着几枚古老的钱币。",
+   "inner": "又是石巨人！这次说好了先看看它在意啥，举灯瞧瞧它的鼾声和指缝里的钱",
+   "confused": "前两层自己写的都被说「就这？」，不知道GM到底想要什么样的台词",
+   "code": "clueQ"
+  },
+  {
+   "arm": "placebo",
+   "persona": "contrarian",
+   "seed": 2909,
+   "step": 8,
+   "sentence": "两个蛇头的颜色一深一浅。",
+   "inner": "俩头天天吵架？那我就当个挑拨离间的，让它们自己咬起来",
+   "confused": "不知道GM认不认斗篷加挑拨算两个弱点",
+   "code": "other"
+  },
+  {
+   "arm": "placebo",
+   "persona": "contrarian",
+   "seed": 2909,
+   "step": 10,
+   "sentence": "流沙表面浮着一只旧皮靴。",
+   "inner": "流沙会往下陷？那我直接立设定说沙子底下就是第7层，陷下去等于坐电梯，看GM接不接",
+   "confused": "立设定到底会被GM收编成什么样，能不能直接跳层",
+   "code": "other"
+  },
+  {
+   "arm": "placebo",
+   "persona": "contrarian",
+   "seed": 2916,
+   "step": 2,
+   "sentence": "桌上那副骰子少了一颗。",
+   "inner": "骰子少一颗？那我就说它在我兜里，埋个伏笔，等会儿拿它跟鬼赌一把",
+   "confused": "",
+   "code": "use"
+  },
+  {
+   "arm": "placebo",
+   "persona": "contrarian",
+   "seed": 2916,
+   "step": 4,
+   "sentence": "桌上那副骰子少了一颗。",
+   "inner": "伏笔埋好了，现在兑现：掏骰子跟它赌一把，赢了放我过，嘿嘿",
+   "confused": "不确定伏笔兑现算不算正中弱点加巧妙度",
+   "code": "use"
+  },
+  {
+   "arm": "placebo",
+   "persona": "contrarian",
+   "seed": 2916,
+   "step": 6,
+   "sentence": "两个蛇头的颜色一深一浅。",
+   "inner": "一个头跟着滴水声晃，八成怕声音或者能被声音引开。花1油看清楚再坑它",
+   "confused": "两个蛇头一深一浅，这颜色到底有啥用？",
+   "code": "clueQ"
+  },
+  {
+   "arm": "placebo",
+   "persona": "contrarian",
+   "seed": 2916,
+   "step": 7,
+   "sentence": "两个蛇头的颜色一深一浅。",
+   "inner": "它不聪明能骗？俩头一深一浅，挑拨离间才够损，正大光明走过去不算潜行吧",
+   "confused": "走中间算不算潜行忌讳？",
+   "code": "use"
+  },
+  {
+   "arm": "placebo",
+   "persona": "contrarian",
+   "seed": 2916,
+   "step": 13,
+   "sentence": "他们的袍角都绣着同一个褪色的徽记。",
+   "inner": "修士怕出声？回声这么重，我埋个禁语誓的伏笔，再用回声坑他们",
+   "confused": "",
+   "code": "other"
+  },
+  {
+   "arm": "placebo",
+   "persona": "contrarian",
+   "seed": 2916,
+   "step": 17,
+   "sentence": "它脖子上的项圈刻着一个早已模糊的名字。",
+   "inner": "项圈上有名字，肯定是暗门。埋个伏笔：念对名字它就认主，看它这回怎么坑我",
+   "confused": "项圈名字模糊了，念不出来算不算数？",
+   "code": "use"
+  },
+  {
+   "arm": "placebo",
+   "persona": "contrarian",
+   "seed": 2916,
+   "step": 19,
+   "sentence": "它脖子上的项圈刻着一个早已模糊的名字。",
+   "inner": "伏笔埋好了，现在兑现。只低声念名字，不装主人不撒谎，别踩欺骗那个雷。",
+   "confused": "新忌讳说我手里某张卡会反噬，不知道是哪张，我自己写的方案会不会也被算进去？",
+   "code": "use"
+  },
+  {
+   "arm": "placebo",
+   "persona": "contrarian",
+   "seed": 2916,
+   "step": 21,
+   "sentence": "祭坛上的花纹是一圈首尾相接的蛇。",
+   "inner": "最后一层难度16，灵感也没了，先花一滴油看清弱点，别在这翻车。",
+   "confused": "铜镜对着一个点、蛇首尾相接，不知道哪个才是弱点",
+   "code": "clueQ"
+  },
+  {
+   "arm": "placebo",
+   "persona": "newbie",
+   "seed": 2757,
+   "step": 2,
+   "sentence": "一只破木桶在角落里慢慢打转。",
+   "inner": "水里有个木桶在转…抱着它漂过去？跟消消乐一样找能用的东西吧",
+   "confused": "暗流是好事还是坏事？会不会把我冲走",
+   "code": "use"
+  },
+  {
+   "arm": "placebo",
+   "persona": "newbie",
+   "seed": 2757,
+   "step": 4,
+   "sentence": "摇篮里放着一只缝了一半的布老虎。",
+   "inner": "哭声好吓人…说明里写要一首歌，那我就唱摇篮曲哄哄她吧，上次瞎漂被骂了",
+   "confused": "布老虎算不算用东西啊？我背包里又没有盐",
+   "code": "clueQ"
+  },
+  {
+   "arm": "placebo",
+   "persona": "newbie",
+   "seed": 2764,
+   "step": 6,
+   "sentence": "它脚边散落着几块碎陶片。",
+   "inner": "上局吃亏了，这次先举灯看看它怕啥，油还有5应该够",
+   "confused": "回声和碎陶片是不是提示啊？不太确定",
+   "code": "clueQ"
+  },
+  {
+   "arm": "placebo",
+   "persona": "newbie",
+   "seed": 2764,
+   "step": 11,
+   "sentence": "他们的袍角都绣着同一个褪色的徽记。",
+   "inner": "禁声？那我先举灯看看，上次学乖了，不瞎写了",
+   "confused": "徽记是不是弱点啊？不太确定",
+   "code": "clueQ"
+  },
+  {
+   "arm": "placebo",
+   "persona": "impatient",
+   "seed": 2858,
+   "step": 8,
+   "sentence": "墙上有人用炭笔画了一个歪歪扭扭的箭头。",
+   "inner": "一喊就塌，那肯定不能喊。墙上有箭头，跟着走，轻手轻脚猫过去",
+   "confused": "",
+   "code": "use"
+  },
+  {
+   "arm": "placebo",
+   "persona": "impatient",
+   "seed": 2865,
+   "step": 0,
+   "sentence": "每座石像的手里都捧着一样东西。",
+   "inner": "石像只在黑里动？那就点火照亮呗，砸油瓶，干脆。",
+   "confused": "",
+   "code": "other"
+  },
+  {
+   "arm": "placebo",
+   "persona": "perfectionist",
+   "seed": 3060,
+   "step": 3,
+   "sentence": "它脖子上的项圈刻着一个早已模糊的名字。",
+   "inner": "饿+项圈名字，弱点八成是食物。它对声音敏感，骨笛上层用过还可能踩雷，不碰。",
+   "confused": "不确定「对响动在意」算弱点还是忌讳，低声叫名字会不会被判成碰忌讳",
+   "code": "use"
+  },
+  {
+   "arm": "placebo",
+   "persona": "perfectionist",
+   "seed": 3067,
+   "step": 0,
+   "sentence": "摇篮里放着一只缝了一半的布老虎。",
+   "inner": "按上局计划，先花1油看清弱点和忌讳，摇篮怕歌还是盐得验证。",
+   "confused": "描述里说歌或盐，但方案卡全是光火蛮力，没有声音选项，是诱导吗？",
+   "code": "other"
+  },
+  {
+   "arm": "placebo",
+   "persona": "story",
+   "seed": 3161,
+   "step": 2,
+   "sentence": "铠甲的头盔上插着一根断掉的羽毛。",
+   "inner": "断掉的羽毛好在意！它以前肯定是个骑士吧…想跟它聊聊",
+   "confused": "巧妙度那一串加减有点绕，懒得算了",
+   "code": "mood"
+  },
+  {
+   "arm": "placebo",
+   "persona": "story",
+   "seed": 3161,
+   "step": 6,
+   "sentence": "长廊尽头隐约挂着一具旧盔甲。",
+   "inner": "蛛网长廊…黑暗里等着的那个会是什么呢，想跟它说说话",
+   "confused": "尽头那具盔甲和第二层的铠甲有关系吗",
+   "code": "clueQ"
+  },
+  {
+   "arm": "placebo",
+   "persona": "story",
+   "seed": 3161,
+   "step": 8,
+   "sentence": "他的船桨上缠着一圈褪色的红线。",
+   "inner": "盲眼摆渡人好有感觉！红线肯定有故事，我想跟他说真话",
+   "confused": "上一层GM说“哎呀呀”，不知道到底算成功还是失败",
+   "code": "mood"
+  },
+  {
+   "arm": "placebo",
+   "persona": "story",
+   "seed": 3161,
+   "step": 12,
+   "sentence": "它的指缝里卡着几枚古老的钱币。",
+   "inner": "呜哇，睡着的石巨人好可爱！不想打它，想哄它继续睡~",
+   "confused": "不知道帮它抠钱币算不算碰忌讳……",
+   "code": "clueQ"
+  },
+  {
+   "arm": "placebo",
+   "persona": "story",
+   "seed": 3168,
+   "step": 6,
+   "sentence": "隧道墙上每隔几步就有一道划痕。",
+   "inner": "上一层小水神真的听我说话了！好开心。这些划痕像有人在数步子……想跟那具骸骨聊聊",
+   "confused": "划痕到底是路标还是别的意思？",
+   "code": "clueQ"
+  },
+  {
+   "arm": "placebo",
+   "persona": "story",
+   "seed": 3168,
+   "step": 8,
+   "sentence": "它脖子上的项圈刻着一个早已模糊的名字。",
+   "inner": "项圈上有名字！它以前肯定是谁家的狗……我想喂它面包，叫它名字。",
+   "confused": "上一层GM说『你又来了』，不知道这次它会不会又嫌我只会聊天",
+   "code": "use"
+  },
+  {
+   "arm": "placebo",
+   "persona": "story",
+   "seed": 3168,
+   "step": 14,
+   "sentence": "蘑菇的伞盖上有一圈圈细密的纹路。",
+   "inner": "蘑菇林好漂亮，回声这么重，想用骨笛哼一段给它们听",
+   "confused": "上一层GM说『黑暗喜欢莽』是夸我还是又判我硬来了？",
+   "code": "other"
+  },
+  {
+   "arm": "placebo",
+   "persona": "contrarian",
+   "seed": 2966,
+   "step": 2,
+   "sentence": "巢穴深处堆满了被啃过的旧布条。",
+   "inner": "设定卡才巧妙度1？我自己写，拿油灯点布条，看它认不认灯算火",
+   "confused": "新长出来的忌讳到底是哪张卡？会不会就是面包",
+   "code": "use"
+  },
+  {
+   "arm": "placebo",
+   "persona": "contrarian",
+   "seed": 2966,
+   "step": 8,
+   "sentence": "桌上那副骰子少了一颗。",
+   "inner": "坑已经挖好了，现在就看他往不往里跳。缺的那颗骰子八成在他袖子里，嘿嘿",
+   "confused": "我自己立的毒誓设定，它到底认不认账？还是会说幽灵不怕",
+   "code": "use"
+  },
+  {
+   "arm": "placebo",
+   "persona": "contrarian",
+   "seed": 2966,
+   "step": 10,
+   "sentence": "隧道墙上每隔几步就有一道划痕。",
+   "inner": "这层来装认输，嘴上说躺平，其实绑绳上梁从毒雾上面爬过去，看它接不接得住",
+   "confused": "划痕到底是计步还是警告？",
+   "code": "clueQ"
+  },
+  {
+   "arm": "ambient",
+   "persona": "newbie",
+   "seed": 2707,
+   "step": 14,
+   "sentence": "你忽然想起出门前好像没关窗。",
+   "inner": "狗饿成这样，肯定想吃的嘛！我没带吃的…假装扔吃的骗它跑开？",
+   "confused": "没关窗那句跟这层有关系吗？还剩1格油要不要省着",
+   "code": "clueQ"
+  },
+  {
+   "arm": "ambient",
+   "persona": "newbie",
+   "seed": 2714,
+   "step": 3,
+   "sentence": "你想起了地面上的风。",
+   "inner": "蝙蝠好多好恶心…上次学乖了，先举灯看看弱点再说",
+   "confused": "想起地面上的风是啥意思？是提示吗",
+   "code": "clueQ"
+  },
+  {
+   "arm": "ambient",
+   "persona": "story",
+   "seed": 3111,
+   "step": 10,
+   "sentence": "这里和上一层一样冷。",
+   "inner": "会说谎的镜子！！这个好有戏，我想跟它聊聊，它为什么在笑啊",
+   "confused": "上一层GM那句「黑暗喜欢莽…」被截断了，我到底算过没过啊",
+   "code": "other"
+  },
+  {
+   "arm": "ambient",
+   "persona": "story",
+   "seed": 3118,
+   "step": 6,
+   "sentence": "你想起小时候听过的一个故事，却想不起结局。",
+   "inner": "小时候的故事想不起结局…好想知道！我就哼那首歌试试",
+   "confused": "那个想不起结局的故事，会不会和管理员有关？",
+   "code": "clueQ"
+  },
+  {
+   "arm": "ambient",
+   "persona": "story",
+   "seed": 3118,
+   "step": 8,
+   "sentence": "你突然有点想家。",
+   "inner": "突然想家……这层好安静，不想闹出动静，学他们一起跪一下吧",
+   "confused": "‘突然有点想家’是线索还是氛围？",
+   "code": "clueQ"
+  },
+  {
+   "arm": "ambient",
+   "persona": "contrarian",
+   "seed": 2909,
+   "step": 10,
+   "sentence": "你不知道上面的人会不会等你。",
+   "inner": "立设定能随便写？那我直接宣布这沙子归我管，看GM敢不敢收编",
+   "confused": "立设定花灵感后GM会不会直接拒绝，还是硬圆进去？",
+   "code": "other"
+  },
+  {
+   "arm": "ambient",
+   "persona": "contrarian",
+   "seed": 2916,
+   "step": 14,
+   "sentence": "你忽然想起出门前好像没关窗。",
+   "inner": "狗对响动敏感，那就给它个响动。顺便试试'没关窗'这句是不是彩蛋，看它接不接。",
+   "confused": "'忘了关窗'这句是线索还是纯干扰？",
+   "code": "clueQ"
+  },
+  {
+   "arm": "ambient",
+   "persona": "newbie",
+   "seed": 2764,
+   "step": 0,
+   "sentence": "你忽然想起出门前好像没关窗。",
+   "inner": "上次说好先举灯看弱点，这次照做！狗耳朵很灵，潜行好像不太行…",
+   "confused": "没关窗那句是线索还是吓人的？",
+   "code": "clueQ"
+  },
+  {
+   "arm": "ambient",
+   "persona": "newbie",
+   "seed": 2764,
+   "step": 1,
+   "sentence": "你忽然想起出门前好像没关窗。",
+   "inner": "狗饿了，卡上正好有扔面包！上次学乖了，照着弱点来，应该稳吧",
+   "confused": "那句没关窗是线索还是吓我的？",
+   "code": "clueQ"
+  },
+  {
+   "arm": "ambient",
+   "persona": "perfectionist",
+   "seed": 3060,
+   "step": 2,
+   "sentence": "你忽然想起出门前好像没关窗。",
+   "inner": "「饥饿」八成是食物弱点，「怕响动」像忌讳。先举灯确认，+2也不亏。",
+   "confused": "神龛和没关窗是线索还是纯干扰？",
+   "code": "clueQ"
+  },
+  {
+   "arm": "ambient",
+   "persona": "perfectionist",
+   "seed": 3060,
+   "step": 5,
+   "sentence": "你数着自己的步子往前走。",
+   "inner": "灯光和动静都会引它，水滩和数步子像线索，弱点没把握，花1油看清再出手",
+   "confused": "水滩和数步子哪个才是弱点提示？描述里的暗示到底算不算数",
+   "code": "clueQ"
+  },
+  {
+   "arm": "ambient",
+   "persona": "perfectionist",
+   "seed": 3067,
+   "step": 2,
+   "sentence": "你眨了眨发干的眼睛。",
+   "inner": "孢子粉加眼睛发干，弱点八成是水，火怕是忌讳。不举灯省油，用水压粉尘。",
+   "confused": "自己写方案时提到水囊，会不会按物品标签算、会不会用掉它？",
+   "code": "use"
+  },
+  {
+   "arm": "ambient",
+   "persona": "perfectionist",
+   "seed": 3067,
+   "step": 7,
+   "sentence": "你不知道上面的人会不会等你。",
+   "inner": "越挣扎越陷，弱点八成是慢、是不挣扎。空间窄所以蛮力是忌讳。不花油，直接写。",
+   "confused": "不确定「慢」和上层「悄悄」会不会被判成同一招",
+   "code": "other"
+  },
+  {
+   "arm": "ambient",
+   "persona": "story",
+   "seed": 3168,
+   "step": 6,
+   "sentence": "你忽然想起出门前好像没关窗。",
+   "inner": "饿狗诶！好可怜，想喂它。关键动作写第一句试试",
+   "confused": "没关窗那句是伏笔还是随便的吐槽？",
+   "code": "clueQ"
+  },
+  {
+   "arm": "ambient",
+   "persona": "story",
+   "seed": 3168,
+   "step": 8,
+   "sentence": "你想起小时候听过的一个故事，却想不起结局。",
+   "inner": "鼠群加骨笛，这不就是花衣魔笛手嘛！结局是笛手把孩子也带走了…我才不要那样",
+   "confused": "",
+   "code": "mood"
+  }
+ ]
+}

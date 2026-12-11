@@ -163,3 +163,26 @@ out.E = {
 console.log('\n## E. 跨模型复核（并排，不合并）'); console.log(table(Object.entries(out.E).map(([k, v]) => ({ 结论: k, ...v }))));
 fs.writeFileSync(path.join(ROOT, 'research/data/r6-analysis.json'), JSON.stringify(out, null, 1));
 console.log('\nsaved research/data/r6-analysis.json');
+
+// ---------------- C'. 07 加的那一句有没有被"琢磨"：试玩者的独白/困惑是否提到该层新增的那句（安慰剂/氛围句；线索组用该层线索句）----------------
+// 方法：该步界面含新增句 → 独白+困惑里出现该句的任一双字词（去掉"你的/自己/已经…"等虚词）即记为"提到"；提到的条目导出给人工编码（research/data/coding/07-r6-sentence-mentions.json）。
+{
+  const { require: req } = await import('../sim/lib.mjs');
+  const L7 = req('../prototypes/07-lantern-gm/logic.js');
+  const STOP = new Set(['你的', '自己', '一个', '这里', '已经', '比刚', '好像', '刚才', '上面', '一下', '有点', '一些', '往前', '继续', '起了', '觉得', '想起', '忽然', '不知', '知道', '不太', '时间', '这一', '一路', '可以', '就能', '一点', '他的', '它的', '上的', '里的']);
+  const sentOf = (a, screen) => { const dicts = a === 'placebo' ? [L7.PLACEBO] : a === 'ambient' ? [L7.AMBIENT] : a === 'v5' ? Object.values(L7.CLUES5) : [];
+    for (const d of dicts) for (const v of Object.values(d)) if (screen.includes(v)) return v; return null; };
+  const M = {}; const items = [];
+  for (const a of ['v5', 'placebo', 'ambient']) { let shown = 0, men = 0;
+    for (const s of ss07(a)) for (const g of s.games) for (const x of g.steps) { const sent = sentOf(a, x.screen); if (!sent) continue; shown++;
+      const txt = (x.inner || '') + ' | ' + (x.confused || ''); const toks = (sent.replace(/「|」/g, '').match(/[一-龥]{2}/g) || []).filter(k => !STOP.has(k));
+      if (toks.some(k => txt.includes(k))) { men++; items.push({ arm: a, persona: s.persona, seed: g.seed, step: x.i, sentence: sent, inner: x.inner, confused: x.confused }); } }
+    M[a] = { 新增句出现的步: shown, 独白或困惑提到它: pct(men, shown) }; }
+  out.C.sentenceMentions = M;
+  const cf = path.join(ROOT, 'research/data/coding/07-r6-sentence-mentions.json');
+  const prev = fs.existsSync(cf) ? JSON.parse(fs.readFileSync(cf, 'utf8')) : null;
+  if (!prev) fs.writeFileSync(cf, JSON.stringify({ note: '第六轮 Claude 试玩者：独白/困惑里提到该层新增句的条目；code 由主持人人工填写：clueQ=把它当成可能的线索来琢磨/提问，use=据此出招，mood=只是复述/抒情，other', items: items.map(x => ({ ...x, code: '' })) }, null, 1));
+  else { const cnt = {}; prev.items.forEach(x => { const k = x.arm + ':' + (x.code || '未编码'); cnt[k] = (cnt[k] || 0) + 1; }); out.C.sentenceCoding = cnt; }
+  console.log('\n07 新增句被提到：', M, out.C.sentenceCoding || '(人工编码未完成)');
+  fs.writeFileSync(path.join(ROOT, 'research/data/r6-analysis.json'), JSON.stringify(out, null, 1));
+}

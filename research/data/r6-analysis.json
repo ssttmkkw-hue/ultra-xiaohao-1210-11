@@ -376,6 +376,31 @@
     "Claude·想再来": "+0.25 [0, 0.5] (n=20)",
     "qwen(第五轮)·想再来": "+0.2 [-0.15, 0.65] (n=20)"
    }
+  },
+  "sentenceMentions": {
+   "v5": {
+    "新增句出现的步": 136,
+    "独白或困惑提到它": "79/136 (58%)"
+   },
+   "placebo": {
+    "新增句出现的步": 155,
+    "独白或困惑提到它": "49/155 (32%)"
+   },
+   "ambient": {
+    "新增句出现的步": 147,
+    "独白或困惑提到它": "15/147 (10%)"
+   }
+  },
+  "sentenceCoding": {
+   "v5:n/a（线索句，未编码）": 79,
+   "placebo:mood": 6,
+   "placebo:clueQ": 20,
+   "placebo:use": 16,
+   "placebo:other": 7,
+   "ambient:clueQ": 10,
+   "ambient:other": 3,
+   "ambient:use": 1,
+   "ambient:mood": 1
   }
  },
  "D": {
